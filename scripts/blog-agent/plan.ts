@@ -6,7 +6,8 @@
  *
  * Sundays (or --weekly) first run the competitor scan, community scan and ChatGPT visibility check.
  *
- * Daily Vercel cron is paused (manual topics in admin UI). To run: Actions tab, or
+ * Daily planner is paused (manual topics in admin UI). To run: set BLOG_PLAN_ENABLED=1
+ * (and repo var BLOG_PLAN_ENABLED=true for Actions), then Actions tab or
  * GET /api/cron/blog-plan?force=1. Without --force it only proceeds at 9pm Adelaide time.
  * Env: BLOG_AGENT_BASE_URL, BLOG_AGENT_TOKEN, OPENAI_API_KEY, GSC_SERVICE_ACCOUNT_JSON, GSC_SITE_URL,
  * optional DATAFORSEO_LOGIN/DATAFORSEO_PASSWORD (or DATAFORSEO_RELAY_URL/DATAFORSEO_RELAY_SECRET).
@@ -24,6 +25,12 @@ import { addSearchVolumes } from "./search-volume";
 import { isWeeklyResearchNight, runWeeklyResearch } from "./weekly-research";
 
 const PLAN_HOUR = 21;
+
+/** Hard stop: Vercel may still dispatch while production pause deploy is stuck. */
+function plannerEnabled(): boolean {
+  const raw = (process.env.BLOG_PLAN_ENABLED ?? "").trim().toLowerCase();
+  return raw === "1" || raw === "true" || raw === "yes";
+}
 
 const OUTPUT_CONTRACT = `Return only a json object:
 {
@@ -52,6 +59,10 @@ async function gscReport(): Promise<unknown> {
 }
 
 async function main() {
+  if (!plannerEnabled()) {
+    console.log("Daily blog planner paused (set BLOG_PLAN_ENABLED=1 to run).");
+    return;
+  }
   if (!process.argv.includes("--force") && adelaideHour() !== PLAN_HOUR) {
     console.log(`Not ${PLAN_HOUR}:00 in Adelaide (hour ${adelaideHour()}); skipping this scheduled run.`);
     return;
