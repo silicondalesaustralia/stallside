@@ -16,6 +16,9 @@ concurrency:
 
 jobs:
   plan:
+    # Paused: production Vercel still dispatches this nightly (pause deploy failed).
+    # Set repo variable BLOG_PLAN_ENABLED=true to run again (manual or cron).
+    if: ${{ vars.BLOG_PLAN_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
