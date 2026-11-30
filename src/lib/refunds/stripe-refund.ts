@@ -16,23 +16,26 @@ export async function stripePaymentState(
     id: pi.id,
     amountCents: charge?.amount ?? pi.amount_received,
     refundedCents: charge?.amount_refunded ?? 0,
-    appFeeCents: 0,
+    appFeeCents: pi.application_fee_amount ?? 0,
   };
 }
 
-/** Direct charge on the seller's account; `refund_application_fee` returns Vendl's fee pro rata. */
+/** Direct charge on the seller's account; refund the Connect fee only when one was charged. */
 export async function refundStripePayment(input: {
   stripe: Stripe;
   stripeAccount: string;
   paymentIntentId: string;
   amountCents: number;
   idempotencyKey: string;
+  /** When false/omitted and fee is 0, omit refund_application_fee (Stripe rejects it otherwise). */
+  refundApplicationFee?: boolean;
 }) {
+  const refundApplicationFee = input.refundApplicationFee === true;
   return input.stripe.refunds.create(
     {
       payment_intent: input.paymentIntentId,
       amount: input.amountCents,
-      refund_application_fee: true,
+      ...(refundApplicationFee ? { refund_application_fee: true } : {}),
       reason: "requested_by_customer",
     },
     { stripeAccount: input.stripeAccount, idempotencyKey: input.idempotencyKey },

@@ -46,6 +46,7 @@ async function refundOne(ctx: OrderRefundContext, payment: PaymentState, amountC
       paymentIntentId: payment.id,
       amountCents,
       idempotencyKey,
+      refundApplicationFee: payment.appFeeCents > 0,
     });
   } else {
     await refundSquare({
