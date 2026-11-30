@@ -5,12 +5,14 @@ import { syncPayPalRefund } from "@/lib/paypal-refunds";
 import { issueOrderRefund } from "./issue-order-refund";
 import { RefundUnavailableError } from "./order-refund-context";
 
-/** Refunds a Stripe or Square order back to the customer's card. */
+/** Refunds a Stripe or Square order back to the customer's card (full, partial, or shipping). */
 export async function refundOwnerCardOrder(input: {
   ownerId: string;
   orderId: string;
-  amountCents: number;
+  amountCents?: number;
   restock: boolean;
+  lines?: { orderItemId: string; quantity: number }[];
+  shippingCents?: number;
 }): Promise<{ ok: boolean; message: string }> {
   try {
     const result = await issueOrderRefund(input);

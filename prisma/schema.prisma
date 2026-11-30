@@ -2141,6 +2141,8 @@ model Order {
   deliveryNotes           String?
   /** Shipping charged on this order (included in totalCents). */
   shippingCents           Int                    @default(0)
+  /** Shipping already returned on partial refunds (≤ shippingCents). */
+  refundedShippingCents   Int                    @default(0)
   shippingCarrier         String?
   trackingNumber          String?
   trackingUrl             String?
@@ -2205,6 +2207,8 @@ model OrderItem {
    */
   optionsSnapshot     String?
   quantity            Int
+  /** Units already returned on partial refunds (≤ quantity). */
+  refundedQuantity    Int          @default(0)
   unitPriceCents      Int
   lineTotalCents      Int
   /** Product GST-free flag at sale time. */

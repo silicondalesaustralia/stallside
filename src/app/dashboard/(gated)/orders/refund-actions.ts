@@ -5,8 +5,10 @@ import { checkOwnerPayPalRefund, refundOwnerCardOrder } from "@/lib/refunds/owne
 
 export async function refundCardOrder(input: {
   orderId: string;
-  amountCents: number;
+  amountCents?: number;
   restock: boolean;
+  lines?: { orderItemId: string; quantity: number }[];
+  shippingCents?: number;
 }): Promise<{ ok: boolean; message: string }> {
   const { owner } = await requireOwnerWrite();
   return refundOwnerCardOrder({ ownerId: owner.id, ...input });

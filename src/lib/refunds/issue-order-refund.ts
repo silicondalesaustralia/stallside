@@ -1,16 +1,35 @@
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
-import { releaseStockForCancelledOrder } from "@/lib/deposit-order";
 import { revalidateOrderViews } from "@/lib/orders/service";
 import { allocateRefund, remainingCents, type PaymentState } from "./payment-state";
 import { loadOrderRefundContext, type OrderRefundContext } from "./order-refund-context";
 import { refundStripePayment } from "./stripe-refund";
 import { refundSquare } from "./square-refund";
 import { refundTotals, saveRefundTotals } from "./sync-order-refunds";
+import { restockRefundLines } from "./restock-refund-lines";
+import {
+  type RefundLinePick,
+  type RefundableLine,
+  refundableQty,
+  refundableShippingCents,
+  suggestedRefundCents,
+  validateRefundPicks,
+} from "./refund-selection";
 
 export type IssueRefundResult =
   | { ok: true; refundedCents: number; fullyRefunded: boolean }
   | { ok: false; error: string };
+
+export type IssueRefundInput = {
+  ownerId: string;
+  orderId: string;
+  /** Explicit amount; when omitted, computed from line/shipping picks. */
+  amountCents?: number;
+  restock: boolean;
+  lines?: RefundLinePick[];
+  /** Shipping amount to include (usually full remaining shipping, or 0). */
+  shippingCents?: number;
+};
 
 /** Same click → same key, so a retried request can't refund twice. Square caps keys at 45 chars. */
 function refundKey(orderId: string, payment: PaymentState, amountCents: number): string {
@@ -39,24 +58,91 @@ async function refundOne(ctx: OrderRefundContext, payment: PaymentState, amountC
   }
 }
 
-export async function issueOrderRefund(input: {
-  ownerId: string;
-  orderId: string;
-  amountCents: number;
-  restock: boolean;
-}): Promise<IssueRefundResult> {
+async function loadRefundableLines(orderId: string): Promise<{
+  lines: (RefundableLine & { productId: string; variantId: string | null })[];
+  shippingCents: number;
+  refundedShippingCents: number;
+}> {
+  const order = await prisma.order.findUnique({
+    where: { id: orderId },
+    select: {
+      shippingCents: true,
+      refundedShippingCents: true,
+      items: {
+        select: {
+          id: true,
+          productId: true,
+          variantId: true,
+          productNameSnapshot: true,
+          optionsSnapshot: true,
+          quantity: true,
+          refundedQuantity: true,
+          unitPriceCents: true,
+          lineTotalCents: true,
+        },
+      },
+    },
+  });
+  if (!order) return { lines: [], shippingCents: 0, refundedShippingCents: 0 };
+  return {
+    shippingCents: order.shippingCents,
+    refundedShippingCents: order.refundedShippingCents,
+    lines: order.items.map((i) => ({
+      id: i.id,
+      productId: i.productId,
+      variantId: i.variantId,
+      name: i.productNameSnapshot,
+      options: i.optionsSnapshot,
+      quantity: i.quantity,
+      refundedQuantity: i.refundedQuantity,
+      unitPriceCents: i.unitPriceCents,
+      lineTotalCents: i.lineTotalCents,
+    })),
+  };
+}
+
+export async function issueOrderRefund(input: IssueRefundInput): Promise<IssueRefundResult> {
   const ctx = await loadOrderRefundContext(input.orderId, input.ownerId);
   const remaining = ctx.payments.reduce((sum, p) => sum + remainingCents(p), 0);
   if (remaining <= 0) return { ok: false, error: "This order is already fully refunded." };
-  if (!Number.isInteger(input.amountCents) || input.amountCents <= 0) {
+
+  const catalog = await loadRefundableLines(ctx.order.id);
+  const picks = (input.lines ?? []).filter((p) => p.quantity > 0);
+  const shippingPick = input.shippingCents ?? 0;
+  const selection = {
+    lines: catalog.lines,
+    shippingCents: catalog.shippingCents,
+    refundedShippingCents: catalog.refundedShippingCents,
+    remainingCents: remaining,
+  };
+
+  if (picks.length > 0 || shippingPick > 0) {
+    const valid = validateRefundPicks(selection, picks, shippingPick);
+    if (!valid.ok) return valid;
+  }
+
+  const fromSelection =
+    picks.length > 0 || shippingPick > 0
+      ? suggestedRefundCents(selection, picks, shippingPick)
+      : null;
+
+  let amountCents = input.amountCents;
+  if (amountCents == null) {
+    if (fromSelection == null || fromSelection <= 0) {
+      return { ok: false, error: "Enter an amount to refund, or pick items / shipping." };
+    }
+    amountCents = fromSelection;
+  }
+
+  if (!Number.isInteger(amountCents) || amountCents <= 0) {
     return { ok: false, error: "Enter an amount to refund." };
   }
-  if (input.amountCents > remaining) {
+  if (amountCents > remaining) {
     return { ok: false, error: "That's more than is left to refund on this order." };
   }
 
   let failure: string | null = null;
-  for (const step of allocateRefund(ctx.payments, input.amountCents)) {
+  for (const step of allocateRefund(ctx.payments, amountCents)) {
     try {
       await refundOne(ctx, step.payment, step.amountCents);
       step.payment.refundedCents += step.amountCents;
@@ -68,10 +154,62 @@ export async function issueOrderRefund(input: {
   }
 
   const totals = refundTotals(ctx);
+  const shipApply = Math.min(shippingPick, refundableShippingCents(selection));
+
   await prisma.$transaction(async (tx) => {
     const { becameRefunded } = await saveRefundTotals(ctx, totals, tx);
-    if (becameRefunded && input.restock) {
-      await releaseStockForCancelledOrder(ctx.order.id, tx);
+
+    if (shipApply > 0) {
+      await tx.order.update({
+        where: { id: ctx.order.id },
+        data: { refundedShippingCents: { increment: shipApply } },
+      });
+    }
+
+    const restockRows: { productId: string; variantId: string | null; quantity: number }[] = [];
+    for (const pick of picks) {
+      if (pick.quantity <= 0) continue;
+      const line = catalog.lines.find((l) => l.id === pick.orderItemId);
+      if (!line) continue;
+      const qty = Math.min(pick.quantity, refundableQty(line));
+      if (qty <= 0) continue;
+      await tx.orderItem.update({
+        where: { id: line.id },
+        data: { refundedQuantity: { increment: qty } },
+      });
+      restockRows.push({ productId: line.productId, variantId: line.variantId, quantity: qty });
+    }
+
+    if (input.restock) {
+      if (restockRows.length > 0) {
+        await restockRefundLines(tx, restockRows);
+      } else if (becameRefunded) {
+        // Amount-only full refund: return whatever units are still unrefunded.
+        const leftover = catalog.lines
+          .map((l) => ({
+            id: l.id,
+            productId: l.productId,
+            variantId: l.variantId,
+            quantity: refundableQty(l),
+          }))
+          .filter((l) => l.quantity > 0);
+        for (const line of leftover) {
+          await tx.orderItem.update({
+            where: { id: line.id },
+            data: { refundedQuantity: { increment: line.quantity } },
+          });
+        }
+        await restockRefundLines(tx, leftover);
+        if (shipApply === 0) {
+          const shipLeft = refundableShippingCents(selection);
+          if (shipLeft > 0) {
+            await tx.order.update({
+              where: { id: ctx.order.id },
+              data: { refundedShippingCents: { increment: shipLeft } },
+            });
+          }
+        }
+      }
     }
   });
   revalidateOrderViews();

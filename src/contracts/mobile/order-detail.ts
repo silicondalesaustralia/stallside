@@ -13,11 +13,23 @@ export const orderPaymentAction = z.discriminatedUnion("kind", [
 ]);
 export type OrderPaymentAction = z.infer<typeof orderPaymentAction>;
 
-export const refundOrderBody = z.object({
-  amountCents: z.number().int().min(1).max(100_000_000),
-  /** Only applied when the refund leaves nothing on the order. */
-  restock: z.boolean(),
-});
+export const refundOrderBody = z
+  .object({
+    amountCents: z.number().int().min(1).max(100_000_000).optional(),
+    restock: z.boolean(),
+    /** Shopify-style line picks; amount can be omitted when lines/shipping are set. */
+    lines: z
+      .array(z.object({ orderItemId: z.string().min(1), quantity: z.number().int().min(1) }))
+      .optional(),
+    shippingCents: z.number().int().min(0).max(100_000_000).optional(),
+  })
+  .refine(
+    (b) =>
+      (b.amountCents != null && b.amountCents > 0) ||
+      (b.lines?.some((l) => l.quantity > 0) ?? false) ||
+      (b.shippingCents != null && b.shippingCents > 0),
+    { message: "Enter an amount or pick items / shipping." },
+  );
 export type RefundOrderBody = z.infer<typeof refundOrderBody>;
 
 export const orderPaymentMessage = z.object({ message: z.string() });
