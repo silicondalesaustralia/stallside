@@ -1,26 +1,60 @@
 "use client";
 
 import type { QrPoster } from "@/lib/qr/poster";
-import type { PosterExtras } from "@/lib/qr/poster-extras";
+import type { PosterContext } from "@/lib/qr/poster-context";
 
 type ToggleKey = "showInstructions" | "showBundles" | "showFirstOrder" | "showFreshness" | "showHowItWorks";
 
 export default function PosterSectionToggles({
   poster,
-  extras,
+  context,
   onChange,
 }: {
   poster: QrPoster;
-  extras: PosterExtras;
+  context: PosterContext;
   onChange: (patch: Partial<QrPoster>) => void;
 }) {
   const toggles: { key: ToggleKey; label: string; hint: string | null }[] = [
     { key: "showInstructions", label: "Sign message + instructions", hint: null },
-    { key: "showBundles", label: "Bundle / volume prices", hint: extras.bundleLines.length ? null : "(none set on products yet)" },
-    { key: "showFirstOrder", label: "First-order offer", hint: extras.firstOrderLine ? null : "(enable in business conversion settings)" },
-    { key: "showFreshness", label: "Freshness lines", hint: extras.freshnessLines.length ? null : "(add freshness notes on products)" },
-    { key: "showHowItWorks", label: "How it works (Scan · Pick · Pay)", hint: null },
   ];
+
+  if (context.canShowBundles) {
+    const productScoped = context.kind === "product";
+    toggles.push({
+      key: "showBundles",
+      label: "Bundle / volume prices",
+      hint: context.bundleLines.length
+        ? productScoped
+          ? "(this product)"
+          : null
+        : productScoped
+          ? "(none set on this product yet)"
+          : "(none set on products yet)",
+    });
+  }
+
+  toggles.push({
+    key: "showFirstOrder",
+    label: "First-order offer",
+    hint: context.firstOrderLine ? null : "(enable in business conversion settings)",
+  });
+
+  if (context.canShowFreshness) {
+    const productScoped = context.kind === "product";
+    toggles.push({
+      key: "showFreshness",
+      label: "Freshness lines",
+      hint: context.freshnessLines.length
+        ? productScoped
+          ? "(this product)"
+          : null
+        : productScoped
+          ? "(add a freshness note on this product)"
+          : "(add freshness notes on products)",
+    });
+  }
+
+  toggles.push({ key: "showHowItWorks", label: "How it works (Scan · Pick · Pay)", hint: null });
 
   return (
     <fieldset className="flex flex-col gap-3 rounded-lg border border-[var(--line)] p-3">

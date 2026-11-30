@@ -7,8 +7,8 @@ import { standQrDataUrl } from "@/lib/stand-qr";
 import { qrShortUrl } from "@/lib/qr-short-link";
 import { standPaymentBrands, withSquarePaymentsReady } from "@/lib/stand-payment-brands";
 import { publicApexHost } from "@/lib/tenancy/host-mode";
-import { resolvePoster } from "@/lib/qr/poster";
-import { loadPosterExtras } from "@/lib/qr/poster-extras";
+import { loadPosterContext } from "@/lib/qr/poster-context";
+import { resolvePosterForTarget } from "@/lib/qr/poster-kind";
 import { standPosterBrand } from "@/lib/storefront/stand-brand-source";
 import { listQrTargets } from "@/lib/qr/targets";
 import { legacyQrTarget, parseQrTarget } from "@/lib/qr/target-types";
@@ -36,16 +36,16 @@ export default async function WebsiteQrDetailPage({ params }: { params: Promise<
   });
   if (!qr) notFound();
 
+  const target = parseQrTarget(qr.targetKind, qr.targetId) ?? legacyQrTarget(qr.linkMode, qr.categoryId);
   const qrUrl = qrShortUrl(qr.id);
-  const [qrDataUrl, options, extras, squareReady, posterBrand] = await Promise.all([
+  const [qrDataUrl, options, context, squareReady, posterBrand] = await Promise.all([
     standQrDataUrl(qrUrl, 640),
     listQrTargets(owner.id),
-    loadPosterExtras(qr.stand.id),
+    loadPosterContext(qr.stand.id, target),
     withSquarePaymentsReady({ ...owner, user: { email: user.email, role: user.role } }),
     standPosterBrand(qr.stand),
   ]);
   const apex = publicApexHost();
-  const target = parseQrTarget(qr.targetKind, qr.targetId) ?? legacyQrTarget(qr.linkMode, qr.categoryId);
 
   return (
     <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pb-10 print:max-w-none print:gap-0 print:px-0">
@@ -68,7 +68,13 @@ export default async function WebsiteQrDetailPage({ params }: { params: Promise<
         qrId={qr.id}
         initialName={qr.name}
         initialAtStall={qr.atStall}
-        initialPoster={resolvePoster(qr.poster, qr.stand)}
+        initialPoster={resolvePosterForTarget(
+          qr.poster,
+          qr.stand,
+          context.kind === "home" || context.kind === "shop"
+            ? (qr.stand.posterCtaText ?? context.defaultCta)
+            : context.defaultCta,
+        )}
         qrUrl={qrUrl}
         qrDataUrl={qrDataUrl}
         fileName={`${qr.name.replace(/\s+/g, "-").toLowerCase()}-qr.png`}
@@ -77,7 +83,7 @@ export default async function WebsiteQrDetailPage({ params }: { params: Promise<
           paymentBrands: standPaymentBrands(qr.stand, squareReady),
           ...posterBrand,
         }}
-        extras={extras}
+        context={context}
       />
     </main>
   );

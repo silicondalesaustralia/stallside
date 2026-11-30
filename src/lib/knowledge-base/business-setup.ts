@@ -43,6 +43,7 @@ export const businessSetupArticles: KnowledgeArticle[] = [
     ],
     tips: [
       "Your QR code opens your farmstand at your web address followed by /farmstand, even if you also have a website. The farmstand and website share products, cart and checkout.",
+      "Under QR codes you can print a poster for a product, category, website page or other destination. The poster shows that page's name (and the price for a product) while the business title, CTA and sign copy stay editable.",
       "The payment icons on the poster follow what's ticked under Payments → Checkout payments.",
       "First-order offer only shows once you've turned on a first-order discount on the Upsells tab.",
       "Reprint after changing your logo, cart mode or checkout link.",

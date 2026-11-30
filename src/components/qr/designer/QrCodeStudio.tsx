@@ -5,7 +5,7 @@ import { useState, useTransition } from "react";
 import type { PaymentBrand } from "@/components/PaymentBrandIcon";
 import AtStallToggle from "@/components/qr/AtStallToggle";
 import type { QrPoster } from "@/lib/qr/poster";
-import type { PosterExtras } from "@/lib/qr/poster-extras";
+import type { PosterContext } from "@/lib/qr/poster-context";
 import type { QrSignSheetProps } from "@/app/dashboard/(gated)/businesses/[standId]/qr/QrSignSheet";
 import { saveQrDesign } from "@/app/dashboard/(gated)/qr/[qrId]/qr-edit-actions";
 import QrDeleteButton from "./QrDeleteButton";
@@ -30,7 +30,7 @@ export default function QrCodeStudio({
   qrDataUrl,
   fileName,
   brand,
-  extras,
+  context,
 }: {
   qrId: string;
   initialName: string;
@@ -40,7 +40,7 @@ export default function QrCodeStudio({
   qrDataUrl: string;
   fileName: string;
   brand: QrStudioBrand;
-  extras: PosterExtras;
+  context: PosterContext;
 }) {
   const router = useRouter();
   const [name, setName] = useState(initialName);
@@ -61,9 +61,12 @@ export default function QrCodeStudio({
     qrDataUrl,
     showPosterCta: poster.showCta,
     posterCtaText: poster.ctaText.trim() || null,
-    bundleLines: poster.showBundles ? extras.bundleLines : [],
-    firstOrderLine: poster.showFirstOrder ? extras.firstOrderLine : null,
-    freshnessLines: poster.showFreshness ? extras.freshnessLines : [],
+    destinationTitle: context.destinationTitle,
+    priceLine: context.priceLine,
+    defaultSignMessage: context.defaultSignMessage,
+    bundleLines: poster.showBundles && context.canShowBundles ? context.bundleLines : [],
+    firstOrderLine: poster.showFirstOrder ? context.firstOrderLine : null,
+    freshnessLines: poster.showFreshness && context.canShowFreshness ? context.freshnessLines : [],
     showHowItWorks: poster.showHowItWorks,
     showInstructions: poster.showInstructions,
   };
@@ -104,7 +107,7 @@ export default function QrCodeStudio({
         </label>
         <AtStallToggle checked={atStall} onChange={setAtStall} />
         <PosterTextFields poster={poster} initial={initialPoster} onChange={update} />
-        <PosterSectionToggles poster={poster} extras={extras} onChange={update} />
+        <PosterSectionToggles poster={poster} context={context} onChange={update} />
         {message ? <p className="text-sm text-[var(--muted)]">{message}</p> : null}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button

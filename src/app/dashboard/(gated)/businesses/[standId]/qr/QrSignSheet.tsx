@@ -23,6 +23,12 @@ export type QrSignSheetProps = {
   secondaryColor?: string | null;
   posterCtaText?: string | null;
   showPosterCta?: boolean;
+  /** Live product / category / page name under the CTA. */
+  destinationTitle?: string | null;
+  /** Live product price (products only). */
+  priceLine?: string | null;
+  /** Fallback when sign message is empty (varies by page type). */
+  defaultSignMessage?: string;
   bundleLines?: string[];
   firstOrderLine?: string | null;
   freshnessLines?: string[];
@@ -30,7 +36,7 @@ export type QrSignSheetProps = {
   showInstructions?: boolean;
 };
 
-const defaultMessage = "Scan to browse and pay at this stand.";
+const FALLBACK_SIGN_MESSAGE = "Scan to browse and pay at this stand.";
 
 export default function QrSignSheet({
   name,
@@ -51,6 +57,9 @@ export default function QrSignSheet({
   secondaryColor = null,
   posterCtaText = null,
   showPosterCta = false,
+  destinationTitle = null,
+  priceLine = null,
+  defaultSignMessage = FALLBACK_SIGN_MESSAGE,
   bundleLines = [],
   firstOrderLine = null,
   freshnessLines = [],
@@ -124,6 +133,24 @@ export default function QrSignSheet({
             {posterCtaText}
           </p>
         ) : null}
+        {destinationTitle ? (
+          <p
+            className={`font-[family-name:var(--font-display)] font-bold tracking-tight text-[var(--field)] ${
+              compact ? "mt-1.5 text-lg" : "mt-4 text-2xl"
+            }`}
+          >
+            {destinationTitle}
+          </p>
+        ) : null}
+        {priceLine ? (
+          <p
+            className={`font-receipt text-[var(--ink)] ${
+              compact ? "mt-1 text-base" : "mt-2 text-xl"
+            }`}
+          >
+            {priceLine}
+          </p>
+        ) : null}
         {qrCallout ? (
           <SafeSignHtml
             html={qrCallout}
@@ -145,7 +172,7 @@ export default function QrSignSheet({
             />
           ) : (
             <p className={`text-[var(--muted)] ${compact ? "mt-0 text-sm" : "mt-6 text-lg"}`}>
-              {defaultMessage}
+              {defaultSignMessage}
             </p>
           )
         ) : null}

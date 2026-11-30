@@ -52,3 +52,21 @@ export async function loadPosterExtras(standId: string): Promise<PosterExtras> {
 
   return { bundleLines, firstOrderLine, freshnessLines };
 }
+
+/** First-order offer line only — avoids loading every product when scoping a single destination. */
+export async function loadFirstOrderLine(standId: string): Promise<string | null> {
+  const stand = await prisma.stand.findUnique({
+    where: { id: standId },
+    select: {
+      currency: true,
+      firstOrderDiscountEnabled: true,
+      firstOrderDiscountAmountCents: true,
+      firstOrderDiscountPercent: true,
+    },
+  });
+  if (!stand?.firstOrderDiscountEnabled) return null;
+  const amount = stand.firstOrderDiscountAmountCents;
+  return amount != null && amount > 0
+    ? `First time? Get ${formatMoney(amount, stand.currency)} off - enter your email at checkout.`
+    : `First time? Get ${stand.firstOrderDiscountPercent}% off - enter your email at checkout.`;
+}
