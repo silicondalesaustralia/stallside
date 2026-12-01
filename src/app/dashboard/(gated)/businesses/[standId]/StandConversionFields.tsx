@@ -1,4 +1,6 @@
-type ProductOpt = { id: string; name: string; priceCents: number };
+import StallUpsellProductField from "./StallUpsellProductField";
+
+type ProductOpt = { id: string; name: string; priceCents: number; imageUrl: string | null };
 
 export type StandConversionValues = {
   upsellProductId: string | null;
@@ -37,21 +39,7 @@ export default function StandConversionFields({
             to set per product instead.
           </p>
         </div>
-        <label className="flex flex-col gap-2 text-sm">
-          <span className="font-medium">Product to offer</span>
-          <select
-            name="upsellProductId"
-            defaultValue={values.upsellProductId ?? ""}
-            className="rounded-lg border border-[var(--line)] bg-white px-3 py-2.5"
-          >
-            <option value="">None</option>
-            {products.map((p) => (
-              <option key={p.id} value={p.id}>
-                {p.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        <StallUpsellProductField products={products} initialProductId={values.upsellProductId} />
         <label className="flex flex-col gap-2 text-sm">
           <span className="font-medium">Special upsell price (optional)</span>
           <input

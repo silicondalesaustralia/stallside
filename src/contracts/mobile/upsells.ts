@@ -33,6 +33,8 @@ export const mobileUpsellRow = z.object({
   id: z.string(),
   name: z.string(),
   offer: z.string(),
+  /** Offer product photo; null when none. */
+  offerImageUrl: z.string().nullable(),
   /** "sitewide, 2 categories" */
   scope: z.string(),
   /** "online store and stall" */

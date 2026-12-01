@@ -8,7 +8,7 @@ import ProGateCard from "@/components/dashboard/ProGateCard";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import StandUpsellsForm from "@/app/dashboard/(gated)/businesses/[standId]/StandUpsellsForm";
 import { listOwnerUpsellRows } from "@/lib/upsells/load";
-import { defaultUpsellLabel, loadUpsellOverview } from "@/lib/upsells/overview";
+import { defaultUpsellOffer, loadUpsellOverview } from "@/lib/upsells/overview";
 import UpsellOverridesList from "./UpsellOverridesList";
 import UpsellsTable from "./UpsellsTable";
 
@@ -29,7 +29,7 @@ export default async function UpsellsPage() {
   const { stand, products } = overview;
   const isPro = await ownerIdHasProAccess(owner.id);
   const upsellRows = isPro ? await listOwnerUpsellRows(owner.id, stand.id) : [];
-  const businessDefault = defaultUpsellLabel(overview);
+  const businessDefault = defaultUpsellOffer(overview);
 
   return (
     <main className="flex flex-col gap-5">
@@ -47,13 +47,20 @@ export default async function UpsellsPage() {
         {!isPro ? (
           <ProGateCard feature="upsells" />
         ) : upsellRows.length === 0 ? (
-          <div className="dash-card flex flex-col items-center gap-2 px-4 py-8 text-center text-sm text-[var(--muted)]">
+          <div className="dash-card flex flex-col items-center gap-3 px-4 py-8 text-center text-sm text-[var(--muted)]">
             {businessDefault ? (
               <>
-                <p>
-                  No scoped cart upsells yet. Your business default below still offers{" "}
-                  <span className="font-medium text-[var(--field)]">{businessDefault}</span>.
-                </p>
+                <div className="flex items-center gap-3 text-left">
+                  <div className="size-12 shrink-0 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--wash)]">
+                    {businessDefault.imageUrl ? (
+                      <img src={businessDefault.imageUrl} alt="" className="size-full object-cover" />
+                    ) : null}
+                  </div>
+                  <p>
+                    No scoped cart upsells yet. Your business default below still offers{" "}
+                    <span className="font-medium text-[var(--field)]">{businessDefault.label}</span>.
+                  </p>
+                </div>
                 <Link href="/dashboard/upsells/new" className="text-[var(--leaf-dark)] underline">
                   Add a cart upsell for specific products or categories
                 </Link>

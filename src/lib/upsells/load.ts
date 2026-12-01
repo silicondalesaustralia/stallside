@@ -11,7 +11,7 @@ export async function listOwnerUpsellRows(ownerId: string, standId: string): Pro
   const upsells = await prisma.upsell.findMany({
     where: { standId, ownerId },
     orderBy: { updatedAt: "desc" },
-    include: { offerProduct: { select: { name: true } } },
+    include: { offerProduct: { select: { name: true, imageUrl: true } } },
   });
   return upsells.map((u) => {
     const parts = [
@@ -25,6 +25,7 @@ export async function listOwnerUpsellRows(ownerId: string, standId: string): Pro
       id: u.id,
       name: u.name,
       offer: u.offerProduct.name,
+      offerImageUrl: u.offerProduct.imageUrl,
       scope: parts.join(", "),
       channels,
       isActive: u.isActive,

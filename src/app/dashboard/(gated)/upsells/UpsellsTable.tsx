@@ -21,10 +21,19 @@ export default function UpsellsTable({ upsells }: { upsells: MobileUpsellRow[] }
         return (
           <DataTableRow key={u.id} href={href}>
             <td className={cellClass(COLUMNS[0])}>
-              <Link href={href} prefetch={false} className="font-semibold hover:underline">
-                {u.name}
-              </Link>
-              <p className={`text-xs ${muted}`}>Offers {u.offer}</p>
+              <div className="flex items-center gap-3">
+                <div className="size-10 shrink-0 overflow-hidden rounded-lg border border-[var(--line)] bg-[var(--wash)]">
+                  {u.offerImageUrl ? (
+                    <img src={u.offerImageUrl} alt="" className="size-full object-cover" />
+                  ) : null}
+                </div>
+                <div className="min-w-0">
+                  <Link href={href} prefetch={false} className="font-semibold hover:underline">
+                    {u.name}
+                  </Link>
+                  <p className={`text-xs ${muted}`}>Offers {u.offer}</p>
+                </div>
+              </div>
             </td>
             <td className={cellClass(COLUMNS[1])}>
               {u.isActive ? <StatusPill label="Active" tone="success" /> : <StatusPill label="Paused" tone="neutral" />}

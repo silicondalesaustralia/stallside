@@ -15,7 +15,7 @@ export default function StandUpsellsForm({
 }: {
   standId: string;
   currency: string;
-  products: { id: string; name: string; priceCents: number }[];
+  products: { id: string; name: string; priceCents: number; imageUrl: string | null }[];
   conversion: StandConversionValues;
 }) {
   const router = useRouter();

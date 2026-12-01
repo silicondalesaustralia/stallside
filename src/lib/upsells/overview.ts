@@ -9,7 +9,7 @@ export async function loadUpsellOverview(ownerId: string, standId: string) {
     prisma.product.findMany({
       where: { standId, isArchived: false, isHidden: false },
       orderBy: { sortOrder: "asc" },
-      select: { id: true, name: true, priceCents: true },
+      select: { id: true, name: true, priceCents: true, imageUrl: true },
     }),
     prisma.product.findMany({
       where: { standId, isArchived: false, upsellProductId: { not: null } },
@@ -37,11 +37,20 @@ export async function loadUpsellOverview(ownerId: string, standId: string) {
 }
 export type UpsellOverview = NonNullable<Awaited<ReturnType<typeof loadUpsellOverview>>>;
 
-export function defaultUpsellLabel(overview: UpsellOverview): string | null {
+export type DefaultUpsellOffer = { label: string; imageUrl: string | null };
+
+export function defaultUpsellOffer(overview: UpsellOverview): DefaultUpsellOffer | null {
   const { stand, products } = overview;
   const product = products.find((p) => p.id === stand.upsellProductId);
   if (!product) return null;
-  return `${product.name} (${formatMoney(stand.upsellPriceCents ?? product.priceCents, stand.currency)})`;
+  return {
+    label: `${product.name} (${formatMoney(stand.upsellPriceCents ?? product.priceCents, stand.currency)})`,
+    imageUrl: product.imageUrl,
+  };
+}
+
+export function defaultUpsellLabel(overview: UpsellOverview): string | null {
+  return defaultUpsellOffer(overview)?.label ?? null;
 }
 
 export function firstOrderDiscountLabel({ stand }: UpsellOverview): string | null {
