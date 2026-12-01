@@ -562,6 +562,7 @@ model Owner {
   sellerEvents                  SellerEvent[]
   externalCommerceConnections   ExternalCommerceConnection[]
   calendarConnections           CalendarConnection[]
+  calendarNotes                 CalendarNote[]
   /**
    * Preferred online card rail when both Stripe and Square are connected.
    */
@@ -3454,6 +3455,32 @@ model CalendarExportLink {
 
   @@unique([connectionId, vendlEventId])
   @@index([connectionId, startsAt])
+}
+
+/**
+ * Custom calendar chips, plus title/comment/notes overrides on batch chips.
+ * bindSourceType + bindSourceId attach an annotation to a projected chip
+ * (e.g. collection_batch + "{groupKey}:{dayKey}"); leave both null for a free chip.
+ */
+model CalendarNote {
+  id             String   @id @default(cuid())
+  ownerId        String
+  owner          Owner    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  standId        String?
+  /// YYYY-MM-DD in the stand timezone
+  dayKey         String
+  startsAt       DateTime?
+  bindSourceType String?
+  bindSourceId   String?
+  title          String?
+  notes          String?
+  /// Short cell-style tag shown on the chip
+  comment        String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([ownerId, dayKey])
+  @@index([ownerId, bindSourceType, bindSourceId])
 }
 
 enum WebsiteGenerationStatus {

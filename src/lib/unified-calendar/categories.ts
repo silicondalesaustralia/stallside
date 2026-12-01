@@ -3,21 +3,21 @@ import type { UnifiedCategory } from './types'
 
 export const UNIFIED_CATEGORY_ORDER: UnifiedCategory[] = [
   'social',
-  'orders',
   'fulfilment',
-  'markets',
   'custom',
+  'external',
+  'orders',
+  'markets',
   'production',
   'subscriptions',
-  'external',
 ]
 
 export const UNIFIED_CATEGORY_LABEL: Record<UnifiedCategory, string> = {
   social: 'Social posts',
   orders: 'Order cut-offs',
-  fulfilment: 'Pickup & delivery',
+  fulfilment: 'Batches',
   markets: 'Markets',
-  custom: 'Custom orders',
+  custom: 'Notes',
   production: 'Production',
   subscriptions: 'Subscriptions',
   external: 'My calendar',
@@ -35,6 +35,8 @@ export const UNIFIED_CATEGORY_TONE: Record<UnifiedCategory, { dot: string; card:
 }
 
 const CATEGORY_BY_EVENT_TYPE: Record<CalendarEventType, UnifiedCategory> = {
+  batch: 'fulfilment',
+  note: 'custom',
   menu_open: 'orders',
   menu_close: 'orders',
   pickup: 'fulfilment',

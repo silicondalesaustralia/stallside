@@ -26,9 +26,9 @@ export default async function CalendarPage({
         </h1>
         <p className="mt-1 text-[var(--muted)]">
           {data.businessName
-            ? `${data.businessName} · pickups, deliveries, cut-offs and markets for this business.`
-            : "Pickups, deliveries, cut-offs and markets."}{" "}
-          Social posts and Google Calendar stay account-wide. Drag to reschedule.
+            ? `${data.businessName} · one chip per pre-order or subscription batch.`
+            : "One chip per pre-order or subscription batch."}{" "}
+          Click opens Pick Ups & Delivery. Add your own notes anytime.
         </p>
       </div>
 

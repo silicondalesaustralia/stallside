@@ -4,6 +4,7 @@ import { useMemo, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { useToast } from '@/components/ui/Toast'
 import { rescheduleCalendarEventAction } from '@/app/dashboard/(gated)/calendar/actions'
+import { dateKeyInTimeZone } from '@/lib/utils/australiaSydneyTime'
 import { movedTimes } from '@/lib/unified-calendar/grid'
 import type {
   UnifiedItem,
@@ -14,7 +15,11 @@ import type {
 type Moves = Record<string, UnifiedMoveTimes>
 const NO_MOVES: Moves = {}
 
-async function persistMove(item: UnifiedItem, times: UnifiedMoveTimes): Promise<void> {
+async function persistMove(
+  item: UnifiedItem,
+  times: UnifiedMoveTimes,
+  timeZone: string,
+): Promise<void> {
   if (item.kind === 'post') {
     const res = await fetch(`/api/social/posts/${item.post.id}`, {
       method: 'PATCH',
@@ -37,11 +42,13 @@ async function persistMove(item: UnifiedItem, times: UnifiedMoveTimes): Promise<
     startsAt: times.startsAt,
     endsAt: times.endsAt,
     allDay: item.allDay,
-    metadata,
+    metadata: {
+      ...metadata,
+      dayKey: dateKeyInTimeZone(times.startsAt, timeZone),
+    },
   })
   if (!result.ok) throw new Error(result.error)
 }
-
 /** Optimistic moves, cleared when the server sends fresh items after refresh. */
 export function useCalendarMoves(items: UnifiedItem[], timeZone: string) {
   const router = useRouter()
@@ -70,7 +77,7 @@ export function useCalendarMoves(items: UnifiedItem[], timeZone: string) {
   async function moveItem(item: UnifiedItem, times: UnifiedMoveTimes): Promise<void> {
     setMove(item.id, times)
     try {
-      await persistMove(item, times)
+      await persistMove(item, times, timeZone)
       toast(item.kind === 'post' ? 'Post rescheduled' : 'Rescheduled', 'success')
       startTransition(() => router.refresh())
     } catch (err) {

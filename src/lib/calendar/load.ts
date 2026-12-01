@@ -1,12 +1,12 @@
 import { resolveStandTimezone } from "@/lib/stand-timezone";
 import { projectExternalCalendarEvents } from "@/lib/calendar-sync/import";
 import { dedupeCalendarEvents, filterCalendarTypes } from "./dedupe";
-import { projectCustomOrderEvents } from "./project-custom";
-import { projectMarketEvents } from "./project-events";
-import { projectMenuEvents } from "./project-menus";
-import { projectOrderFulfilmentEvents } from "./project-orders";
-import { projectProductionEvents } from "./project-production";
-import { projectFulfilmentWindowEvents } from "./project-windows";
+import { projectCollectionBatchEvents } from "./project-batches";
+import {
+  applyBatchNoteOverrides,
+  loadCalendarNotes,
+  projectCustomNoteEvents,
+} from "./project-notes";
 import type { CalendarEvent, CalendarEventType } from "./types";
 
 export type LoadCalendarInput = {
@@ -20,6 +20,10 @@ export type LoadCalendarInput = {
   includeExternal?: boolean;
 };
 
+/**
+ * Calendar shows batch chips (pre-order / subscription days with paid orders)
+ * plus custom notes. Pickup/delivery rows stay inside those batches.
+ */
 export async function loadCalendarEvents(
   input: LoadCalendarInput,
 ): Promise<CalendarEvent[]> {
@@ -32,23 +36,18 @@ export async function loadCalendarEvents(
     standId: input.standId,
   };
 
-  const [menus, production, orders, windows, markets, custom, external] = await Promise.all([
-    projectMenuEvents(base),
-    projectProductionEvents(base),
-    projectOrderFulfilmentEvents(base),
-    projectFulfilmentWindowEvents(base),
-    projectMarketEvents(base),
-    projectCustomOrderEvents(base),
+  const [batches, notes, external] = await Promise.all([
+    projectCollectionBatchEvents(base),
+    loadCalendarNotes(base),
     input.includeExternal ? projectExternalCalendarEvents(base) : Promise.resolve([]),
   ]);
 
+  const withOverrides = applyBatchNoteOverrides(batches, notes);
+  const customNotes = projectCustomNoteEvents(notes, timeZone);
+
   const merged = dedupeCalendarEvents([
-    ...menus,
-    ...production,
-    ...windows,
-    ...orders,
-    ...markets,
-    ...custom,
+    ...withOverrides,
+    ...customNotes,
     ...external,
   ]);
 
@@ -75,10 +74,7 @@ export async function loadComingUpSummary(input: {
     standId: input.standId,
   });
 
-  const lines = events.slice(0, input.limit ?? 4).map((e) => {
-    const day = e.dayKey;
-    return `${day} — ${e.title}${e.summary ? ` · ${e.summary}` : ""}`;
-  });
-
+  const limit = input.limit ?? 5;
+  const lines = events.slice(0, limit).map((e) => e.title);
   return { lines, eventCount: events.length };
 }

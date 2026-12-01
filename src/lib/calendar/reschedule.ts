@@ -34,9 +34,36 @@ export async function rescheduleCalendarEvent(
       return reschedulePickupWindow(input);
     case "delivery_zone":
       return rescheduleDeliveryWindow(input);
+    case "calendar_note":
+      return rescheduleCalendarNote(input);
     default:
       return { ok: false, error: "This event cannot be rescheduled from the calendar." };
   }
+}
+
+async function rescheduleCalendarNote(
+  input: RescheduleInput,
+): Promise<RescheduleResult> {
+  const note = await prisma.calendarNote.findFirst({
+    where: { id: input.sourceId, ownerId: input.ownerId },
+    select: { id: true },
+  });
+  if (!note) return { ok: false, error: "Note not found." };
+
+  const fromMeta = input.metadata?.dayKey;
+  const dayKey =
+    typeof fromMeta === "string" && /^\d{4}-\d{2}-\d{2}$/.test(fromMeta)
+      ? fromMeta
+      : input.startsAt.toISOString().slice(0, 10);
+
+  await prisma.calendarNote.update({
+    where: { id: note.id },
+    data: {
+      dayKey,
+      startsAt: input.allDay ? null : input.startsAt,
+    },
+  });
+  return { ok: true };
 }
 
 async function rescheduleMenuClose(

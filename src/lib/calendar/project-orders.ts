@@ -200,7 +200,7 @@ export async function projectOrderFulfilmentEvents(input: {
     events.push({
       id: `pickup:${gk}`,
       type: "pickup",
-      title: `Orders · ${g.orders.length} pickup${g.orders.length === 1 ? "" : "s"}`,
+      title: `${g.orders.length} pickup${g.orders.length === 1 ? "" : "s"} · ${g.label}`,
       startsAt: g.when,
       endsAt: g.ends,
       allDay: !g.ends,
@@ -224,7 +224,7 @@ export async function projectOrderFulfilmentEvents(input: {
     events.push({
       id: `delivery:${gk}`,
       type: "delivery",
-      title: `Orders · ${g.orders.length} ${g.orders.length === 1 ? "delivery" : "deliveries"}`,
+      title: `${g.orders.length} ${g.orders.length === 1 ? "delivery" : "deliveries"} · ${g.label}`,
       startsAt: g.when,
       endsAt: null,
       allDay: true,

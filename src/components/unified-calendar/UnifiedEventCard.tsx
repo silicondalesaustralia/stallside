@@ -30,6 +30,11 @@ export default function UnifiedEventCard({ item, timeZone, selected, variant, on
       >
         <span className={`h-2 w-2 shrink-0 rounded-full ${tone.dot}`} aria-hidden />
         <span className="min-w-0 truncate text-[9px] font-semibold text-[#18181B]">{label}</span>
+        {typeof item.event.metadata.comment === 'string' && item.event.metadata.comment ? (
+          <span className="shrink-0 truncate rounded bg-zinc-100 px-1 text-[8px] font-medium text-zinc-600">
+            {item.event.metadata.comment}
+          </span>
+        ) : null}
       </button>
     )
   }
@@ -54,6 +59,11 @@ export default function UnifiedEventCard({ item, timeZone, selected, variant, on
       <span className="mt-0.5 line-clamp-2 text-xs font-semibold leading-snug text-zinc-800">
         {item.title}
       </span>
+      {typeof item.event.metadata.comment === 'string' && item.event.metadata.comment && (
+        <span className="mt-0.5 inline-flex max-w-full truncate rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600">
+          {item.event.metadata.comment}
+        </span>
+      )}
       {item.event.summary && (
         <span className="mt-0.5 line-clamp-1 text-[10px] text-zinc-500">{item.event.summary}</span>
       )}

@@ -6,7 +6,7 @@ import { hostPublicOrigin } from "@/lib/socialHost/hostConfig";
 import type { ProviderEventInput } from "./types";
 
 /** Customer-facing commitments worth having on a phone calendar. */
-const EXPORT_TYPES: CalendarEventType[] = ["menu_close", "pickup", "delivery", "market", "custom_order"];
+const EXPORT_TYPES: CalendarEventType[] = ["batch", "note"];
 
 const PAST_DAYS = 1;
 const FUTURE_DAYS = 60;

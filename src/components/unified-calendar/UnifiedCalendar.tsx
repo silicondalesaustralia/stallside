@@ -30,6 +30,7 @@ export default function UnifiedCalendar({
   view,
   dateKey,
   timeZone,
+  standId,
   initialSelectedId,
   initialCategories,
 }: Props) {
@@ -107,17 +108,31 @@ export default function UnifiedCalendar({
       )}
 
       <p className="text-xs text-zinc-500">
-        Drag posts, pickup and delivery windows, order cut-offs, markets and custom-order due dates to
-        reschedule. Packing, production and My calendar items are read-only.
+        One chip per pre-order or subscription batch. Click a day to add a custom note. Drag notes and
+        social posts to reschedule.
       </p>
 
       {selected?.kind === 'post' && (
         <UnifiedPostDrawer key={selected.id} item={selected} timeZone={timeZone} onClose={closeDrawer} onMove={moveItem} />
       )}
       {selected?.kind === 'event' && (
-        <UnifiedEventDrawer key={selected.id} item={selected} timeZone={timeZone} onClose={closeDrawer} onMove={moveItem} />
+        <UnifiedEventDrawer
+          key={selected.id}
+          item={selected}
+          timeZone={timeZone}
+          standId={standId}
+          onClose={closeDrawer}
+          onMove={moveItem}
+        />
       )}
-      {createSlot && <CreateSlotSheet slot={createSlot} timeZone={timeZone} onClose={() => setCreateSlot(null)} />}
+      {createSlot && (
+        <CreateSlotSheet
+          slot={createSlot}
+          timeZone={timeZone}
+          standId={standId}
+          onClose={() => setCreateSlot(null)}
+        />
+      )}
     </div>
   )
 }

@@ -1,6 +1,8 @@
 /** Presentation types for the operations calendar (not persisted). */
 
 export type CalendarEventType =
+  | "batch"
+  | "note"
   | "menu_open"
   | "menu_close"
   | "production"
@@ -21,7 +23,8 @@ export type CalendarRescheduleAction =
   | "market"
   | "custom_order"
   | "pickup_window"
-  | "delivery_zone";
+  | "delivery_zone"
+  | "calendar_note";
 
 export type CalendarEvent = {
   id: string;
@@ -49,6 +52,8 @@ export type CalendarEvent = {
 };
 
 export const CALENDAR_TYPE_LABEL: Record<CalendarEventType, string> = {
+  batch: "Batch",
+  note: "Note",
   menu_open: "Orders open",
   menu_close: "Orders close",
   production: "Production",
@@ -62,14 +67,7 @@ export const CALENDAR_TYPE_LABEL: Record<CalendarEventType, string> = {
 };
 
 export const CALENDAR_FILTER_TYPES: CalendarEventType[] = [
-  "menu_open",
-  "menu_close",
-  "production",
-  "packing",
-  "pickup",
-  "delivery",
-  "subscription",
-  "custom_order",
-  "market",
+  "batch",
+  "note",
   "external",
 ];

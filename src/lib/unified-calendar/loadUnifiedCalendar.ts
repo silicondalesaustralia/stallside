@@ -15,6 +15,7 @@ export type UnifiedCalendarData = {
   view: UnifiedView
   dateKey: string
   timeZone: string
+  standId: string | null
   businessName: string | null
   initialSelectedId: string | null
 }
@@ -62,6 +63,7 @@ export async function loadUnifiedCalendar(
     view,
     dateKey,
     timeZone,
+    standId: selected?.id ?? null,
     businessName: selected?.name ?? null,
     initialSelectedId: postId ? `post:${postId}` : null,
   }

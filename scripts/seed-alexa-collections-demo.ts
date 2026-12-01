@@ -18,7 +18,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 const DEFAULT_EMAIL = "jono@silicondales.com";
 const STAND_NAME = "Alexa's Egg Stand";
 const MARK = "[alexa-demo]";
-const ORDER_PREFIX = "FS-MOCK-AE-";
+/** Egg/Saturday mock orders only — do not share a prefix with FS-MOCK-AE-BAKE-. */
+const ORDER_PREFIX = "FS-MOCK-AE-EGG-";
 const EMAIL_SUFFIX = ".alexa-demo@mock@example.com";
 const CUSTOMER_SOURCE = "alexa-demo";
 const PICKUP_NAME = "Alexa’s Egg Stand door";
