@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { requireOwner } from "@/lib/session";
 import { resolveSelectedBusiness } from "@/lib/selected-business";
 import NoBusinessYet from "@/components/NoBusinessYet";
@@ -7,7 +8,7 @@ import ProGateCard from "@/components/dashboard/ProGateCard";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import StandUpsellsForm from "@/app/dashboard/(gated)/businesses/[standId]/StandUpsellsForm";
 import { listOwnerUpsellRows } from "@/lib/upsells/load";
-import { loadUpsellOverview } from "@/lib/upsells/overview";
+import { defaultUpsellLabel, loadUpsellOverview } from "@/lib/upsells/overview";
 import UpsellOverridesList from "./UpsellOverridesList";
 import UpsellsTable from "./UpsellsTable";
 
@@ -28,6 +29,7 @@ export default async function UpsellsPage() {
   const { stand, products } = overview;
   const isPro = await ownerIdHasProAccess(owner.id);
   const upsellRows = isPro ? await listOwnerUpsellRows(owner.id, stand.id) : [];
+  const businessDefault = defaultUpsellLabel(overview);
 
   return (
     <main className="flex flex-col gap-5">
@@ -45,7 +47,26 @@ export default async function UpsellsPage() {
         {!isPro ? (
           <ProGateCard feature="upsells" />
         ) : upsellRows.length === 0 ? (
-          <div className="dash-card px-4 py-10 text-center text-sm text-[var(--muted)]">No upsells yet.</div>
+          <div className="dash-card flex flex-col items-center gap-2 px-4 py-8 text-center text-sm text-[var(--muted)]">
+            {businessDefault ? (
+              <>
+                <p>
+                  No scoped cart upsells yet. Your business default below still offers{" "}
+                  <span className="font-medium text-[var(--field)]">{businessDefault}</span>.
+                </p>
+                <Link href="/dashboard/upsells/new" className="text-[var(--leaf-dark)] underline">
+                  Add a cart upsell for specific products or categories
+                </Link>
+              </>
+            ) : (
+              <>
+                <p>No cart upsells yet. Create one, or set a business default below.</p>
+                <Link href="/dashboard/upsells/new" className="text-[var(--leaf-dark)] underline">
+                  + New upsell
+                </Link>
+              </>
+            )}
+          </div>
         ) : (
           <UpsellsTable upsells={upsellRows} />
         )}
