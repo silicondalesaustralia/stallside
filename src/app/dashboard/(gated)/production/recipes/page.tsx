@@ -32,7 +32,7 @@ export default async function RecipesPage() {
         </div>
       )}
 
-      <section className={cardClass}>
+      <section id="new" className={cardClass}>
         <h2 className="font-semibold">New recipe</h2>
         <ActionForm action={createRecipe} submitLabel="Create recipe" className="mt-3 flex flex-col gap-3">
           <div className="grid gap-3 sm:grid-cols-3">

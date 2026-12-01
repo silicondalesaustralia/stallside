@@ -11,7 +11,7 @@ export default function MakeListSection({
   skus: MakeListSkuWithRecipe[];
   suburbs: { name: string; count: number }[];
 }) {
-  const hasRecipes = skus.some((s) => s.recipeId);
+  const hasProducts = skus.some((s) => s.productId);
 
   return (
     <section className="dash-card px-4 py-3">
@@ -28,17 +28,30 @@ export default function MakeListSection({
               <span>
                 <span className="font-semibold tabular-nums">{s.qty}×</span> {s.name}
               </span>
-              {s.recipeId ? (
+              {s.productId ? (
                 <span className="flex flex-wrap gap-x-3 text-xs font-semibold">
-                  <Link href={`/dashboard/production/recipes/${s.recipeId}`} className={linkClass}>
-                    Recipe
-                  </Link>
-                  <Link
-                    href={`/dashboard/production?recipe=${encodeURIComponent(s.recipeId)}`}
-                    className={linkClass}
-                  >
-                    Record batch
-                  </Link>
+                  {s.recipeId ? (
+                    <>
+                      <Link href={`/dashboard/production/recipes/${s.recipeId}`} className={linkClass}>
+                        Recipe
+                      </Link>
+                      <Link
+                        href={`/dashboard/production?recipe=${encodeURIComponent(s.recipeId)}`}
+                        className={linkClass}
+                      >
+                        Record batch
+                      </Link>
+                    </>
+                  ) : (
+                    <>
+                      <Link href="/dashboard/production/recipes#new" className={linkClass}>
+                        Add recipe
+                      </Link>
+                      <Link href="/dashboard/production" className={linkClass}>
+                        Record batch
+                      </Link>
+                    </>
+                  )}
                 </span>
               ) : null}
             </li>
@@ -50,7 +63,7 @@ export default function MakeListSection({
           Deliveries: {suburbs.map((s) => `${s.count} in ${s.name}`).join(", ")}
         </p>
       ) : null}
-      {hasRecipes ? (
+      {hasProducts ? (
         <p className="mt-2 text-sm text-[var(--muted)]">
           Order materials in{" "}
           <Link href="/dashboard/production/materials" className={linkClass}>
