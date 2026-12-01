@@ -4,6 +4,7 @@ import { requireOwner } from "@/lib/session";
 import { resolveSelectedBusiness } from "@/lib/selected-business";
 import { formatMoney } from "@/lib/money";
 import { dayMakeListMeta } from "@/lib/collections/group-collections";
+import { attachMakeListRecipes } from "@/lib/collections/make-list-production";
 import { buildCollectionsPrintPayload } from "../build-print-payload";
 import CollectionDayEmailAll from "../CollectionDayEmailAll";
 import CollectionOrdersTable from "../CollectionOrdersTable";
@@ -21,7 +22,8 @@ export default async function CollectionGroupPage({ params }: { params: Promise<
   const group = groups.find((g) => g.key === decodeURIComponent(groupKey));
   if (!group) notFound();
 
-  const { skus, suburbs } = dayMakeListMeta(group.orders);
+  const { skus: rawSkus, suburbs } = dayMakeListMeta(group.orders);
+  const skus = await attachMakeListRecipes(owner.id, rawSkus);
   const takenLabel = formatMoney(group.takenCents, group.currency);
   const { printDays, labelOrders } = buildCollectionsPrintPayload(group.orders, group.title);
 

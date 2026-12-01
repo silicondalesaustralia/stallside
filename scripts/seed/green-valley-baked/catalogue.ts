@@ -52,22 +52,36 @@ export async function seedCatalogue(db: Db, scope: Scope, recipes: RecipeIds): P
     select: { id: true, name: true, priceCents: true },
   });
 
+  // Always own a MOCK-sku cookie product so reset can delete it cleanly.
   const existing =
     (await db.product.findFirst({
-      where: { ownerId, standId, name: COOKIE_PRODUCT_NAME, isArchived: false },
+      where: { ownerId, standId, sku: `${SKU_PREFIX}COOKIES`, isArchived: false },
       select: { id: true },
     })) ??
     (await db.product.create({
       data: {
-        ownerId, standId, currency, name: COOKIE_PRODUCT_NAME, slug: "6-choc-chip-cookies",
-        description: "Chewy dark chocolate chip cookies, bagged in sixes.", priceCents: COOKIE_CENTS,
-        sku: `${SKU_PREFIX}COOKIES`, stockQuantity: 24,
+        ownerId,
+        standId,
+        currency,
+        name: COOKIE_PRODUCT_NAME,
+        slug: `mock-6-choc-chip-cookies`,
+        description: "Chewy dark chocolate chip cookies, bagged in sixes.",
+        priceCents: COOKIE_CENTS,
+        sku: `${SKU_PREFIX}COOKIES`,
+        stockQuantity: 24,
       },
       select: { id: true },
     }));
   const cookies = await db.product.update({
     where: { id: existing.id },
-    data: { priceCents: COOKIE_CENTS, preOrderEligible: true, primaryCategoryId: sweets.id, lowStockThreshold: 6 },
+    data: {
+      name: COOKIE_PRODUCT_NAME,
+      priceCents: COOKIE_CENTS,
+      preOrderEligible: true,
+      primaryCategoryId: sweets.id,
+      lowStockThreshold: 6,
+      sku: `${SKU_PREFIX}COOKIES`,
+    },
     select: { id: true, name: true, priceCents: true },
   });
 

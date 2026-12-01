@@ -86,15 +86,29 @@ export function groupCollectionDays(orders: CollectionOrderView[]) {
   return [...groups.values()];
 }
 
+export type MakeListSku = {
+  name: string;
+  qty: number;
+  /** Present when the order line still points at a live product. */
+  productId: string | null;
+};
+
 export function dayMakeListMeta(orders: CollectionOrderView[]) {
-  const skuMap = new Map<string, number>();
+  const skuMap = new Map<string, MakeListSku>();
   const suburbMap = new Map<string, number>();
   for (const order of orders) {
     for (const item of order.items) {
       const name = item.optionsSnapshot
         ? `${item.productNameSnapshot} (${item.optionsSnapshot})`
         : item.productNameSnapshot;
-      skuMap.set(name, (skuMap.get(name) ?? 0) + item.quantity);
+      const productId = item.productId ?? null;
+      const key = `${productId ?? "none"}:${name}`;
+      const existing = skuMap.get(key);
+      if (existing) {
+        existing.qty += item.quantity;
+      } else {
+        skuMap.set(key, { name, qty: item.quantity, productId });
+      }
     }
     if (order.handoverMode === HandoverMode.DELIVER) {
       const suburb = order.deliverySuburb?.trim() || "Unknown";
@@ -102,9 +116,7 @@ export function dayMakeListMeta(orders: CollectionOrderView[]) {
     }
   }
   return {
-    skus: [...skuMap.entries()]
-      .map(([name, qty]) => ({ name, qty }))
-      .sort((a, b) => a.name.localeCompare(b.name)),
+    skus: [...skuMap.values()].sort((a, b) => a.name.localeCompare(b.name)),
     suburbs: [...suburbMap.entries()]
       .map(([name, count]) => ({ name, count }))
       .sort((a, b) => a.name.localeCompare(b.name)),

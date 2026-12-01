@@ -15,9 +15,12 @@ export type DraftOrder = {
   status: "COLLECTED" | "READY" | "ORDERED" | "CANCELLED" | null;
   subscriberEmail?: string;
   discount?: boolean;
+  /** Collect at the bakery, or deliver (shows on Collections + calendar). */
+  handover?: "COLLECT" | "DELIVER";
+  deliverySuburb?: string;
 };
 
-/** Six past weeks of Friday collections and Saturday stall sales, plus this Friday's open pre-orders. */
+/** Six past weeks of Friday collections and Saturday stall sales, plus this and next Friday open. */
 export function planOrders(cat: Catalogue, customers: CustomerRef[]): DraftOrder[] {
   const rand = rng(20261026);
   const orders: DraftOrder[] = [];
@@ -68,5 +71,66 @@ export function planOrders(cat: Catalogue, customers: CustomerRef[]): DraftOrder
         method: "LOCAL_TRANSFER", status: w === 3 && i === 0 ? "CANCELLED" : "COLLECTED" });
     }
   }
+
+  // This Friday + next Friday: richer open collections for Pick Ups & Delivery / calendar bug tests.
+  orders.push(...planOpenCollectionFridays(cat, customers));
   return orders.filter((o) => o.createdAt.getTime() < Date.now());
+}
+
+function planOpenCollectionFridays(cat: Catalogue, customers: CustomerRef[]): DraftOrder[] {
+  const orders: DraftOrder[] = [];
+  const shoppers = customers.slice(4);
+  const suburbs = ["Green Valley", "Hahndorf", "Bridgewater", "Aldgate"];
+
+  for (const weeksAhead of [0, -1] as const) {
+    const monday = weekStart(weeksAhead);
+    const friday = at(monday, 4, 9);
+    // Keep createdAt in the past so the seed filter does not drop next week's open orders.
+    const created = at(weekStart(0), 0, 10 + (weeksAhead === -1 ? 1 : 0));
+
+    for (const [i, c] of customers.slice(0, 4).entries()) {
+      orders.push({
+        channel: "subscription",
+        createdAt: created,
+        collectionAt: friday,
+        customer: c,
+        lines: [{ product: cat.focaccia, quantity: 1, unitCents: 1000 }],
+        method: "CARD",
+        status: i === 0 ? "READY" : "ORDERED",
+        subscriberEmail: c.email,
+      });
+    }
+    for (const [i, c] of customers.slice(8, 10).entries()) {
+      orders.push({
+        channel: "membership",
+        createdAt: created,
+        collectionAt: friday,
+        customer: c,
+        lines: [{ product: cat.focaccia, quantity: 1, unitCents: 950 }],
+        method: "CARD",
+        status: "ORDERED",
+        subscriberEmail: c.email,
+      });
+    }
+    // A couple of delivered pre-orders so Collections shows delivery suburbs.
+    for (let i = 0; i < 2; i++) {
+      const c = shoppers[i + weeksAhead * 2];
+      if (!c) continue;
+      orders.push({
+        channel: "preorder",
+        createdAt: created,
+        collectionAt: friday,
+        customer: c,
+        lines: [
+          { product: cat.focaccia, quantity: 1 },
+          { product: cat.cookies, quantity: 1 },
+        ],
+        method: "CARD",
+        status: i === 0 ? "READY" : "ORDERED",
+        handover: "DELIVER",
+        deliverySuburb: suburbs[i % suburbs.length],
+      });
+    }
+  }
+  return orders;
 }

@@ -92,6 +92,9 @@ async function batch(db: Db, scope: Scope, recipeId: string, productId: string, 
 
 /** Six weeks of Monday deliveries, then focaccia Wed–Fri (3 × 10) and cookies Thu–Fri (2 × 6 bags). */
 export async function seedProduction(db: Db, scope: Scope, materials: Record<MaterialKey, MaterialRef>, recipes: RecipeIds, cat: Catalogue) {
+  await db.productPackaging.deleteMany({
+    where: { productId: { in: [cat.focaccia.id, cat.cookies.id] } },
+  });
   await db.productPackaging.createMany({
     data: [
       { productId: cat.focaccia.id, ingredientId: materials.breadBags.id, quantity: 1, unit: "EACH" },

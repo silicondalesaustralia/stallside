@@ -22,6 +22,16 @@ export async function seedOrders(
 ): Promise<SeededOrder[]> {
   const { ownerId, standId, currency, orderPrefix } = scope;
   const drafts = planOrders(cat, customers).sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
+  const leftovers = await db.order.findMany({
+    where: { ownerId, orderNumber: { startsWith: orderPrefix } },
+    select: { id: true },
+  });
+  if (leftovers.length > 0) {
+    const ids = leftovers.map((o) => o.id);
+    await db.inventoryAdjustment.deleteMany({ where: { orderId: { in: ids } } });
+    await db.orderItem.deleteMany({ where: { orderId: { in: ids } } });
+    await db.order.deleteMany({ where: { id: { in: ids } } });
+  }
   const subs = await db.shopperSubscription.findMany({
     where: { ownerId, offerId: { in: [selling.weeklyOfferId, selling.clubOfferId] } },
     select: { id: true, customerEmail: true },
@@ -34,6 +44,7 @@ export async function seedOrders(
   }
 
   const seeded: SeededOrder[] = [];
+  const runTag = Date.now().toString(36).toUpperCase().slice(-4);
   for (const [i, d] of drafts.entries()) {
     const items = d.lines.map((l) => {
       const unit = l.unitCents ?? l.product.priceCents;
@@ -45,7 +56,7 @@ export async function seedOrders(
     const cancelled = d.status === "CANCELLED";
     const isPreOrder = d.channel === "preorder" || d.channel === "subscription" || d.channel === "membership";
     const card = d.method === "CARD";
-    const orderNumber = `${orderPrefix}${String(i + 1).padStart(4, "0")}`;
+    const orderNumber = `${orderPrefix}${runTag}-${String(i + 1).padStart(4, "0")}`;
     const order = await db.order.create({
       data: {
         standId, ownerId, orderNumber, currency, createdAt: d.createdAt,
@@ -67,9 +78,17 @@ export async function seedOrders(
         receiptChannel: d.customer ? "EMAIL" : "NONE",
         isPreOrder,
         collectionAt: d.collectionAt,
-        collectionNote: isPreOrder ? "Bakery door, 9am-12pm" : null,
+        collectionNote: isPreOrder
+          ? d.handover === "DELIVER"
+            ? "Local delivery 1–4pm"
+            : "Bakery door, 9am-12pm"
+          : null,
         collectionStatus: isPreOrder && !cancelled ? (d.status as "COLLECTED" | "READY" | "ORDERED") : null,
         paymentTiming: isPreOrder ? "PAY_UPFRONT" : "PAY_NOW",
+        handoverMode: d.handover === "DELIVER" ? "DELIVER" : "COLLECT",
+        deliverySuburb: d.handover === "DELIVER" ? (d.deliverySuburb ?? "Green Valley") : null,
+        deliveryAddressLine1: d.handover === "DELIVER" ? "12 Demo Street" : null,
+        deliveryPostcode: d.handover === "DELIVER" ? "5152" : null,
         shopperSubscriptionId: d.subscriberEmail ? (subByEmail.get(d.subscriberEmail) ?? null) : null,
         items: { create: items },
       },

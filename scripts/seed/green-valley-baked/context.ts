@@ -14,7 +14,11 @@ export const CUSTOMER_SOURCE = "mock-seed";
 
 export const COOKIE_PRODUCT_NAME = "6 Choc Chip Cookies";
 export const CATEGORY_SLUGS = ["breads", "cookies-sweet-treats"];
-export const PREORDER_SLUGS = ["friday-focaccia-bake", "labor-day-long-weekend-bake"];
+export const PREORDER_SLUGS = [
+  "friday-focaccia-bake",
+  "next-friday-focaccia-bake",
+  "labor-day-long-weekend-bake",
+];
 export const OFFER_SLUGS = ["weekly-focaccia", "green-valley-bakery-club"];
 export const PROMO_CODES = ["FIRST10", "FOCACCIA2", "WINTER15", "VIP5"];
 export const TAG_NAMES = ["Friday regular", "Bakery Club"];

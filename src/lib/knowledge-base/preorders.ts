@@ -53,11 +53,12 @@ export const preOrderArticles: KnowledgeArticle[] = [
     summary:
       "See what to make for each pre-order page or subscription, pack by customer, print labels, and mark orders collected.",
     keywords: ["collections", "packing", "make list", "labels", "ready", "collected", "avery"],
-    related: ["pre-orders", "pre-order-pages", "email-customers", "subscriptions"],
+    related: ["pre-orders", "pre-order-pages", "email-customers", "subscriptions", "production-batches"],
     ctas: [{ label: "Pick Ups & Delivery", href: "/dashboard/collections" }],
     steps: [
       "Open Pick Ups & Delivery (Collect on your phone). There's a row for each pre-order page and each subscription with paid orders, showing orders, items, money taken and how many are handed over.",
       "Tap a row. The Make list shows totals by product and option, plus delivery counts by suburb.",
+      "When a product has a recipe, the Make list shows Recipe and Record batch. Use them to open Production, then Materials if you need to order ingredients.",
       "In the Packing list, check each order's name, phone, items, note and pick up or delivery address. Tap the order number to open the full order.",
       "Tap Mark ready when it's packed, then Mark collected when it's handed over or delivered. For Pay at pickup orders the button says Paid & collected and also marks the order paid.",
       "To print, choose a Label sheet (Avery L7163, L7160, L7162 or A4 cards), tick Include business name and logo if you like, then Print list or Print labels at 100% scale.",

@@ -50,7 +50,15 @@ export async function resetMockData(db: Db, { ownerId, standId, orderPrefix }: S
     if (change) await db.product.update({ where: { id: row.productId }, data: { stockQuantity: { decrement: change } } });
   }
   note("orderStock", await db.inventoryAdjustment.deleteMany({ where: { orderId: { in: orderIds } } }));
+  note("orderItems", await db.orderItem.deleteMany({ where: { orderId: { in: orderIds } } }));
   note("orders", await db.order.deleteMany({ where: { id: { in: orderIds } } }));
+  // Non-mock orders can still point at mock products after a partial seed — clear those lines too.
+  note(
+    "mockProductLines",
+    await db.orderItem.deleteMany({
+      where: { product: { ownerId, sku: { startsWith: SKU_PREFIX } } },
+    }),
+  );
 
   note("subscribers", await db.shopperSubscription.deleteMany({ where: { ownerId, customerEmail: { endsWith: EMAIL_SUFFIX } } }));
   note("offers", await db.subscriptionOffer.deleteMany({ where: { standId, slug: { in: OFFER_SLUGS } } }));

@@ -23,6 +23,16 @@ export async function seedSelling(db: Db, scope: Scope, cat: Catalogue, customer
       items: { create: [{ productId: cat.focaccia.id, sortOrder: 0 }, { productId: cat.cookies.id, sortOrder: 1 }] },
     },
   });
+  // Next Friday’s page so Pick Ups & Delivery has two upcoming groups to click through.
+  await db.preOrderPage.create({
+    data: {
+      ownerId, standId, title: "Next Friday Focaccia Bake", slug: "next-friday-focaccia-bake",
+      description: "The following Friday’s bake — same menu, order by the Wednesday before.",
+      orderByAt: at(weekStart(-1), 2, 18), collectionAt: at(weekStart(-1), 4, 9),
+      collectionNote: "Collect from the bakery door, 9am-12pm.", hideOnBusinessPage: false,
+      items: { create: [{ productId: cat.focaccia.id, sortOrder: 0 }, { productId: cat.cookies.id, sortOrder: 1 }] },
+    },
+  });
   await db.preOrderPage.create({
     data: {
       ownerId, standId, title: "Labor Day Long Weekend Bake", slug: "labor-day-long-weekend-bake",
@@ -97,6 +107,6 @@ export async function seedSelling(db: Db, scope: Scope, cat: Catalogue, customer
   await db.qrCode.create({ data: { ownerId, standId, name: QR_NAMES[0], linkMode: "WEBSITE_HOME", targetKind: "product", targetId: cat.focaccia.id, atStall: true } });
   await db.qrCode.create({ data: { ownerId, standId, name: QR_NAMES[1], linkMode: "WEBSITE_HOME", targetKind: "preorder_page", targetId: friday.id } });
 
-  console.log("Selling: 2 pre-order pages, subscription (6), membership (3), upsell, 4 codes, 2 QR");
+  console.log("Selling: 3 pre-order pages, subscription (6), membership (3), upsell, 4 codes, 2 QR");
   return { fridayPageId: friday.id, weeklyOfferId: weekly.id, clubOfferId: club.id, focaccia2Id: focaccia2.id };
 }
