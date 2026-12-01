@@ -108,8 +108,8 @@ export default function UnifiedCalendar({
       )}
 
       <p className="text-xs text-zinc-500">
-        One chip per pre-order or subscription batch. Click a day to add a custom note. Drag notes and
-        social posts to reschedule.
+        One chip per pre-order or subscription batch (hover for why they stay put). Click a day to add a
+        custom note. Drag notes and social posts to reschedule.
       </p>
 
       {selected?.kind === 'post' && (

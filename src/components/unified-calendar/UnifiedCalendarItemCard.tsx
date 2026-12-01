@@ -2,6 +2,7 @@
 
 import { TradiesPostCalendarEventCard } from '@/components/tradiespost/calendar/TradiesPostCalendarEventCard'
 import type { UnifiedItem } from '@/lib/unified-calendar/types'
+import { calendarDragHint } from '@/lib/unified-calendar/drag-hint'
 import UnifiedEventCard from './UnifiedEventCard'
 import { dragSourceProps } from './dnd'
 
@@ -15,11 +16,13 @@ type Props = {
 
 /** Clicks stop here so the cell underneath doesn't open "Schedule something". */
 export default function UnifiedCalendarItemCard({ item, timeZone, selected, variant, onSelect }: Props) {
+  const hint = calendarDragHint(item)
   return (
     <div
       {...dragSourceProps(item)}
       onClick={(e) => e.stopPropagation()}
-      className={item.draggable ? 'cursor-grab active:cursor-grabbing' : undefined}
+      title={hint}
+      className={item.draggable ? 'cursor-grab active:cursor-grabbing' : 'cursor-default'}
     >
       {item.kind === 'post' ? (
         <TradiesPostCalendarEventCard
@@ -37,6 +40,7 @@ export default function UnifiedCalendarItemCard({ item, timeZone, selected, vari
           selected={selected}
           variant={variant}
           onSelect={() => onSelect(item)}
+          hoverTitle={hint}
         />
       )}
     </div>
