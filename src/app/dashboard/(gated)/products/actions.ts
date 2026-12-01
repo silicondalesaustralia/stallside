@@ -340,7 +340,6 @@ export async function updateProduct(productId: string, formData: FormData) {
           standId: product.standId,
           ownerId: owner.id,
           isArchived: false,
-          isHidden: false,
         },
         select: { id: true },
       });

@@ -70,8 +70,11 @@ export async function loadUpsellFormOptions(ownerId: string, standId: string): P
   return {
     currency: stand.currency,
     offerProducts: products
-      .filter((p) => !p.isHidden && !p.isPreOrder)
-      .map((p) => ({ id: p.id, label: `${p.name} (${formatMoney(p.priceCents, stand.currency)})` })),
+      .filter((p) => !p.isPreOrder)
+      .map((p) => ({
+        id: p.id,
+        label: `${p.name} (${formatMoney(p.priceCents, stand.currency)})${p.isHidden ? " · hidden from shop" : ""}`,
+      })),
     categories: categories.map((c) => ({ id: c.id, label: c.title })),
     products: products.filter((p) => !p.isPreOrder).map((p) => ({ id: p.id, label: p.name })),
   };

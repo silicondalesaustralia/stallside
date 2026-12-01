@@ -64,7 +64,6 @@ export default async function EditProductPage({
       standId: product.stand.id,
       ownerId: owner.id,
       isArchived: false,
-      isHidden: false,
       NOT: { id: productId },
     },
     orderBy: { sortOrder: "asc" },

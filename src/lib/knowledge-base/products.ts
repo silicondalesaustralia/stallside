@@ -50,15 +50,15 @@ export const productArticles: KnowledgeArticle[] = [
     related: ["edit-product", "product-status"],
     ctas: [{ label: "Products", href: "/dashboard/products" }],
     steps: [
-      "Open the product. The buttons are at the top of the page.",
-      "Hide on stand takes it off your shop page; its direct link still works. Tap Show on stand to bring it back.",
+      "Open the product. Status actions are under Status.",
+      "Hide from shop takes it off your shop grids; the direct link, cart upsells and checkout still work. Tap Show in shop to list it again.",
       "Duplicate creates Name (copy) with the same details, photo, price, stock and options, and opens it.",
-      "Archive removes it from your shop and lists. Find it later under the Archived filter on Products and tap Restore.",
+      "Unpublish moves it to Drafts. Find it later under the Drafts filter on Products and tap Publish.",
     ],
     tips: [
-      "Hidden products drop off the Standard list. Find them through the Inventory report or your business's Products tab.",
+      "Hidden products stay on the Products list with a Hidden status, so you can still edit them or use them as upsell offers.",
       "Duplicate doesn't copy volume prices, freshness note, upsell, GST-free, categories or inventory status.",
-      "There's no permanent delete. Archiving keeps your order history intact.",
+      "Delete is permanent when the product has never been ordered. Otherwise Unpublish keeps order history.",
     ],
   },
   {

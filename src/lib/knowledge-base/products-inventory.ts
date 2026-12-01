@@ -59,8 +59,8 @@ export const inventoryArticles: KnowledgeArticle[] = [
       "To find a product, use the search bar on Products. It matches name, SKU and barcode and keeps your current tab and filter. Tap Clear to see everything.",
     ],
     tips: [
-      "To stop selling something, archive it. Discontinued keeps it listed until its stock runs out.",
-      "Hidden products don't show on the Standard list. Use the Inventory report to find them.",
+      "To stop selling something, unpublish it (Drafts). Discontinued keeps it listed until its stock runs out.",
+      "Hide from shop keeps the product on the Products list but off your shop grids — useful for upsell-only items.",
     ],
   },
 ];

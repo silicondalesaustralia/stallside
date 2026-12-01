@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-type ProductOpt = { id: string; name: string; imageUrl: string | null };
+type ProductOpt = { id: string; name: string; imageUrl: string | null; isHidden?: boolean };
 
 /** Product picker with a live thumbnail of the offer. */
 export default function StallUpsellProductField({
@@ -33,7 +33,7 @@ export default function StallUpsellProductField({
           <option value="">None</option>
           {products.map((p) => (
             <option key={p.id} value={p.id}>
-              {p.name}
+              {p.isHidden ? `${p.name} · hidden from shop` : p.name}
             </option>
           ))}
         </select>

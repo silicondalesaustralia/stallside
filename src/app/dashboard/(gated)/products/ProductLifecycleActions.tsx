@@ -2,22 +2,30 @@
 
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
-import { archiveProduct, duplicateProduct, restoreProduct } from "./product-lifecycle-actions";
+import {
+  archiveProduct,
+  duplicateProduct,
+  restoreProduct,
+  setProductHidden,
+} from "./product-lifecycle-actions";
 import { deleteProductForever } from "./product-delete-action";
 
 const LINK = "font-semibold text-[var(--leaf-dark)] underline disabled:opacity-60";
 
-/** Duplicate, Publish/Unpublish (unpublished products are drafts) and Delete. */
+/** Duplicate, hide from shop, publish/unpublish, and delete. */
 export default function ProductLifecycleActions({
   productId,
   productName,
   isArchived,
+  isHidden = false,
   isSupplier = false,
   compact = false,
 }: {
   productId: string;
   productName: string;
   isArchived: boolean;
+  /** Catalog-hidden but still buyable (upsells, direct link). */
+  isHidden?: boolean;
   /** Supplier products are deleted from Suppliers, not here. */
   isSupplier?: boolean;
   /** Text-only actions for table rows. */
@@ -63,6 +71,16 @@ export default function ProductLifecycleActions({
         <button type="button" disabled={pending} className={LINK} onClick={() => run(() => duplicateProduct(productId))}>
           Duplicate
         </button>
+        {!isArchived ? (
+          <button
+            type="button"
+            disabled={pending}
+            className={LINK}
+            onClick={() => run(() => setProductHidden(productId, !isHidden))}
+          >
+            {isHidden ? "Show in shop" : "Hide from shop"}
+          </button>
+        ) : null}
         <button
           type="button"
           disabled={pending}

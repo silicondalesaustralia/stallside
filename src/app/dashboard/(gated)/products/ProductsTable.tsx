@@ -126,6 +126,7 @@ export default function ProductsTable({ products }: { products: ProductsTableRow
                   productId={p.id}
                   productName={p.name}
                   isArchived={p.isArchived}
+                  isHidden={p.isHidden}
                   isSupplier={p.member != null}
                   compact
                 />

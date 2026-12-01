@@ -1,6 +1,12 @@
 import StallUpsellProductField from "./StallUpsellProductField";
 
-type ProductOpt = { id: string; name: string; priceCents: number; imageUrl: string | null };
+type ProductOpt = {
+  id: string;
+  name: string;
+  priceCents: number;
+  imageUrl: string | null;
+  isHidden?: boolean;
+};
 
 export type StandConversionValues = {
   upsellProductId: string | null;

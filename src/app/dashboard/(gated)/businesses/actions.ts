@@ -202,7 +202,6 @@ async function parseConversionPatch(
         standId,
         ownerId,
         isArchived: false,
-        isHidden: false,
       },
       select: { id: true },
     });

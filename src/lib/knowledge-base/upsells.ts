@@ -21,6 +21,7 @@ export const upsellArticles: KnowledgeArticle[] = [
     tips: [
       "The upsell is hidden when the offered product is sold out or already in the cart.",
       "Products marked Available for pre-order pages can't have their own cart upsell.",
+      "To offer something only as an upsell, open that product and tap Hide from shop. It stays buyable in the cart offer.",
     ],
   },
   {

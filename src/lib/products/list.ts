@@ -9,7 +9,7 @@ function tabWhere(tab: ProductListTab) {
   return {
     memberId: null,
     preOrderEligible: tab === "preorder",
-    isHidden: false,
+    // Keep catalog-hidden products here so they stay editable for upsells.
     ...productDashboardWhere,
   };
 }

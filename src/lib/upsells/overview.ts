@@ -7,9 +7,10 @@ export async function loadUpsellOverview(ownerId: string, standId: string) {
   if (!stand) return null;
   const [products, overrides, preOrderPages] = await Promise.all([
     prisma.product.findMany({
-      where: { standId, isArchived: false, isHidden: false },
+      // Include catalog-hidden products so they can be offered as upsells.
+      where: { standId, isArchived: false },
       orderBy: { sortOrder: "asc" },
-      select: { id: true, name: true, priceCents: true, imageUrl: true },
+      select: { id: true, name: true, priceCents: true, imageUrl: true, isHidden: true },
     }),
     prisma.product.findMany({
       where: { standId, isArchived: false, upsellProductId: { not: null } },
