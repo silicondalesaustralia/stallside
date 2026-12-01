@@ -1,4 +1,5 @@
 import { requireOwner } from '@/lib/session'
+import { resolveSelectedBusiness } from '@/lib/selected-business'
 import { resolveStandTimezone } from '@/lib/stand-timezone'
 import { loadCalendarEvents } from '@/lib/calendar/load'
 import { dateKeyInTimeZone } from '@/lib/utils/australiaSydneyTime'
@@ -14,6 +15,7 @@ export type UnifiedCalendarData = {
   view: UnifiedView
   dateKey: string
   timeZone: string
+  businessName: string | null
   initialSelectedId: string | null
 }
 
@@ -27,7 +29,8 @@ export async function loadUnifiedCalendar(
   sp: UnifiedCalendarSearchParams,
 ): Promise<UnifiedCalendarData> {
   const { owner } = await requireOwner()
-  const timeZone = resolveStandTimezone(owner.defaultTimezone)
+  const { selected } = await resolveSelectedBusiness(owner.id)
+  const timeZone = resolveStandTimezone(selected?.timezone ?? owner.defaultTimezone)
   const rawView = param(sp, 'view')
   const weekStart = param(sp, 'calendarWeekStart')
   const date = param(sp, 'date')
@@ -43,7 +46,14 @@ export async function loadUnifiedCalendar(
 
   const { start, end } = visibleRange(view, dateKey, timeZone)
   const [events, posts] = await Promise.all([
-    loadCalendarEvents({ ownerId: owner.id, start, end, timeZone, includeExternal: true }),
+    loadCalendarEvents({
+      ownerId: owner.id,
+      start,
+      end,
+      timeZone,
+      standId: selected?.id ?? null,
+      includeExternal: true,
+    }),
     loadSocialCalendarPosts(start, end),
   ])
 
@@ -52,6 +62,7 @@ export async function loadUnifiedCalendar(
     view,
     dateKey,
     timeZone,
+    businessName: selected?.name ?? null,
     initialSelectedId: postId ? `post:${postId}` : null,
   }
 }

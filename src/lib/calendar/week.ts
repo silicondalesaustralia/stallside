@@ -5,7 +5,12 @@ import { formatCalendarWeekHeading } from "@/lib/social/socialCalendar";
 import { loadCalendarEvents } from "./load";
 
 /** One Monday-to-Sunday week of the owner's operations calendar, incl. their Google / Outlook events. */
-export async function loadOwnerCalendarWeek(ownerId: string, defaultTimezone: string | null, date?: string) {
+export async function loadOwnerCalendarWeek(
+  ownerId: string,
+  defaultTimezone: string | null,
+  date?: string,
+  standId?: string | null,
+) {
   const timeZone = resolveStandTimezone(defaultTimezone);
   const today = dateKeyInTimeZone(new Date(), timeZone);
   const weekStart = mondayOfWeekContaining(date ?? today, timeZone);
@@ -15,6 +20,7 @@ export async function loadOwnerCalendarWeek(ownerId: string, defaultTimezone: st
     start: localDateTimeToUtc(weekStart, "00:00", timeZone),
     end: localDateTimeToUtc(addDaysToDateKey(weekStart, 7, timeZone), "00:00", timeZone),
     timeZone,
+    standId,
     includeExternal: true,
   });
   return {

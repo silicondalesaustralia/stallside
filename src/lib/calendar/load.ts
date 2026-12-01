@@ -59,6 +59,7 @@ export async function loadCalendarEvents(
 export async function loadComingUpSummary(input: {
   ownerId: string;
   timeZone: string;
+  standId?: string | null;
   limit?: number;
 }): Promise<{ lines: string[]; eventCount: number }> {
   const start = new Date();
@@ -71,6 +72,7 @@ export async function loadComingUpSummary(input: {
     start,
     end,
     timeZone: input.timeZone,
+    standId: input.standId,
   });
 
   const lines = events.slice(0, input.limit ?? 4).map((e) => {

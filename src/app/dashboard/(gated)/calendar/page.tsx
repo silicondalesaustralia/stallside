@@ -25,9 +25,10 @@ export default async function CalendarPage({
           Calendar
         </h1>
         <p className="mt-1 text-[var(--muted)]">
-          Social posts, order cut-offs, pickups, deliveries, markets and your
-          Google Calendar in one place. Drag to reschedule; changes save to the
-          source record.
+          {data.businessName
+            ? `${data.businessName} · pickups, deliveries, cut-offs and markets for this business.`
+            : "Pickups, deliveries, cut-offs and markets."}{" "}
+          Social posts and Google Calendar stay account-wide. Drag to reschedule.
         </p>
       </div>
 

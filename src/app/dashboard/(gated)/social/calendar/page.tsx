@@ -19,7 +19,11 @@ export default async function SocialCalendarPage({
     <TradiesPostAppPage maxWidth="6xl">
       <TradiesPostPageHeader
         title="Calendar"
-        subtitle="Your posts, with pickups, markets and cut-offs one tap away."
+        subtitle={
+          data.businessName
+            ? `Posts plus ${data.businessName} pickups, markets and cut-offs.`
+            : 'Your posts, with pickups, markets and cut-offs one tap away.'
+        }
       />
       <Suspense fallback={<Loader2 className="mx-auto mt-24 h-8 w-8 animate-spin text-[#F5C518]" />}>
         <UnifiedCalendar {...data} initialCategories={['social']} />

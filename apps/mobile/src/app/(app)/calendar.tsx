@@ -9,6 +9,7 @@ import {
 import { useLocalSearchParams } from "expo-router";
 import { CALENDAR_CATEGORIES } from "@contracts/mobile/calendar";
 import { useToken } from "@/auth/useAuth";
+import { useBusiness } from "@/business/useBusiness";
 import { useCalendarWeek } from "@/data/useCalendar";
 import {
   CATEGORY_LABEL,
@@ -24,12 +25,13 @@ import ErrorMessage from "@/components/ErrorMessage";
 /** Week agenda of cut-offs, pickups, deliveries, markets and the owner's own calendar. */
 export default function CalendarScreen() {
   const token = useToken();
+  const { selected } = useBusiness();
   const params = useLocalSearchParams<{ date?: string }>();
   const [date, setDate] = useState<string | null>(
     params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : null,
   );
   const [filter, setFilter] = useState<CalendarFilter>("all");
-  const week = useCalendarWeek(date);
+  const week = useCalendarWeek(selected?.id ?? null, date);
   const data = week.data;
 
   const present = new Set(

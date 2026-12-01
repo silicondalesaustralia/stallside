@@ -2,8 +2,11 @@ import { z } from "zod";
 
 const dateKey = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
 
-/** Any day in the wanted week; defaults to this week. */
-export const calendarQuery = z.object({ date: dateKey.optional() });
+/** Any day in the wanted week; defaults to this week. Scoped to one business. */
+export const calendarQuery = z.object({
+  standId: z.string().min(1),
+  date: dateKey.optional(),
+});
 
 export const CALENDAR_CATEGORIES = [
   "orders",

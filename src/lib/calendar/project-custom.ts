@@ -29,7 +29,10 @@ export async function projectCustomOrderEvents(input: {
   start: Date;
   end: Date;
   timeZone: string;
+  /** Reserved for stand scoping; custom-order forms are owner-wide today. */
+  standId?: string | null;
 }): Promise<CalendarEvent[]> {
+  void input.standId;
   const where: Prisma.CustomOrderRequestWhereInput = {
     ownerId: input.ownerId,
     status: {

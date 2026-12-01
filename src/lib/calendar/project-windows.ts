@@ -12,10 +12,17 @@ export async function projectFulfilmentWindowEvents(input: {
   start: Date;
   end: Date;
   timeZone: string;
+  standId?: string | null;
 }): Promise<CalendarEvent[]> {
   const [pickupWindows, deliveryZones] = await Promise.all([
     prisma.pickupWindow.findMany({
-      where: { ownerId: input.ownerId, isActive: true },
+      where: {
+        ownerId: input.ownerId,
+        isActive: true,
+        ...(input.standId
+          ? { pickupLocation: { standId: input.standId } }
+          : {}),
+      },
       select: {
         id: true,
         label: true,
@@ -30,7 +37,15 @@ export async function projectFulfilmentWindowEvents(input: {
       },
     }),
     prisma.deliveryZone.findMany({
-      where: { ownerId: input.ownerId, isActive: true },
+      where: {
+        ownerId: input.ownerId,
+        isActive: true,
+        // Delivery zones are owner-scoped; when a business is selected, only
+        // show zones linked to that stand's fulfilment options.
+        ...(input.standId
+          ? { fulfilmentOptions: { some: { standId: input.standId } } }
+          : {}),
+      },
       select: {
         id: true,
         name: true,
@@ -55,8 +70,8 @@ export async function projectFulfilmentWindowEvents(input: {
       events.push({
         id: `pickup_win:${inst.instanceId}`,
         type: "pickup",
-        // Distinguish schedule templates from days that actually have orders.
-        title: `${label} · window`,
+        // Lead with Window so truncated month chips still read as schedule, not orders.
+        title: `Window · ${label}`,
         startsAt: inst.startsAt,
         endsAt: inst.endsAt,
         allDay: false,
@@ -67,7 +82,7 @@ export async function projectFulfilmentWindowEvents(input: {
         href: "",
         editHref: null,
         location: w.pickupLocation?.publicLabel ?? null,
-        summary: "Recurring pickup window (not an order day)",
+        summary: "Recurring schedule (not paid orders)",
         dayKey: dk,
         sortKey: inst.startsAt.toISOString(),
         metadata: { instanceKey: inst.instanceId, kind: "window" },
@@ -84,7 +99,7 @@ export async function projectFulfilmentWindowEvents(input: {
       events.push({
         id: `delivery_win:${inst.instanceId}`,
         type: "delivery",
-        title: `${z.name} · window`,
+        title: `Window · ${z.name}`,
         startsAt: inst.startsAt,
         endsAt: inst.endsAt,
         allDay: false,
@@ -94,7 +109,7 @@ export async function projectFulfilmentWindowEvents(input: {
         href: "",
         editHref: null,
         location: null,
-        summary: "Recurring delivery window (not an order day)",
+        summary: "Recurring schedule (not paid orders)",
         dayKey: dk,
         sortKey: inst.startsAt.toISOString(),
         metadata: { instanceKey: inst.instanceId, kind: "window" },
