@@ -161,14 +161,25 @@ export async function startPayPalCheckout(input: {
     });
 
     const successUrl = await checkoutSuccessUrl(stand.slug, amount != null);
+    const shippingForPayPal = shippingCents + shipTax.addedCents;
     const { paypalOrderId, approveUrl } = await createPayPalCheckoutOrder({
       merchantId: owner.paypalMerchantId,
       orderId: order.id,
       currency: stand.currency,
       totalCents: chargeTotalCents,
+      shippingCents: deliver ? shippingForPayPal : 0,
       description: `${stand.name} · ${orderNumber}`,
       successUrl: `${successUrl}?order_id=${order.id}&paypal=1`,
       cancelUrl: checkoutCancelledUrl(order.id),
+      shipping: deliver
+        ? {
+            fullName: customerName,
+            addressLine1: deliveryAddressLine1,
+            suburb: deliverySuburb,
+            postcode: deliveryPostcode,
+            countryCode: owner.country || "AU",
+          }
+        : null,
     });
 
     await prisma.order.update({

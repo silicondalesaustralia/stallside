@@ -1,4 +1,9 @@
 import { paypalDirectMerchantId, paypalFetch } from "@/lib/paypal";
+import {
+  paypalAmountWithBreakdown,
+  paypalShippingUnit,
+  type PayPalShippingAddressInput,
+} from "@/lib/paypal-shipping";
 
 type Link = { href: string; rel: string; method?: string };
 
@@ -22,27 +27,35 @@ export async function createPayPalCheckoutOrder(input: {
   orderId: string;
   currency: string;
   totalCents: number;
+  /** Goods + fees portion after shipping is separated for PayPal's amount breakdown. */
+  shippingCents?: number;
   description: string;
   cancelUrl: string;
   successUrl: string;
+  /** When set, PayPal stores this address (Seller Protection) and the buyer cannot change it. */
+  shipping?: PayPalShippingAddressInput | null;
 }): Promise<{ paypalOrderId: string; approveUrl: string }> {
-  const value = (input.totalCents / 100).toFixed(2);
   // Own-account / direct mode: omit payee (platform REST app receives funds).
   // Marketplace: set payee to the seller merchant id.
   const platformId = paypalDirectMerchantId();
   const useOwnAccount =
     Boolean(platformId) && input.merchantId === platformId;
+  const hasShipping = Boolean(input.shipping?.addressLine1?.trim());
   const purchaseUnit: Record<string, unknown> = {
     reference_id: input.orderId,
     custom_id: input.orderId,
     description: input.description.slice(0, 127),
-    amount: {
-      currency_code: input.currency.toUpperCase(),
-      value,
-    },
+    amount: paypalAmountWithBreakdown({
+      currency: input.currency,
+      totalCents: input.totalCents,
+      shippingCents: input.shippingCents ?? 0,
+    }),
   };
   if (!useOwnAccount) {
     purchaseUnit.payee = { merchant_id: input.merchantId };
+  }
+  if (hasShipping && input.shipping) {
+    purchaseUnit.shipping = paypalShippingUnit(input.shipping);
   }
 
   const data = await paypalFetch<{ id: string; links?: Link[] }>(
@@ -60,7 +73,9 @@ export async function createPayPalCheckoutOrder(input: {
               ? "NO_PREFERENCE"
               : "LOGIN",
           user_action: "PAY_NOW",
-          shipping_preference: "NO_SHIPPING",
+          shipping_preference: hasShipping
+            ? "SET_PROVIDED_ADDRESS"
+            : "NO_SHIPPING",
           return_url: input.successUrl,
           cancel_url: input.cancelUrl,
         },

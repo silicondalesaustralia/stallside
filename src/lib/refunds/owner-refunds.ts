@@ -5,7 +5,7 @@ import { syncPayPalRefund } from "@/lib/paypal-refunds";
 import { issueOrderRefund } from "./issue-order-refund";
 import { RefundUnavailableError } from "./order-refund-context";
 
-/** Refunds a Stripe or Square order back to the customer's card (full, partial, or shipping). */
+/** Refunds a Stripe, Square, or PayPal order (full, partial, or shipping). */
 export async function refundOwnerCardOrder(input: {
   ownerId: string;
   orderId: string;

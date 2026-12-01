@@ -24,20 +24,6 @@ export type OrderRefundSectionOrder = OrderRefundFields & {
 export default function OrderRefundSection({ order }: { order: OrderRefundSectionOrder }) {
   const action = orderPaymentAction(order);
   if (!action) return null;
-  if (action.kind === "mark_paid") {
-    return <MarkPaidPanel orderId={order.id} payAtPickup={action.payAtPickup} />;
-  }
-  if (action.kind === "paypal") {
-    return (
-      <PayPalRefundPanel
-        orderId={order.id}
-        refundUrl={action.refundUrl}
-        refundedCents={order.refundedCents}
-        totalCents={order.totalCents}
-        currency={order.currency}
-      />
-    );
-  }
 
   const lines: RefundableLine[] = order.items.map((item) => ({
     id: item.id,
@@ -48,6 +34,25 @@ export default function OrderRefundSection({ order }: { order: OrderRefundSectio
     unitPriceCents: item.unitPriceCents,
     lineTotalCents: item.lineTotalCents,
   }));
+
+  if (action.kind === "mark_paid") {
+    return <MarkPaidPanel orderId={order.id} payAtPickup={action.payAtPickup} />;
+  }
+  if (action.kind === "paypal") {
+    return (
+      <PayPalRefundPanel
+        orderId={order.id}
+        refundUrl={action.refundUrl}
+        remainingCents={action.remainingCents}
+        refundedCents={action.refundedCents}
+        totalCents={order.totalCents}
+        currency={order.currency}
+        lines={lines}
+        shippingCents={order.shippingCents}
+        refundedShippingCents={order.refundedShippingCents}
+      />
+    );
+  }
 
   return (
     <div>

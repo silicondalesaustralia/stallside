@@ -13,3 +13,10 @@ test("maps Stripe fee and size errors for sellers", () => {
   );
   assert.match(sellerRefundError(new Error("mystery stripe code")), /didn't go through/);
 });
+
+test("maps PayPal authorization failures for sellers", () => {
+  assert.match(
+    sellerRefundError(new Error("PayPal /v2/payments/captures/x/refund failed: 403 NOT_AUTHORIZED")),
+    /PayPal didn't allow/,
+  );
+});

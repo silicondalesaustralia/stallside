@@ -18,6 +18,7 @@ export default function OrderPaymentCard({
       <PayPalRefundCard
         orderId={order.id}
         refundUrl={action.refundUrl}
+        remainingCents={action.remainingCents}
         refundedCents={action.refundedCents}
         totalCents={order.totalCents}
         currency={order.currency}

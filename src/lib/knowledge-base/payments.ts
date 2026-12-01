@@ -49,7 +49,7 @@ export const paymentArticles: KnowledgeArticle[] = [
       "Vendl can't see your bank account, so PayID and cash orders are confirmed by the shopper, not checked by Vendl. Check your bank or tin as usual, then open the order and tap Mark paid.",
       "Cash and PayID can't be used for deposits or subscriptions. Those need Stripe or Square. Pre-order pages can use Pay at pickup instead.",
       "PayTo and Pay by Bank come through Stripe, not this PayID option.",
-      "On Pro, if PayPal is offered, open Payments, tap the PayPal link to connect, turn on Show PayPal at checkout, then tick PayPal here. PayPal works for take-now checkout, including shipped orders.",
+      "On Pro, if PayPal is offered, open Payments, tap the PayPal link to connect, turn on Show PayPal at checkout, then tick PayPal here. PayPal works for take-now checkout, including shipped orders. Delivery address is sent to PayPal for Seller Protection, and you can refund PayPal orders from Orders in Vendl.",
     ],
   },
   {

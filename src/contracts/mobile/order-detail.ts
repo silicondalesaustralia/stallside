@@ -3,7 +3,12 @@ import { z } from "zod";
 /** What the owner can do about the order's money; null when nothing applies. */
 export const orderPaymentAction = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("mark_paid"), payAtPickup: z.boolean() }),
-  z.object({ kind: z.literal("paypal"), refundUrl: z.string(), refundedCents: z.number().int() }),
+  z.object({
+    kind: z.literal("paypal"),
+    refundUrl: z.string(),
+    remainingCents: z.number().int(),
+    refundedCents: z.number().int(),
+  }),
   z.object({
     kind: z.literal("card"),
     provider: z.enum(["Stripe", "Square"]),

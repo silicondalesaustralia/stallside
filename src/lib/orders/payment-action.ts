@@ -20,7 +20,12 @@ export type OrderRefundFields = {
 /** What the owner can do about an order's money, shared by the web order page and the app. */
 export type OrderPaymentAction =
   | { kind: "mark_paid"; payAtPickup: boolean }
-  | { kind: "paypal"; refundUrl: string; refundedCents: number }
+  | {
+      kind: "paypal";
+      refundUrl: string;
+      remainingCents: number;
+      refundedCents: number;
+    }
   | { kind: "card"; provider: "Stripe" | "Square"; remainingCents: number; refundedCents: number };
 
 const DEPOSIT_ONLY: PaymentStatus[] = [
@@ -51,7 +56,17 @@ export function orderPaymentAction(order: OrderRefundFields): OrderPaymentAction
   }
   const refundedCents = order.refundedCents ?? 0;
   if (order.paymentMethod === PaymentMethod.PAYPAL && order.paypalCaptureId) {
-    return { kind: "paypal", refundUrl: paypalTransactionUrl(order.paypalCaptureId), refundedCents };
+    if (!isCountedPaymentStatus(order.paymentStatus) && order.paymentStatus !== PaymentStatus.REFUNDED) {
+      return null;
+    }
+    const remainingCents = collectedCents(order) - refundedCents;
+    if (remainingCents <= 0 && refundedCents <= 0) return null;
+    return {
+      kind: "paypal",
+      refundUrl: paypalTransactionUrl(order.paypalCaptureId),
+      remainingCents: Math.max(0, remainingCents),
+      refundedCents,
+    };
   }
 
   const provider = cardProvider(order);

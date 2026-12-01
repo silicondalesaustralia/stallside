@@ -4,6 +4,7 @@ import { notifyOrderRefund } from "@/lib/notify-order-refund";
 import { revalidateOrderViews } from "@/lib/orders/service";
 import { allocateRefund, remainingCents, type PaymentState } from "./payment-state";
 import { loadOrderRefundContext, type OrderRefundContext } from "./order-refund-context";
+import { refundPayPalCapture } from "@/lib/paypal-refund-capture";
 import { refundStripePayment } from "./stripe-refund";
 import { refundSquare } from "./square-refund";
 import { refundTotals, saveRefundTotals } from "./sync-order-refunds";
@@ -50,7 +51,9 @@ async function refundOne(ctx: OrderRefundContext, payment: PaymentState, amountC
       idempotencyKey,
       refundApplicationFee: payment.appFeeCents > 0,
     });
-  } else {
+    return;
+  }
+  if (ctx.rail.kind === "square") {
     await refundSquare({
       accessToken: ctx.rail.accessToken,
       payment,
@@ -58,7 +61,15 @@ async function refundOne(ctx: OrderRefundContext, payment: PaymentState, amountC
       currency: ctx.order.currency,
       idempotencyKey,
     });
+    return;
   }
+  await refundPayPalCapture({
+    captureId: ctx.rail.captureId,
+    merchantId: ctx.rail.merchantId,
+    amountCents,
+    currency: ctx.order.currency,
+    idempotencyKey,
+  });
 }
 
 async function loadRefundableLines(orderId: string): Promise<{

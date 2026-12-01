@@ -29,7 +29,7 @@ export default function CardRefundPanel({
   refundedShippingCents,
 }: {
   orderId: string;
-  provider: "Stripe" | "Square";
+  provider: "Stripe" | "Square" | "PayPal";
   remainingCents: number;
   currency: string;
   lines: RefundableLine[];
@@ -113,7 +113,7 @@ export default function CardRefundPanel({
       <p className="text-xs text-[var(--muted)]">
         Set how many of each item to refund (and shipping if needed). The amount updates for you.
         {" "}
-        {formatMoney(remainingCents, currency)} left on the card.
+        {formatMoney(remainingCents, currency)} left to refund.
       </p>
 
       <ul className="space-y-2">
@@ -251,8 +251,10 @@ export default function CardRefundPanel({
       ) : null}
 
       <p className="text-xs text-[var(--muted)]">
-        Goes back to the customer&apos;s card through {provider}. We email them when it succeeds. This
-        can&apos;t be undone.
+        {provider === "PayPal"
+          ? "Goes back to the customer through PayPal."
+          : `Goes back to the customer's card through ${provider}.`}{" "}
+        We email them when it succeeds. This can&apos;t be undone.
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button
