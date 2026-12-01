@@ -10,6 +10,37 @@ export function collectionsDayHref(dayKey: string): string {
   return `/dashboard/collections?day=${encodeURIComponent(dayKey)}`;
 }
 
+/** Unified calendar item id for a batch chip (matches eventToUnifiedItem). */
+export function collectionBatchCalendarItemId(
+  groupKey: string,
+  dayKey: string,
+): string {
+  return `event:batch:${groupKey}:${dayKey}`;
+}
+
+/** Open the ops calendar with that batch chip selected. */
+export function calendarBatchHref(groupKey: string, dayKey: string): string {
+  const params = new URLSearchParams({
+    view: "month",
+    date: dayKey,
+    calendarEventId: collectionBatchCalendarItemId(groupKey, dayKey),
+  });
+  return `/dashboard/calendar?${params.toString()}`;
+}
+
+/** Earliest collection day for a group in the stand timezone. */
+export function primaryCollectionDayKey(
+  group: { orders: { collectionAt: Date | null }[] },
+  timeZone: string,
+): string | null {
+  let best: Date | null = null;
+  for (const order of group.orders) {
+    if (!order.collectionAt) continue;
+    if (!best || order.collectionAt < best) best = order.collectionAt;
+  }
+  return best ? dayKeyInTz(best, timeZone) : null;
+}
+
 export type CollectionGroupForHref = {
   key: string;
   orders: { id: string }[];

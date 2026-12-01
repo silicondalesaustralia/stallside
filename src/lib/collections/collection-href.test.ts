@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
+  calendarBatchHref,
+  collectionBatchCalendarItemId,
   collectionGroupHref,
   collectionsDayHref,
   groupMatchesDay,
   hrefForCollectionOrders,
+  primaryCollectionDayKey,
 } from "./collection-href";
 
 test("hrefForCollectionOrders prefers a single matching group", () => {
@@ -47,5 +50,30 @@ test("groupMatchesDay uses the stand timezone day key", () => {
   assert.equal(
     groupMatchesDay({ orders: [{ collectionAt: null }] }, "2026-12-04", "Australia/Adelaide"),
     false,
+  );
+});
+
+test("calendarBatchHref opens the matching calendar chip", () => {
+  const href = calendarBatchHref("page-1", "2026-12-04");
+  assert.equal(
+    href,
+    `/dashboard/calendar?view=month&date=2026-12-04&calendarEventId=${encodeURIComponent(
+      collectionBatchCalendarItemId("page-1", "2026-12-04"),
+    )}`,
+  );
+});
+
+test("primaryCollectionDayKey picks the earliest order day", () => {
+  assert.equal(
+    primaryCollectionDayKey(
+      {
+        orders: [
+          { collectionAt: new Date("2026-12-05T02:00:00.000Z") },
+          { collectionAt: new Date("2026-12-03T22:00:00.000Z") },
+        ],
+      },
+      "Australia/Adelaide",
+    ),
+    "2026-12-04",
   );
 });

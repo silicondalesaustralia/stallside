@@ -3,8 +3,13 @@ import { notFound } from "next/navigation";
 import { requireOwner } from "@/lib/session";
 import { resolveSelectedBusiness } from "@/lib/selected-business";
 import { formatMoney } from "@/lib/money";
+import {
+  calendarBatchHref,
+  primaryCollectionDayKey,
+} from "@/lib/collections/collection-href";
 import { dayMakeListMeta } from "@/lib/collections/group-collections";
 import { attachMakeListRecipes } from "@/lib/collections/make-list-production";
+import { resolveStandTimezone } from "@/lib/stand-timezone";
 import { buildCollectionsPrintPayload } from "../build-print-payload";
 import CollectionDayEmailAll from "../CollectionDayEmailAll";
 import CollectionOrdersTable from "../CollectionOrdersTable";
@@ -26,6 +31,9 @@ export default async function CollectionGroupPage({ params }: { params: Promise<
   const skus = await attachMakeListRecipes(owner.id, rawSkus);
   const takenLabel = formatMoney(group.takenCents, group.currency);
   const { printDays, labelOrders } = buildCollectionsPrintPayload(group.orders, group.title);
+  const timeZone = resolveStandTimezone(selected.timezone);
+  const batchDay = primaryCollectionDayKey(group, timeZone);
+  const calendarHref = batchDay ? calendarBatchHref(group.key, batchDay) : null;
 
   return (
     <main className="flex flex-col gap-5">
@@ -34,6 +42,14 @@ export default async function CollectionGroupPage({ params }: { params: Promise<
           <Link href="/dashboard/collections" className="underline">
             Pick Ups &amp; Delivery
           </Link>
+          {calendarHref ? (
+            <>
+              {" · "}
+              <Link href={calendarHref} className="underline">
+                Open on calendar
+              </Link>
+            </>
+          ) : null}
         </p>
         <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">{group.title}</h1>
         <p className="mt-1 text-[var(--muted)]">

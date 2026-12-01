@@ -25,7 +25,7 @@ function param(sp: UnifiedCalendarSearchParams, key: string): string | undefined
   return typeof value === 'string' ? value : undefined
 }
 
-/** `calendarWeekStart` / `calendarPostId` are deep links from Social (planner, posts). */
+/** Deep links: `calendarPostId` (social), `calendarEventId` (batch/note chips). */
 export async function loadUnifiedCalendar(
   sp: UnifiedCalendarSearchParams,
 ): Promise<UnifiedCalendarData> {
@@ -36,6 +36,7 @@ export async function loadUnifiedCalendar(
   const weekStart = param(sp, 'calendarWeekStart')
   const date = param(sp, 'date')
   const postId = param(sp, 'calendarPostId')
+  const eventId = param(sp, 'calendarEventId')
 
   const view: UnifiedView =
     rawView === 'month' ? 'month' : rawView || isDateKey(weekStart) ? 'week' : 'month'
@@ -65,6 +66,10 @@ export async function loadUnifiedCalendar(
     timeZone,
     standId: selected?.id ?? null,
     businessName: selected?.name ?? null,
-    initialSelectedId: postId ? `post:${postId}` : null,
+    initialSelectedId: eventId
+      ? eventId
+      : postId
+        ? `post:${postId}`
+        : null,
   }
 }

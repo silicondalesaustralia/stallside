@@ -3,7 +3,11 @@ import DataTable, { cellClass, type DataColumn } from "@/components/dashboard/ui
 import DataTableRow from "@/components/dashboard/ui/DataTableRow";
 import StatusPill, { type PillSpec } from "@/components/dashboard/ui/StatusPill";
 import { formatMoney } from "@/lib/money";
-import { collectionGroupHref } from "@/lib/collections/collection-href";
+import {
+  calendarBatchHref,
+  collectionGroupHref,
+  primaryCollectionDayKey,
+} from "@/lib/collections/collection-href";
 import type { CollectionPageGroup } from "@/lib/collections/group-collection-pages";
 import { collectedCount } from "./load-collection-groups";
 
@@ -15,6 +19,7 @@ const COLUMNS: DataColumn[] = [
   { label: "Taken", align: "right", hideBelow: "md" },
   { label: "Handed over", hideBelow: "lg" },
   { label: "Status" },
+  { label: "Calendar", hideBelow: "sm" },
 ];
 
 const muted = "text-[var(--muted)]";
@@ -26,11 +31,21 @@ function statusPill(group: CollectionPageGroup): PillSpec {
   return { label: "Upcoming", tone: "info" };
 }
 
-export default function CollectionsTable({ groups }: { groups: CollectionPageGroup[] }) {
+export default function CollectionsTable({
+  groups,
+  timeZone,
+  dayKey = null,
+}: {
+  groups: CollectionPageGroup[];
+  timeZone: string;
+  dayKey?: string | null;
+}) {
   return (
     <DataTable columns={COLUMNS}>
       {groups.map((group) => {
         const href = collectionGroupHref(group.key);
+        const batchDay = dayKey ?? primaryCollectionDayKey(group, timeZone);
+        const calendarHref = batchDay ? calendarBatchHref(group.key, batchDay) : null;
         return (
           <DataTableRow key={group.key} href={href}>
             <td className={`${cellClass(COLUMNS[0])} max-w-[260px] truncate font-semibold`}>
@@ -49,6 +64,19 @@ export default function CollectionsTable({ groups }: { groups: CollectionPageGro
             </td>
             <td className={cellClass(COLUMNS[6])}>
               <StatusPill {...statusPill(group)} />
+            </td>
+            <td className={cellClass(COLUMNS[7])}>
+              {calendarHref ? (
+                <Link
+                  href={calendarHref}
+                  className="underline"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  Open chip
+                </Link>
+              ) : (
+                <span className={muted}>—</span>
+              )}
             </td>
           </DataTableRow>
         );

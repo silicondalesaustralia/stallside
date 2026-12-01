@@ -63,7 +63,7 @@ export default async function CollectionsPage({
             : "No paid pre-orders or subscription cycles upcoming or in the last 14 days."}
         </p>
       ) : (
-        <CollectionsTable groups={groups} />
+        <CollectionsTable groups={groups} timeZone={timeZone} dayKey={dayKey} />
       )}
     </main>
   );

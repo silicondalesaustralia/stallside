@@ -19,6 +19,7 @@ export function useCalendarNavigation(view: UnifiedView, dateKey: string, timeZo
     params.set('date', nextDate)
     params.delete('calendarWeekStart')
     params.delete('calendarPostId')
+    params.delete('calendarEventId')
     startTransition(() => router.push(`${pathname}?${params.toString()}`, { scroll: false }))
   }
 
