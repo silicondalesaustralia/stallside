@@ -2,6 +2,7 @@
 
 import Script from "next/script";
 import { useEffect, useRef, useState } from "react";
+import type { HandoverValue } from "@/lib/fulfilment/handover-choice";
 import { startPayPalCheckout } from "./paypal-checkout-actions";
 import { useCheckoutSuccessPath } from "@/components/storefront/use-cart-href";
 
@@ -58,6 +59,14 @@ export default function PayPalCheckoutButton({
   standSlug,
   items,
   customerChoiceAmountCents,
+  customerName = "",
+  customerEmail = "",
+  customerPhone = "",
+  deliveryAddressLine1,
+  deliverySuburb,
+  deliveryPostcode,
+  deliveryNotes,
+  handoverMode = "COLLECT",
   couponCode = null,
   sandbox,
   disabled,
@@ -69,6 +78,14 @@ export default function PayPalCheckoutButton({
   standSlug: string;
   items?: CartItem[];
   customerChoiceAmountCents?: number;
+  customerName?: string;
+  customerEmail?: string;
+  customerPhone?: string;
+  deliveryAddressLine1?: string;
+  deliverySuburb?: string;
+  deliveryPostcode?: string;
+  deliveryNotes?: string;
+  handoverMode?: HandoverValue;
   couponCode?: string | null;
   sandbox?: boolean;
   disabled?: boolean;
@@ -83,6 +100,26 @@ export default function PayPalCheckoutButton({
   useEffect(() => {
     couponRef.current = couponCode;
   }, [couponCode]);
+  const shopperRef = useRef({
+    customerName,
+    customerEmail,
+    customerPhone,
+    deliveryAddressLine1,
+    deliverySuburb,
+    deliveryPostcode,
+    deliveryNotes,
+    handoverMode,
+  });
+  shopperRef.current = {
+    customerName,
+    customerEmail,
+    customerPhone,
+    deliveryAddressLine1,
+    deliverySuburb,
+    deliveryPostcode,
+    deliveryNotes,
+    handoverMode,
+  };
   const amountRef = useRef(customerChoiceAmountCents);
   const siteSuccessPath = useCheckoutSuccessPath();
   const successPath = customerChoiceAmountCents != null ? "/checkout/success" : siteSuccessPath;
@@ -129,10 +166,16 @@ export default function PayPalCheckoutButton({
         },
         createOrder: async () => {
           const amount = amountRef.current;
+          const shopper = shopperRef.current;
           const result = await startPayPalCheckout(
             amount != null
-              ? { standSlug, customerChoiceAmountCents: amount }
-              : { standSlug, items: itemsRef.current ?? [], couponCode: couponRef.current },
+              ? { standSlug, customerChoiceAmountCents: amount, ...shopper }
+              : {
+                  standSlug,
+                  items: itemsRef.current ?? [],
+                  couponCode: couponRef.current,
+                  ...shopper,
+                },
           );
           if ("error" in result && result.error) {
             onErrorRef.current(result.error);
@@ -174,10 +217,16 @@ export default function PayPalCheckoutButton({
   async function redirectCheckout() {
     setBusy(true);
     try {
+      const shopper = shopperRef.current;
       const result = await startPayPalCheckout(
         amountRef.current != null
-          ? { standSlug, customerChoiceAmountCents: amountRef.current }
-          : { standSlug, items: itemsRef.current ?? [], couponCode: couponRef.current },
+          ? { standSlug, customerChoiceAmountCents: amountRef.current, ...shopper }
+          : {
+              standSlug,
+              items: itemsRef.current ?? [],
+              couponCode: couponRef.current,
+              ...shopper,
+            },
       );
       if ("error" in result && result.error) {
         onErrorRef.current(result.error);

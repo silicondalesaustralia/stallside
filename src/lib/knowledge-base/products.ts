@@ -37,7 +37,7 @@ export const productArticles: KnowledgeArticle[] = [
     ],
     tips: [
       "GST, Variants and Search & social each save on their own. The bottom Save bar saves the rest of the product.",
-      "Under Status, Shop is your website product page (yourname.vendl.app/products/… or /category/…). Farmstand is the same product on the QR stall (…/farmstand/…).",
+      "Under Status, Shop is your website product page (your domain or yourname.vendl.app/products/… or /category/…). Farmstand is the same product on the QR stall (…/farmstand/…), on that same host when a domain is connected.",
       "Changing the URL in Search & social changes the product's link.",
       "Stock changes sync to Square when inventory sync is on.",
     ],

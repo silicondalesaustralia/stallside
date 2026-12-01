@@ -52,6 +52,7 @@ async function loadCheckoutCart(input: CheckoutPayload) {
   if ("error" in loaded) return loaded;
   const handover = loadedCartHandover(loaded, input.items);
   if ("error" in handover) return { error: handover.error };
+  // Cash and bank transfer stay pickup-only; card / PayPal / Square handle shipping.
   if (handover.mode !== "COLLECT") return { error: DELIVERY_NEEDS_CARD };
   return loaded;
 }

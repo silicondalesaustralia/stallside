@@ -39,7 +39,6 @@ export default function CardRefundPanel({
   const [open, setOpen] = useState(false);
   const [qtyById, setQtyById] = useState<Record<string, number>>({});
   const [refundShipping, setRefundShipping] = useState(false);
-  const [amountTouched, setAmountTouched] = useState(false);
   const [amount, setAmount] = useState("");
   const [restock, setRestock] = useState(true);
   const [message, setMessage] = useState<string | null>(null);
@@ -54,25 +53,30 @@ export default function CardRefundPanel({
     .map((l) => ({ orderItemId: l.id, quantity: qtyById[l.id] ?? 0 }))
     .filter((p) => p.quantity > 0);
   const shipAmount = refundShipping ? shipLeft : 0;
+  const hasSelection = picks.length > 0 || shipAmount > 0;
   const suggested = suggestedRefundCents(selection, picks, shipAmount);
-  const displayAmount = amountTouched ? amount : suggested > 0 ? (suggested / 100).toFixed(2) : "";
-  const cents = toCents(displayAmount);
-  const valid = cents != null && cents <= remainingCents;
+  // Keep amount tied to the selection so picking a qty fills the dollar field.
+  const amountCents = hasSelection ? suggested : toCents(amount);
+  const displayAmount =
+    hasSelection && suggested > 0
+      ? (suggested / 100).toFixed(2)
+      : amount;
+  const valid = hasSelection && amountCents != null && amountCents > 0 && amountCents <= remainingCents;
   const hasLinePicks = picks.length > 0;
 
   function setLineQty(id: string, qty: number, max: number) {
     setQtyById((prev) => ({ ...prev, [id]: Math.max(0, Math.min(max, qty)) }));
-    setAmountTouched(false);
+    setMessage(null);
   }
 
   function onRefund() {
-    if (!valid || cents == null) return;
+    if (!valid || amountCents == null) return;
     setMessage(null);
     startTransition(async () => {
       const result = await refundCardOrder({
         orderId,
-        amountCents: cents,
-        restock: hasLinePicks ? restock : cents === remainingCents && restock,
+        amountCents,
+        restock: hasLinePicks ? restock : false,
         lines: picks,
         shippingCents: shipAmount,
       });
@@ -81,11 +85,16 @@ export default function CardRefundPanel({
         setOpen(false);
         setQtyById({});
         setRefundShipping(false);
-        setAmountTouched(false);
         setAmount("");
       }
     });
   }
+
+  const refundHint = !hasSelection
+    ? "Choose items or shipping first"
+    : !valid
+      ? "Enter a refund amount"
+      : `Refund ${formatMoney(amountCents!, currency)}`;
 
   if (!open) {
     return (
@@ -102,8 +111,9 @@ export default function CardRefundPanel({
     <div className="mt-2 space-y-3 rounded-xl border border-[var(--line)] bg-white p-3 text-sm">
       <p className="font-semibold">Refund</p>
       <p className="text-xs text-[var(--muted)]">
-        Pick items and/or shipping, or type an amount. {formatMoney(remainingCents, currency)} left
-        on the card.
+        Set how many of each item to refund (and shipping if needed). The amount updates for you.
+        {" "}
+        {formatMoney(remainingCents, currency)} left on the card.
       </p>
 
       <ul className="space-y-2">
@@ -134,16 +144,36 @@ export default function CardRefundPanel({
                   · {max} left
                 </span>
               </label>
-              <input
-                type="number"
-                min={0}
-                max={max}
-                step={1}
-                value={qty}
-                onChange={(e) => setLineQty(line.id, Number.parseInt(e.target.value, 10) || 0, max)}
-                className="w-16 rounded-lg border border-[var(--line)] px-2 py-1"
-                aria-label={`Quantity to refund for ${line.name}`}
-              />
+              <div className="flex items-center gap-1">
+                <button
+                  type="button"
+                  className={buttonClass}
+                  disabled={qty <= 0}
+                  onClick={() => setLineQty(line.id, qty - 1, max)}
+                  aria-label={`Fewer ${line.name}`}
+                >
+                  −
+                </button>
+                <input
+                  type="number"
+                  min={0}
+                  max={max}
+                  step={1}
+                  value={qty}
+                  onChange={(e) => setLineQty(line.id, Number.parseInt(e.target.value, 10) || 0, max)}
+                  className="w-14 rounded-lg border border-[var(--line)] px-2 py-1 text-center"
+                  aria-label={`Quantity to refund for ${line.name}`}
+                />
+                <button
+                  type="button"
+                  className={buttonClass}
+                  disabled={qty >= max}
+                  onClick={() => setLineQty(line.id, qty + 1, max)}
+                  aria-label={`More ${line.name}`}
+                >
+                  +
+                </button>
+              </div>
             </li>
           );
         })}
@@ -156,7 +186,7 @@ export default function CardRefundPanel({
             checked={refundShipping}
             onChange={(e) => {
               setRefundShipping(e.target.checked);
-              setAmountTouched(false);
+              setMessage(null);
             }}
           />
           Refund shipping ({formatMoney(shipLeft, currency)})
@@ -173,7 +203,7 @@ export default function CardRefundPanel({
             onClick={() => {
               setQtyById({});
               setRefundShipping(true);
-              setAmountTouched(false);
+              setMessage(null);
             }}
           >
             Shipping only
@@ -187,7 +217,7 @@ export default function CardRefundPanel({
             for (const line of lines) next[line.id] = refundableQty(line);
             setQtyById(next);
             setRefundShipping(shipLeft > 0);
-            setAmountTouched(false);
+            setMessage(null);
           }}
         >
           Everything left
@@ -203,16 +233,17 @@ export default function CardRefundPanel({
           step="0.01"
           max={(remainingCents / 100).toFixed(2)}
           value={displayAmount}
+          readOnly={hasSelection}
           onChange={(e) => {
-            setAmountTouched(true);
+            if (hasSelection) return;
             setAmount(e.target.value);
           }}
-          className="w-28 rounded-lg border border-[var(--line)] px-2 py-1"
+          className="w-28 rounded-lg border border-[var(--line)] px-2 py-1 read-only:bg-[var(--panel)]"
         />
         <span className="text-[var(--muted)]">of {formatMoney(remainingCents, currency)}</span>
       </label>
 
-      {hasLinePicks || cents === remainingCents ? (
+      {hasLinePicks ? (
         <label className="flex items-center gap-2">
           <input type="checkbox" checked={restock} onChange={(e) => setRestock(e.target.checked)} />
           Return selected items to stock
@@ -220,7 +251,8 @@ export default function CardRefundPanel({
       ) : null}
 
       <p className="text-xs text-[var(--muted)]">
-        Goes back to the customer&apos;s card through {provider}. This can&apos;t be undone.
+        Goes back to the customer&apos;s card through {provider}. We email them when it succeeds. This
+        can&apos;t be undone.
       </p>
       <div className="flex flex-wrap items-center gap-2">
         <button
@@ -229,7 +261,7 @@ export default function CardRefundPanel({
           disabled={!valid || pending}
           className="rounded-lg bg-[var(--field)] px-3 py-1.5 font-semibold text-white disabled:opacity-50"
         >
-          {pending ? "Refunding…" : valid ? `Refund ${formatMoney(cents, currency)}` : "Refund"}
+          {pending ? "Refunding…" : refundHint}
         </button>
         <button type="button" className={buttonClass} onClick={() => setOpen(false)} disabled={pending}>
           Cancel

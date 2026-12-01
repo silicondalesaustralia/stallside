@@ -143,14 +143,25 @@ export default function CheckoutPayStep({
   onBack,
   backLabel,
 }: CheckoutPayStepProps) {
-  const cardOnly = preOrderOnly || deliver;
+  // Cash / bank transfer stay pickup-only; card, Square and PayPal can ship.
+  const cashOnlyBlocked = preOrderOnly || deliver;
   const online = !payAtPickup;
-  const showCash = cashEnabled && !cardOnly;
-  const showLt = Boolean(localTransferLabel) && !cardOnly;
+  const showCash = cashEnabled && !cashOnlyBlocked;
+  const showLt = Boolean(localTransferLabel) && !cashOnlyBlocked;
   const showPayPal =
-    !cardOnly &&
+    !preOrderOnly &&
     paypalEnabled &&
     Boolean(paypalClientId && paypalMerchantId);
+  const deliveryContactIncomplete =
+    deliver &&
+    (!customerName.trim() ||
+      !customerEmail.trim() ||
+      !deliveryAddressLine1.trim() ||
+      !deliverySuburb.trim() ||
+      !deliveryPostcode.trim());
+  const preOrderContactIncomplete =
+    preOrderOnly && (!customerName.trim() || !customerEmail.trim());
+  const onlinePayDisabled = pending || deliveryContactIncomplete || preOrderContactIncomplete;
 
   return (
     <div className="flex flex-col gap-3">
@@ -170,7 +181,7 @@ export default function CheckoutPayStep({
           <span className="text-[var(--muted)]"> · Total {formatMoney(subtotalCents, currency)}</span>
         </p>
       ) : null}
-      {cardOnly ? (
+      {preOrderOnly || deliver ? (
         <PreOrderContactFields
           customerName={customerName}
           customerEmail={customerEmail}
@@ -266,7 +277,7 @@ export default function CheckoutPayStep({
             subtotalCents
           }
           currency={currency}
-          disabled={pending}
+          disabled={onlinePayDisabled}
           onError={onPayPalError}
           onSuccess={(orderNumber) => onSquareSuccess?.(orderNumber)}
         />
@@ -282,16 +293,7 @@ export default function CheckoutPayStep({
           ) : null}
           <button
             type="button"
-            disabled={
-              pending ||
-              (cardOnly &&
-                (!customerName.trim() ||
-                  !customerEmail.trim() ||
-                  (deliver &&
-                    (!deliveryAddressLine1.trim() ||
-                      !deliverySuburb.trim() ||
-                      !deliveryPostcode.trim()))))
-            }
+            disabled={onlinePayDisabled}
             onClick={onCard}
             className="flex flex-col gap-3 rounded-[var(--radius)] border-2 border-[var(--field)] bg-[var(--panel)] px-5 py-4 text-left disabled:opacity-50"
           >
@@ -329,9 +331,17 @@ export default function CheckoutPayStep({
           standSlug={standSlug}
           items={customerChoiceAmountCents != null ? undefined : items}
           customerChoiceAmountCents={customerChoiceAmountCents}
+          customerName={customerName}
+          customerEmail={customerEmail}
+          customerPhone={customerPhone}
+          deliveryAddressLine1={deliver ? deliveryAddressLine1 : undefined}
+          deliverySuburb={deliver ? deliverySuburb : undefined}
+          deliveryPostcode={deliver ? deliveryPostcode : undefined}
+          deliveryNotes={deliver ? deliveryNotes : undefined}
+          handoverMode={deliver ? "DELIVER" : "COLLECT"}
           couponCode={couponCode}
           sandbox={paypalSandbox}
-          disabled={pending}
+          disabled={onlinePayDisabled}
           onError={onPayPalError}
         />
       ) : null}
@@ -340,7 +350,7 @@ export default function CheckoutPayStep({
           <SectionCopy k="noPayment" fallback={CHECKOUT_COPY.noPayment} />
         </p>
       ) : null}
-      {!cardEnabled && !squareEnabled && !cardOnly ? (
+      {!cardEnabled && !squareEnabled && !cashOnlyBlocked ? (
         <CardInterestButton
           standSlug={standSlug}
           subtotalCents={subtotalCents}

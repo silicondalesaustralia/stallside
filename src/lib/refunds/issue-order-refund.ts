@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
+import { notifyOrderRefund } from "@/lib/notify-order-refund";
 import { revalidateOrderViews } from "@/lib/orders/service";
 import { allocateRefund, remainingCents, type PaymentState } from "./payment-state";
 import { loadOrderRefundContext, type OrderRefundContext } from "./order-refund-context";
@@ -7,6 +8,7 @@ import { refundStripePayment } from "./stripe-refund";
 import { refundSquare } from "./square-refund";
 import { refundTotals, saveRefundTotals } from "./sync-order-refunds";
 import { restockRefundLines } from "./restock-refund-lines";
+import { sellerRefundError } from "./seller-refund-error";
 import {
   type RefundLinePick,
   type RefundableLine,
@@ -130,18 +132,19 @@ export async function issueOrderRefund(input: IssueRefundInput): Promise<IssueRe
   let amountCents = input.amountCents;
   if (amountCents == null) {
     if (fromSelection == null || fromSelection <= 0) {
-      return { ok: false, error: "Enter an amount to refund, or pick items / shipping." };
+      return { ok: false, error: "Choose items or shipping, and check the refund amount." };
     }
     amountCents = fromSelection;
   }
 
   if (!Number.isInteger(amountCents) || amountCents <= 0) {
-    return { ok: false, error: "Enter an amount to refund." };
+    return { ok: false, error: "Enter how much to refund." };
   }
   if (amountCents > remaining) {
     return { ok: false, error: "That's more than is left to refund on this order." };
   }
 
+  const beforeRefunded = ctx.payments.reduce((sum, p) => sum + p.refundedCents, 0);
   let failure: string | null = null;
   for (const step of allocateRefund(ctx.payments, amountCents)) {
     try {
@@ -149,7 +152,7 @@ export async function issueOrderRefund(input: IssueRefundInput): Promise<IssueRe
       step.payment.refundedCents += step.amountCents;
     } catch (error) {
       console.error("Order refund failed", { orderId: ctx.order.id, error });
-      failure = error instanceof Error ? error.message : "The refund was declined.";
+      failure = sellerRefundError(error);
       break;
     }
   }
@@ -216,5 +219,13 @@ export async function issueOrderRefund(input: IssueRefundInput): Promise<IssueRe
   revalidateOrderViews();
 
   if (failure) return { ok: false, error: failure };
+
+  const refundedThisTime = Math.max(0, totals.refundedCents - beforeRefunded);
+  try {
+    await notifyOrderRefund(ctx.order.id, refundedThisTime);
+  } catch (error) {
+    console.error("Refund email failed", { orderId: ctx.order.id, error });
+  }
+
   return { ok: true, ...totals };
 }

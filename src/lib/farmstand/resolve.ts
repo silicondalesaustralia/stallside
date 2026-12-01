@@ -1,15 +1,16 @@
 import { prisma } from "@/lib/prisma";
 import type { CartMode } from "@/generated/prisma/client";
 import { ensureStorefront } from "@/lib/catalogue/storefront";
+import { loadPrimaryCustomHostname } from "@/lib/domains/resolve";
+import { getCanonicalStorefrontUrl } from "@/lib/domains/preferred-origin";
 import { pickWebsiteStand } from "@/lib/storefront/website-stand";
 import { standCheckoutUrl } from "@/lib/stand-qr";
-import { storefrontSubdomainOrigin, storefrontSubdomainPrimaryEnabled } from "@/lib/tenancy/public-url";
+import { storefrontSubdomainPrimaryEnabled } from "@/lib/tenancy/public-url";
 import { farmstandRootPath, withCartModePath } from "./paths";
 
 /**
- * `https://{sub}.vendl.app/farmstand[/{stand}]` for an active stand, or null where seller
- * subdomains aren't served. Creates the owner's unpublished website record when missing,
- * because that record holds the subdomain.
+ * Public farmstand base for an active stand: custom domain when connected, else
+ * `{sub}.vendl.app/farmstand[/{stand}]`. Null when seller hosts aren't served.
  */
 export async function farmstandSubdomainBase(standSlug: string): Promise<string | null> {
   if (!storefrontSubdomainPrimaryEnabled()) return null;
@@ -22,7 +23,7 @@ export async function farmstandSubdomainBase(standSlug: string): Promise<string 
   const storefront =
     (await prisma.storefront.findUnique({
       where: { ownerId: stand.ownerId },
-      select: { slug: true, draftConfig: true },
+      select: { id: true, slug: true, draftConfig: true },
     })) ?? (await ensureStorefront(stand.ownerId, stand.owner.businessName || stand.name));
   const stands = await prisma.stand.findMany({
     where: { ownerId: stand.ownerId },
@@ -30,7 +31,11 @@ export async function farmstandSubdomainBase(standSlug: string): Promise<string 
     select: { id: true },
   });
   const isMain = pickWebsiteStand(stands, storefront.draftConfig)?.id === stand.id;
-  return `${storefrontSubdomainOrigin(storefront.slug)}${farmstandRootPath(slug, isMain)}`;
+  const primaryCustomHostname = await loadPrimaryCustomHostname(storefront.id);
+  return getCanonicalStorefrontUrl(
+    { slug: storefront.slug, primaryCustomHostname },
+    farmstandRootPath(slug, isMain),
+  );
 }
 
 /** The farmstand's home, falling back to `vendl.app/s/{stand}`. Never throws. */
@@ -39,7 +44,7 @@ export async function standFarmstandBase(standSlug: string): Promise<string> {
     const base = await farmstandSubdomainBase(standSlug);
     if (base) return base;
   } catch (err) {
-    console.error("[farmstand] subdomain lookup failed; using the vendl.app/s link", standSlug, err);
+    console.error("[farmstand] public host lookup failed; using the vendl.app/s link", standSlug, err);
   }
   return standCheckoutUrl(standSlug);
 }
@@ -52,7 +57,7 @@ export async function standFarmstandUrl(
   return withCartModePath(await standFarmstandBase(standSlug), cartMode);
 }
 
-/** Product page on the farmstand: `{sub}.vendl.app/farmstand/{product}` (or `/farmstand/{stand}/{product}`). */
+/** Product page on the farmstand: `{host}/farmstand/{product}` (or `/farmstand/{stand}/{product}`). */
 export async function productFarmstandUrl(
   standSlug: string,
   productSlug: string,

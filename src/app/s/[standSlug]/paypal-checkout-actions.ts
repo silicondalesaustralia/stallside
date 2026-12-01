@@ -2,6 +2,7 @@
 
 import { prisma } from "@/lib/prisma";
 import {
+  HandoverMode,
   PaymentMethod,
   PaymentStatus,
   ReceiptChannel,
@@ -21,15 +22,24 @@ import {
   orderAccessToken,
 } from "@/lib/order-access-token";
 import { computeVendlCheckoutFees } from "@/lib/stallside-fee";
-import { loadedCartHandover } from "@/lib/fulfilment/cart-handover";
-import { DELIVERY_NEEDS_CARD } from "@/lib/fulfilment/handover-choice";
+import { contactError, loadedCartHandover } from "@/lib/fulfilment/cart-handover";
+import { parseHandover, type HandoverValue } from "@/lib/fulfilment/handover-choice";
+import { loadedCartShippingCents } from "@/lib/shipping/cart-shipping";
+import { shippingTax } from "@/lib/tax/shipping-tax";
 import { captureTrackingAttribution } from "@/lib/website/tracking/server/attribution";
 
 export async function startPayPalCheckout(input: {
   standSlug: string;
   items?: CartItemInput[];
   customerChoiceAmountCents?: number;
+  customerName?: string;
   customerEmail?: string;
+  customerPhone?: string;
+  deliveryAddressLine1?: string;
+  deliverySuburb?: string;
+  deliveryPostcode?: string;
+  deliveryNotes?: string;
+  handoverMode?: HandoverValue;
   couponCode?: string | null;
 }) {
   try {
@@ -37,7 +47,13 @@ export async function startPayPalCheckout(input: {
       return { error: "PayPal is not available yet." };
     }
 
+    const customerName = (input.customerName ?? "").trim();
     const email = (input.customerEmail ?? "").trim().toLowerCase();
+    const customerPhone = (input.customerPhone ?? "").trim() || null;
+    const deliveryAddressLine1 = (input.deliveryAddressLine1 ?? "").trim();
+    const deliverySuburb = (input.deliverySuburb ?? "").trim();
+    const deliveryPostcode = (input.deliveryPostcode ?? "").trim();
+    const deliveryNotes = (input.deliveryNotes ?? "").trim() || null;
     const amount = input.customerChoiceAmountCents;
     if (amount != null && input.items?.length) {
       return { error: "Invalid checkout payload." };
@@ -64,9 +80,28 @@ export async function startPayPalCheckout(input: {
     if (preOrderCart) {
       return { error: "Pre-orders must be paid by card." };
     }
-    const handover = loadedCartHandover(loaded, input.items);
+    const handover = loadedCartHandover(
+      loaded,
+      input.items,
+      parseHandover(input.handoverMode),
+    );
     if ("error" in handover) return { error: handover.error };
-    if (handover.mode !== "COLLECT") return { error: DELIVERY_NEEDS_CARD };
+    const deliver = handover.mode === HandoverMode.DELIVER;
+    const delivery = {
+      deliveryAddressLine1,
+      deliverySuburb,
+      deliveryPostcode,
+      deliveryNotes,
+    };
+    const contactProblem = contactError({
+      needsContact: deliver,
+      deliver,
+      customerName,
+      customerEmail: email,
+      delivery,
+    });
+    if (contactProblem) return { error: contactProblem };
+
     const owner = stand.owner;
 
     if (!stand.acceptPayPal) {
@@ -85,13 +120,17 @@ export async function startPayPalCheckout(input: {
       };
     }
 
-    const orderNumber = `FS-${Date.now().toString(36).toUpperCase()}`;
-    const { applicationFeeCents: trackedFee } = computeVendlCheckoutFees(
-      totalCents,
-      owner,
-      { rail: "paypal", currency: stand.currency },
-    );
+    const shippingCents = loadedCartShippingCents(loaded, deliver);
+    const shipTax = shippingTax(loaded.taxRule, owner.taxShipping, shippingCents);
+    const chargeGoodsCents = totalCents + shippingCents + shipTax.addedCents;
+    const { applicationFeeCents: trackedFee, chargeTotalCents } =
+      computeVendlCheckoutFees(chargeGoodsCents, owner, {
+        rail: "paypal",
+        currency: stand.currency,
+      });
+    const lineFields = orderLineFields(lineData, discountCents, loaded.taxRule);
 
+    const orderNumber = `FS-${Date.now().toString(36).toUpperCase()}`;
     const trackingAttribution = await captureTrackingAttribution(stand.ownerId);
     const order = await prisma.order.create({
       data: {
@@ -106,12 +145,18 @@ export async function startPayPalCheckout(input: {
         discountLabel,
         promotionId: loaded.promotionId,
         promotionCodeSnapshot: loaded.promotionCode,
-        totalCents,
+        totalCents: chargeTotalCents,
         currency: stand.currency,
         platformFeeCents: trackedFee,
         receiptChannel: email ? ReceiptChannel.EMAIL : ReceiptChannel.NONE,
         receiptEmail: email || null,
-        ...orderLineFields(lineData, discountCents, loaded.taxRule),
+        customerName: customerName || null,
+        customerPhone,
+        handoverMode: handover.mode,
+        shippingCents,
+        ...(deliver ? delivery : {}),
+        ...lineFields,
+        gstCents: lineFields.gstCents + shipTax.recordedCents,
       },
     });
 
@@ -120,7 +165,7 @@ export async function startPayPalCheckout(input: {
       merchantId: owner.paypalMerchantId,
       orderId: order.id,
       currency: stand.currency,
-      totalCents,
+      totalCents: chargeTotalCents,
       description: `${stand.name} · ${orderNumber}`,
       successUrl: `${successUrl}?order_id=${order.id}&paypal=1`,
       cancelUrl: checkoutCancelledUrl(order.id),
