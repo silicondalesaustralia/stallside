@@ -68,6 +68,7 @@ export const preOrderArticles: KnowledgeArticle[] = [
       "Deposit orders show Balance pending and Hold until paid until the balance is paid, which happens after the collection time. Hold handover until then.",
       "Pay at pickup orders show Pay at pickup with the amount due until you tap Paid & collected, or Mark paid on the order.",
       "Pick Ups & Delivery shows upcoming orders and the last 14 days. Older orders are in Orders.",
+      "From the calendar, tapping a pickup, delivery, packing or subscription chip opens that page here. If several pages collect the same day, you land on this list filtered to that day.",
     ],
   },
 ];

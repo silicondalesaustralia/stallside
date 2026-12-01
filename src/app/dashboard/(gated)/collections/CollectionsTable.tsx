@@ -3,6 +3,7 @@ import DataTable, { cellClass, type DataColumn } from "@/components/dashboard/ui
 import DataTableRow from "@/components/dashboard/ui/DataTableRow";
 import StatusPill, { type PillSpec } from "@/components/dashboard/ui/StatusPill";
 import { formatMoney } from "@/lib/money";
+import { collectionGroupHref } from "@/lib/collections/collection-href";
 import type { CollectionPageGroup } from "@/lib/collections/group-collection-pages";
 import { collectedCount } from "./load-collection-groups";
 
@@ -25,15 +26,11 @@ function statusPill(group: CollectionPageGroup): PillSpec {
   return { label: "Upcoming", tone: "info" };
 }
 
-export function collectionHref(key: string) {
-  return `/dashboard/collections/${encodeURIComponent(key)}`;
-}
-
 export default function CollectionsTable({ groups }: { groups: CollectionPageGroup[] }) {
   return (
     <DataTable columns={COLUMNS}>
       {groups.map((group) => {
-        const href = collectionHref(group.key);
+        const href = collectionGroupHref(group.key);
         return (
           <DataTableRow key={group.key} href={href}>
             <td className={`${cellClass(COLUMNS[0])} max-w-[260px] truncate font-semibold`}>

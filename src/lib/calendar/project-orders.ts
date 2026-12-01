@@ -1,15 +1,14 @@
 import {
   FulfilmentStatus,
   HandoverMode,
-  PaymentStatus,
   type Prisma,
 } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { OPS_PAYMENT_STATUSES } from "@/lib/ops/board";
+import { hrefForCollectionOrders } from "@/lib/collections/collection-href";
+import { loadCollectionPageGroups } from "@/lib/collections/load-page-groups";
 import { dayKeyInTz } from "./range";
 import type { CalendarEvent } from "./types";
-
-const COLLECTIONS_HREF = "/dashboard/collections";
 
 const READONLY_EVENT = {
   editable: false,
@@ -19,6 +18,7 @@ const READONLY_EVENT = {
 
 type LoadedOrder = {
   id: string;
+  standId: string;
   collectionAt: Date | null;
   handoverMode: HandoverMode;
   collectionStatus: string | null;
@@ -89,6 +89,7 @@ export async function projectOrderFulfilmentEvents(input: {
     where,
     select: {
       id: true,
+      standId: true,
       collectionAt: true,
       handoverMode: true,
       collectionStatus: true,
@@ -109,6 +110,13 @@ export async function projectOrderFulfilmentEvents(input: {
       },
     },
   });
+
+  const standIds = input.standId
+    ? [input.standId]
+    : [...new Set(orders.map((o) => o.standId))];
+  const collectionGroups = (
+    await Promise.all(standIds.map((standId) => loadCollectionPageGroups(input.ownerId, standId)))
+  ).flat();
 
   const pickupGroups = new Map<
     string,
@@ -179,6 +187,12 @@ export async function projectOrderFulfilmentEvents(input: {
   }
 
   const events: CalendarEvent[] = [];
+  const hrefFor = (groupOrders: LoadedOrder[], when: Date) =>
+    hrefForCollectionOrders(
+      groupOrders.map((o) => o.id),
+      collectionGroups,
+      dayKeyInTz(when, input.timeZone),
+    );
 
   for (const [gk, g] of pickupGroups) {
     const dk = dayKeyInTz(g.when, input.timeZone);
@@ -193,7 +207,7 @@ export async function projectOrderFulfilmentEvents(input: {
       status: null,
       sourceType: "order",
       sourceId: gk,
-      href: COLLECTIONS_HREF,
+      href: hrefFor(g.orders, g.when),
       editHref: null,
       location: g.location,
       summary: `${ready} ready`,
@@ -217,7 +231,7 @@ export async function projectOrderFulfilmentEvents(input: {
       status: null,
       sourceType: "order",
       sourceId: gk,
-      href: COLLECTIONS_HREF,
+      href: hrefFor(g.orders, g.when),
       editHref: null,
       location: null,
       summary: `${ready} ready`,
@@ -246,7 +260,7 @@ export async function projectOrderFulfilmentEvents(input: {
       status: null,
       sourceType: "packing",
       sourceId: dk,
-      href: COLLECTIONS_HREF,
+      href: hrefFor(g.orders, g.when),
       editHref: null,
       location: null,
       summary: `${packedOrders} / ${g.orders.length} packed`,
@@ -272,8 +286,8 @@ export async function projectOrderFulfilmentEvents(input: {
       status: null,
       sourceType: "subscription",
       sourceId: dk,
-      href: `/dashboard/subscriptions`,
-      editHref: "/dashboard/subscriptions",
+      href: hrefFor(g.orders, g.when),
+      editHref: null,
       location: null,
       summary: `${g.orders.length} orders`,
       dayKey: dk,

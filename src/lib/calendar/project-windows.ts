@@ -63,7 +63,8 @@ export async function projectFulfilmentWindowEvents(input: {
         status: null,
         sourceType: "pickup_window",
         sourceId: w.id,
-        href: "/dashboard/collections",
+        // Schedule template only — drag on the calendar to edit; do not open Collections.
+        href: "",
         editHref: null,
         location: w.pickupLocation?.publicLabel ?? null,
         summary: "Recurring pickup window (not an order day)",
@@ -90,7 +91,7 @@ export async function projectFulfilmentWindowEvents(input: {
         status: null,
         sourceType: "delivery_zone",
         sourceId: z.id,
-        href: "/dashboard/collections",
+        href: "",
         editHref: null,
         location: null,
         summary: "Recurring delivery window (not an order day)",
