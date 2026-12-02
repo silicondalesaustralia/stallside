@@ -22,7 +22,10 @@ import {
   standPreOrderUpsell,
 } from "./cart-upsell-offers";
 import { loadUpsellRules, type UpsellChannel } from "@/lib/upsells/load-rules";
-import { hasLiveDiscountCodes } from "@/lib/discounts/has-live-codes";
+import {
+  hasLiveAutomaticDiscounts,
+  hasLiveDiscountCodes,
+} from "@/lib/discounts/has-live-codes";
 import { cartAddedTax } from "@/lib/tax/cart-tax";
 
 export type StandCartCheckoutProps = Omit<ComponentProps<typeof StandCartCheckout>, "shopHref">;
@@ -89,6 +92,11 @@ export async function loadStandCartData(
     ),
   };
 
+  const [liveCodes, liveAutomatic] = await Promise.all([
+    hasLiveDiscountCodes(stand.ownerId, stand.id, channel),
+    hasLiveAutomaticDiscounts(stand.ownerId, stand.id, channel),
+  ]);
+
   return {
     stand: {
       id: stand.id,
@@ -121,9 +129,8 @@ export async function loadStandCartData(
       preOrderUpsell: standPreOrderUpsell(stand),
       pagePreOrderUpsells: await standPagePreOrderUpsells(stand),
       upsellRules: ownerIsPro ? await loadUpsellRules(stand.id, channel) : [],
-      discountChannel: (await hasLiveDiscountCodes(stand.ownerId, stand.id, channel))
-        ? channel
-        : null,
+      discountChannel: liveCodes || liveAutomatic ? channel : null,
+      discountCodesEnabled: liveCodes,
       firstOrder: stand.firstOrderDiscountEnabled
         ? {
             enabled: true,

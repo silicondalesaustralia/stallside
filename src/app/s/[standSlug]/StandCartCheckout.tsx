@@ -136,6 +136,7 @@ export default function StandCartCheckout({
   pagePreOrderUpsells = [],
   upsellRules = NO_UPSELL_RULES,
   discountChannel = null,
+  discountCodesEnabled = true,
   firstOrder = null,
   shopHref,
   siteStyle = {},
@@ -164,8 +165,10 @@ export default function StandCartCheckout({
   preOrderUpsell?: CartUpsellConfig | null;
   pagePreOrderUpsells?: PagePreOrderUpsell[];
   upsellRules?: UpsellRule[];
-  /** Set when the business has live discount codes for this channel. */
+  /** Set when the business has live discounts (code or automatic) for this channel. */
   discountChannel?: DiscountChannel | null;
+  /** Show the code entry box; false when only automatic discounts are live. */
+  discountCodesEnabled?: boolean;
   firstOrder?: FirstOrderOffer | null;
   /** Continue-shopping link; defaults to the website products page or the stand. */
   shopHref?: string;
@@ -358,9 +361,9 @@ export default function StandCartCheckout({
     channel: discountChannel,
   });
   const subtotal = lines.reduce((sum, l) => sum + l.lineTotalCents, 0);
-  const codeOff = Math.min(discount.applied?.discountCents ?? 0, subtotal);
+  const codeOff = Math.min(discount.best?.discountCents ?? 0, subtotal);
   const shippingCents =
-    deliver && !preOrderOnly && shipping && !discount.applied?.freeShipping
+    deliver && !preOrderOnly && shipping && !discount.best?.freeShipping
       ? shippingCostCents(
           shipping,
           lines.map((l) => ({ shippingCents: l.product.shippingCents, quantity: l.quantity })),
@@ -758,8 +761,10 @@ export default function StandCartCheckout({
         <DiscountCodeField
           currency={currency}
           applied={discount.applied}
+          automatic={discount.automatic}
           check={discount.check}
           onApplied={discount.onApplied}
+          showCodeEntry={discountCodesEnabled}
           showFirstOrderNote={Boolean(firstOrder?.enabled)}
         />
       ) : null}

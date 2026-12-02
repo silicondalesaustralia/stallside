@@ -52,14 +52,18 @@ export default function DiscountForm({ discountId, standId, initial }: Props) {
       <DiscountRulesCard values={values} set={set} />
       {webOnly ? <Text style={styles.hint}>{webOnly}</Text> : null}
       <PrimaryButton
-        label={discountId ? "Save changes" : "Create code"}
+        label={discountId ? "Save changes" : values.applyMode === "AUTOMATIC" ? "Create discount" : "Create code"}
         loading={save.isPending}
-        disabled={remove.isPending || values.code.trim().length < 2}
+        disabled={
+          remove.isPending ||
+          (values.applyMode === "CODE" && values.code.trim().length < 2) ||
+          (values.applyMode === "AUTOMATIC" && !values.minOrder.trim())
+        }
         onPress={submit}
       />
       {discountId ? (
         <Pressable accessibilityRole="button" disabled={remove.isPending} onPress={confirmDelete} style={styles.delete}>
-          <Text style={styles.deleteLabel}>Delete code</Text>
+          <Text style={styles.deleteLabel}>Delete discount</Text>
         </Pressable>
       ) : null}
     </View>

@@ -2803,6 +2803,12 @@ enum PromotionType {
   FREE_DELIVERY
 }
 
+/** How shoppers get the discount: type a code, or auto when the cart hits the minimum. */
+enum PromotionApplyMode {
+  CODE
+  AUTOMATIC
+}
+
 enum CampaignStatus {
   DRAFT
   SENDING
@@ -2890,12 +2896,13 @@ model CustomerSegment {
 }
 
 model Promotion {
-  id               String        @id @default(cuid())
+  id               String             @id @default(cuid())
   ownerId          String
-  owner            Owner         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  owner            Owner              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
   code             String
   name             String
-  type             PromotionType @default(PERCENT_OFF)
+  applyMode        PromotionApplyMode @default(CODE)
+  type             PromotionType      @default(PERCENT_OFF)
   /**
    * Percent 1–100 when PERCENT_OFF; ignored for FIXED.
    */

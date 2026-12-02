@@ -8,10 +8,16 @@ export const DISCOUNT_TYPE_OPTIONS = [
   { value: "FREE_DELIVERY", label: "Free delivery" },
 ] as const satisfies readonly { value: DiscountType; label: string }[];
 
+export const DISCOUNT_APPLY_OPTIONS = [
+  { value: "CODE", label: "Code" },
+  { value: "AUTOMATIC", label: "Automatic" },
+] as const satisfies readonly { value: DiscountInputValues["applyMode"]; label: string }[];
+
 /** Settings the app doesn't edit; shown as a hint so they aren't a surprise. */
 export function webOnlySettings(input: DiscountInputValues): string | null {
   const parts: string[] = [];
   if (!input.wholeOrder) parts.push("only applies to some products");
   if (input.startsOn || input.endsOn) parts.push("has start or end dates");
-  return parts.length ? `This code ${parts.join(" and ")}. Change those on the web.` : null;
+  const noun = input.applyMode === "AUTOMATIC" ? "discount" : "code";
+  return parts.length ? `This ${noun} ${parts.join(" and ")}. Change those on the web.` : null;
 }

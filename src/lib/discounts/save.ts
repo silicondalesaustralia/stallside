@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { Prisma } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
@@ -7,8 +8,12 @@ import { discountSchema, parseCount, parseMoneyCents, type DiscountInput } from 
 
 export type DiscountSaveResult = { error: string } | { ok: true; id: string };
 
+function autoCode(): string {
+  return `AUTO${randomBytes(4).toString("hex").toUpperCase()}`;
+}
+
 /**
- * Creates (id null) or updates a discount code. New codes belong to `newStandId`
+ * Creates (id null) or updates a discount. New discounts belong to `newStandId`
  * (the business the owner has selected); updates keep their business.
  */
 export async function saveOwnerDiscount(
@@ -18,10 +23,18 @@ export async function saveOwnerDiscount(
   newStandId: string | null | undefined,
 ): Promise<DiscountSaveResult> {
   const parsed = discountSchema.safeParse(input);
-  if (!parsed.success) return { error: "Enter a code of at least 2 characters." };
+  if (!parsed.success) {
+    const msg = parsed.error.issues[0]?.message;
+    return { error: msg && msg !== "Invalid input" ? msg : "Check the discount details and try again." };
+  }
   const d = parsed.data;
-  const code = normalizeDiscountCode(d.code);
-  if (!/^[A-Z0-9_-]{2,30}$/.test(code)) return { error: "Codes can use letters, numbers, - and _ only." };
+  const automatic = d.applyMode === "AUTOMATIC";
+
+  let code = normalizeDiscountCode(d.code);
+  if (!automatic) {
+    if (!/^[A-Z0-9_-]{2,30}$/.test(code)) return { error: "Codes can use letters, numbers, - and _ only." };
+  }
+
   if (!d.wholeOrder && d.categoryIds.length === 0 && d.productIds.length === 0) {
     return { error: "Pick at least one category or product, or apply it to the whole order." };
   }
@@ -41,10 +54,13 @@ export async function saveOwnerDiscount(
   if (minOrder === "invalid" || usageLimit === "invalid" || perCustomer === "invalid") {
     return { error: "Check the minimum spend and limits are whole numbers." };
   }
+  if (automatic && (minOrder == null || minOrder <= 0)) {
+    return { error: "Automatic discounts need a minimum spend, like 50.00." };
+  }
   if (d.startsOn && d.endsOn && d.endsOn < d.startsOn) return { error: "The end date is before the start date." };
 
   const existing = id
-    ? await prisma.promotion.findFirst({ where: { id, ownerId }, select: { standId: true } })
+    ? await prisma.promotion.findFirst({ where: { id, ownerId }, select: { standId: true, code: true } })
     : null;
   if (id && !existing) return { error: "Discount not found." };
   const standId = existing ? existing.standId : newStandId;
@@ -55,6 +71,10 @@ export async function saveOwnerDiscount(
   if (standId && !stand) return { error: "Business not found." };
   const tz = stand?.timezone || "Australia/Sydney";
 
+  if (automatic) {
+    code = existing?.code || autoCode();
+  }
+
   const [categories, products] = d.wholeOrder
     ? [[], []]
     : await Promise.all([
@@ -62,9 +82,11 @@ export async function saveOwnerDiscount(
         prisma.product.findMany({ where: { id: { in: d.productIds }, ownerId }, select: { id: true } }),
       ]);
 
+  const displayName = d.name.trim() || (automatic ? "Spend & save" : code);
   const data = {
     code,
-    name: d.name || code,
+    name: displayName,
+    applyMode: d.applyMode,
     type: d.type,
     percentOff: percent,
     amountOffCents: typeof amount === "number" ? amount : null,
@@ -88,7 +110,7 @@ export async function saveOwnerDiscount(
     return { ok: true, id: saved.id };
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-      return { error: `You already have a code called ${code}.` };
+      return { error: automatic ? "Could not create that automatic discount. Try again." : `You already have a code called ${code}.` };
     }
     console.error("[discounts] save failed", err instanceof Error ? err.message : err);
     return { error: "Could not save the discount. Please try again." };

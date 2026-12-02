@@ -5,9 +5,9 @@ import StatusPill, { type PillSpec } from "@/components/dashboard/ui/StatusPill"
 import type { DiscountRow } from "@/lib/discounts/load";
 
 const COLUMNS: DataColumn[] = [
-  { label: "Code" },
+  { label: "Discount" },
   { label: "Status" },
-  { label: "Discount", hideBelow: "md" },
+  { label: "Details", hideBelow: "md" },
   { label: "Uses", align: "right", hideBelow: "sm" },
 ];
 
@@ -27,10 +27,17 @@ export default function DiscountsTable({ discounts }: { discounts: DiscountRow[]
         return (
           <DataTableRow key={d.id} href={href}>
             <td className={cellClass(COLUMNS[0])}>
-              <Link href={href} prefetch={false} className="font-mono font-semibold hover:underline">
+              <Link
+                href={href}
+                prefetch={false}
+                className={`${d.applyMode === "AUTOMATIC" ? "" : "font-mono"} font-semibold hover:underline`}
+              >
                 {d.code}
               </Link>
               {d.name ? <p className="text-xs text-[var(--muted)]">{d.name}</p> : null}
+              {d.applyMode === "AUTOMATIC" ? (
+                <p className="text-xs text-[var(--muted)]">Automatic · min spend</p>
+              ) : null}
             </td>
             <td className={cellClass(COLUMNS[1])}>
               <StatusPill {...statusPill(d.status)} />

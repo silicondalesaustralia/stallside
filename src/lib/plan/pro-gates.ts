@@ -8,7 +8,7 @@ export const PRO_GATES = {
   discounts: {
     title: "Discounts",
     eyebrow: "Discount codes",
-    body: "Create discount codes for your online store and stall checkout: percentage or amount off, free shipping, minimum spend, start and end dates, usage limits and first-order codes.",
+    body: "Create discount codes or automatic minimum-spend offers for your online store and stall checkout: percentage or amount off, free shipping, start and end dates, usage limits and first-order codes.",
   },
   reviews: {
     title: "Reviews",

@@ -43,7 +43,7 @@ export async function resolveDiscountCode(
   const promo = await prisma.promotion.findUnique({
     where: { ownerId_code: { ownerId: input.ownerId, code } },
   });
-  if (!promo || !promo.isActive) return { error: INVALID };
+  if (!promo || !promo.isActive || promo.applyMode !== "CODE") return { error: INVALID };
   if (promo.standId && promo.standId !== input.standId) return { error: INVALID };
   if (input.channel === "website" && !promo.showOnWebsite) return { error: INVALID };
   if (input.channel === "stall" && !promo.showAtStall) return { error: INVALID };

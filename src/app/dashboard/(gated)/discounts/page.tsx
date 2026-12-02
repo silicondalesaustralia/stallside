@@ -32,11 +32,11 @@ export default async function DiscountsPage() {
     <main className="flex flex-col gap-5">
       <PageHeader
         title="Discounts"
-        subtitle={`Codes shoppers type at checkout for money off or free shipping, online and at the stall · ${stand.name}`}
+        subtitle={`Codes shoppers type, or automatic offers when the cart hits a minimum spend · ${stand.name}`}
         actions={<DashPrimaryCta href="/dashboard/discounts/new">+ New discount</DashPrimaryCta>}
       />
       {discounts.length === 0 ? (
-        <div className="dash-card px-4 py-10 text-center text-sm text-[var(--muted)]">No discount codes yet.</div>
+        <div className="dash-card px-4 py-10 text-center text-sm text-[var(--muted)]">No discounts yet.</div>
       ) : (
         <DiscountsTable discounts={discounts} />
       )}

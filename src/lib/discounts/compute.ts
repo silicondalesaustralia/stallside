@@ -46,17 +46,56 @@ export type ChosenDiscount = {
   discountCents: number;
   label: string | null;
   usedCode: boolean;
+  /** Winning offer that links to a Promotion row (code or automatic). */
+  source: "first_order" | "code" | "automatic" | "none";
 };
 
-/** Shopper gets whichever money discount saves more; ties go to the code. */
+type MoneyOffer = {
+  discountCents: number;
+  label: string | null;
+  source: "first_order" | "code" | "automatic";
+};
+
+const SOURCE_RANK = { code: 3, automatic: 2, first_order: 1 } as const;
+
+/** Shopper gets whichever money discount saves more; ties prefer code, then automatic. */
 export function pickBetterDiscount(
   firstOrder: { discountCents: number; label: string | null },
   code: { discountCents: number; label: string } | null,
+  automatic: { discountCents: number; label: string } | null = null,
 ): ChosenDiscount {
-  if (code && code.discountCents > 0 && code.discountCents >= firstOrder.discountCents) {
-    return { discountCents: code.discountCents, label: code.label, usedCode: true };
+  const offers: MoneyOffer[] = [
+    { discountCents: firstOrder.discountCents, label: firstOrder.label, source: "first_order" },
+  ];
+  if (code && code.discountCents > 0) {
+    offers.push({ discountCents: code.discountCents, label: code.label, source: "code" });
   }
-  return { discountCents: firstOrder.discountCents, label: firstOrder.label, usedCode: false };
+  if (automatic && automatic.discountCents > 0) {
+    offers.push({
+      discountCents: automatic.discountCents,
+      label: automatic.label,
+      source: "automatic",
+    });
+  }
+  let best = offers[0]!;
+  for (const offer of offers.slice(1)) {
+    if (offer.discountCents > best.discountCents) best = offer;
+    else if (
+      offer.discountCents === best.discountCents &&
+      SOURCE_RANK[offer.source] > SOURCE_RANK[best.source]
+    ) {
+      best = offer;
+    }
+  }
+  if (best.discountCents <= 0) {
+    return { discountCents: 0, label: null, usedCode: false, source: "none" };
+  }
+  return {
+    discountCents: best.discountCents,
+    label: best.label,
+    usedCode: best.source === "code",
+    source: best.source,
+  };
 }
 
 export function normalizeDiscountCode(raw: string): string {

@@ -12,6 +12,7 @@ export type DiscountRow = {
   uses: string;
   status: string | null;
   isActive: boolean;
+  applyMode: "CODE" | "AUTOMATIC";
 };
 
 const count = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -57,14 +58,18 @@ export async function loadDiscountRows(ownerId: string, standId: string, currenc
             .join(", ");
     const channels =
       p.showOnWebsite && p.showAtStall ? "Online and stall" : p.showOnWebsite ? "Online only" : "Stall only";
+    const how = p.applyMode === "AUTOMATIC" ? "Automatic" : "Code";
+    const min =
+      p.minOrderCents > 0 ? ` · Min ${formatMoney(p.minOrderCents, currency)}` : "";
     return {
       id: p.id,
-      code: p.code,
-      name: p.name !== p.code ? p.name : null,
-      summary: `${discountValueLabel(p, currency)} · ${scope} · ${channels}`,
+      code: p.applyMode === "AUTOMATIC" ? (p.name !== p.code ? p.name : "Automatic") : p.code,
+      name: p.applyMode === "AUTOMATIC" ? null : p.name !== p.code ? p.name : null,
+      summary: `${how} · ${discountValueLabel(p, currency)}${min} · ${scope} · ${channels}`,
       uses: p.usageLimit != null ? `${used} of ${p.usageLimit} used` : count(used, "use", "uses"),
       status: status(p, used),
       isActive: p.isActive,
+      applyMode: p.applyMode,
     };
   });
 }
@@ -83,8 +88,16 @@ export function discountToInput(p: Promotion, timeZone: string): DiscountInput {
         ? (p.amountOffCents / 100).toFixed(2)
         : "";
   return {
-    code: p.code,
-    name: p.name === p.code ? "" : p.name,
+    applyMode: p.applyMode,
+    code: p.applyMode === "AUTOMATIC" ? "" : p.code,
+    name:
+      p.applyMode === "AUTOMATIC"
+        ? p.name === "Spend & save"
+          ? ""
+          : p.name
+        : p.name === p.code
+          ? ""
+          : p.name,
     type: p.type,
     value,
     minOrder: p.minOrderCents > 0 ? (p.minOrderCents / 100).toFixed(2) : "",

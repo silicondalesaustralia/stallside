@@ -58,11 +58,21 @@ test("minimum order and empty scope are rejected", () => {
   });
 });
 
-test("best of first-order and code", () => {
+test("best of first-order, code and automatic", () => {
   const first = { discountCents: 500, label: "First order" };
   assert.equal(pickBetterDiscount(first, { discountCents: 300, label: "Code" }).usedCode, false);
   assert.equal(pickBetterDiscount(first, { discountCents: 500, label: "Code" }).usedCode, true);
   assert.equal(pickBetterDiscount(first, null).discountCents, 500);
+  assert.equal(
+    pickBetterDiscount(first, { discountCents: 400, label: "Code" }, { discountCents: 600, label: "Auto" })
+      .source,
+    "automatic",
+  );
+  assert.equal(
+    pickBetterDiscount(first, { discountCents: 600, label: "Code" }, { discountCents: 600, label: "Auto" })
+      .source,
+    "code",
+  );
 });
 
 test("codes are normalised", () => {

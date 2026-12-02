@@ -7,7 +7,7 @@ export const upsellArticles: KnowledgeArticle[] = [
     summary:
       "Offer one extra item in shop carts, or a page-level add-on on a pre-order page.",
     keywords: ["upsell", "add-on", "cross sell", "offer", "cart"],
-    related: ["first-order-discount", "pre-order-pages", "volume-prices"],
+    related: ["first-order-discount", "discount-codes", "pre-order-pages", "volume-prices"],
     ctas: [{ label: "Upsells & offers", href: "/dashboard/upsells" }],
     steps: [
       "Open Upsells & offers from the sidebar (Marketing).",
@@ -31,7 +31,7 @@ export const upsellArticles: KnowledgeArticle[] = [
     title: "First-order discount",
     summary: "Give new customers a percent or dollar discount on their first order.",
     keywords: ["discount", "coupon", "new customer", "welcome", "promo", "percent off"],
-    related: ["upsells", "qr-signs", "volume-prices"],
+    related: ["upsells", "discount-codes", "qr-signs", "volume-prices"],
     ctas: [{ label: "Upsells & offers", href: "/dashboard/upsells" }],
     steps: [
       "Open Upsells & offers from the sidebar (Marketing).",
@@ -42,5 +42,26 @@ export const upsellArticles: KnowledgeArticle[] = [
       "Tick First-order offer on your QR sign to print First time? Get X off.",
     ],
     tips: ["The discount doesn't apply when the cart uses a volume price."],
+  },
+  {
+    slug: "discount-codes",
+    title: "Discount codes and automatic discounts",
+    summary:
+      "Create a code shoppers type at checkout, or an automatic discount that applies when the cart reaches a minimum spend.",
+    keywords: ["discount", "coupon", "code", "promo", "automatic", "minimum spend", "threshold"],
+    related: ["first-order-discount", "upsells", "volume-prices"],
+    ctas: [{ label: "Discounts", href: "/dashboard/discounts" }],
+    steps: [
+      "Open Discounts from the sidebar (Marketing). Vendl Pro is required.",
+      "Tap + New discount.",
+      "Choose How shoppers get it: Discount code (they type it) or Automatic (applies when the cart hits a minimum spend).",
+      "Set what they get (percent off, fixed amount, or free shipping), the minimum spend, and who it applies to.",
+      "For automatic discounts, the minimum spend is required — for example $50 before 10% off applies on its own.",
+      "Tap Save discount. Shoppers see codes in a box on the cart, or the automatic offer when their cart qualifies.",
+    ],
+    tips: [
+      "If a shopper qualifies for more than one offer (code, automatic, or first-order), they get whichever saves more.",
+      "You can turn a discount on for the online store, the stall checkout, or both.",
+    ],
   },
 ];

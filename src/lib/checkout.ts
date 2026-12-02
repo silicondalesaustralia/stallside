@@ -22,6 +22,7 @@ import { ruleUpsellUnitCents } from "@/lib/cart-upsell";
 import { loadUpsellRules } from "@/lib/upsells/load-rules";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { pickBetterDiscount } from "@/lib/discounts/compute";
+import { resolveAutomaticDiscount } from "@/lib/discounts/resolve-automatic";
 import { resolveDiscountCode, type DiscountChannel } from "@/lib/discounts/resolve-code";
 import { supplierLineSnapshot } from "@/lib/suppliers/snapshot";
 import { lineGstCents } from "@/lib/gst";
@@ -194,6 +195,8 @@ export async function loadStandCart(
     couponCode?: string | null;
     channel?: DiscountChannel;
     codePreview?: boolean;
+    /** Code-check only; do not apply automatic minimum-spend offers. */
+    skipAutomatic?: boolean;
     /** Pre-orders: the payment option the shopper picked. */
     payTiming?: PreOrderPaymentTiming | null;
   },
@@ -554,6 +557,7 @@ export async function loadStandCart(
     }
   }
 
+  const hasPriorOrder = () => emailHasPriorOrderAtStand(stand.id, email);
   const code = opts?.couponCode?.trim()
     ? await resolveDiscountCode({
         ownerId: stand.ownerId,
@@ -563,17 +567,45 @@ export async function loadStandCart(
         email,
         lines: lineData,
         channel: opts.channel,
-        hasPriorOrder: () => emailHasPriorOrderAtStand(stand.id, email),
+        hasPriorOrder,
         emailOptional: opts.codePreview,
       })
     : null;
   if (code && "error" in code) return { error: code.error };
-  const chosen = pickBetterDiscount(firstOrder, code);
+  const automatic = opts?.skipAutomatic
+    ? null
+    : await resolveAutomaticDiscount({
+        ownerId: stand.ownerId,
+        standId: stand.id,
+        currency: stand.currency,
+        email,
+        lines: lineData,
+        channel: opts?.channel,
+        hasPriorOrder,
+        emailOptional: Boolean(opts?.codePreview) || !email,
+      });
+  const chosen = pickBetterDiscount(
+    firstOrder,
+    code ? { discountCents: code.discountCents, label: code.label } : null,
+    automatic ? { discountCents: automatic.discountCents, label: automatic.label } : null,
+  );
   const discountCents = chosen.discountCents;
   const discountLabel = chosen.label;
-  const freeShipping = Boolean(code?.freeShipping);
-  const promotionId = code && (chosen.usedCode || freeShipping) ? code.promotionId : null;
-  const promotionCode = promotionId ? (code?.code ?? null) : null;
+  const freeShipping = Boolean(code?.freeShipping || automatic?.freeShipping);
+  const winningPromo =
+    chosen.source === "code" && code
+      ? code
+      : chosen.source === "automatic" && automatic
+        ? automatic
+        : freeShipping
+          ? code?.freeShipping
+            ? code
+            : automatic?.freeShipping
+              ? automatic
+              : null
+          : null;
+  const promotionId = winningPromo?.promotionId ?? null;
+  const promotionCode = chosen.source === "code" && code ? code.code : null;
 
   const taxRule = taxRuleOf(taxConfig(stand.owner, stand.currency));
   const taxAddedCents = taxRule?.inclusive

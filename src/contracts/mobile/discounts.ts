@@ -3,28 +3,39 @@ import { z } from "zod";
 export const DISCOUNT_TYPES = ["PERCENT_OFF", "FIXED_OFF", "FREE_DELIVERY"] as const;
 export type DiscountType = (typeof DISCOUNT_TYPES)[number];
 
+export const DISCOUNT_APPLY_MODES = ["CODE", "AUTOMATIC"] as const;
+export type DiscountApplyMode = (typeof DISCOUNT_APPLY_MODES)[number];
+
 /** Discount form values; the web form and the app both send this shape. */
-export const discountInput = z.object({
-  code: z.string().trim().min(2).max(30),
-  name: z.string().trim().max(80),
-  type: z.enum(DISCOUNT_TYPES),
-  value: z.string().trim().max(12),
-  minOrder: z.string().trim().max(12),
-  wholeOrder: z.boolean(),
-  categoryIds: z.array(z.string().min(1)).max(500),
-  productIds: z.array(z.string().min(1)).max(2000),
-  showOnWebsite: z.boolean(),
-  showAtStall: z.boolean(),
-  startsOn: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/),
-  endsOn: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/),
-  usageLimit: z.string().trim().max(7),
-  perCustomerLimit: z.string().trim().max(4),
-  firstOrderOnly: z.boolean(),
-  isActive: z.boolean(),
-});
+export const discountInput = z
+  .object({
+    applyMode: z.enum(DISCOUNT_APPLY_MODES),
+    code: z.string().trim().max(30),
+    name: z.string().trim().max(80),
+    type: z.enum(DISCOUNT_TYPES),
+    value: z.string().trim().max(12),
+    minOrder: z.string().trim().max(12),
+    wholeOrder: z.boolean(),
+    categoryIds: z.array(z.string().min(1)).max(500),
+    productIds: z.array(z.string().min(1)).max(2000),
+    showOnWebsite: z.boolean(),
+    showAtStall: z.boolean(),
+    startsOn: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/),
+    endsOn: z.string().regex(/^(\d{4}-\d{2}-\d{2})?$/),
+    usageLimit: z.string().trim().max(7),
+    perCustomerLimit: z.string().trim().max(4),
+    firstOrderOnly: z.boolean(),
+    isActive: z.boolean(),
+  })
+  .superRefine((d, ctx) => {
+    if (d.applyMode === "CODE" && d.code.trim().length < 2) {
+      ctx.addIssue({ code: "custom", message: "Enter a code of at least 2 characters.", path: ["code"] });
+    }
+  });
 export type DiscountInputValues = z.infer<typeof discountInput>;
 
 export const EMPTY_DISCOUNT_INPUT: DiscountInputValues = {
+  applyMode: "CODE",
   code: "",
   name: "",
   type: "PERCENT_OFF",
@@ -53,6 +64,7 @@ export const mobileDiscountRow = z.object({
   uses: z.string(),
   status: z.string().nullable(),
   isActive: z.boolean(),
+  applyMode: z.enum(DISCOUNT_APPLY_MODES).optional(),
 });
 export type MobileDiscountRow = z.infer<typeof mobileDiscountRow>;
 
