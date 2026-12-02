@@ -11,7 +11,7 @@ export default async function NewCommunicationPage({
 }) {
   const { owner } = await requireOwner();
   const { customerId, listId } = await searchParams;
-  const { customers, products, lists, preOrderPages, promotions, categories, shopUrl } =
+  const { customers, products, lists, preOrderPages, promotions, categories, shopUrl, logoUrl } =
     await loadComposeOptions(owner.id);
 
   const initialListMembers = listId
@@ -43,6 +43,7 @@ export default async function NewCommunicationPage({
         promotions={promotions}
         categories={categories}
         shopUrl={shopUrl}
+        logoUrl={logoUrl}
         businessName={owner.businessName}
         initialCustomerId={customerId ?? null}
         initialListId={listId ?? null}

@@ -18,7 +18,7 @@ export default async function EditCommunicationPage({
     notFound();
   }
 
-  const { customers, products, lists, preOrderPages, promotions, categories, shopUrl } =
+  const { customers, products, lists, preOrderPages, promotions, categories, shopUrl, logoUrl } =
     await loadComposeOptions(owner.id);
 
   const listId =
@@ -52,6 +52,7 @@ export default async function EditCommunicationPage({
         promotions={promotions}
         categories={categories}
         shopUrl={shopUrl}
+        logoUrl={logoUrl}
         businessName={owner.businessName}
         initialCustomerId={
           campaign.audienceType === "customer" ? campaign.audienceRefId : null

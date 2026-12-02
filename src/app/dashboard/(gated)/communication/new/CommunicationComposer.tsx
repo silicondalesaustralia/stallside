@@ -72,6 +72,7 @@ export default function CommunicationComposer({
   promotions,
   categories,
   shopUrl,
+  logoUrl = "",
   businessName,
   initialCustomerId,
   initialListId,
@@ -85,6 +86,7 @@ export default function CommunicationComposer({
   promotions: PromoOpt[];
   categories: CategoryOpt[];
   shopUrl: string;
+  logoUrl?: string;
   businessName: string;
   initialCustomerId: string | null;
   initialListId: string | null;
@@ -240,6 +242,7 @@ export default function CommunicationComposer({
             products={products}
             categories={categories}
             shopUrl={shopUrl}
+            logoUrl={logoUrl}
           />
 
           {promotions.length > 0 ? (

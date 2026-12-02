@@ -58,6 +58,68 @@ test("products render from productViews", () => {
   );
   assert.match(html, /Eggs/);
   assert.match(html, /\$8\.00/);
+  assert.match(html, /Shop/);
+});
+
+test("product cards respect limit and buy button label", () => {
+  const html = compileEmailDocument(
+    {
+      version: 1,
+      blocks: [
+        {
+          id: "p",
+          type: "products",
+          productIds: ["1", "2", "3"],
+          columns: 2,
+          limit: 2,
+          buttonLabel: "Buy",
+        },
+      ],
+    },
+    {
+      ...opts,
+      productViews: [
+        { id: "1", name: "A", priceLabel: "$1", imageUrl: null, href: "https://s.test/1" },
+        { id: "2", name: "B", priceLabel: "$2", imageUrl: null, href: "https://s.test/2" },
+        { id: "3", name: "C", priceLabel: "$3", imageUrl: null, href: "https://s.test/3" },
+      ],
+    },
+  );
+  assert.match(html, />A</);
+  assert.match(html, />B</);
+  assert.ok(!html.includes(">C<"));
+  assert.match(html, />Buy</);
+});
+
+test("logo and image size compile with alignment", () => {
+  const html = compileEmailDocument(
+    {
+      version: 1,
+      blocks: [
+        {
+          id: "l",
+          type: "logo",
+          imageUrl: "https://i.test/logo.png",
+          size: "sm",
+          align: "center",
+          href: "https://shop.test",
+        },
+        {
+          id: "i",
+          type: "image",
+          imageUrl: "https://i.test/pic.jpg",
+          size: "md",
+          align: "right",
+        },
+        { id: "t", type: "text", html: "<p>Hello</p>", align: "center" },
+      ],
+    },
+    opts,
+  );
+  assert.match(html, /max-width:96px/);
+  assert.match(html, /max-width:280px/);
+  assert.match(html, /text-align:center/);
+  assert.match(html, /text-align:right/);
 });
 
 test("legacy fields convert and parse round-trips", () => {

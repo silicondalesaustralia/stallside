@@ -1,6 +1,11 @@
 import { z } from "zod";
 
 const id = z.string().min(1);
+export const textAlignSchema = z.enum(["left", "center", "right"]);
+export const imageSizeSchema = z.enum(["sm", "md", "lg", "full"]);
+
+export type TextAlign = z.infer<typeof textAlignSchema>;
+export type ImageSize = z.infer<typeof imageSizeSchema>;
 
 export const heroBlockSchema = z.object({
   id,
@@ -9,12 +14,15 @@ export const heroBlockSchema = z.object({
   alt: z.string().optional(),
   heading: z.string().optional(),
   subheading: z.string().optional(),
+  align: textAlignSchema.optional(),
+  imageSize: imageSizeSchema.optional(),
 });
 export const textBlockSchema = z.object({
   id,
   type: z.literal("text"),
   /** Sanitized at compile time. */
   html: z.string(),
+  align: textAlignSchema.optional(),
 });
 export const buttonBlockSchema = z.object({
   id,
@@ -30,12 +38,28 @@ export const imageBlockSchema = z.object({
   imageUrl: z.string(),
   alt: z.string().optional(),
   href: z.string().optional(),
+  size: imageSizeSchema.optional(),
+  align: textAlignSchema.optional(),
+});
+export const logoBlockSchema = z.object({
+  id,
+  type: z.literal("logo"),
+  imageUrl: z.string(),
+  alt: z.string().optional(),
+  href: z.string().optional(),
+  size: imageSizeSchema.optional(),
+  align: textAlignSchema.optional(),
 });
 export const productsBlockSchema = z.object({
   id,
   type: z.literal("products"),
   productIds: z.array(z.string()),
+  /** Cards per row. */
   columns: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
+  /** Max products shown (from the curated list). */
+  limit: z.number().int().min(1).max(12).optional(),
+  buttonLabel: z.string().optional(),
+  showButton: z.boolean().optional(),
 });
 export const categoryBlockSchema = z.object({
   id,
@@ -44,6 +68,7 @@ export const categoryBlockSchema = z.object({
   label: z.string().optional(),
   imageUrl: z.string().optional(),
   href: z.string().optional(),
+  align: textAlignSchema.optional(),
 });
 export const spacerBlockSchema = z.object({
   id,
@@ -57,6 +82,7 @@ export const emailBlockSchema = z.discriminatedUnion("type", [
   buttonBlockSchema,
   dividerBlockSchema,
   imageBlockSchema,
+  logoBlockSchema,
   productsBlockSchema,
   categoryBlockSchema,
   spacerBlockSchema,
@@ -92,8 +118,8 @@ export function createDefaultDocument(): EmailDocument {
   return {
     version: 1,
     blocks: [
-      { id: newBlockId(), type: "hero", heading: "Fresh from the farm" },
-      { id: newBlockId(), type: "text", html: "<p>Write your message here.</p>" },
+      { id: newBlockId(), type: "hero", heading: "Fresh from the farm", align: "left" },
+      { id: newBlockId(), type: "text", html: "<p>Write your message here.</p>", align: "left" },
       { id: newBlockId(), type: "button", label: "Shop now", url: "", align: "center" },
     ],
   };
@@ -117,6 +143,7 @@ export function documentFromLegacyFields(f: LegacyCampaignFields): EmailDocument
       type: "hero",
       ...(imageUrl ? { imageUrl } : {}),
       ...(heading ? { heading } : {}),
+      align: "left",
     });
   }
   const body = f.body?.trim();
@@ -124,7 +151,7 @@ export function documentFromLegacyFields(f: LegacyCampaignFields): EmailDocument
     const html = /<[a-z][\s\S]*>/i.test(body)
       ? body
       : `<p>${body.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/\n/g, "<br/>")}</p>`;
-    blocks.push({ id: newBlockId(), type: "text", html });
+    blocks.push({ id: newBlockId(), type: "text", html, align: "left" });
   }
   const label = f.ctaLabel?.trim();
   const url = f.ctaUrl?.trim();

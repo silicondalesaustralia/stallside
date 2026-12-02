@@ -48,7 +48,7 @@ export function getOwnerCampaign(ownerId: string, campaignId: string) {
 /** Everything the composer can pick from. */
 export async function loadComposeOptions(ownerId: string) {
   await ensureStandingLists(ownerId);
-  const [customers, products, lists, preOrderPages, promotions, categories, stand] =
+  const [customers, products, lists, preOrderPages, promotions, categories, stand, owner] =
     await Promise.all([
       listEmailableCustomers(ownerId),
       prisma.product.findMany({
@@ -90,11 +90,16 @@ export async function loadComposeOptions(ownerId: string) {
       prisma.stand.findFirst({
         where: { ownerId, isActive: true },
         orderBy: { createdAt: "asc" },
-        select: { slug: true },
+        select: { slug: true, logoUrl: true },
+      }),
+      prisma.owner.findUnique({
+        where: { id: ownerId },
+        select: { brandLogoUrl: true },
       }),
     ]);
 
   const shopUrl = stand ? shopFullUrl(stand.slug) : "";
+  const logoUrl = owner?.brandLogoUrl?.trim() || stand?.logoUrl?.trim() || "";
   const productOpts = products.map((p) => ({
     id: p.id,
     name: p.name,
@@ -119,5 +124,6 @@ export async function loadComposeOptions(ownerId: string) {
     promotions,
     categories: categoryOpts,
     shopUrl,
+    logoUrl,
   };
 }

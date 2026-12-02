@@ -14,31 +14,42 @@ type ProductOpt = { id: string; name: string; imageUrl?: string | null };
 type CategoryOpt = { id: string; title: string; imageUrl: string | null; href?: string };
 
 const ADD: { type: EmailBlockType; label: string }[] = [
+  { type: "logo", label: "Logo" },
   { type: "hero", label: "Hero" },
   { type: "text", label: "Text" },
   { type: "button", label: "Button" },
-  { type: "products", label: "Products" },
+  { type: "products", label: "Product cards" },
   { type: "category", label: "Category" },
   { type: "image", label: "Image" },
   { type: "divider", label: "Divider" },
   { type: "spacer", label: "Spacer" },
 ];
 
-function emptyBlock(type: EmailBlockType): EmailBlock {
+function emptyBlock(type: EmailBlockType, opts: { shopUrl: string; logoUrl: string }): EmailBlock {
   const id = newBlockId();
   switch (type) {
     case "hero":
-      return { id, type, heading: "Fresh this week" };
+      return { id, type, heading: "Fresh this week", align: "left", imageSize: "full" };
     case "text":
-      return { id, type, html: "<p></p>" };
+      return { id, type, html: "<p></p>", align: "left" };
     case "button":
       return { id, type, label: "Shop now", url: "", align: "center" };
     case "products":
-      return { id, type, productIds: [], columns: 2 };
+      return { id, type, productIds: [], columns: 2, limit: 6, buttonLabel: "Shop", showButton: true };
     case "category":
-      return { id, type, categoryId: "" };
+      return { id, type, categoryId: "", align: "left" };
     case "image":
-      return { id, type, imageUrl: "" };
+      return { id, type, imageUrl: "", size: "full", align: "center" };
+    case "logo":
+      return {
+        id,
+        type,
+        imageUrl: opts.logoUrl,
+        href: opts.shopUrl,
+        size: "md",
+        align: "center",
+        alt: "Logo",
+      };
     case "divider":
       return { id, type };
     case "spacer":
@@ -52,12 +63,14 @@ export default function EmailBlockEditor({
   products,
   categories,
   shopUrl,
+  logoUrl = "",
 }: {
   document: EmailDocument;
   onChange: (doc: EmailDocument) => void;
   products: ProductOpt[];
   categories: CategoryOpt[];
   shopUrl: string;
+  logoUrl?: string;
 }) {
   const blocks = document.blocks;
   const [dragFrom, setDragFrom] = useState<number | null>(null);
@@ -166,8 +179,9 @@ export default function EmailBlockEditor({
             type="button"
             className="rounded-lg border border-[var(--line)] bg-white px-2.5 py-1.5 text-xs font-semibold hover:bg-[var(--wash)]"
             onClick={() => {
-              const block = emptyBlock(a.type);
+              const block = emptyBlock(a.type, { shopUrl, logoUrl });
               if (block.type === "button" && shopUrl) block.url = shopUrl;
+              if (block.type === "logo" && !block.imageUrl && logoUrl) block.imageUrl = logoUrl;
               if (block.type === "category" && categories[0]) {
                 block.categoryId = categories[0].id;
                 block.label = categories[0].title;

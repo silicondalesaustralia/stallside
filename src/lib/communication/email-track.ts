@@ -64,7 +64,7 @@ export async function withTrackedLinks(input: {
       });
       continue;
     }
-    if (block.type === "image" && block.href?.trim()) {
+    if ((block.type === "image" || block.type === "logo") && block.href?.trim()) {
       blocks.push({
         ...block,
         href: await trackUrl(campaignId, email, block.href.trim(), base),
