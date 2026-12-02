@@ -21,7 +21,7 @@ export default async function NewCommunicationPage({
     : [];
 
   return (
-    <main className="flex max-w-2xl flex-col gap-6">
+    <main className="flex max-w-6xl flex-col gap-6">
       <div>
         <p className="text-sm text-[var(--muted)]">
           <Link href="/dashboard/communication" className="underline">
@@ -32,7 +32,7 @@ export default async function NewCommunicationPage({
           New message
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Save a draft anytime, send a test to yourself, or schedule for later.
+          Edit on the left — live preview updates on the right.
         </p>
       </div>
       <CommunicationComposer
@@ -42,6 +42,7 @@ export default async function NewCommunicationPage({
         preOrderPages={preOrderPages}
         promotions={promotions}
         shopUrl=""
+        businessName={owner.businessName}
         initialCustomerId={customerId ?? null}
         initialListId={listId ?? null}
         initialListMembers={initialListMembers}

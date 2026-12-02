@@ -6,12 +6,14 @@ type Props = {
   name?: string;
   maxLength?: number;
   defaultValue?: string;
+  onChange?: (html: string) => void;
 };
 
 export default function CommunicationRichTextEditor({
   name = "body",
   maxLength = 8000,
   defaultValue = "",
+  onChange,
 }: Props) {
   const editorRef = useRef<HTMLDivElement>(null);
   const [html, setHtml] = useState(defaultValue);
@@ -29,6 +31,7 @@ export default function CommunicationRichTextEditor({
     const next = el.innerHTML.slice(0, maxLength);
     if (next !== el.innerHTML) el.innerHTML = next;
     setHtml(next);
+    onChange?.(next);
   }
 
   function run(command: string, value?: string) {
@@ -48,14 +51,14 @@ export default function CommunicationRichTextEditor({
     run("createLink", url);
   }
 
-  /** Apply template body from outside (template picker). */
   function applyHtml(next: string) {
     if (!editorRef.current) return;
     editorRef.current.innerHTML = next.slice(0, maxLength);
-    setHtml(editorRef.current.innerHTML);
+    const value = editorRef.current.innerHTML;
+    setHtml(value);
+    onChange?.(value);
   }
 
-  // Expose apply via custom event so templates can fill the editor without lifting state.
   useEffect(() => {
     function onFill(e: Event) {
       const detail = (e as CustomEvent<string>).detail;
@@ -103,9 +106,6 @@ export default function CommunicationRichTextEditor({
         className="min-h-[10rem] rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm leading-relaxed outline-none focus:ring-2 focus:ring-[var(--leaf)]/30 [&_a]:text-[var(--leaf-dark)] [&_a]:underline"
       />
       <input type="hidden" name={name} value={html} />
-      <p className="text-xs text-[var(--muted)]">
-        Bold, italic, underline, links, and lists. Button below is optional.
-      </p>
     </div>
   );
 }

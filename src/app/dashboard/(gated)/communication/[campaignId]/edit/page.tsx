@@ -30,7 +30,7 @@ export default async function EditCommunicationPage({
     : [];
 
   return (
-    <main className="flex max-w-2xl flex-col gap-6">
+    <main className="flex max-w-6xl flex-col gap-6">
       <div>
         <p className="text-sm text-[var(--muted)]">
           <Link href={`/dashboard/communication/${campaign.id}`} className="underline">
@@ -41,7 +41,7 @@ export default async function EditCommunicationPage({
           Continue draft
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Edit, save, schedule, or send when you&apos;re ready.
+          Edit on the left — live preview updates on the right.
         </p>
       </div>
       <CommunicationComposer
@@ -51,6 +51,7 @@ export default async function EditCommunicationPage({
         preOrderPages={preOrderPages}
         promotions={promotions}
         shopUrl=""
+        businessName={owner.businessName}
         initialCustomerId={
           campaign.audienceType === "customer" ? campaign.audienceRefId : null
         }
