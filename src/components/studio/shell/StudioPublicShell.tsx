@@ -13,6 +13,7 @@ import { siteFontHrefs, siteLayoutVars, siteStyleAttrs } from "@/lib/storefront/
 import AnnouncementBarView from "./AnnouncementBarView";
 import StudioStorefrontNav from "./StudioStorefrontNav";
 import StudioStorefrontFooter from "./StudioStorefrontFooter";
+import DiscountOfferCta from "@/components/storefront/DiscountOfferCta";
 
 export default function StudioPublicShell({
   metadata,
@@ -41,6 +42,16 @@ export default function StudioPublicShell({
           linkContext={{ ...metadata, draft }}
           palette={paletteOf(branding)}
         />
+        {branding.siteStyle.discountCtaHeader !== false && metadata.standSlug ? (
+          <div className="storefront-page-content border-b border-[var(--line)] py-2">
+            <DiscountOfferCta
+              standSlug={metadata.standSlug}
+              channel="website"
+              surface="header"
+              className="text-center text-sm font-medium text-[var(--field)]"
+            />
+          </div>
+        ) : null}
         <StudioStorefrontNav
           storefrontSlug={metadata.storefrontSlug}
           standSlug={metadata.standSlug}
@@ -54,6 +65,11 @@ export default function StudioPublicShell({
           customNavPages={metadata.customNavPages}
           menuItems={metadata.headerMenu ? resolveHeaderMenu(metadata.headerMenu, { ...metadata, draft }) : null}
         />
+        {branding.siteStyle.discountCtaShop !== false && metadata.standSlug && activePage === "shop" ? (
+          <div className="storefront-page-content pt-3">
+            <DiscountOfferCta standSlug={metadata.standSlug} channel="website" surface="shop" />
+          </div>
+        ) : null}
         <main>{children}</main>
         <StudioStorefrontFooter
           branding={branding}

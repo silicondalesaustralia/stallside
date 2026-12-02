@@ -29,13 +29,19 @@ export async function saveOwnerDiscount(
   }
   const d = parsed.data;
   const automatic = d.applyMode === "AUTOMATIC";
+  const trigger = automatic ? d.trigger : "MIN_SPEND";
 
   let code = normalizeDiscountCode(d.code);
   if (!automatic) {
     if (!/^[A-Z0-9_-]{2,30}$/.test(code)) return { error: "Codes can use letters, numbers, - and _ only." };
   }
 
-  if (!d.wholeOrder && d.categoryIds.length === 0 && d.productIds.length === 0) {
+  const needsScope = trigger === "CART_CONTAINS" || trigger === "BUNDLE" || (!d.wholeOrder && automatic);
+  if (trigger === "CART_CONTAINS" || trigger === "BUNDLE") {
+    if (d.categoryIds.length === 0 && d.productIds.length === 0) {
+      return { error: "Pick the products or categories this automatic offer needs in the cart." };
+    }
+  } else if (!d.wholeOrder && d.categoryIds.length === 0 && d.productIds.length === 0) {
     return { error: "Pick at least one category or product, or apply it to the whole order." };
   }
   if (!d.showOnWebsite && !d.showAtStall) return { error: "Turn on the online store, the stall checkout or both." };
@@ -49,13 +55,28 @@ export async function saveOwnerDiscount(
     return { error: "Enter the amount off, like 5.00." };
   }
   const minOrder = parseMoneyCents(d.minOrder);
+  const minQuantity = parseCount(d.minQuantity);
   const usageLimit = parseCount(d.usageLimit);
   const perCustomer = parseCount(d.perCustomerLimit);
-  if (minOrder === "invalid" || usageLimit === "invalid" || perCustomer === "invalid") {
-    return { error: "Check the minimum spend and limits are whole numbers." };
+  if (
+    minOrder === "invalid" ||
+    minQuantity === "invalid" ||
+    usageLimit === "invalid" ||
+    perCustomer === "invalid"
+  ) {
+    return { error: "Check the minimum spend, quantity and limits are whole numbers." };
   }
-  if (automatic && (minOrder == null || minOrder <= 0)) {
-    return { error: "Automatic discounts need a minimum spend, like 50.00." };
+  if (automatic && trigger === "MIN_SPEND" && (minOrder == null || minOrder <= 0)) {
+    return { error: "Spend triggers need a minimum spend, like 50.00." };
+  }
+  if (automatic && trigger === "MIN_QUANTITY" && (minQuantity == null || minQuantity <= 0)) {
+    return { error: "Quantity triggers need a minimum quantity, like 3." };
+  }
+  if (automatic && trigger === "WEEKDAY" && d.weekdays.length === 0) {
+    return { error: "Pick at least one weekday for this offer." };
+  }
+  if (automatic && trigger === "FULFILMENT" && d.fulfilment === "ANY") {
+    return { error: "Pick pickup or delivery for a fulfilment trigger." };
   }
   if (d.startsOn && d.endsOn && d.endsOn < d.startsOn) return { error: "The end date is before the start date." };
 
@@ -71,26 +92,29 @@ export async function saveOwnerDiscount(
   if (standId && !stand) return { error: "Business not found." };
   const tz = stand?.timezone || "Australia/Sydney";
 
-  if (automatic) {
-    code = existing?.code || autoCode();
-  }
+  if (automatic) code = existing?.code || autoCode();
 
-  const [categories, products] = d.wholeOrder
+  const wholeOrder = needsScope ? false : d.wholeOrder;
+  const [categories, products] = wholeOrder
     ? [[], []]
     : await Promise.all([
         prisma.category.findMany({ where: { id: { in: d.categoryIds }, ownerId }, select: { id: true } }),
         prisma.product.findMany({ where: { id: { in: d.productIds }, ownerId }, select: { id: true } }),
       ]);
 
-  const displayName = d.name.trim() || (automatic ? "Spend & save" : code);
+  const displayName = d.name.trim() || (automatic ? "Special offer" : code);
   const data = {
     code,
     name: displayName,
     applyMode: d.applyMode,
+    trigger,
     type: d.type,
     percentOff: percent,
     amountOffCents: typeof amount === "number" ? amount : null,
     minOrderCents: minOrder ?? 0,
+    minQuantity: minQuantity ?? 0,
+    weekdays: trigger === "WEEKDAY" ? [...new Set(d.weekdays)].sort() : [],
+    fulfilment: trigger === "FULFILMENT" ? d.fulfilment : "ANY",
     startsAt: d.startsOn ? localDateTimeToUtc(d.startsOn, "00:00", tz) : null,
     endsAt: d.endsOn ? new Date(localDateTimeToUtc(d.endsOn, "23:59", tz).getTime() + 59_999) : null,
     usageLimit,
@@ -101,6 +125,12 @@ export async function saveOwnerDiscount(
     isActive: d.isActive,
     showOnWebsite: d.showOnWebsite,
     showAtStall: d.showAtStall,
+    ctaTease: d.ctaTease.trim() || null,
+    ctaProgress: d.ctaProgress.trim() || null,
+    ctaApplied: d.ctaApplied.trim() || null,
+    ctaShowHeader: d.ctaShowHeader,
+    ctaShowCart: d.ctaShowCart,
+    ctaShowShop: d.ctaShowShop,
   };
   try {
     const saved = id
@@ -110,7 +140,11 @@ export async function saveOwnerDiscount(
     return { ok: true, id: saved.id };
   } catch (err) {
     if (err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002") {
-      return { error: automatic ? "Could not create that automatic discount. Try again." : `You already have a code called ${code}.` };
+      return {
+        error: automatic
+          ? "Could not create that automatic discount. Try again."
+          : `You already have a code called ${code}.`,
+      };
     }
     console.error("[discounts] save failed", err instanceof Error ? err.message : err);
     return { error: "Could not save the discount. Please try again." };

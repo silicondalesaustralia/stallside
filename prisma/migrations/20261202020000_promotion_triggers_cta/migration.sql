@@ -1,0 +1,17 @@
+-- CreateEnum
+CREATE TYPE "PromotionTrigger" AS ENUM ('MIN_SPEND', 'MIN_QUANTITY', 'CART_CONTAINS', 'BUNDLE', 'RETURNING_CUSTOMER', 'WEEKDAY', 'FULFILMENT');
+
+-- CreateEnum
+CREATE TYPE "PromotionFulfilment" AS ENUM ('ANY', 'COLLECT', 'DELIVER');
+
+-- AlterTable
+ALTER TABLE "Promotion" ADD COLUMN "trigger" "PromotionTrigger" NOT NULL DEFAULT 'MIN_SPEND',
+ADD COLUMN "minQuantity" INTEGER NOT NULL DEFAULT 0,
+ADD COLUMN "weekdays" INTEGER[] DEFAULT ARRAY[]::INTEGER[],
+ADD COLUMN "fulfilment" "PromotionFulfilment" NOT NULL DEFAULT 'ANY',
+ADD COLUMN "ctaTease" TEXT,
+ADD COLUMN "ctaProgress" TEXT,
+ADD COLUMN "ctaApplied" TEXT,
+ADD COLUMN "ctaShowHeader" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN "ctaShowCart" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN "ctaShowShop" BOOLEAN NOT NULL DEFAULT false;

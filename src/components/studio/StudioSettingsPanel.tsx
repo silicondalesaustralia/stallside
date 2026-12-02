@@ -33,6 +33,7 @@ import type { CraftReviewsProps } from "@/components/studio/sections/CraftReview
 import SiteCardsEffectsSettings from "./SiteCardsEffectsSettings";
 import SaleBadgeSettings from "./SaleBadgeSettings";
 import CartUpsellSettings from "./CartUpsellSettings";
+import DiscountCtaSettings from "./DiscountCtaSettings";
 import ShopBrowseSettings from "./ShopBrowseSettings";
 import CartButtonSettings from "./CartButtonSettings";
 import SiteStyleSaveStatus from "./SiteStyleSaveStatus";
@@ -148,6 +149,7 @@ export default function StudioSettingsPanel() {
         <ShopBrowseSettings />
         <SaleBadgeSettings />
         <CartUpsellSettings />
+        <DiscountCtaSettings />
         <SiteStyleSaveStatus />
         <PageStyleSettings />
         <SiteButtonSettings />

@@ -7,9 +7,11 @@ import type { ScopeOption } from "../upsells/ScopeChecklist";
 import { deleteDiscount, saveDiscount } from "./actions";
 import type { DiscountInput } from "@/lib/discounts/input";
 import DiscountApplyModeFields from "./DiscountApplyModeFields";
+import DiscountTriggerFields from "./DiscountTriggerFields";
 import DiscountValueFields from "./DiscountValueFields";
 import DiscountScopeFields from "./DiscountScopeFields";
 import DiscountLimitFields from "./DiscountLimitFields";
+import DiscountCtaFields from "./DiscountCtaFields";
 
 const inputClass = "rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm";
 
@@ -98,8 +100,16 @@ export default function DiscountForm({
         </span>
       </label>
 
-      <DiscountValueFields value={value} onChange={update} currency={currency} automatic={automatic} />
+      <DiscountTriggerFields value={value} onChange={update} />
+      <DiscountValueFields
+        value={value}
+        onChange={update}
+        currency={currency}
+        automatic={automatic}
+        requireMinSpend={automatic && value.trigger === "MIN_SPEND"}
+      />
       <DiscountScopeFields value={value} onChange={update} categories={categories} products={products} />
+      <DiscountCtaFields value={value} onChange={update} />
       <DiscountLimitFields value={value} onChange={update} />
 
       <label className="flex items-center gap-2 text-sm">

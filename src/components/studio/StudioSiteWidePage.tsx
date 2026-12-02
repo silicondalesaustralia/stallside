@@ -16,6 +16,7 @@ import SiteWideChromeLinks from "./SiteWideChromeLinks";
 import ShopBrowseSettings from "./ShopBrowseSettings";
 import SaleBadgeSettings from "./SaleBadgeSettings";
 import CartUpsellSettings from "./CartUpsellSettings";
+import DiscountCtaSettings from "./DiscountCtaSettings";
 import { SITE_WIDE_TABS as TABS, type SiteWideTabId } from "@/lib/studio/site-wide-tabs";
 
 const CONTENT: Record<SiteWideTabId, ReactNode> = {
@@ -37,6 +38,7 @@ const CONTENT: Record<SiteWideTabId, ReactNode> = {
       <ShopBrowseSettings />
       <SaleBadgeSettings />
       <CartUpsellSettings />
+      <DiscountCtaSettings />
     </>
   ),
 };

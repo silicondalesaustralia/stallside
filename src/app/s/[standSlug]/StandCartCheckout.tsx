@@ -56,6 +56,7 @@ import {
 import { useShopHref } from "@/components/storefront/use-cart-href";
 import PreOrderDetails from "./PreOrderDetails";
 import CartUpsellOffer from "./CartUpsellOffer";
+import DiscountOfferCta from "@/components/storefront/DiscountOfferCta";
 import { startCardCheckout } from "./digital-checkout-actions";
 import { placePayAtPickupOrder } from "./pay-at-pickup-actions";
 import StripeEmbeddedCheckout from "@/components/checkout/StripeEmbeddedCheckout";
@@ -757,6 +758,14 @@ export default function StandCartCheckout({
         />
       ) : null}
 
+      {step === "cart" && siteStyle.discountCtaCart !== false ? (
+        <DiscountOfferCta
+          standSlug={standSlug}
+          channel={discountChannel ?? "website"}
+          surface="cart"
+          enabled={Boolean(discountChannel)}
+        />
+      ) : null}
       {step === "cart" && discountChannel ? (
         <DiscountCodeField
           currency={currency}

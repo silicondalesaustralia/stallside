@@ -15,11 +15,13 @@ export default function DiscountValueFields({
   onChange,
   currency,
   automatic = false,
+  requireMinSpend = false,
 }: {
   value: DiscountInput;
   onChange: (patch: Partial<DiscountInput>) => void;
   currency: string;
   automatic?: boolean;
+  requireMinSpend?: boolean;
 }) {
   return (
     <fieldset className="flex flex-col gap-4 rounded-lg border border-[var(--line)] p-4">
@@ -62,19 +64,21 @@ export default function DiscountValueFields({
       )}
       <label className="flex flex-col gap-2 text-sm">
         <span className="font-medium">
-          {automatic ? "Minimum spend (required)" : "Minimum spend (optional)"}
+          {requireMinSpend ? "Minimum spend (required)" : "Minimum spend (optional)"}
         </span>
         <input
-          required={automatic}
+          required={requireMinSpend}
           inputMode="decimal"
           value={value.minOrder}
           onChange={(e) => onChange({ minOrder: e.target.value })}
-          placeholder={automatic ? "50.00" : "No minimum"}
+          placeholder={requireMinSpend ? "50.00" : "No minimum"}
           className={inputClass}
         />
         {automatic ? (
           <span className="text-xs text-[var(--muted)]">
-            The discount applies automatically once the cart reaches this amount.
+            {requireMinSpend
+              ? "The discount applies automatically once the cart reaches this amount."
+              : "Optional extra gate after the trigger above is met."}
           </span>
         ) : null}
       </label>

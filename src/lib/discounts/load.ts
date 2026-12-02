@@ -89,10 +89,11 @@ export function discountToInput(p: Promotion, timeZone: string): DiscountInput {
         : "";
   return {
     applyMode: p.applyMode,
+    trigger: p.trigger,
     code: p.applyMode === "AUTOMATIC" ? "" : p.code,
     name:
       p.applyMode === "AUTOMATIC"
-        ? p.name === "Spend & save"
+        ? p.name === "Spend & save" || p.name === "Special offer"
           ? ""
           : p.name
         : p.name === p.code
@@ -101,6 +102,9 @@ export function discountToInput(p: Promotion, timeZone: string): DiscountInput {
     type: p.type,
     value,
     minOrder: p.minOrderCents > 0 ? (p.minOrderCents / 100).toFixed(2) : "",
+    minQuantity: p.minQuantity > 0 ? String(p.minQuantity) : "",
+    weekdays: p.weekdays ?? [],
+    fulfilment: p.fulfilment,
     wholeOrder: p.categoryIds.length === 0 && p.productIds.length === 0,
     categoryIds: p.categoryIds,
     productIds: p.productIds,
@@ -112,5 +116,11 @@ export function discountToInput(p: Promotion, timeZone: string): DiscountInput {
     perCustomerLimit: p.perCustomerLimit > 0 ? String(p.perCustomerLimit) : "",
     firstOrderOnly: p.firstOrderOnly,
     isActive: p.isActive,
+    ctaTease: p.ctaTease ?? "",
+    ctaProgress: p.ctaProgress ?? "",
+    ctaApplied: p.ctaApplied ?? "",
+    ctaShowHeader: p.ctaShowHeader,
+    ctaShowCart: p.ctaShowCart,
+    ctaShowShop: p.ctaShowShop,
   };
 }

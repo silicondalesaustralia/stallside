@@ -2803,10 +2803,28 @@ enum PromotionType {
   FREE_DELIVERY
 }
 
-/** How shoppers get the discount: type a code, or auto when the cart hits the minimum. */
+/** How shoppers get the discount: type a code, or auto when a trigger is met. */
 enum PromotionApplyMode {
   CODE
   AUTOMATIC
+}
+
+/** What must be true for an automatic discount to apply (codes ignore this). */
+enum PromotionTrigger {
+  MIN_SPEND
+  MIN_QUANTITY
+  CART_CONTAINS
+  BUNDLE
+  RETURNING_CUSTOMER
+  WEEKDAY
+  FULFILMENT
+}
+
+/** When Fulfilment trigger is used: which handover mode unlocks the offer. */
+enum PromotionFulfilment {
+  ANY
+  COLLECT
+  DELIVER
 }
 
 enum CampaignStatus {
@@ -2902,6 +2920,7 @@ model Promotion {
   code             String
   name             String
   applyMode        PromotionApplyMode @default(CODE)
+  trigger          PromotionTrigger   @default(MIN_SPEND)
   type             PromotionType      @default(PERCENT_OFF)
   /**
    * Percent 1–100 when PERCENT_OFF; ignored for FIXED.
@@ -2912,6 +2931,11 @@ model Promotion {
    */
   amountOffCents   Int?
   minOrderCents    Int           @default(0)
+  /** Cart line quantity required for MIN_QUANTITY (scoped when products/categories set). */
+  minQuantity      Int           @default(0)
+  /** 0=Sun … 6=Sat; empty = every day. Used by WEEKDAY. */
+  weekdays         Int[]         @default([])
+  fulfilment       PromotionFulfilment @default(ANY)
   startsAt         DateTime?
   endsAt           DateTime?
   usageLimit       Int?
@@ -2925,6 +2949,15 @@ model Promotion {
   menuIds          String[]      @default([])
   firstOrderOnly   Boolean       @default(false)
   isActive         Boolean       @default(true)
+  /** Unmet tease (sitewide / empty cart). Placeholders: {remaining} {threshold} {offer}. */
+  ctaTease         String?
+  /** In-progress copy while cart is short of the trigger. */
+  ctaProgress      String?
+  /** Copy when the offer has applied. */
+  ctaApplied       String?
+  ctaShowHeader    Boolean       @default(true)
+  ctaShowCart      Boolean       @default(true)
+  ctaShowShop      Boolean       @default(false)
   /**
    * Null = every business the owner runs.
    */

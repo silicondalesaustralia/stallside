@@ -58,7 +58,12 @@ type MoneyOffer = {
 
 const SOURCE_RANK = { code: 3, automatic: 2, first_order: 1 } as const;
 
-/** Shopper gets whichever money discount saves more; ties prefer code, then automatic. */
+/**
+ * Money-off hierarchy (winner take all — offers do not stack):
+ * 1. Highest discountCents wins
+ * 2. Ties: typed code, then automatic trigger, then first-order
+ * Free shipping may still attach from a free-shipping promo when money comes from elsewhere.
+ */
 export function pickBetterDiscount(
   firstOrder: { discountCents: number; label: string | null },
   code: { discountCents: number; label: string } | null,

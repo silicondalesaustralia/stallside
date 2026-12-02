@@ -5,6 +5,7 @@ import CartTotalBar from "@/app/s/[standSlug]/CartTotalBar";
 import CartEmptyView from "@/app/s/[standSlug]/CartEmptyView";
 import CheckoutCopyPreview from "./CheckoutCopyPreview";
 import CartUpsellPreview from "./CartUpsellPreview";
+import DiscountCtaPreview from "./DiscountCtaPreview";
 
 const caption = "mt-8 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]";
 
@@ -39,6 +40,8 @@ export default function CartBlockPreview({
           ))
         )}
       </ul>
+      <p className={caption}>Automatic discount progress</p>
+      <DiscountCtaPreview />
       <p className={caption}>Cart upsell offer</p>
       <CartUpsellPreview product={upsellSample} currency={currency} />
       <CartTotalBar inline totalLabel={formatMoney(total, currency)} disabled={false} onContinue={() => {}} />

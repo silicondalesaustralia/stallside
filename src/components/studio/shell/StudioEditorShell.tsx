@@ -15,6 +15,7 @@ import AnnouncementBarView from "./AnnouncementBarView";
 import { useStudioEditorChrome } from "@/components/studio/StudioEditorContext";
 import StudioStorefrontNav from "./StudioStorefrontNav";
 import StudioStorefrontFooter from "./StudioStorefrontFooter";
+import DiscountOfferCta from "@/components/storefront/DiscountOfferCta";
 
 const DEFAULT_PAGES: StorefrontPageId[] = ["home", "shop", "about", "contact"];
 
@@ -82,6 +83,16 @@ export default function StudioEditorShell({
             setChromeTarget?.("announcement");
           }}
         />
+        {liveBranding.siteStyle.discountCtaHeader !== false && metadata.standSlug ? (
+          <div className="storefront-page-content border-b border-[var(--line)] py-2">
+            <DiscountOfferCta
+              standSlug={metadata.standSlug}
+              channel="website"
+              surface="header"
+              className="text-center text-sm font-medium text-[var(--field)]"
+            />
+          </div>
+        ) : null}
         <StudioStorefrontNav
           storefrontSlug={metadata.storefrontSlug}
           standSlug={metadata.standSlug}

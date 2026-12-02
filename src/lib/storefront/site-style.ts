@@ -83,6 +83,10 @@ export const siteStyleSchema = z.object({
   upsellShowStrike: z.boolean().optional(),
   upsellShowBadge: z.boolean().optional(),
   upsellLayout: z.enum(UPSELL_LAYOUTS).optional(),
+  /** Automatic discount progress CTAs; shown unless set to false (AND with each offer's own toggles). */
+  discountCtaHeader: z.boolean().optional(),
+  discountCtaCart: z.boolean().optional(),
+  discountCtaShop: z.boolean().optional(),
   /** Sort menu and filter sidebar on shop and category pages; shown unless set to false. */
   shopSort: z.boolean().optional(),
   shopFilters: z.boolean().optional(),

@@ -3,6 +3,12 @@ import { PaymentStatus } from "@/generated/prisma/client";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { formatMoney } from "@/lib/money";
 import { computeCodeDiscount, type DiscountLine } from "./compute";
+import {
+  evaluateTrigger,
+  passesFirstOrderGate,
+  passesMinSpendGate,
+  type TriggerCart,
+} from "./triggers";
 import type { DiscountChannel, ResolvedCode } from "./resolve-code";
 
 type ResolveInput = {
@@ -11,6 +17,9 @@ type ResolveInput = {
   currency: string;
   email: string;
   lines: DiscountLine[];
+  quantities?: { productId: string; quantity: number }[];
+  weekday?: number;
+  fulfilment?: "COLLECT" | "DELIVER" | null;
   channel?: DiscountChannel;
   hasPriorOrder: () => Promise<boolean>;
   emailOptional?: boolean;
@@ -19,8 +28,8 @@ type ResolveInput = {
 const PAID = [PaymentStatus.CUSTOMER_CONFIRMED, PaymentStatus.PAID];
 
 /**
- * Best live automatic discount for this cart (minimum spend already met), or null.
- * Prefer the largest money-off; free shipping wins when money-off is tied at zero.
+ * Best live automatic discount for this cart when its trigger is met.
+ * Money hierarchy vs codes / first-order is pickBetterDiscount in checkout.
  */
 export async function resolveAutomaticDiscount(
   input: ResolveInput,
@@ -43,6 +52,20 @@ export async function resolveAutomaticDiscount(
   });
   if (promos.length === 0) return null;
 
+  let prior: boolean | null = null;
+  if (input.email) prior = await input.hasPriorOrder();
+  else if (!input.emailOptional) prior = null;
+
+  const cart: TriggerCart = {
+    lines: input.lines,
+    quantities:
+      input.quantities ??
+      input.lines.map((l) => ({ productId: l.productId, quantity: 1 })),
+    weekday: input.weekday ?? now.getDay(),
+    fulfilment: input.fulfilment ?? null,
+    hasPriorOrder: prior,
+  };
+
   let best: ResolvedCode | null = null;
   for (const promo of promos) {
     if (promo.usageLimit != null) {
@@ -51,28 +74,40 @@ export async function resolveAutomaticDiscount(
       });
       if (used >= promo.usageLimit) continue;
     }
-    if (promo.firstOrderOnly || promo.perCustomerLimit > 0) {
-      if (promo.firstOrderOnly && !input.email && !input.emailOptional) continue;
-      if (promo.firstOrderOnly && input.email && (await input.hasPriorOrder())) continue;
-      if (input.email && promo.perCustomerLimit > 0) {
-        const mine = await prisma.order.count({
-          where: {
-            promotionId: promo.id,
-            paymentStatus: { in: PAID },
-            receiptEmail: { equals: input.email, mode: "insensitive" },
-          },
-        });
-        if (mine >= promo.perCustomerLimit) continue;
-      }
+    if (promo.perCustomerLimit > 0 && input.email) {
+      const mine = await prisma.order.count({
+        where: {
+          promotionId: promo.id,
+          paymentStatus: { in: PAID },
+          receiptEmail: { equals: input.email, mode: "insensitive" },
+        },
+      });
+      if (mine >= promo.perCustomerLimit) continue;
     }
+    if (!passesFirstOrderGate(promo.firstOrderOnly, prior)) continue;
 
     const scopeProductIds = await expandScope(promo.productIds, promo.categoryIds);
+    const progress = evaluateTrigger(
+      {
+        trigger: promo.trigger,
+        minOrderCents: promo.minOrderCents,
+        minQuantity: promo.minQuantity,
+        weekdays: promo.weekdays,
+        fulfilment: promo.fulfilment,
+        scopeProductIds,
+        firstOrderOnly: promo.firstOrderOnly,
+      },
+      cart,
+    );
+    if (!progress.met) continue;
+    if (promo.trigger !== "MIN_SPEND" && !passesMinSpendGate(promo.minOrderCents, cart)) continue;
+
     const result = computeCodeDiscount(
       {
         type: promo.type,
         percentOff: promo.percentOff,
         amountOffCents: promo.amountOffCents,
-        minOrderCents: promo.minOrderCents,
+        minOrderCents: 0,
         scopeProductIds,
       },
       input.lines,
