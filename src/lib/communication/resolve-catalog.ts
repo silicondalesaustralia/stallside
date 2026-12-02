@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import { formatMoney } from "@/lib/money";
 import { appBaseUrl } from "@/lib/app-url";
+import { isOnSale, salePercentOff } from "@/lib/product-sale-price";
 import type { ProductView } from "./email-compile-blocks";
 import type { EmailDocument } from "./email-document";
 
@@ -27,17 +28,23 @@ export async function loadProductViewsForDocument(
       id: true,
       name: true,
       priceCents: true,
+      compareAtPriceCents: true,
       imageUrl: true,
       slug: true,
       stand: { select: { slug: true, currency: true } },
     },
   });
   const base = shopBaseHref.replace(/\/$/, "") || appBaseUrl();
-  return products.map((p) => ({
-    id: p.id,
-    name: p.name,
-    priceLabel: formatMoney(p.priceCents, p.stand.currency),
-    imageUrl: p.imageUrl,
-    href: `${base}/product/${p.slug}`,
-  }));
+  return products.map((p) => {
+    const onSale = isOnSale(p.priceCents, p.compareAtPriceCents);
+    return {
+      id: p.id,
+      name: p.name,
+      priceLabel: formatMoney(p.priceCents, p.stand.currency),
+      compareAtLabel: onSale ? formatMoney(p.compareAtPriceCents!, p.stand.currency) : null,
+      percentOff: salePercentOff(p.priceCents, p.compareAtPriceCents),
+      imageUrl: p.imageUrl,
+      href: `${base}/product/${p.slug}`,
+    };
+  });
 }

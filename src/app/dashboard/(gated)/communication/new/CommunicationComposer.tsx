@@ -28,6 +28,7 @@ type ProductOpt = {
   name: string;
   imageUrl?: string | null;
   priceCents?: number;
+  compareAtPriceCents?: number | null;
   currency?: string;
   href?: string;
 };

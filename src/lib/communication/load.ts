@@ -60,6 +60,7 @@ export async function loadComposeOptions(ownerId: string) {
           name: true,
           imageUrl: true,
           priceCents: true,
+          compareAtPriceCents: true,
           slug: true,
           stand: { select: { slug: true, currency: true } },
         },
@@ -105,6 +106,7 @@ export async function loadComposeOptions(ownerId: string) {
     name: p.name,
     imageUrl: p.imageUrl,
     priceCents: p.priceCents,
+    compareAtPriceCents: p.compareAtPriceCents,
     currency: p.stand.currency,
     href: shopFullUrl(p.stand.slug, `/product/${encodeURIComponent(p.slug)}`),
   }));

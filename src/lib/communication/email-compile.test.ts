@@ -61,6 +61,31 @@ test("products render from productViews", () => {
   assert.match(html, /Shop/);
   assert.match(html, /object-fit:cover/);
   assert.match(html, /height:\d+px/);
+  assert.match(html, /text-align:center/);
+});
+
+test("on-sale product cards show strikethrough and percent-off badge", () => {
+  const html = compileEmailDocument(
+    { version: 1, blocks: [{ id: "p", type: "products", productIds: ["1"], columns: 1 }] },
+    {
+      ...opts,
+      productViews: [
+        {
+          id: "1",
+          name: "Honey",
+          priceLabel: "$9.00",
+          compareAtLabel: "$12.00",
+          percentOff: 25,
+          imageUrl: null,
+          href: "https://shop.test/p/1",
+        },
+      ],
+    },
+  );
+  assert.match(html, /text-decoration:line-through/);
+  assert.match(html, /\$12\.00/);
+  assert.match(html, /\$9\.00/);
+  assert.match(html, /25%&nbsp;off/);
 });
 
 test("product cards respect limit and buy button label", () => {

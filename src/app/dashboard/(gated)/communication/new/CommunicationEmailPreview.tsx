@@ -5,12 +5,14 @@ import { compileEmailDocument } from "@/lib/communication/email-compile";
 import type { EmailDocument } from "@/lib/communication/email-document";
 import type { ProductView } from "@/lib/communication/email-compile-blocks";
 import { formatMoney } from "@/lib/money";
+import { isOnSale, salePercentOff } from "@/lib/product-sale-price";
 
 type ProductOpt = {
   id: string;
   name: string;
   imageUrl?: string | null;
   priceCents?: number;
+  compareAtPriceCents?: number | null;
   currency?: string;
   href?: string;
 };
@@ -36,16 +38,20 @@ export default function CommunicationEmailPreview({
 
   const productViews: ProductView[] = useMemo(
     () =>
-      products.map((p) => ({
-        id: p.id,
-        name: p.name,
-        priceLabel:
-          p.priceCents != null
-            ? formatMoney(p.priceCents, p.currency || "AUD")
-            : "",
-        imageUrl: p.imageUrl ?? null,
-        href: p.href || shopUrl || "#",
-      })),
+      products.map((p) => {
+        const currency = p.currency || "AUD";
+        const onSale =
+          p.priceCents != null && isOnSale(p.priceCents, p.compareAtPriceCents);
+        return {
+          id: p.id,
+          name: p.name,
+          priceLabel: p.priceCents != null ? formatMoney(p.priceCents, currency) : "",
+          compareAtLabel: onSale ? formatMoney(p.compareAtPriceCents!, currency) : null,
+          percentOff: onSale ? salePercentOff(p.priceCents!, p.compareAtPriceCents) : null,
+          imageUrl: p.imageUrl ?? null,
+          href: p.href || shopUrl || "#",
+        };
+      }),
     [products, shopUrl],
   );
 

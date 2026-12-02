@@ -5,6 +5,15 @@ export function isOnSale(priceCents: number, compareAtPriceCents: number | null 
   return compareAtPriceCents != null && compareAtPriceCents > priceCents;
 }
 
+/** Rounded "% off" from was → now; null when not on sale. */
+export function salePercentOff(
+  priceCents: number,
+  compareAtPriceCents: number | null | undefined,
+): number | null {
+  if (!isOnSale(priceCents, compareAtPriceCents)) return null;
+  return Math.max(1, Math.round(((compareAtPriceCents! - priceCents) / compareAtPriceCents!) * 100));
+}
+
 /** Reads the optional "Was price" field; blank clears it. */
 export function parseCompareAtPrice(
   formData: FormData,

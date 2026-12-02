@@ -5,6 +5,10 @@ export type ProductView = {
   id: string;
   name: string;
   priceLabel: string;
+  /** Strikethrough "was" price when on sale. */
+  compareAtLabel?: string | null;
+  /** e.g. 25 for a "25% off" badge when on sale. */
+  percentOff?: number | null;
   imageUrl: string | null;
   href: string;
 };
@@ -64,16 +68,27 @@ function button(label: string, url: string, align: string, brand: EmailBrand): s
 function smallButton(label: string, url: string, brand: EmailBrand): string {
   const bg = brand.buttonColor || DEFAULT_BUTTON;
   const fg = brand.buttonTextColor || DEFAULT_BUTTON_TEXT;
-  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-top:10px"><tr><td align="center" bgcolor="${escapeHtml(bg)}" style="border-radius:999px;background:${escapeHtml(bg)}"><a href="${escapeHtml(url)}" target="_blank" style="display:inline-block;padding:8px 16px;font-family:${FONT};font-size:13px;font-weight:600;line-height:16px;color:${escapeHtml(fg)};text-decoration:none">${escapeHtml(label)}</a></td></tr></table>`;
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:10px auto 0"><tr><td align="center" bgcolor="${escapeHtml(bg)}" style="border-radius:999px;background:${escapeHtml(bg)}"><a href="${escapeHtml(url)}" target="_blank" style="display:inline-block;padding:8px 16px;font-family:${FONT};font-size:13px;font-weight:600;line-height:16px;color:${escapeHtml(fg)};text-decoration:none">${escapeHtml(label)}</a></td></tr></table>`;
 }
 
 /** Square crop so every product card image is the same height in a row. */
 function productThumb(src: string | null, alt: string, width: number): string {
   const safe = src ? safeUrl(src, false) : null;
   if (safe) {
-    return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}" width="${width}" height="${width}" style="display:block;width:100%;max-width:${width}px;height:${width}px;object-fit:cover;border:0" />`;
+    return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}" width="${width}" height="${width}" style="display:block;width:100%;max-width:${width}px;height:${width}px;object-fit:cover;border:0;margin:0 auto" />`;
   }
-  return `<div style="display:block;width:100%;max-width:${width}px;height:${width}px;background:#eee;line-height:${width}px;font-size:1px">&nbsp;</div>`;
+  return `<div style="display:block;width:100%;max-width:${width}px;height:${width}px;background:#eee;line-height:${width}px;font-size:1px;margin:0 auto">&nbsp;</div>`;
+}
+
+function productPriceHtml(p: ProductView): string {
+  const now = escapeHtml(p.priceLabel);
+  const was = p.compareAtLabel?.trim();
+  const pct = p.percentOff != null && p.percentOff > 0 ? p.percentOff : null;
+  if (!was || pct == null) {
+    return `<div style="font-size:14px;line-height:20px;color:#555;padding-bottom:2px;text-align:center">${now}</div>`;
+  }
+  const badge = `<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#8a2e2e;color:#fff;font-size:11px;font-weight:700;line-height:14px;vertical-align:middle">${pct}%&nbsp;off</span>`;
+  return `<div style="font-size:14px;line-height:22px;color:#555;padding-bottom:2px;text-align:center"><span style="text-decoration:line-through;color:#999">${escapeHtml(was)}</span>&nbsp;<span style="font-weight:700;color:#1a1a1a">${now}</span>&nbsp;${badge}</div>`;
 }
 
 function productCell(
@@ -86,7 +101,7 @@ function productCell(
   const image = productThumb(p.imageUrl, p.name, width);
   const href = escapeHtml(p.href);
   const buy = showButton ? smallButton(buttonLabel, p.href, brand) : "";
-  return `<a href="${href}" style="color:inherit;text-decoration:none">${image}<div style="padding:8px 0 0;font-size:15px;font-weight:600;line-height:20px;min-height:40px">${escapeHtml(p.name)}</div><div style="font-size:14px;line-height:20px;color:#555;padding-bottom:2px">${escapeHtml(p.priceLabel)}</div></a>${buy}`;
+  return `<a href="${href}" style="color:inherit;text-decoration:none">${image}<div style="padding:8px 4px 0;font-size:15px;font-weight:600;line-height:20px;min-height:40px;text-align:center">${escapeHtml(p.name)}</div>${productPriceHtml(p)}</a>${buy}`;
 }
 
 function productsGrid(
@@ -110,7 +125,7 @@ function productsGrid(
     const slice = items.slice(i, i + cols);
     const cells = slice.map(
       (p) =>
-        `<td width="${100 / cols}%" valign="top" style="padding:0 6px 16px">${productCell(p, cellW, brand, buttonLabel, showButton)}</td>`,
+        `<td width="${100 / cols}%" valign="top" align="center" style="padding:0 6px 16px;text-align:center">${productCell(p, cellW, brand, buttonLabel, showButton)}</td>`,
     );
     while (cells.length < cols) cells.push(`<td width="${100 / cols}%"></td>`);
     rows.push(`<tr>${cells.join("")}</tr>`);
