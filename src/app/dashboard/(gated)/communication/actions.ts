@@ -1,10 +1,24 @@
 "use server";
 
 import { redirect } from "next/navigation";
-import type { AudienceType, CommunicationAudience } from "@/contracts/mobile/communication";
-import { requireProOwnerWrite } from "@/lib/require-pro-owner";
+import { revalidatePath } from "next/cache";
+import type { AudienceType, CommunicationAudience, CommunicationInput } from "@/contracts/mobile/communication";
+import { requireOwner } from "@/lib/session";
+import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { countOwnerAudience } from "@/lib/communication/audience";
-import { sendOwnerCommunication } from "@/lib/communication/send";
+import {
+  retryOwnerCommunication,
+  saveOwnerCommunicationDraft,
+  sendOwnerCommunication,
+} from "@/lib/communication/send";
+import { sendOwnerEmail } from "@/lib/notify-email";
+import { campaignBodyToEmailHtml, escapeHtml } from "@/lib/grow/campaign-html";
+import { creditCurrency, findEmailCreditPack } from "@/lib/emailCredits/packs";
+import {
+  confirmEmailCreditCheckout,
+  purchaseEmailCreditPack,
+} from "@/lib/emailCredits/purchase";
+import { prisma } from "@/lib/prisma";
 
 const text = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 const all = (fd: FormData, key: string) =>
@@ -24,22 +38,162 @@ function audienceFromForm(fd: FormData): CommunicationAudience {
   };
 }
 
+function composeFromForm(fd: FormData): CommunicationInput {
+  const scheduledRaw = text(fd, "scheduledAt");
+  let scheduledAt: string | null = null;
+  if (scheduledRaw) {
+    const d = new Date(scheduledRaw);
+    if (!Number.isNaN(d.getTime())) scheduledAt = d.toISOString();
+  }
+  return {
+    ...audienceFromForm(fd),
+    campaignId: text(fd, "campaignId") || null,
+    subject: text(fd, "subject").slice(0, 200),
+    previewText: text(fd, "previewText").slice(0, 200),
+    heading: text(fd, "heading").slice(0, 200),
+    body: text(fd, "body").slice(0, 8000),
+    ctaLabel: text(fd, "ctaLabel").slice(0, 80),
+    ctaUrl: text(fd, "ctaUrl").slice(0, 500),
+    imageUrl: text(fd, "imageUrl").slice(0, 500),
+    promotionId: text(fd, "promotionId") || null,
+    templateKey: text(fd, "templateKey").slice(0, 40),
+    scheduledAt,
+  };
+}
+
 export async function createAndSendCommunication(formData: FormData) {
-  const { owner } = await requireProOwnerWrite();
-  const result = await sendOwnerCommunication(owner.id, {
-    ...audienceFromForm(formData),
-    subject: text(formData, "subject").slice(0, 200),
-    heading: text(formData, "heading").slice(0, 200),
-    body: text(formData, "body").slice(0, 8000),
-    ctaLabel: text(formData, "ctaLabel").slice(0, 80),
-    ctaUrl: text(formData, "ctaUrl").slice(0, 500),
-  });
+  const { owner } = await requireOwner();
+  const result = await sendOwnerCommunication(owner.id, composeFromForm(formData));
+  if ("error" in result) return { error: result.error };
+  redirect(`/dashboard/communication/${result.id}`);
+}
+
+export async function saveCommunicationDraft(formData: FormData) {
+  const { owner } = await requireOwner();
+  const result = await saveOwnerCommunicationDraft(owner.id, composeFromForm(formData));
+  if ("error" in result) return { error: result.error };
+  redirect(`/dashboard/communication/${result.id}/edit`);
+}
+
+export async function retryCommunication(campaignId: string) {
+  const { owner } = await requireOwner();
+  const result = await retryOwnerCommunication(owner.id, campaignId);
   if ("error" in result) return { error: result.error };
   redirect(`/dashboard/communication/${result.id}`);
 }
 
 export async function previewCommunicationAudience(formData: FormData) {
-  const { owner } = await requireProOwnerWrite();
-  const result = await countOwnerAudience(owner.id, { ...audienceFromForm(formData), recipientEmails: [] });
+  const { owner } = await requireOwner();
+  const result = await countOwnerAudience(owner.id, {
+    ...audienceFromForm(formData),
+    recipientEmails: all(formData, "recipientEmail"),
+  });
   return { count: "error" in result ? 0 : result.count };
+}
+
+export async function sendCommunicationTest(formData: FormData) {
+  const { owner } = await requireOwner();
+  const input = composeFromForm(formData);
+  const subject = input.subject.trim() || "Test message";
+  const bodyHtml = campaignBodyToEmailHtml(input.body);
+  const headingHtml = input.heading.trim()
+    ? `<h1 style="font-size:22px">${escapeHtml(input.heading.trim())}</h1>`
+    : "";
+  const preheader = input.previewText?.trim()
+    ? `<div style="display:none;max-height:0;overflow:hidden">${escapeHtml(input.previewText.trim())}</div>`
+    : "";
+  const imageHtml =
+    input.imageUrl && /^https:\/\//i.test(input.imageUrl)
+      ? `<p><img src="${escapeHtml(input.imageUrl)}" alt="" style="max-width:100%;height:auto"/></p>`
+      : "";
+  const cta =
+    input.ctaLabel.trim() && input.ctaUrl.trim()
+      ? `<p><a href="${escapeHtml(input.ctaUrl.trim())}">${escapeHtml(input.ctaLabel.trim())}</a></p>`
+      : "";
+  try {
+    await sendOwnerEmail(
+      owner.contactEmail,
+      `[Test] ${subject}`,
+      `${preheader}<div style="font-family:system-ui,sans-serif;line-height:1.5;max-width:560px">
+        <p style="font-size:12px;color:#666">${escapeHtml(owner.businessName)} · test send</p>
+        ${imageHtml}${headingHtml}<div>${bodyHtml}</div>${cta}
+      </div>`,
+      { kind: "campaign_test" },
+    );
+    return { ok: true as const };
+  } catch (err) {
+    return { error: err instanceof Error ? err.message : "Test send failed." };
+  }
+}
+
+export async function buyEmailCreditPack(packId: string, requestId: string) {
+  const { owner, user, impersonator } = await requireOwner();
+  if (impersonator) return { status: "error" as const, error: "Purchases disabled while impersonating." };
+  const pack = findEmailCreditPack(packId);
+  if (!pack) return { status: "error" as const, error: "That pack is not available." };
+  if (!/^[a-zA-Z0-9-]{8,64}$/.test(requestId)) {
+    return { status: "error" as const, error: "Invalid request — refresh and try again." };
+  }
+  try {
+    const result = await purchaseEmailCreditPack(
+      {
+        id: owner.id,
+        currency: creditCurrency(owner.billingCurrency),
+        email: user.email ?? owner.contactEmail ?? undefined,
+        name: owner.businessName,
+        stripeCustomerId: owner.stripeCustomerId,
+        stripeSubscriptionId: owner.stripeSubscriptionId,
+      },
+      pack,
+      requestId,
+    );
+    if (result.status === "paid") revalidatePath("/dashboard/communication");
+    return result;
+  } catch (err) {
+    console.error("[emailCredits] purchase failed", { ownerId: owner.id, packId, err });
+    return { status: "error" as const, error: "Payment could not be started. Please try again." };
+  }
+}
+
+export async function confirmEmailCreditPurchase(sessionId: string) {
+  const { owner } = await requireOwner();
+  if (!/^cs_[a-zA-Z0-9_]+$/.test(sessionId)) return { ok: false };
+  try {
+    const ok = await confirmEmailCreditCheckout(owner.id, sessionId);
+    if (ok) revalidatePath("/dashboard/communication");
+    return { ok };
+  } catch (err) {
+    console.error("[emailCredits] checkout confirm failed", { ownerId: owner.id, err });
+    return { ok: false };
+  }
+}
+
+export async function loadEmailUsageForOwner() {
+  const { owner } = await requireOwner();
+  const isPro = await ownerIdHasProAccess(owner.id);
+  const { loadEmailCreditSummary } = await import("@/lib/emailCredits/ledger");
+  const { countSentToday } = await import("@/lib/emailCredits/usage");
+  const { dailyEmailCap } = await import("@/lib/emailCredits/packs");
+  const [summary, sentToday] = await Promise.all([
+    loadEmailCreditSummary(owner.id, isPro),
+    countSentToday(owner.id),
+  ]);
+  return {
+    isPro,
+    summary,
+    sentToday,
+    dailyCap: dailyEmailCap(isPro),
+    currency: creditCurrency(owner.billingCurrency),
+  };
+}
+
+/** Active discounts for the attach-promotion picker. */
+export async function listActivePromotionsForComposer() {
+  const { owner } = await requireOwner();
+  return prisma.promotion.findMany({
+    where: { ownerId: owner.id, isActive: true },
+    orderBy: { updatedAt: "desc" },
+    take: 50,
+    select: { id: true, name: true, code: true },
+  });
 }

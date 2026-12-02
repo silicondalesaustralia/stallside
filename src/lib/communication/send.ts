@@ -1,66 +1,114 @@
 import { revalidatePath } from "next/cache";
-import { communicationInput, type CommunicationInput } from "@/contracts/mobile/communication";
 import { prisma } from "@/lib/prisma";
-import { queueCampaignSend, resolveCampaignAudience } from "@/lib/grow/campaigns";
-import { campaignBodyHasText, sanitizeCampaignHtml } from "@/lib/grow/campaign-html";
 import { resolveOwnerAudience } from "./audience";
+import {
+  communicationInput,
+  parseCampaignContent,
+  type CommunicationInput,
+} from "./content";
+import { kickoffCampaignSend } from "./kickoff";
 
 export type CommunicationSendResult = { ok: true; id: string } | { error: string };
 
-/** Validates, saves and starts sending an email to the chosen audience. Remaining batches are sent by cron. */
-export async function sendOwnerCommunication(ownerId: string, raw: CommunicationInput): Promise<CommunicationSendResult> {
+type DraftSave = CommunicationSendResult & { emailAllowlist?: string[] | null };
+
+async function assertPromotion(ownerId: string, promotionId: string | null) {
+  if (!promotionId) return null;
+  const promo = await prisma.promotion.findFirst({
+    where: { id: promotionId, ownerId, isActive: true },
+    select: { id: true },
+  });
+  return promo ? promo.id : null;
+}
+
+async function upsertDraft(ownerId: string, raw: CommunicationInput): Promise<DraftSave> {
   const parsed = communicationInput.safeParse(raw);
   if (!parsed.success) return { error: "Check the message and try again." };
-  const input = parsed.data;
-
-  const subject = input.subject.trim();
-  const heading = input.heading.trim() || null;
-  const body = sanitizeCampaignHtml(input.body.trim());
-  const ctaLabelRaw = input.ctaLabel.trim();
-  const ctaUrlRaw = input.ctaUrl.trim();
-  if (!subject || !campaignBodyHasText(body)) return { error: "Subject and message are required." };
-  if (ctaLabelRaw && !ctaUrlRaw) return { error: "Add a button URL, or clear the button label." };
-  if (ctaUrlRaw && !ctaLabelRaw) return { error: "Add a button label, or clear the button URL." };
-
-  const audience = await resolveOwnerAudience(ownerId, input);
+  const content = parseCampaignContent(parsed.data);
+  if ("error" in content) return content;
+  const audience = await resolveOwnerAudience(ownerId, parsed.data);
   if ("error" in audience) return audience;
-  const { audienceType, audienceRefId, emailAllowlist } = audience.value;
 
-  const preview = await resolveCampaignAudience({ ownerId, audienceType, audienceRefId, emailAllowlist });
-  if (preview.length === 0) {
-    return {
-      error:
-        audienceType === "all_marketing"
-          ? "No opted-in marketing contacts yet. Try product buyers or a single customer."
-          : "No matching recipients (or they unsubscribed).",
-    };
+  const promotionId = await assertPromotion(ownerId, content.value.promotionId);
+  if (content.value.promotionId && !promotionId) return { error: "That discount isn't available." };
+
+  const data = {
+    name: content.value.name,
+    subject: content.value.subject,
+    previewText: content.value.previewText,
+    heading: content.value.heading,
+    body: content.value.body,
+    ctaLabel: content.value.ctaLabel,
+    ctaUrl: content.value.ctaUrl,
+    imageUrl: content.value.imageUrl,
+    promotionId,
+    templateKey: content.value.templateKey,
+    scheduledAt: content.value.scheduledAt,
+    audienceType: audience.value.audienceType,
+    audienceRefId: audience.value.audienceRefId,
+    status: "DRAFT" as const,
+  };
+
+  const existingId = parsed.data.campaignId?.trim() || null;
+  if (existingId) {
+    const existing = await prisma.campaign.findFirst({
+      where: { id: existingId, ownerId, status: { in: ["DRAFT", "FAILED"] } },
+      select: { id: true },
+    });
+    if (!existing) return { error: "Draft not found or already sent." };
+    await prisma.campaign.update({ where: { id: existing.id }, data });
+    revalidatePath("/dashboard/communication");
+    revalidatePath(`/dashboard/communication/${existing.id}`);
+    return { ok: true, id: existing.id, emailAllowlist: audience.value.emailAllowlist };
   }
 
   const campaign = await prisma.campaign.create({
-    data: {
-      ownerId,
-      name: subject.slice(0, 80) || "Message",
-      subject,
-      heading,
-      body,
-      ctaLabel: ctaLabelRaw && ctaUrlRaw ? ctaLabelRaw : null,
-      ctaUrl: ctaLabelRaw && ctaUrlRaw ? ctaUrlRaw : null,
-      audienceType,
-      audienceRefId,
-      status: "DRAFT",
-    },
+    data: { ownerId, ...data },
     select: { id: true },
   });
+  revalidatePath("/dashboard/communication");
+  return { ok: true, id: campaign.id, emailAllowlist: audience.value.emailAllowlist };
+}
 
-  await queueCampaignSend(campaign.id, ownerId, { emailAllowlist });
+/** Save without sending. Keeps status DRAFT (and optional scheduledAt). */
+export async function saveOwnerCommunicationDraft(
+  ownerId: string,
+  raw: CommunicationInput,
+): Promise<CommunicationSendResult> {
+  const result = await upsertDraft(ownerId, raw);
+  if ("error" in result) return result;
+  return { ok: true, id: result.id };
+}
 
-  // Start sending immediately; cron continues any remaining batch.
-  const { processCampaignSendBatch } = await import("@/lib/grow/campaign-send");
-  for (let i = 0; i < 5; i += 1) {
-    const result = await processCampaignSendBatch();
-    if (!result.processed || result.finished) break;
+/** Save (or update draft) then queue send. Future scheduledAt only saves. */
+export async function sendOwnerCommunication(
+  ownerId: string,
+  raw: CommunicationInput,
+): Promise<CommunicationSendResult> {
+  const saved = await upsertDraft(ownerId, raw);
+  if ("error" in saved) return saved;
+
+  const campaign = await prisma.campaign.findFirst({
+    where: { id: saved.id, ownerId },
+    select: { scheduledAt: true },
+  });
+  if (campaign?.scheduledAt && campaign.scheduledAt.getTime() > Date.now()) {
+    return { ok: true, id: saved.id };
   }
 
-  revalidatePath("/dashboard/communication");
-  return { ok: true, id: campaign.id };
+  const kicked = await kickoffCampaignSend(saved.id, ownerId, {
+    emailAllowlist: saved.emailAllowlist,
+  });
+  if ("error" in kicked) return kicked;
+  return { ok: true, id: saved.id };
+}
+
+/** Re-queue a stuck DRAFT or FAILED message without re-editing. */
+export async function retryOwnerCommunication(
+  ownerId: string,
+  campaignId: string,
+): Promise<CommunicationSendResult> {
+  const kicked = await kickoffCampaignSend(campaignId, ownerId);
+  if ("error" in kicked) return kicked;
+  return { ok: true, id: campaignId };
 }

@@ -1,18 +1,27 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type Props = {
   name?: string;
   maxLength?: number;
+  defaultValue?: string;
 };
 
 export default function CommunicationRichTextEditor({
   name = "body",
   maxLength = 8000,
+  defaultValue = "",
 }: Props) {
   const editorRef = useRef<HTMLDivElement>(null);
-  const [html, setHtml] = useState("");
+  const [html, setHtml] = useState(defaultValue);
+  const seeded = useRef(false);
+
+  useEffect(() => {
+    if (seeded.current || !editorRef.current) return;
+    seeded.current = true;
+    if (defaultValue) editorRef.current.innerHTML = defaultValue;
+  }, [defaultValue]);
 
   function sync() {
     const el = editorRef.current;
@@ -39,6 +48,23 @@ export default function CommunicationRichTextEditor({
     run("createLink", url);
   }
 
+  /** Apply template body from outside (template picker). */
+  function applyHtml(next: string) {
+    if (!editorRef.current) return;
+    editorRef.current.innerHTML = next.slice(0, maxLength);
+    setHtml(editorRef.current.innerHTML);
+  }
+
+  // Expose apply via custom event so templates can fill the editor without lifting state.
+  useEffect(() => {
+    function onFill(e: Event) {
+      const detail = (e as CustomEvent<string>).detail;
+      if (typeof detail === "string") applyHtml(detail);
+    }
+    window.addEventListener("communication-fill-body", onFill);
+    return () => window.removeEventListener("communication-fill-body", onFill);
+  });
+
   const btn =
     "rounded border border-[var(--line)] bg-white px-2.5 py-1 text-sm font-medium hover:bg-[var(--wash)]";
 
@@ -58,11 +84,7 @@ export default function CommunicationRichTextEditor({
         <button type="button" className={btn} onClick={addLink}>
           Link
         </button>
-        <button
-          type="button"
-          className={btn}
-          onClick={() => run("insertUnorderedList")}
-        >
+        <button type="button" className={btn} onClick={() => run("insertUnorderedList")}>
           List
         </button>
         <button type="button" className={btn} onClick={() => run("removeFormat")}>

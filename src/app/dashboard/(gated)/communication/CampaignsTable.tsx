@@ -40,7 +40,10 @@ export default function CampaignsTable({ campaigns, footer }: { campaigns: Campa
   return (
     <DataTable columns={COLUMNS} footer={footer}>
       {campaigns.map((c) => {
-        const href = `/dashboard/communication/${c.id}`;
+        const href =
+          c.status === "DRAFT" || c.status === "FAILED"
+            ? `/dashboard/communication/${c.id}/edit`
+            : `/dashboard/communication/${c.id}`;
         return (
           <DataTableRow key={c.id} href={href}>
             <td className={`${cellClass(COLUMNS[0])} max-w-[300px]`}>

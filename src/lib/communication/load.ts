@@ -47,7 +47,7 @@ export function getOwnerCampaign(ownerId: string, campaignId: string) {
 /** Everything the composer can pick from. */
 export async function loadComposeOptions(ownerId: string) {
   await ensureStandingLists(ownerId);
-  const [customers, products, lists, preOrderPages] = await Promise.all([
+  const [customers, products, lists, preOrderPages, promotions] = await Promise.all([
     listEmailableCustomers(ownerId),
     prisma.product.findMany({
       where: { ownerId, isArchived: false, isHidden: false },
@@ -66,6 +66,12 @@ export async function loadComposeOptions(ownerId: string) {
       take: 100,
       select: { id: true, title: true },
     }),
+    prisma.promotion.findMany({
+      where: { ownerId, isActive: true },
+      orderBy: { updatedAt: "desc" },
+      take: 50,
+      select: { id: true, name: true, code: true },
+    }),
   ]);
-  return { customers, products, lists, preOrderPages };
+  return { customers, products, lists, preOrderPages, promotions };
 }

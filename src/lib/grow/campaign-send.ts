@@ -56,6 +56,13 @@ export async function processCampaignSendBatch(limit = CAMPAIGN_SEND_BATCH) {
     const headingHtml = campaign.heading
       ? `<h1 style="font-size:22px">${escapeHtml(campaign.heading)}</h1>`
       : "";
+    const preheader = campaign.previewText
+      ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0">${escapeHtml(campaign.previewText)}</div>`
+      : "";
+    const imageHtml =
+      campaign.imageUrl && /^https:\/\//i.test(campaign.imageUrl)
+        ? `<p style="margin:0 0 16px"><img src="${escapeHtml(campaign.imageUrl)}" alt="" style="max-width:100%;height:auto;border-radius:8px"/></p>`
+        : "";
 
     let ctaHtml = "";
     if (showCta && campaign.ctaLabel && campaign.ctaUrl) {
@@ -76,8 +83,10 @@ export async function processCampaignSendBatch(limit = CAMPAIGN_SEND_BATCH) {
         row.email,
         campaign.subject,
         `
+        ${preheader}
         <div style="font-family:system-ui,sans-serif;line-height:1.5;color:#182C1B;max-width:560px">
           <p style="font-size:12px;color:#666">${escapeHtml(campaign.owner.businessName)}</p>
+          ${imageHtml}
           ${headingHtml}
           <div>${bodyHtml}</div>
           ${ctaHtml}

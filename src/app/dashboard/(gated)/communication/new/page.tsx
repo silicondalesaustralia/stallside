@@ -11,7 +11,7 @@ export default async function NewCommunicationPage({
 }) {
   const { owner } = await requireOwner();
   const { customerId, listId } = await searchParams;
-  const { customers, products, lists, preOrderPages } =
+  const { customers, products, lists, preOrderPages, promotions } =
     await loadComposeOptions(owner.id);
 
   const initialListMembers = listId
@@ -32,7 +32,7 @@ export default async function NewCommunicationPage({
           New message
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          For lists, review emails and include or exclude before sending.
+          Save a draft anytime, send a test to yourself, or schedule for later.
         </p>
       </div>
       <CommunicationComposer
@@ -40,6 +40,8 @@ export default async function NewCommunicationPage({
         products={products}
         lists={lists}
         preOrderPages={preOrderPages}
+        promotions={promotions}
+        shopUrl=""
         initialCustomerId={customerId ?? null}
         initialListId={listId ?? null}
         initialListMembers={initialListMembers}

@@ -23,7 +23,7 @@ export const GROW_FEATURES: FeaturePage[] = [
     steps: [
       { title: "Capture buyers", body: "Checkout creates or updates the customer automatically." },
       { title: "Build a list", body: "Filter by product, date or restock opt-in." },
-      { title: "Follow up", body: "Send email (Pro) or rely on automatic restock alerts." },
+      { title: "Follow up", body: "Send email from Communication, or rely on automatic restock alerts." },
     ],
     faqs: [
       {
@@ -38,33 +38,33 @@ export const GROW_FEATURES: FeaturePage[] = [
     title: "Email marketing",
     menuBlurb: "Branded campaigns to saved lists.",
     eyebrow: "STAY IN TOUCH",
-    plan: "PRO",
+    plan: "FREE & PRO",
     metaTitle: "Email marketing · Vendl",
     metaDescription:
-      "Send branded email campaigns to saved lists or one customer at a time. Sent and click counts included on Pro.",
+      "Send branded email campaigns to saved lists or one customer. Free includes 25 emails/month; Pro includes 1,000. Buy extra packs anytime.",
     headline: "Email the right customers.",
     support:
-      "Send a campaign to a saved list — like everyone who bought soap lately — or email one customer. Consent and unsubscribe are handled for you.",
+      "Send a campaign to a saved list — like everyone who bought soap lately — or email one customer. Save drafts, schedule, and track clicks. Consent and unsubscribe are handled for you.",
     visual: "email",
     bullets: [
-      "Branded email campaigns with sent and click counts",
-      "Email everyone collecting on a given day",
+      "Branded campaigns with drafts, schedule, and click counts",
+      "Templates for restock, market day, sales and thank-yous",
       "Unsubscribe and marketing consent handled for you",
-      "Works with smart lists from your customer data",
+      "Monthly allowance plus optional email credit packs",
     ],
     steps: [
       { title: "Pick the list", body: "Use a smart list or a collection-day group." },
-      { title: "Write the email", body: "Brand it with your colours and send or schedule." },
+      { title: "Write the email", body: "Use a template or write your own, then save, schedule or send." },
       { title: "See who clicked", body: "Check sent and click counts after it goes out." },
     ],
     freeVsPro: {
-      free: ["Customer list and restock alerts"],
-      pro: ["Branded campaigns", "Collection-day emails", "Sent and click counts"],
+      free: ["25 campaign emails/month", "25/day cap", "Drafts, schedule, templates"],
+      pro: ["1,000 emails/month", "200/day cap", "Same tools + buy extra packs"],
     },
     faqs: [
       {
         q: "Is email on Free?",
-        a: "Email marketing campaigns are Pro. Free still includes the customer list and restock sign-ups.",
+        a: "Yes — Free includes 25 campaign emails per month. Pro includes 1,000. Both can buy extra email packs.",
       },
     ],
     relatedSlugs: ["customers", "social", "restock-alerts"],
@@ -135,9 +135,10 @@ export const GROW_FEATURES: FeaturePage[] = [
     faqs: [
       {
         q: "Is this Free?",
-        a: "Yes. Restock sign-ups and alerts are included on Free.",
+        a: "Sign-ups are on every plan. Sending the restock broadcast uses your monthly email allowance (or bought credits).",
       },
     ],
     relatedSlugs: ["customers", "inventory", "email-marketing"],
   },
 ];
+

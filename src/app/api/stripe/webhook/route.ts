@@ -26,6 +26,7 @@ import {
 import { markDomainPurchasePaid } from "@/lib/domains/purchase-fulfill";
 import { syncRefundsForStripePaymentIntent } from "@/lib/refunds/sync-order-refunds";
 import { handleSocialCreditWebhook } from "@/lib/socialCredits/fulfil";
+import { handleEmailCreditWebhook } from "@/lib/emailCredits/fulfil";
 import { handleDfyBuildPaid } from "@/lib/website/dfy-build-notify";
 
 export const runtime = "nodejs";
@@ -111,6 +112,10 @@ export async function POST(req: NextRequest) {
 
   try {
     if (await handleSocialCreditWebhook(event)) {
+      return NextResponse.json({ received: true });
+    }
+
+    if (await handleEmailCreditWebhook(event)) {
       return NextResponse.json({ received: true });
     }
 

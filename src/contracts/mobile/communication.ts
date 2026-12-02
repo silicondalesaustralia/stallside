@@ -18,12 +18,19 @@ export type CommunicationAudience = z.infer<typeof communicationAudience>;
 
 /** Message form values; the web composer and the app both send this shape. */
 export const communicationInput = communicationAudience.extend({
+  campaignId: z.string().nullable().optional(),
   subject: z.string().max(200),
+  previewText: z.string().max(200).optional(),
   heading: z.string().max(200),
   /** HTML; sanitised on the server. */
   body: z.string().max(8000),
   ctaLabel: z.string().max(80),
   ctaUrl: z.string().max(500),
+  imageUrl: z.string().max(500).optional(),
+  promotionId: z.string().nullable().optional(),
+  templateKey: z.string().max(40).optional(),
+  /** ISO datetime; when set in the future, save as scheduled draft. */
+  scheduledAt: z.string().datetime().nullable().optional(),
 });
 export type CommunicationInput = z.infer<typeof communicationInput>;
 

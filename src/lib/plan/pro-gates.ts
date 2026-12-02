@@ -18,7 +18,7 @@ export const PRO_GATES = {
   communication: {
     title: "Communications",
     eyebrow: "Email marketing",
-    body: "Send branded email campaigns and newsletters to saved lists, past buyers or one customer, see sent and click counts, and email your restock list when you're back in stock. Restock sign-ups keep collecting on Free.",
+    body: "Send branded email campaigns to saved lists, past buyers or one customer. Free includes 25 emails/month; Pro includes 1,000. Buy extra packs anytime. Restock sign-ups collect on every plan.",
   },
   production: {
     title: "Production",

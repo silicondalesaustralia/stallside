@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { processCampaignSendBatch } from "@/lib/grow/campaign-send";
+import { processScheduledCampaigns } from "@/lib/communication/kickoff";
 
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -12,6 +13,8 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "CRON_SECRET missing" }, { status: 500 });
   }
 
+  const scheduled = await processScheduledCampaigns(5);
+
   let total = 0;
   for (let i = 0; i < 10; i += 1) {
     const result = await processCampaignSendBatch();
@@ -19,5 +22,5 @@ export async function GET(request: Request) {
     if (!result.processed || result.finished) break;
   }
 
-  return NextResponse.json({ ok: true, processed: total });
+  return NextResponse.json({ ok: true, processed: total, scheduled });
 }

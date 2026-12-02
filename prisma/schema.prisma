@@ -553,6 +553,7 @@ model Owner {
   customerSegments              CustomerSegment[]
   promotions                    Promotion[]
   campaigns                     Campaign[]
+  emailCreditLedgers            EmailCreditLedger[]
   marketingSuppressions         MarketingSuppression[]
   loyaltyProgram                LoyaltyProgram?
   reviews                       Review[]
@@ -3015,6 +3016,7 @@ model Campaign {
   audienceRefId          String?
   templateKey            String?
   sentAt                 DateTime?
+  scheduledAt            DateTime?
   recipientCount         Int                 @default(0)
   sentCount              Int                 @default(0)
   failedCount            Int                 @default(0)
@@ -3028,6 +3030,30 @@ model Campaign {
   updatedAt              DateTime            @updatedAt
 
   @@index([ownerId, status])
+  @@index([status, scheduledAt])
+}
+
+/// Email campaign credits. Purchased packs add credits; sends write `consume` rows
+/// (reason `allowance` = monthly allowance, reason `credits` = purchased balance).
+model EmailCreditLedger {
+  id          String   @id @default(cuid())
+  ownerId     String
+  owner       Owner    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  /// purchased | consume | refund | admin
+  source      String
+  reason      String
+  delta       Int
+  /// YYYY-MM (Adelaide); set on allowance rows only.
+  periodKey   String?
+  /// campaign:<id> for consume/refund, Stripe PaymentIntent id for purchases.
+  actionId    String
+  packId      String?
+  amountCents Int?
+  currency    String?
+  createdAt   DateTime @default(now())
+
+  @@unique([ownerId, reason, source, actionId])
+  @@index([ownerId, periodKey])
 }
 
 model CampaignRecipient {
