@@ -2,7 +2,13 @@ import { prisma } from "@/lib/prisma";
 import { resolveAddonPricing } from "@/lib/preorder-upsell-pricing";
 import type { CartUpsellOffer, PagePreOrderUpsell } from "@/lib/cart-upsell";
 
-type StockedProduct = { id: string; name: string; priceCents: number; stockQuantity: number };
+type StockedProduct = {
+  id: string;
+  name: string;
+  priceCents: number;
+  stockQuantity: number;
+  imageUrl?: string | null;
+};
 
 type UpsellStand = {
   id: string;
@@ -26,6 +32,7 @@ export function standCartUpsell(stand: UpsellStand): CartUpsellOffer | null {
     name: product.name,
     priceCents: stand.upsellPriceCents ?? product.priceCents,
     stockQuantity: product.stockQuantity,
+    imageUrl: product.imageUrl ?? null,
   };
 }
 
@@ -45,6 +52,7 @@ export function standPreOrderUpsell(stand: UpsellStand): CartUpsellOffer | null 
     priceCents: priced.saleCents,
     compareAtCents: priced.compareAtCents,
     stockQuantity: product.stockQuantity,
+    imageUrl: product.imageUrl ?? null,
   };
 }
 
@@ -80,6 +88,7 @@ export async function standPagePreOrderUpsells(stand: UpsellStand): Promise<Page
       priceCents: priced.saleCents,
       compareAtCents: priced.compareAtCents,
       stockQuantity: product.stockQuantity,
+      imageUrl: product.imageUrl ?? null,
       pageProductIds: page.items.map((i) => i.productId),
     });
   }

@@ -9,6 +9,7 @@ export type CartUpsellOffer = {
   /** List price when discounted; show struck through. */
   compareAtCents?: number | null;
   stockQuantity: number;
+  imageUrl?: string | null;
 };
 
 export type StandPreOrderUpsell = CartUpsellOffer | null;
@@ -37,6 +38,7 @@ function preOrderOfferFromTrigger(
     priceCents: priced.saleCents,
     compareAtCents: priced.compareAtCents,
     stockQuantity: offer.stockQuantity,
+    imageUrl: offer.imageUrl,
   };
 }
 
@@ -109,6 +111,7 @@ export function resolveCartUpsell(input: {
         priceCents: pageOffer.priceCents,
         compareAtCents: pageOffer.compareAtCents,
         stockQuantity: pageOffer.stockQuantity,
+        imageUrl: pageOffer.imageUrl,
       };
     }
     for (const line of nonUpsell) {
@@ -160,5 +163,6 @@ export function resolveCartUpsell(input: {
     name: offer.name,
     priceCents: pick.priceCents ?? offer.priceCents,
     stockQuantity: offer.stockQuantity,
+    imageUrl: offer.imageUrl,
   };
 }

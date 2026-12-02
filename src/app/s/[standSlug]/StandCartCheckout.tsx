@@ -627,6 +627,7 @@ export default function StandCartCheckout({
           name={activeUpsell.name}
           priceCents={activeUpsell.priceCents}
           compareAtCents={activeUpsell.compareAtCents}
+          imageUrl={activeUpsell.imageUrl}
           currency={currency}
           onAdd={() => {
             persist([
