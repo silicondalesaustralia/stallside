@@ -124,8 +124,8 @@ export default function EmailBlockEditor({
         </button>
       </div>
 
-      <div className="grid gap-2 rounded-lg border border-[var(--line)] bg-white p-3 sm:grid-cols-3">
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)] sm:col-span-3">
+      <div className="grid gap-2 rounded-lg border border-[var(--line)] bg-white p-3 sm:grid-cols-3 lg:grid-cols-5">
+        <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)] sm:col-span-3 lg:col-span-5">
           Brand colours
         </p>
         <label className="text-xs">
@@ -166,6 +166,34 @@ export default function EmailBlockEditor({
               onChange({
                 ...document,
                 brand: { ...brand, buttonTextColor: e.target.value },
+              })
+            }
+          />
+        </label>
+        <label className="text-xs">
+          Sale badge
+          <input
+            type="color"
+            className="mt-1 h-9 w-full cursor-pointer rounded border border-[var(--line)]"
+            value={brand.saleBadgeColor || "#8a2e2e"}
+            onChange={(e) =>
+              onChange({
+                ...document,
+                brand: { ...brand, saleBadgeColor: e.target.value },
+              })
+            }
+          />
+        </label>
+        <label className="text-xs">
+          Sale text
+          <input
+            type="color"
+            className="mt-1 h-9 w-full cursor-pointer rounded border border-[var(--line)]"
+            value={brand.saleBadgeTextColor || "#ffffff"}
+            onChange={(e) =>
+              onChange({
+                ...document,
+                brand: { ...brand, saleBadgeTextColor: e.target.value },
               })
             }
           />

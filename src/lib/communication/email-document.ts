@@ -95,6 +95,8 @@ export const emailDocumentSchema = z.object({
       primaryColor: z.string().optional(),
       buttonColor: z.string().optional(),
       buttonTextColor: z.string().optional(),
+      saleBadgeColor: z.string().optional(),
+      saleBadgeTextColor: z.string().optional(),
     })
     .optional(),
   blocks: z.array(emailBlockSchema),

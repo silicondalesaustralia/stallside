@@ -23,6 +23,8 @@ export type BlockContext = {
 export const FONT = "system-ui,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
 const DEFAULT_BUTTON = "#2e7d3f";
 const DEFAULT_BUTTON_TEXT = "#ffffff";
+const DEFAULT_SALE_BADGE = "#8a2e2e";
+const DEFAULT_SALE_BADGE_TEXT = "#ffffff";
 const SPACER_PX = { sm: 12, md: 24, lg: 40 } as const;
 
 /** Content image widths inside the 600px email. */
@@ -80,14 +82,16 @@ function productThumb(src: string | null, alt: string, width: number): string {
   return `<div style="display:block;width:100%;max-width:${width}px;height:${width}px;background:#eee;line-height:${width}px;font-size:1px;margin:0 auto">&nbsp;</div>`;
 }
 
-function productPriceHtml(p: ProductView): string {
+function productPriceHtml(p: ProductView, brand: EmailBrand): string {
   const now = escapeHtml(p.priceLabel);
   const was = p.compareAtLabel?.trim();
   const pct = p.percentOff != null && p.percentOff > 0 ? p.percentOff : null;
   if (!was || pct == null) {
     return `<div style="font-size:14px;line-height:20px;color:#555;padding-bottom:2px;text-align:center">${now}</div>`;
   }
-  const badge = `<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:#8a2e2e;color:#fff;font-size:11px;font-weight:700;line-height:14px;vertical-align:middle">${pct}%&nbsp;off</span>`;
+  const bg = escapeHtml(brand.saleBadgeColor || DEFAULT_SALE_BADGE);
+  const fg = escapeHtml(brand.saleBadgeTextColor || DEFAULT_SALE_BADGE_TEXT);
+  const badge = `<span style="display:inline-block;padding:2px 7px;border-radius:999px;background:${bg};color:${fg};font-size:11px;font-weight:700;line-height:14px;vertical-align:middle">${pct}%&nbsp;off</span>`;
   return `<div style="font-size:14px;line-height:22px;color:#555;padding-bottom:2px;text-align:center"><span style="text-decoration:line-through;color:#999">${escapeHtml(was)}</span>&nbsp;<span style="font-weight:700;color:#1a1a1a">${now}</span>&nbsp;${badge}</div>`;
 }
 
@@ -101,7 +105,7 @@ function productCell(
   const image = productThumb(p.imageUrl, p.name, width);
   const href = escapeHtml(p.href);
   const buy = showButton ? smallButton(buttonLabel, p.href, brand) : "";
-  return `<a href="${href}" style="color:inherit;text-decoration:none">${image}<div style="padding:8px 4px 0;font-size:15px;font-weight:600;line-height:20px;min-height:40px;text-align:center">${escapeHtml(p.name)}</div>${productPriceHtml(p)}</a>${buy}`;
+  return `<a href="${href}" style="color:inherit;text-decoration:none">${image}<div style="padding:8px 4px 0;font-size:15px;font-weight:600;line-height:20px;min-height:40px;text-align:center">${escapeHtml(p.name)}</div>${productPriceHtml(p, brand)}</a>${buy}`;
 }
 
 function productsGrid(

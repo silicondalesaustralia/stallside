@@ -66,7 +66,11 @@ test("products render from productViews", () => {
 
 test("on-sale product cards show strikethrough and percent-off badge", () => {
   const html = compileEmailDocument(
-    { version: 1, blocks: [{ id: "p", type: "products", productIds: ["1"], columns: 1 }] },
+    {
+      version: 1,
+      brand: { saleBadgeColor: "#aa3300", saleBadgeTextColor: "#ffee00" },
+      blocks: [{ id: "p", type: "products", productIds: ["1"], columns: 1 }],
+    },
     {
       ...opts,
       productViews: [
@@ -86,6 +90,8 @@ test("on-sale product cards show strikethrough and percent-off badge", () => {
   assert.match(html, /\$12\.00/);
   assert.match(html, /\$9\.00/);
   assert.match(html, /25%&nbsp;off/);
+  assert.match(html, /background:#aa3300/);
+  assert.match(html, /color:#ffee00/);
 });
 
 test("product cards respect limit and buy button label", () => {
