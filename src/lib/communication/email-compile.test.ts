@@ -59,6 +59,8 @@ test("products render from productViews", () => {
   assert.match(html, /Eggs/);
   assert.match(html, /\$8\.00/);
   assert.match(html, /Shop/);
+  assert.match(html, /object-fit:cover/);
+  assert.match(html, /height:\d+px/);
 });
 
 test("product cards respect limit and buy button label", () => {

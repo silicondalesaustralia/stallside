@@ -67,6 +67,15 @@ function smallButton(label: string, url: string, brand: EmailBrand): string {
   return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-top:10px"><tr><td align="center" bgcolor="${escapeHtml(bg)}" style="border-radius:999px;background:${escapeHtml(bg)}"><a href="${escapeHtml(url)}" target="_blank" style="display:inline-block;padding:8px 16px;font-family:${FONT};font-size:13px;font-weight:600;line-height:16px;color:${escapeHtml(fg)};text-decoration:none">${escapeHtml(label)}</a></td></tr></table>`;
 }
 
+/** Square crop so every product card image is the same height in a row. */
+function productThumb(src: string | null, alt: string, width: number): string {
+  const safe = src ? safeUrl(src, false) : null;
+  if (safe) {
+    return `<img src="${escapeHtml(safe)}" alt="${escapeHtml(alt)}" width="${width}" height="${width}" style="display:block;width:100%;max-width:${width}px;height:${width}px;object-fit:cover;border:0" />`;
+  }
+  return `<div style="display:block;width:100%;max-width:${width}px;height:${width}px;background:#eee;line-height:${width}px;font-size:1px">&nbsp;</div>`;
+}
+
 function productCell(
   p: ProductView,
   width: number,
@@ -74,10 +83,10 @@ function productCell(
   buttonLabel: string,
   showButton: boolean,
 ): string {
-  const image = p.imageUrl && safeUrl(p.imageUrl, false) ? img(p.imageUrl, p.name, width) : "";
+  const image = productThumb(p.imageUrl, p.name, width);
   const href = escapeHtml(p.href);
   const buy = showButton ? smallButton(buttonLabel, p.href, brand) : "";
-  return `<a href="${href}" style="color:inherit;text-decoration:none">${image}<div style="padding:8px 0 0;font-size:15px;font-weight:600">${escapeHtml(p.name)}</div><div style="font-size:14px;color:#555;padding-bottom:2px">${escapeHtml(p.priceLabel)}</div></a>${buy}`;
+  return `<a href="${href}" style="color:inherit;text-decoration:none">${image}<div style="padding:8px 0 0;font-size:15px;font-weight:600;line-height:20px;min-height:40px">${escapeHtml(p.name)}</div><div style="font-size:14px;line-height:20px;color:#555;padding-bottom:2px">${escapeHtml(p.priceLabel)}</div></a>${buy}`;
 }
 
 function productsGrid(

@@ -19,6 +19,7 @@ import {
 } from "@/lib/communication/templates";
 import CommunicationAudienceFields from "./CommunicationAudienceFields";
 import CommunicationEmailPreview from "./CommunicationEmailPreview";
+import ComposerSplitPane from "./ComposerSplitPane";
 import EmailBlockEditor from "./EmailBlockEditor";
 
 type CustomerOpt = { id: string; name: string | null; email: string | null };
@@ -162,125 +163,126 @@ export default function CommunicationComposer({
       <input type="hidden" name="ctaUrl" value="" />
       <input type="hidden" name="imageUrl" value="" />
 
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:items-start">
-        <div className="flex flex-col gap-4 rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <CommunicationAudienceFields
-            audienceType={audienceType}
-            setAudienceType={setAudienceType}
-            customers={customers}
-            products={products}
-            lists={lists}
-            preOrderPages={preOrderPages}
-            selectedProducts={selectedProducts}
-            onToggleProduct={(id) =>
-              setSelectedProducts((prev) =>
-                prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
-              )
-            }
-            initialCustomerId={
-              draft?.audienceType === "customer" ? draft.audienceRefId : initialCustomerId
-            }
-            listId={listId}
-            onListIdChange={setListId}
-            initialMembers={initialListMembers}
-          />
+      <ComposerSplitPane
+        editor={
+          <div className="flex flex-col gap-4 rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
+            <CommunicationAudienceFields
+              audienceType={audienceType}
+              setAudienceType={setAudienceType}
+              customers={customers}
+              products={products}
+              lists={lists}
+              preOrderPages={preOrderPages}
+              selectedProducts={selectedProducts}
+              onToggleProduct={(id) =>
+                setSelectedProducts((prev) =>
+                  prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id],
+                )
+              }
+              initialCustomerId={
+                draft?.audienceType === "customer" ? draft.audienceRefId : initialCustomerId
+              }
+              listId={listId}
+              onListIdChange={setListId}
+              initialMembers={initialListMembers}
+            />
 
-          {audienceCount !== null ? (
-            <p className="text-sm text-[var(--muted)]">
-              About <span className="font-semibold text-[var(--ink)]">{audienceCount}</span>{" "}
-              recipient{audienceCount === 1 ? "" : "s"} right now
-            </p>
-          ) : null}
+            {audienceCount !== null ? (
+              <p className="text-sm text-[var(--muted)]">
+                About <span className="font-semibold text-[var(--ink)]">{audienceCount}</span>{" "}
+                recipient{audienceCount === 1 ? "" : "s"} right now
+              </p>
+            ) : null}
 
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">Subject</span>
-            <input name="subject" required maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} className={field} />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">Preview text (inbox snippet)</span>
-            <input name="previewText" maxLength={200} value={previewText} onChange={(e) => setPreviewText(e.target.value)} className={field} />
-          </label>
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="font-medium">Subject</span>
+              <input name="subject" required maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} className={field} />
+            </label>
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="font-medium">Preview text (inbox snippet)</span>
+              <input name="previewText" maxLength={200} value={previewText} onChange={(e) => setPreviewText(e.target.value)} className={field} />
+            </label>
 
-          <div className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">Start from a template</span>
+            <div className="flex flex-col gap-1 text-sm">
+              <span className="font-medium">Start from a template</span>
+              <div className="flex flex-wrap gap-2">
+                <select
+                  className={field}
+                  value={templateKey}
+                  onChange={(e) => setTemplateKey(e.target.value)}
+                >
+                  <option value="">Blank / current layout</option>
+                  {COMMUNICATION_TEMPLATES.map((t) => (
+                    <option key={t.key} value={t.key}>
+                      {t.label}
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  className="rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-xs font-semibold hover:bg-[var(--wash)]"
+                  disabled={!templateKey}
+                  onClick={() => {
+                    const t = COMMUNICATION_TEMPLATES.find((x) => x.key === templateKey);
+                    if (!t) return;
+                    setDocument(templateToDocument(t.key, shopUrl));
+                    setSubject(t.subject);
+                    setPreviewText(t.previewText);
+                  }}
+                >
+                  Apply template
+                </button>
+              </div>
+              <p className="text-xs text-[var(--muted)]">
+                Apply replaces the current blocks. Save a draft first if you want to keep your work.
+              </p>
+            </div>
+
+            <EmailBlockEditor
+              document={document}
+              onChange={setDocument}
+              products={products}
+              categories={categories}
+              shopUrl={shopUrl}
+              logoUrl={logoUrl}
+            />
+
+            {promotions.length > 0 ? (
+              <label className="flex flex-col gap-1 text-sm">
+                <span className="font-medium">Attach discount (optional)</span>
+                <select name="promotionId" value={promotionId} onChange={(e) => setPromotionId(e.target.value)} className={field}>
+                  <option value="">None</option>
+                  {promotions.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {p.name}
+                      {p.code ? ` (${p.code})` : ""}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            ) : null}
+
+            <label className="flex flex-col gap-1 text-sm">
+              <span className="font-medium">Schedule send (optional)</span>
+              <input type="datetime-local" name="scheduledAt" value={scheduledLocal} onChange={(e) => setScheduledLocal(e.target.value)} className={field} />
+            </label>
+
+            {message ? <p className="text-sm text-[var(--warn)]">{message}</p> : null}
+
             <div className="flex flex-wrap gap-2">
-              <select
-                className={field}
-                value={templateKey}
-                onChange={(e) => setTemplateKey(e.target.value)}
-              >
-                <option value="">Blank / current layout</option>
-                {COMMUNICATION_TEMPLATES.map((t) => (
-                  <option key={t.key} value={t.key}>
-                    {t.label}
-                  </option>
-                ))}
-              </select>
-              <button
-                type="button"
-                className="rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-xs font-semibold hover:bg-[var(--wash)]"
-                disabled={!templateKey}
-                onClick={() => {
-                  const t = COMMUNICATION_TEMPLATES.find((x) => x.key === templateKey);
-                  if (!t) return;
-                  setDocument(templateToDocument(t.key, shopUrl));
-                  setSubject(t.subject);
-                  setPreviewText(t.previewText);
-                }}
-              >
-                Apply template
+              <button type="submit" disabled={pending} formAction={runAction(saveCommunicationDraft)} className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60">
+                {pending ? "Saving…" : "Save draft"}
+              </button>
+              <button type="submit" disabled={pending} formAction={runAction(sendCommunicationTest)} className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60">
+                Send test to me
+              </button>
+              <button type="submit" disabled={pending} formAction={runAction(createAndSendCommunication)} className="rounded-lg bg-[var(--leaf)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60">
+                {pending ? "Working…" : scheduledLocal ? "Schedule" : audienceCount != null ? `Send to ${audienceCount}` : "Send"}
               </button>
             </div>
-            <p className="text-xs text-[var(--muted)]">
-              Apply replaces the current blocks. Save a draft first if you want to keep your work.
-            </p>
           </div>
-
-          <EmailBlockEditor
-            document={document}
-            onChange={setDocument}
-            products={products}
-            categories={categories}
-            shopUrl={shopUrl}
-            logoUrl={logoUrl}
-          />
-
-          {promotions.length > 0 ? (
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="font-medium">Attach discount (optional)</span>
-              <select name="promotionId" value={promotionId} onChange={(e) => setPromotionId(e.target.value)} className={field}>
-                <option value="">None</option>
-                {promotions.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                    {p.code ? ` (${p.code})` : ""}
-                  </option>
-                ))}
-              </select>
-            </label>
-          ) : null}
-
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">Schedule send (optional)</span>
-            <input type="datetime-local" name="scheduledAt" value={scheduledLocal} onChange={(e) => setScheduledLocal(e.target.value)} className={field} />
-          </label>
-
-          {message ? <p className="text-sm text-[var(--warn)]">{message}</p> : null}
-
-          <div className="flex flex-wrap gap-2">
-            <button type="submit" disabled={pending} formAction={runAction(saveCommunicationDraft)} className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60">
-              {pending ? "Saving…" : "Save draft"}
-            </button>
-            <button type="submit" disabled={pending} formAction={runAction(sendCommunicationTest)} className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60">
-              Send test to me
-            </button>
-            <button type="submit" disabled={pending} formAction={runAction(createAndSendCommunication)} className="rounded-lg bg-[var(--leaf)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60">
-              {pending ? "Working…" : scheduledLocal ? "Schedule" : audienceCount != null ? `Send to ${audienceCount}` : "Send"}
-            </button>
-          </div>
-        </div>
-
-        <aside className="lg:sticky lg:top-4">
+        }
+        preview={
           <div className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-4">
             <CommunicationEmailPreview
               document={document}
@@ -291,8 +293,8 @@ export default function CommunicationComposer({
               products={products}
             />
           </div>
-        </aside>
-      </div>
+        }
+      />
     </form>
   );
 }
