@@ -1,22 +1,39 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useMemo, useState, useTransition } from "react";
 import {
   createAndSendCommunication,
   previewCommunicationAudience,
   saveCommunicationDraft,
   sendCommunicationTest,
 } from "../actions";
-import { COMMUNICATION_TEMPLATES } from "@/lib/communication/templates";
+import {
+  createDefaultDocument,
+  documentFromLegacyFields,
+  parseEmailDocument,
+  type EmailDocument,
+} from "@/lib/communication/email-document";
+import {
+  COMMUNICATION_TEMPLATES,
+  templateToDocument,
+} from "@/lib/communication/templates";
 import CommunicationAudienceFields from "./CommunicationAudienceFields";
 import CommunicationEmailPreview from "./CommunicationEmailPreview";
-import CommunicationRichTextEditor from "./CommunicationRichTextEditor";
+import EmailBlockEditor from "./EmailBlockEditor";
 
 type CustomerOpt = { id: string; name: string | null; email: string | null };
-type ProductOpt = { id: string; name: string };
+type ProductOpt = {
+  id: string;
+  name: string;
+  imageUrl?: string | null;
+  priceCents?: number;
+  currency?: string;
+  href?: string;
+};
 type ListOpt = { id: string; name: string };
 type PageOpt = { id: string; title: string };
 type PromoOpt = { id: string; name: string; code: string | null };
+type CategoryOpt = { id: string; title: string; imageUrl: string | null };
 
 export type ComposerDraft = {
   id: string;
@@ -32,10 +49,20 @@ export type ComposerDraft = {
   promotionId: string | null;
   templateKey: string | null;
   scheduledAt: string | null;
+  document?: unknown;
 };
 
 const field =
   "rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm";
+
+function initialDocument(draft?: ComposerDraft | null): EmailDocument {
+  const fromJson = draft?.document ? parseEmailDocument(draft.document) : null;
+  if (fromJson) return fromJson;
+  if (draft?.body || draft?.heading || draft?.imageUrl || draft?.ctaLabel) {
+    return documentFromLegacyFields(draft);
+  }
+  return createDefaultDocument();
+}
 
 export default function CommunicationComposer({
   customers,
@@ -43,6 +70,7 @@ export default function CommunicationComposer({
   lists,
   preOrderPages,
   promotions,
+  categories,
   shopUrl,
   businessName,
   initialCustomerId,
@@ -55,6 +83,7 @@ export default function CommunicationComposer({
   lists: ListOpt[];
   preOrderPages: PageOpt[];
   promotions: PromoOpt[];
+  categories: CategoryOpt[];
   shopUrl: string;
   businessName: string;
   initialCustomerId: string | null;
@@ -78,13 +107,9 @@ export default function CommunicationComposer({
   );
   const [subject, setSubject] = useState(draft?.subject ?? "");
   const [previewText, setPreviewText] = useState(draft?.previewText ?? "");
-  const [heading, setHeading] = useState(draft?.heading ?? "");
-  const [body, setBody] = useState(draft?.body ?? "");
-  const [ctaLabel, setCtaLabel] = useState(draft?.ctaLabel ?? "");
-  const [ctaUrl, setCtaUrl] = useState(draft?.ctaUrl ?? "");
-  const [imageUrl, setImageUrl] = useState(draft?.imageUrl ?? "");
   const [promotionId, setPromotionId] = useState(draft?.promotionId ?? "");
   const [templateKey, setTemplateKey] = useState(draft?.templateKey ?? "");
+  const [document, setDocument] = useState<EmailDocument>(() => initialDocument(draft));
   const [scheduledLocal, setScheduledLocal] = useState(() => {
     if (!draft?.scheduledAt) return "";
     const d = new Date(draft.scheduledAt);
@@ -96,25 +121,15 @@ export default function CommunicationComposer({
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
 
-  function applyTemplate(key: string) {
-    const t = COMMUNICATION_TEMPLATES.find((x) => x.key === key);
-    if (!t) return;
-    setTemplateKey(t.key);
-    setSubject(t.subject);
-    setPreviewText(t.previewText);
-    setHeading(t.heading);
-    setCtaLabel(t.ctaLabel);
-    setBody(t.body);
-    if (!ctaUrl && shopUrl) setCtaUrl(shopUrl);
-    window.dispatchEvent(new CustomEvent("communication-fill-body", { detail: t.body }));
-  }
+  const documentJson = useMemo(() => JSON.stringify(document), [document]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
-      const form = document.getElementById("communication-composer") as HTMLFormElement | null;
-      if (!form) return;
-      const fd = new FormData(form);
-      void previewCommunicationAudience(fd).then((r) => setAudienceCount(r.count));
+      const el = globalThis.document.getElementById(
+        "communication-composer",
+      ) as HTMLFormElement | null;
+      if (!el) return;
+      void previewCommunicationAudience(new FormData(el)).then((r) => setAudienceCount(r.count));
     }, 400);
     return () => window.clearTimeout(timer);
   }, [audienceType, listId, selectedProducts]);
@@ -137,30 +152,16 @@ export default function CommunicationComposer({
   return (
     <form id="communication-composer" className="flex flex-col gap-4">
       {draft?.id ? <input type="hidden" name="campaignId" value={draft.id} /> : null}
+      <input type="hidden" name="documentJson" value={documentJson} />
       <input type="hidden" name="templateKey" value={templateKey} />
+      <input type="hidden" name="body" value="" />
+      <input type="hidden" name="heading" value="" />
+      <input type="hidden" name="ctaLabel" value="" />
+      <input type="hidden" name="ctaUrl" value="" />
+      <input type="hidden" name="imageUrl" value="" />
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(280px,420px)] lg:items-start">
         <div className="flex flex-col gap-4 rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">Template (optional)</span>
-            <select
-              className={field}
-              value={templateKey}
-              onChange={(e) => {
-                const key = e.target.value;
-                if (key) applyTemplate(key);
-                else setTemplateKey("");
-              }}
-            >
-              <option value="">Start from scratch</option>
-              {COMMUNICATION_TEMPLATES.map((t) => (
-                <option key={t.key} value={t.key}>
-                  {t.label}
-                </option>
-              ))}
-            </select>
-          </label>
-
           <CommunicationAudienceFields
             audienceType={audienceType}
             setAudienceType={setAudienceType}
@@ -191,82 +192,60 @@ export default function CommunicationComposer({
 
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium">Subject</span>
-            <input
-              name="subject"
-              required
-              maxLength={200}
-              value={subject}
-              onChange={(e) => setSubject(e.target.value)}
-              className={field}
-            />
+            <input name="subject" required maxLength={200} value={subject} onChange={(e) => setSubject(e.target.value)} className={field} />
           </label>
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium">Preview text (inbox snippet)</span>
-            <input
-              name="previewText"
-              maxLength={200}
-              value={previewText}
-              onChange={(e) => setPreviewText(e.target.value)}
-              placeholder="Shows next to the subject in most inboxes"
-              className={field}
-            />
+            <input name="previewText" maxLength={200} value={previewText} onChange={(e) => setPreviewText(e.target.value)} className={field} />
           </label>
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">Heading (optional)</span>
-            <input
-              name="heading"
-              maxLength={200}
-              value={heading}
-              onChange={(e) => setHeading(e.target.value)}
-              className={field}
-            />
-          </label>
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium">Hero image URL (optional)</span>
-            <input
-              name="imageUrl"
-              maxLength={500}
-              value={imageUrl}
-              onChange={(e) => setImageUrl(e.target.value)}
-              placeholder="https://"
-              className={field}
-            />
-          </label>
-          <CommunicationRichTextEditor
-            defaultValue={draft?.body ?? ""}
-            onChange={setBody}
-          />
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="font-medium">Button label (optional)</span>
-              <input
-                name="ctaLabel"
-                placeholder="Shop now"
-                value={ctaLabel}
-                onChange={(e) => setCtaLabel(e.target.value)}
+
+          <div className="flex flex-col gap-1 text-sm">
+            <span className="font-medium">Start from a template</span>
+            <div className="flex flex-wrap gap-2">
+              <select
                 className={field}
-              />
-            </label>
-            <label className="flex flex-col gap-1 text-sm">
-              <span className="font-medium">Button URL (optional)</span>
-              <input
-                name="ctaUrl"
-                placeholder="https://"
-                value={ctaUrl}
-                onChange={(e) => setCtaUrl(e.target.value)}
-                className={field}
-              />
-            </label>
+                value={templateKey}
+                onChange={(e) => setTemplateKey(e.target.value)}
+              >
+                <option value="">Blank / current layout</option>
+                {COMMUNICATION_TEMPLATES.map((t) => (
+                  <option key={t.key} value={t.key}>
+                    {t.label}
+                  </option>
+                ))}
+              </select>
+              <button
+                type="button"
+                className="rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-xs font-semibold hover:bg-[var(--wash)]"
+                disabled={!templateKey}
+                onClick={() => {
+                  const t = COMMUNICATION_TEMPLATES.find((x) => x.key === templateKey);
+                  if (!t) return;
+                  setDocument(templateToDocument(t.key, shopUrl));
+                  setSubject(t.subject);
+                  setPreviewText(t.previewText);
+                }}
+              >
+                Apply template
+              </button>
+            </div>
+            <p className="text-xs text-[var(--muted)]">
+              Apply replaces the current blocks. Save a draft first if you want to keep your work.
+            </p>
           </div>
+
+          <EmailBlockEditor
+            document={document}
+            onChange={setDocument}
+            products={products}
+            categories={categories}
+            shopUrl={shopUrl}
+          />
+
           {promotions.length > 0 ? (
             <label className="flex flex-col gap-1 text-sm">
               <span className="font-medium">Attach discount (optional)</span>
-              <select
-                name="promotionId"
-                value={promotionId}
-                onChange={(e) => setPromotionId(e.target.value)}
-                className={field}
-              >
+              <select name="promotionId" value={promotionId} onChange={(e) => setPromotionId(e.target.value)} className={field}>
                 <option value="">None</option>
                 {promotions.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -277,52 +256,23 @@ export default function CommunicationComposer({
               </select>
             </label>
           ) : null}
+
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium">Schedule send (optional)</span>
-            <input
-              type="datetime-local"
-              name="scheduledAt"
-              value={scheduledLocal}
-              onChange={(e) => setScheduledLocal(e.target.value)}
-              className={field}
-            />
-            <span className="text-xs text-[var(--muted)]">
-              Leave blank to send now. Scheduled messages stay as drafts until the time arrives.
-            </span>
+            <input type="datetime-local" name="scheduledAt" value={scheduledLocal} onChange={(e) => setScheduledLocal(e.target.value)} className={field} />
           </label>
 
           {message ? <p className="text-sm text-[var(--warn)]">{message}</p> : null}
 
           <div className="flex flex-wrap gap-2">
-            <button
-              type="submit"
-              disabled={pending}
-              formAction={runAction(saveCommunicationDraft)}
-              className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60"
-            >
+            <button type="submit" disabled={pending} formAction={runAction(saveCommunicationDraft)} className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60">
               {pending ? "Saving…" : "Save draft"}
             </button>
-            <button
-              type="submit"
-              disabled={pending}
-              formAction={runAction(sendCommunicationTest)}
-              className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60"
-            >
+            <button type="submit" disabled={pending} formAction={runAction(sendCommunicationTest)} className="rounded-lg border border-[var(--line)] bg-white px-4 py-3 text-sm font-semibold disabled:opacity-60">
               Send test to me
             </button>
-            <button
-              type="submit"
-              disabled={pending}
-              formAction={runAction(createAndSendCommunication)}
-              className="rounded-lg bg-[var(--leaf)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60"
-            >
-              {pending
-                ? "Working…"
-                : scheduledLocal
-                  ? "Schedule"
-                  : audienceCount != null
-                    ? `Send to ${audienceCount}`
-                    : "Send"}
+            <button type="submit" disabled={pending} formAction={runAction(createAndSendCommunication)} className="rounded-lg bg-[var(--leaf)] px-4 py-3 text-sm font-semibold text-white disabled:opacity-60">
+              {pending ? "Working…" : scheduledLocal ? "Schedule" : audienceCount != null ? `Send to ${audienceCount}` : "Send"}
             </button>
           </div>
         </div>
@@ -330,14 +280,12 @@ export default function CommunicationComposer({
         <aside className="lg:sticky lg:top-4">
           <div className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-4">
             <CommunicationEmailPreview
+              document={document}
               businessName={businessName}
               subject={subject}
               previewText={previewText}
-              heading={heading}
-              body={body}
-              imageUrl={imageUrl}
-              ctaLabel={ctaLabel}
-              ctaUrl={ctaUrl}
+              shopUrl={shopUrl}
+              products={products}
             />
           </div>
         </aside>

@@ -14,8 +14,8 @@ export const communicationArticles: KnowledgeArticle[] = [
       "Optionally pick a Template (restock, new products, market week, sale, or thank you).",
       "Under Who, choose Everyone opted into marketing, a Saved list, people who Bought via a pre-order page, people who Bought these products, or One customer.",
       "For a saved list, untick anyone you want to leave out in Recipients.",
-      "Enter Subject and optional Preview text (inbox snippet), Heading, and Message. The right-hand preview updates as you type (desktop or mobile).",
-      "Add a hero image URL, button, or attach a discount if you like. Save draft, Send test to me, Schedule, or Send now. Drafts open from the Drafts filter.",
+      "Enter Subject and Preview text, then build the email with blocks: Hero, Text, Button, Products, Category, Image, Divider, Spacer. Reorder with ↑ ↓.",
+      "The right-hand preview shows the real 600px email (desktop or mobile). Hero images work best at 1200×600. Save draft, Send test, Schedule, or Send.",
     ],
     tips: [
       "Free includes 25 campaign emails per month; Pro includes 1,000. Buy extra packs anytime on the Communication page.",

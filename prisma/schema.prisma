@@ -3005,6 +3005,8 @@ model Campaign {
   imageUrl               String?
   ctaLabel               String?
   ctaUrl                 String?
+  /// Block-based email document (EmailDocument v1). Null = legacy heading/body fields.
+  document               Json?
   segmentId              String?
   segment                CustomerSegment?    @relation(fields: [segmentId], references: [id], onDelete: SetNull)
   promotionId            String?

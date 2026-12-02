@@ -3,6 +3,7 @@ import { ensureStandingLists } from "@/lib/crm/standing-lists";
 import { countSegmentAudience, parseSegmentRules } from "@/lib/crm/segments";
 import { STANDING_LIST_PRESET_KEYS } from "@/lib/crm/segment-rules";
 import { listEmailableCustomers } from "@/lib/crm/list-emailable-customers";
+import { shopFullUrl } from "@/lib/storefront/paths";
 
 /** Latest 50 messages. */
 export function listOwnerCampaigns(ownerId: string) {
@@ -47,31 +48,76 @@ export function getOwnerCampaign(ownerId: string, campaignId: string) {
 /** Everything the composer can pick from. */
 export async function loadComposeOptions(ownerId: string) {
   await ensureStandingLists(ownerId);
-  const [customers, products, lists, preOrderPages, promotions] = await Promise.all([
-    listEmailableCustomers(ownerId),
-    prisma.product.findMany({
-      where: { ownerId, isArchived: false, isHidden: false },
-      orderBy: { name: "asc" },
-      take: 300,
-      select: { id: true, name: true },
-    }),
-    prisma.customerSegment.findMany({
-      where: { ownerId, isActive: true },
-      orderBy: { name: "asc" },
-      select: { id: true, name: true },
-    }),
-    prisma.preOrderPage.findMany({
-      where: { ownerId },
-      orderBy: [{ isActive: "desc" }, { collectionAt: "desc" }],
-      take: 100,
-      select: { id: true, title: true },
-    }),
-    prisma.promotion.findMany({
-      where: { ownerId, isActive: true },
-      orderBy: { updatedAt: "desc" },
-      take: 50,
-      select: { id: true, name: true, code: true },
-    }),
-  ]);
-  return { customers, products, lists, preOrderPages, promotions };
+  const [customers, products, lists, preOrderPages, promotions, categories, stand] =
+    await Promise.all([
+      listEmailableCustomers(ownerId),
+      prisma.product.findMany({
+        where: { ownerId, isArchived: false, isHidden: false },
+        orderBy: { name: "asc" },
+        take: 300,
+        select: {
+          id: true,
+          name: true,
+          imageUrl: true,
+          priceCents: true,
+          slug: true,
+          stand: { select: { slug: true, currency: true } },
+        },
+      }),
+      prisma.customerSegment.findMany({
+        where: { ownerId, isActive: true },
+        orderBy: { name: "asc" },
+        select: { id: true, name: true },
+      }),
+      prisma.preOrderPage.findMany({
+        where: { ownerId },
+        orderBy: [{ isActive: "desc" }, { collectionAt: "desc" }],
+        take: 100,
+        select: { id: true, title: true },
+      }),
+      prisma.promotion.findMany({
+        where: { ownerId, isActive: true },
+        orderBy: { updatedAt: "desc" },
+        take: 50,
+        select: { id: true, name: true, code: true },
+      }),
+      prisma.category.findMany({
+        where: { ownerId, isActive: true },
+        orderBy: { sortOrder: "asc" },
+        take: 100,
+        select: { id: true, title: true, imageUrl: true, slug: true },
+      }),
+      prisma.stand.findFirst({
+        where: { ownerId, isActive: true },
+        orderBy: { createdAt: "asc" },
+        select: { slug: true },
+      }),
+    ]);
+
+  const shopUrl = stand ? shopFullUrl(stand.slug) : "";
+  const productOpts = products.map((p) => ({
+    id: p.id,
+    name: p.name,
+    imageUrl: p.imageUrl,
+    priceCents: p.priceCents,
+    currency: p.stand.currency,
+    href: shopFullUrl(p.stand.slug, `/product/${encodeURIComponent(p.slug)}`),
+  }));
+
+  const categoryOpts = categories.map((c) => ({
+    id: c.id,
+    title: c.title,
+    imageUrl: c.imageUrl,
+    href: stand ? shopFullUrl(stand.slug, `/shop/${encodeURIComponent(c.slug)}`) : undefined,
+  }));
+
+  return {
+    customers,
+    products: productOpts,
+    lists,
+    preOrderPages,
+    promotions,
+    categories: categoryOpts,
+    shopUrl,
+  };
 }

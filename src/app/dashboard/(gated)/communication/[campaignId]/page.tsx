@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import { requireOwner } from "@/lib/session";
 import { getOwnerCampaign } from "@/lib/communication/load";
 import { campaignBodyToEmailHtml } from "@/lib/grow/campaign-html";
+import { parseEmailDocument } from "@/lib/communication/email-document";
 import CampaignDetailActions from "./CampaignDetailActions";
+
+function looksCompiled(body: string) {
+  return /<!doctype html>/i.test(body) || /role="presentation"/i.test(body);
+}
 
 export default async function CommunicationDetailPage({
   params,
@@ -15,7 +20,8 @@ export default async function CommunicationDetailPage({
   const campaign = await getOwnerCampaign(owner.id, campaignId);
   if (!campaign) notFound();
 
-  const bodyHtml = campaignBodyToEmailHtml(campaign.body);
+  const hasDoc = Boolean(parseEmailDocument(campaign.document));
+  const compiled = hasDoc || looksCompiled(campaign.body);
 
   return (
     <main className="flex flex-col gap-6">
@@ -47,33 +53,19 @@ export default async function CommunicationDetailPage({
         {campaign.previewText ? (
           <p className="mt-1 text-xs text-[var(--muted)]">Preview: {campaign.previewText}</p>
         ) : null}
-        {campaign.imageUrl ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            src={campaign.imageUrl}
-            alt=""
-            className="mt-3 max-h-56 w-full rounded-lg object-cover"
+        {compiled ? (
+          <iframe
+            title="Email"
+            sandbox=""
+            srcDoc={campaign.body}
+            className="mt-4 h-[480px] w-full max-w-[600px] rounded-lg border border-[var(--line)] bg-white"
           />
-        ) : null}
-        {campaign.heading ? (
-          <p className="mt-3 text-lg font-medium">{campaign.heading}</p>
-        ) : null}
-        <div
-          className="prose-campaign mt-3 text-[var(--ink)] [&_a]:text-[var(--leaf-dark)] [&_a]:underline [&_p]:my-2 [&_ul]:my-2 [&_ul]:list-disc [&_ul]:pl-5"
-          dangerouslySetInnerHTML={{ __html: bodyHtml }}
-        />
-        {campaign.ctaLabel && campaign.ctaUrl ? (
-          <p className="mt-4">
-            <a
-              href={campaign.ctaUrl}
-              className="inline-flex rounded-full bg-[var(--leaf)] px-4 py-2 text-sm font-semibold text-white"
-              target="_blank"
-              rel="noreferrer"
-            >
-              {campaign.ctaLabel}
-            </a>
-          </p>
-        ) : null}
+        ) : (
+          <div
+            className="prose-campaign mt-3 text-[var(--ink)] [&_a]:underline"
+            dangerouslySetInnerHTML={{ __html: campaignBodyToEmailHtml(campaign.body) }}
+          />
+        )}
       </section>
       {campaign.status === "SENDING" ? (
         <p className="text-sm text-[var(--muted)]">

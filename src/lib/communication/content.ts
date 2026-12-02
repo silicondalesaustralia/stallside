@@ -1,17 +1,17 @@
-import { z } from "zod";
 import {
   communicationInput,
   type CommunicationInput,
 } from "@/contracts/mobile/communication";
-import { campaignBodyHasText, sanitizeCampaignHtml } from "@/lib/grow/campaign-html";
+import { campaignBodyHasText } from "@/lib/grow/campaign-html";
+import { compileEmailDocument } from "./email-compile";
+import {
+  parseEmailDocument,
+  type EmailDocument,
+} from "./email-document";
+import type { ProductView } from "./email-compile-blocks";
 
 export { communicationInput };
 export type { CommunicationInput };
-
-const httpsUrl = z
-  .string()
-  .max(500)
-  .refine((v) => !v || /^https:\/\//i.test(v), "Image URL must start with https://");
 
 export type ParsedCampaignContent = {
   subject: string;
@@ -25,24 +25,22 @@ export type ParsedCampaignContent = {
   templateKey: string | null;
   scheduledAt: Date | null;
   name: string;
+  document: EmailDocument | null;
 };
 
+export type CompileContext = {
+  businessName: string;
+  shopHref?: string;
+  productViews?: ProductView[];
+};
+
+/** Validate compose input; prefer block document when present. */
 export function parseCampaignContent(
   input: CommunicationInput,
+  ctx: CompileContext,
 ): { ok: true; value: ParsedCampaignContent } | { error: string } {
   const subject = input.subject.trim();
-  const body = sanitizeCampaignHtml(input.body.trim());
-  const ctaLabelRaw = input.ctaLabel.trim();
-  const ctaUrlRaw = input.ctaUrl.trim();
-  if (!subject || !campaignBodyHasText(body)) return { error: "Subject and message are required." };
-  if (ctaLabelRaw && !ctaUrlRaw) return { error: "Add a button URL, or clear the button label." };
-  if (ctaUrlRaw && !ctaLabelRaw) return { error: "Add a button label, or clear the button URL." };
-
-  const imageRaw = (input.imageUrl ?? "").trim();
-  if (imageRaw) {
-    const checked = httpsUrl.safeParse(imageRaw);
-    if (!checked.success) return { error: "Hero image must be an https:// URL." };
-  }
+  if (!subject) return { error: "Subject is required." };
 
   let scheduledAt: Date | null = null;
   if (input.scheduledAt) {
@@ -52,20 +50,65 @@ export function parseCampaignContent(
     scheduledAt = d;
   }
 
+  const rawDoc = input.documentJson?.trim();
+  let document: EmailDocument | null = null;
+  if (rawDoc) {
+    try {
+      document = parseEmailDocument(JSON.parse(rawDoc));
+    } catch {
+      return { error: "Email layout is invalid. Refresh and try again." };
+    }
+    if (!document) return { error: "Email layout is invalid. Refresh and try again." };
+  }
+
+  if (document) {
+    const body = compileEmailDocument(document, {
+      businessName: ctx.businessName,
+      preheader: (input.previewText ?? "").trim() || undefined,
+      productViews: ctx.productViews,
+      shopHref: ctx.shopHref,
+    });
+    if (!body.includes("<table") || document.blocks.length === 0) {
+      return { error: "Add at least one content block to the email." };
+    }
+    const hero = document.blocks.find((b) => b.type === "hero");
+    const button = document.blocks.find((b) => b.type === "button" && b.url.trim());
+    return {
+      ok: true,
+      value: {
+        subject,
+        previewText: (input.previewText ?? "").trim().slice(0, 200) || null,
+        heading: hero && "heading" in hero ? hero.heading?.trim() || null : null,
+        body,
+        ctaLabel: button && button.type === "button" ? button.label : null,
+        ctaUrl: button && button.type === "button" ? button.url : null,
+        imageUrl: hero && "imageUrl" in hero ? hero.imageUrl?.trim() || null : null,
+        promotionId: input.promotionId?.trim() || null,
+        templateKey: (input.templateKey ?? "").trim().slice(0, 40) || null,
+        scheduledAt,
+        name: subject.slice(0, 80) || "Message",
+        document,
+      },
+    };
+  }
+
+  const body = (input.body ?? "").trim();
+  if (!campaignBodyHasText(body)) return { error: "Subject and message are required." };
   return {
     ok: true,
     value: {
       subject,
       previewText: (input.previewText ?? "").trim().slice(0, 200) || null,
-      heading: input.heading.trim() || null,
+      heading: (input.heading ?? "").trim() || null,
       body,
-      ctaLabel: ctaLabelRaw && ctaUrlRaw ? ctaLabelRaw : null,
-      ctaUrl: ctaLabelRaw && ctaUrlRaw ? ctaUrlRaw : null,
-      imageUrl: imageRaw || null,
+      ctaLabel: null,
+      ctaUrl: null,
+      imageUrl: (input.imageUrl ?? "").trim() || null,
       promotionId: input.promotionId?.trim() || null,
       templateKey: (input.templateKey ?? "").trim().slice(0, 40) || null,
       scheduledAt,
       name: subject.slice(0, 80) || "Message",
+      document: null,
     },
   };
 }

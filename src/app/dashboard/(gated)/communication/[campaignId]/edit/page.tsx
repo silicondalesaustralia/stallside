@@ -18,7 +18,7 @@ export default async function EditCommunicationPage({
     notFound();
   }
 
-  const { customers, products, lists, preOrderPages, promotions } =
+  const { customers, products, lists, preOrderPages, promotions, categories, shopUrl } =
     await loadComposeOptions(owner.id);
 
   const listId =
@@ -41,7 +41,7 @@ export default async function EditCommunicationPage({
           Continue draft
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          Edit on the left — live preview updates on the right.
+          Build with blocks on the left — live preview on the right.
         </p>
       </div>
       <CommunicationComposer
@@ -50,7 +50,8 @@ export default async function EditCommunicationPage({
         lists={lists}
         preOrderPages={preOrderPages}
         promotions={promotions}
-        shopUrl=""
+        categories={categories}
+        shopUrl={shopUrl}
         businessName={owner.businessName}
         initialCustomerId={
           campaign.audienceType === "customer" ? campaign.audienceRefId : null
@@ -71,6 +72,7 @@ export default async function EditCommunicationPage({
           promotionId: campaign.promotionId,
           templateKey: campaign.templateKey,
           scheduledAt: campaign.scheduledAt?.toISOString() ?? null,
+          document: campaign.document,
         }}
       />
     </main>

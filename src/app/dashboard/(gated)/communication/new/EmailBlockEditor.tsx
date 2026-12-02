@@ -1,0 +1,256 @@
+"use client";
+
+import { useState } from "react";
+import {
+  createDefaultDocument,
+  newBlockId,
+  type EmailBlock,
+  type EmailBlockType,
+  type EmailDocument,
+} from "@/lib/communication/email-document";
+import EmailBlockFields from "./EmailBlockFields";
+
+type ProductOpt = { id: string; name: string; imageUrl?: string | null };
+type CategoryOpt = { id: string; title: string; imageUrl: string | null; href?: string };
+
+const ADD: { type: EmailBlockType; label: string }[] = [
+  { type: "hero", label: "Hero" },
+  { type: "text", label: "Text" },
+  { type: "button", label: "Button" },
+  { type: "products", label: "Products" },
+  { type: "category", label: "Category" },
+  { type: "image", label: "Image" },
+  { type: "divider", label: "Divider" },
+  { type: "spacer", label: "Spacer" },
+];
+
+function emptyBlock(type: EmailBlockType): EmailBlock {
+  const id = newBlockId();
+  switch (type) {
+    case "hero":
+      return { id, type, heading: "Fresh this week" };
+    case "text":
+      return { id, type, html: "<p></p>" };
+    case "button":
+      return { id, type, label: "Shop now", url: "", align: "center" };
+    case "products":
+      return { id, type, productIds: [], columns: 2 };
+    case "category":
+      return { id, type, categoryId: "" };
+    case "image":
+      return { id, type, imageUrl: "" };
+    case "divider":
+      return { id, type };
+    case "spacer":
+      return { id, type, size: "md" };
+  }
+}
+
+export default function EmailBlockEditor({
+  document,
+  onChange,
+  products,
+  categories,
+  shopUrl,
+}: {
+  document: EmailDocument;
+  onChange: (doc: EmailDocument) => void;
+  products: ProductOpt[];
+  categories: CategoryOpt[];
+  shopUrl: string;
+}) {
+  const blocks = document.blocks;
+  const [dragFrom, setDragFrom] = useState<number | null>(null);
+  const [over, setOver] = useState<number | null>(null);
+
+  function setBlocks(next: EmailBlock[]) {
+    onChange({ ...document, blocks: next });
+  }
+
+  function update(i: number, block: EmailBlock) {
+    setBlocks(blocks.map((b, idx) => (idx === i ? block : b)));
+  }
+
+  function move(i: number, dir: -1 | 1) {
+    const j = i + dir;
+    if (j < 0 || j >= blocks.length) return;
+    const next = [...blocks];
+    const tmp = next[i]!;
+    next[i] = next[j]!;
+    next[j] = tmp;
+    setBlocks(next);
+  }
+
+  function onDrop(to: number) {
+    if (dragFrom == null || dragFrom === to) {
+      setDragFrom(null);
+      setOver(null);
+      return;
+    }
+    const next = [...blocks];
+    const [item] = next.splice(dragFrom, 1);
+    if (!item) return;
+    next.splice(to, 0, item);
+    setBlocks(next);
+    setDragFrom(null);
+    setOver(null);
+  }
+
+  const brand = document.brand ?? {};
+
+  return (
+    <div className="flex flex-col gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm font-semibold">Email content</p>
+        <button
+          type="button"
+          className="text-xs font-medium text-[var(--muted)] underline"
+          onClick={() => onChange(createDefaultDocument())}
+        >
+          Reset to starter
+        </button>
+      </div>
+
+      <div className="grid gap-2 rounded-lg border border-[var(--line)] bg-white p-3 sm:grid-cols-3">
+        <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)] sm:col-span-3">
+          Brand colours
+        </p>
+        <label className="text-xs">
+          Heading
+          <input
+            type="color"
+            className="mt-1 h-9 w-full cursor-pointer rounded border border-[var(--line)]"
+            value={brand.primaryColor || "#1a1a1a"}
+            onChange={(e) =>
+              onChange({
+                ...document,
+                brand: { ...brand, primaryColor: e.target.value },
+              })
+            }
+          />
+        </label>
+        <label className="text-xs">
+          Button
+          <input
+            type="color"
+            className="mt-1 h-9 w-full cursor-pointer rounded border border-[var(--line)]"
+            value={brand.buttonColor || "#2e7d3f"}
+            onChange={(e) =>
+              onChange({
+                ...document,
+                brand: { ...brand, buttonColor: e.target.value },
+              })
+            }
+          />
+        </label>
+        <label className="text-xs">
+          Button text
+          <input
+            type="color"
+            className="mt-1 h-9 w-full cursor-pointer rounded border border-[var(--line)]"
+            value={brand.buttonTextColor || "#ffffff"}
+            onChange={(e) =>
+              onChange({
+                ...document,
+                brand: { ...brand, buttonTextColor: e.target.value },
+              })
+            }
+          />
+        </label>
+      </div>
+
+      <div className="flex flex-wrap gap-1.5">
+        {ADD.map((a) => (
+          <button
+            key={a.type}
+            type="button"
+            className="rounded-lg border border-[var(--line)] bg-white px-2.5 py-1.5 text-xs font-semibold hover:bg-[var(--wash)]"
+            onClick={() => {
+              const block = emptyBlock(a.type);
+              if (block.type === "button" && shopUrl) block.url = shopUrl;
+              if (block.type === "category" && categories[0]) {
+                block.categoryId = categories[0].id;
+                block.label = categories[0].title;
+                block.imageUrl = categories[0].imageUrl ?? undefined;
+                block.href = categories[0].href;
+              }
+              setBlocks([...blocks, block]);
+            }}
+          >
+            + {a.label}
+          </button>
+        ))}
+      </div>
+
+      {blocks.length === 0 ? (
+        <p className="text-sm text-[var(--muted)]">Add a block to start building the email.</p>
+      ) : (
+        <p className="text-xs text-[var(--muted)]">Drag blocks by the handle to reorder.</p>
+      )}
+
+      <ul className="flex flex-col gap-3">
+        {blocks.map((block, i) => (
+          <li
+            key={block.id}
+            onDragOver={(e) => {
+              e.preventDefault();
+              setOver(i);
+            }}
+            onDrop={(e) => {
+              e.preventDefault();
+              onDrop(i);
+            }}
+            className={`rounded-xl border bg-white p-3 ${
+              over === i && dragFrom !== i
+                ? "border-[var(--leaf)] ring-2 ring-[var(--leaf)]/30"
+                : "border-[var(--line)]"
+            } ${dragFrom === i ? "opacity-60" : ""}`}
+          >
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  draggable
+                  onDragStart={() => setDragFrom(i)}
+                  onDragEnd={() => {
+                    setDragFrom(null);
+                    setOver(null);
+                  }}
+                  className="cursor-grab select-none rounded px-1 text-[var(--muted)] active:cursor-grabbing"
+                  title="Drag to reorder"
+                  aria-label="Drag to reorder"
+                >
+                  ⋮⋮
+                </button>
+                <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                  {block.type}
+                </span>
+              </div>
+              <div className="flex gap-1">
+                <button type="button" className="rounded border border-[var(--line)] px-2 py-0.5 text-xs" onClick={() => move(i, -1)} disabled={i === 0}>
+                  ↑
+                </button>
+                <button type="button" className="rounded border border-[var(--line)] px-2 py-0.5 text-xs" onClick={() => move(i, 1)} disabled={i === blocks.length - 1}>
+                  ↓
+                </button>
+                <button
+                  type="button"
+                  className="rounded border border-[var(--line)] px-2 py-0.5 text-xs text-[var(--warn)]"
+                  onClick={() => setBlocks(blocks.filter((_, idx) => idx !== i))}
+                >
+                  Remove
+                </button>
+              </div>
+            </div>
+            <EmailBlockFields
+              block={block}
+              onChange={(b) => update(i, b)}
+              products={products}
+              categories={categories}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}

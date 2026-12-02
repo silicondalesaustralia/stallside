@@ -1,0 +1,200 @@
+"use client";
+
+import type { EmailBlock } from "@/lib/communication/email-document";
+import EmailImageField from "./EmailImageField";
+import EmailTextToolbar from "./EmailTextToolbar";
+
+type ProductOpt = { id: string; name: string };
+type CategoryOpt = { id: string; title: string; imageUrl: string | null; href?: string };
+
+const field =
+  "mt-1 w-full rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm";
+
+export default function EmailBlockFields({
+  block,
+  onChange,
+  products,
+  categories,
+}: {
+  block: EmailBlock;
+  onChange: (b: EmailBlock) => void;
+  products: ProductOpt[];
+  categories: CategoryOpt[];
+}) {
+  switch (block.type) {
+    case "hero":
+      return (
+        <div className="space-y-2 text-sm">
+          <label className="block">
+            Heading
+            <input className={field} value={block.heading ?? ""} onChange={(e) => onChange({ ...block, heading: e.target.value })} />
+          </label>
+          <label className="block">
+            Subheading
+            <input className={field} value={block.subheading ?? ""} onChange={(e) => onChange({ ...block, subheading: e.target.value })} />
+          </label>
+          <EmailImageField
+            label="Hero image"
+            hero
+            hint="Uploads are cropped to 1200×600 (2× email width)."
+            value={block.imageUrl ?? ""}
+            onChange={(imageUrl) => onChange({ ...block, imageUrl })}
+          />
+          <label className="block">
+            Alt text
+            <input className={field} value={block.alt ?? ""} onChange={(e) => onChange({ ...block, alt: e.target.value })} />
+          </label>
+        </div>
+      );
+    case "text":
+      return (
+        <EmailTextToolbar
+          html={block.html}
+          onChange={(html) => onChange({ ...block, html })}
+        />
+      );
+    case "button":
+      return (
+        <div className="space-y-2 text-sm">
+          <label className="block">
+            Label
+            <input className={field} value={block.label} onChange={(e) => onChange({ ...block, label: e.target.value })} />
+          </label>
+          <label className="block">
+            Link URL
+            <input className={field} value={block.url} placeholder="https://" onChange={(e) => onChange({ ...block, url: e.target.value })} />
+          </label>
+          <label className="block">
+            Align
+            <select
+              className={field}
+              value={block.align ?? "center"}
+              onChange={(e) =>
+                onChange({
+                  ...block,
+                  align: e.target.value as "left" | "center" | "full",
+                })
+              }
+            >
+              <option value="left">Left</option>
+              <option value="center">Center</option>
+              <option value="full">Full width</option>
+            </select>
+          </label>
+        </div>
+      );
+    case "products":
+      return (
+        <div className="space-y-2 text-sm">
+          <p className="text-xs text-[var(--muted)]">Pick products (image, name, price, link).</p>
+          <div className="max-h-40 space-y-1 overflow-y-auto rounded-lg border border-[var(--line)] p-2">
+            {products.map((p) => {
+              const on = block.productIds.includes(p.id);
+              return (
+                <label key={p.id} className="flex items-center gap-2">
+                  <input
+                    type="checkbox"
+                    checked={on}
+                    onChange={() => {
+                      const productIds = on
+                        ? block.productIds.filter((id) => id !== p.id)
+                        : [...block.productIds, p.id];
+                      onChange({ ...block, productIds });
+                    }}
+                  />
+                  <span>{p.name}</span>
+                </label>
+              );
+            })}
+          </div>
+          <label className="block">
+            Columns
+            <select
+              className={field}
+              value={block.columns ?? 2}
+              onChange={(e) =>
+                onChange({ ...block, columns: Number(e.target.value) as 1 | 2 | 3 })
+              }
+            >
+              <option value={1}>1</option>
+              <option value={2}>2</option>
+              <option value={3}>3</option>
+            </select>
+          </label>
+        </div>
+      );
+    case "category":
+      return (
+        <div className="space-y-2 text-sm">
+          <label className="block">
+            Category
+            <select
+              className={field}
+              value={block.categoryId}
+              onChange={(e) => {
+                const c = categories.find((x) => x.id === e.target.value);
+                onChange({
+                  ...block,
+                  categoryId: e.target.value,
+                  label: c?.title ?? block.label,
+                  imageUrl: c?.imageUrl ?? block.imageUrl,
+                  href: c?.href ?? block.href,
+                });
+              }}
+            >
+              <option value="">Choose…</option>
+              {categories.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="block">
+            Label override
+            <input className={field} value={block.label ?? ""} onChange={(e) => onChange({ ...block, label: e.target.value })} />
+          </label>
+          <EmailImageField
+            label="Category image (optional)"
+            value={block.imageUrl ?? ""}
+            onChange={(imageUrl) => onChange({ ...block, imageUrl })}
+          />
+        </div>
+      );
+    case "image":
+      return (
+        <div className="space-y-2 text-sm">
+          <EmailImageField
+            label="Image"
+            value={block.imageUrl}
+            onChange={(imageUrl) => onChange({ ...block, imageUrl })}
+          />
+          <label className="block">
+            Alt text
+            <input className={field} value={block.alt ?? ""} onChange={(e) => onChange({ ...block, alt: e.target.value })} />
+          </label>
+          <label className="block">
+            Link URL (optional)
+            <input className={field} value={block.href ?? ""} onChange={(e) => onChange({ ...block, href: e.target.value })} />
+          </label>
+        </div>
+      );
+    case "spacer":
+      return (
+        <label className="block text-sm">
+          Size
+          <select
+            className={field}
+            value={block.size ?? "md"}
+            onChange={(e) => onChange({ ...block, size: e.target.value as "sm" | "md" | "lg" })}
+          >
+            <option value="sm">Small</option>
+            <option value="md">Medium</option>
+            <option value="lg">Large</option>
+          </select>
+        </label>
+      );
+    case "divider":
+      return <p className="text-xs text-[var(--muted)]">A horizontal rule across the email.</p>;
+  }
+}

@@ -1,5 +1,6 @@
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
+import { Prisma } from "@/generated/prisma/client";
 import { resolveOwnerAudience } from "./audience";
 import {
   communicationInput,
@@ -7,6 +8,9 @@ import {
   type CommunicationInput,
 } from "./content";
 import { kickoffCampaignSend } from "./kickoff";
+import { loadProductViewsForDocument } from "./resolve-catalog";
+import { parseEmailDocument } from "./email-document";
+import { shopFullUrl } from "@/lib/storefront/paths";
 
 export type CommunicationSendResult = { ok: true; id: string } | { error: string };
 
@@ -21,10 +25,45 @@ async function assertPromotion(ownerId: string, promotionId: string | null) {
   return promo ? promo.id : null;
 }
 
+async function ownerShopBase(ownerId: string): Promise<string> {
+  const stand = await prisma.stand.findFirst({
+    where: { ownerId, isActive: true },
+    orderBy: { createdAt: "asc" },
+    select: { slug: true },
+  });
+  return stand ? shopFullUrl(stand.slug) : "";
+}
+
 async function upsertDraft(ownerId: string, raw: CommunicationInput): Promise<DraftSave> {
   const parsed = communicationInput.safeParse(raw);
   if (!parsed.success) return { error: "Check the message and try again." };
-  const content = parseCampaignContent(parsed.data);
+
+  const owner = await prisma.owner.findUnique({
+    where: { id: ownerId },
+    select: { businessName: true },
+  });
+  if (!owner) return { error: "Account not found." };
+
+  let docForViews = null as ReturnType<typeof parseEmailDocument>;
+  if (parsed.data.documentJson?.trim()) {
+    try {
+      docForViews = parseEmailDocument(JSON.parse(parsed.data.documentJson));
+    } catch {
+      return { error: "Email layout is invalid. Refresh and try again." };
+    }
+    if (!docForViews) return { error: "Email layout is invalid. Refresh and try again." };
+  }
+
+  const shopHref = docForViews ? await ownerShopBase(ownerId) : "";
+  const productViews = docForViews
+    ? await loadProductViewsForDocument(ownerId, docForViews, shopHref)
+    : [];
+
+  const content = parseCampaignContent(parsed.data, {
+    businessName: owner.businessName,
+    productViews,
+    shopHref: shopHref || undefined,
+  });
   if ("error" in content) return content;
   const audience = await resolveOwnerAudience(ownerId, parsed.data);
   if ("error" in audience) return audience;
@@ -47,6 +86,7 @@ async function upsertDraft(ownerId: string, raw: CommunicationInput): Promise<Dr
     audienceType: audience.value.audienceType,
     audienceRefId: audience.value.audienceRefId,
     status: "DRAFT" as const,
+    document: (content.value.document ?? Prisma.JsonNull) as Prisma.InputJsonValue,
   };
 
   const existingId = parsed.data.campaignId?.trim() || null;
@@ -70,7 +110,6 @@ async function upsertDraft(ownerId: string, raw: CommunicationInput): Promise<Dr
   return { ok: true, id: campaign.id, emailAllowlist: audience.value.emailAllowlist };
 }
 
-/** Save without sending. Keeps status DRAFT (and optional scheduledAt). */
 export async function saveOwnerCommunicationDraft(
   ownerId: string,
   raw: CommunicationInput,
@@ -80,7 +119,6 @@ export async function saveOwnerCommunicationDraft(
   return { ok: true, id: result.id };
 }
 
-/** Save (or update draft) then queue send. Future scheduledAt only saves. */
 export async function sendOwnerCommunication(
   ownerId: string,
   raw: CommunicationInput,
@@ -103,7 +141,6 @@ export async function sendOwnerCommunication(
   return { ok: true, id: saved.id };
 }
 
-/** Re-queue a stuck DRAFT or FAILED message without re-editing. */
 export async function retryOwnerCommunication(
   ownerId: string,
   campaignId: string,

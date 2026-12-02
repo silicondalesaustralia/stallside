@@ -12,13 +12,13 @@ import {
   sendOwnerCommunication,
 } from "@/lib/communication/send";
 import { sendOwnerEmail } from "@/lib/notify-email";
-import { campaignBodyToEmailHtml, escapeHtml } from "@/lib/grow/campaign-html";
 import { creditCurrency, findEmailCreditPack } from "@/lib/emailCredits/packs";
 import {
   confirmEmailCreditCheckout,
   purchaseEmailCreditPack,
 } from "@/lib/emailCredits/purchase";
 import { prisma } from "@/lib/prisma";
+import { shopFullUrl } from "@/lib/storefront/paths";
 
 const text = (fd: FormData, key: string) => String(fd.get(key) ?? "").trim();
 const all = (fd: FormData, key: string) =>
@@ -51,12 +51,13 @@ function composeFromForm(fd: FormData): CommunicationInput {
     subject: text(fd, "subject").slice(0, 200),
     previewText: text(fd, "previewText").slice(0, 200),
     heading: text(fd, "heading").slice(0, 200),
-    body: text(fd, "body").slice(0, 8000),
+    body: text(fd, "body").slice(0, 100_000),
     ctaLabel: text(fd, "ctaLabel").slice(0, 80),
     ctaUrl: text(fd, "ctaUrl").slice(0, 500),
     imageUrl: text(fd, "imageUrl").slice(0, 500),
     promotionId: text(fd, "promotionId") || null,
     templateKey: text(fd, "templateKey").slice(0, 40),
+    documentJson: text(fd, "documentJson").slice(0, 200_000) || undefined,
     scheduledAt,
   };
 }
@@ -94,30 +95,45 @@ export async function previewCommunicationAudience(formData: FormData) {
 export async function sendCommunicationTest(formData: FormData) {
   const { owner } = await requireOwner();
   const input = composeFromForm(formData);
-  const subject = input.subject.trim() || "Test message";
-  const bodyHtml = campaignBodyToEmailHtml(input.body);
-  const headingHtml = input.heading.trim()
-    ? `<h1 style="font-size:22px">${escapeHtml(input.heading.trim())}</h1>`
-    : "";
-  const preheader = input.previewText?.trim()
-    ? `<div style="display:none;max-height:0;overflow:hidden">${escapeHtml(input.previewText.trim())}</div>`
-    : "";
-  const imageHtml =
-    input.imageUrl && /^https:\/\//i.test(input.imageUrl)
-      ? `<p><img src="${escapeHtml(input.imageUrl)}" alt="" style="max-width:100%;height:auto"/></p>`
-      : "";
-  const cta =
-    input.ctaLabel.trim() && input.ctaUrl.trim()
-      ? `<p><a href="${escapeHtml(input.ctaUrl.trim())}">${escapeHtml(input.ctaLabel.trim())}</a></p>`
-      : "";
+  const { parseCampaignContent } = await import("@/lib/communication/content");
+  const { loadProductViewsForDocument } = await import("@/lib/communication/resolve-catalog");
+  const { parseEmailDocument } = await import("@/lib/communication/email-document");
+  const { UNSUB_PLACEHOLDER } = await import("@/lib/communication/email-compile");
+
+  let productViews: Awaited<ReturnType<typeof loadProductViewsForDocument>> = [];
+  let shopHref = "";
+  if (input.documentJson?.trim()) {
+    try {
+      const doc = parseEmailDocument(JSON.parse(input.documentJson));
+      if (doc) {
+        const stand = await prisma.stand.findFirst({
+          where: { ownerId: owner.id, isActive: true },
+          orderBy: { createdAt: "asc" },
+          select: { slug: true },
+        });
+        shopHref = stand ? shopFullUrl(stand.slug) : "";
+        productViews = await loadProductViewsForDocument(owner.id, doc, shopHref);
+      }
+    } catch {
+      return { error: "Email layout is invalid." };
+    }
+  }
+  const content = parseCampaignContent(input, {
+    businessName: owner.businessName,
+    productViews,
+    shopHref: shopHref || undefined,
+  });
+  if ("error" in content) return { error: content.error };
+
+  const html = content.value.body.includes(UNSUB_PLACEHOLDER)
+    ? content.value.body.split(UNSUB_PLACEHOLDER).join("#")
+    : content.value.body;
+
   try {
     await sendOwnerEmail(
       owner.contactEmail,
-      `[Test] ${subject}`,
-      `${preheader}<div style="font-family:system-ui,sans-serif;line-height:1.5;max-width:560px">
-        <p style="font-size:12px;color:#666">${escapeHtml(owner.businessName)} · test send</p>
-        ${imageHtml}${headingHtml}<div>${bodyHtml}</div>${cta}
-      </div>`,
+      `[Test] ${content.value.subject}`,
+      html,
       { kind: "campaign_test" },
     );
     return { ok: true as const };

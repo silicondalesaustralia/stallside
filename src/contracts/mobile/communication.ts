@@ -21,14 +21,16 @@ export const communicationInput = communicationAudience.extend({
   campaignId: z.string().nullable().optional(),
   subject: z.string().max(200),
   previewText: z.string().max(200).optional(),
-  heading: z.string().max(200),
-  /** HTML; sanitised on the server. */
-  body: z.string().max(8000),
-  ctaLabel: z.string().max(80),
-  ctaUrl: z.string().max(500),
+  heading: z.string().max(200).optional().default(""),
+  /** Compiled HTML, or legacy rich text when documentJson is absent. */
+  body: z.string().max(100_000).optional().default(""),
+  ctaLabel: z.string().max(80).optional().default(""),
+  ctaUrl: z.string().max(500).optional().default(""),
   imageUrl: z.string().max(500).optional(),
   promotionId: z.string().nullable().optional(),
   templateKey: z.string().max(40).optional(),
+  /** Block document JSON (version 1). Prefer this over flat body fields. */
+  documentJson: z.string().max(200_000).optional(),
   /** ISO datetime; when set in the future, save as scheduled draft. */
   scheduledAt: z.string().datetime().nullable().optional(),
 });
