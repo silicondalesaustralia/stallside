@@ -551,6 +551,7 @@ model Owner {
   productionBatches             ProductionBatch[]
   customerTags                  CustomerTag[]
   customerSegments              CustomerSegment[]
+  customerListImportAcks        CustomerListImportAck[]
   promotions                    Promotion[]
   campaigns                     Campaign[]
   emailCreditLedgers            EmailCreditLedger[]
@@ -2908,10 +2909,33 @@ model CustomerSegment {
   rules       Json       @default("{}")
   isActive    Boolean    @default(true)
   campaigns   Campaign[]
+  importAcks  CustomerListImportAck[]
   createdAt   DateTime   @default(now())
   updatedAt   DateTime   @updatedAt
 
   @@index([ownerId, isActive])
+}
+
+/** Audit trail: owner accepted spam/privacy compliance before a CSV list import. */
+model CustomerListImportAck {
+  id           String           @id @default(cuid())
+  ownerId      String
+  owner        Owner            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  userId       String
+  segmentId    String?
+  segment      CustomerSegment? @relation(fields: [segmentId], references: [id], onDelete: SetNull)
+  /** Disclaimer version, e.g. list-import-v1. */
+  version      String
+  /** Exact statement shown when they accepted. */
+  statement    String
+  contactCount Int
+  listName     String
+  ipAddress    String?
+  userAgent    String?
+  createdAt    DateTime         @default(now())
+
+  @@index([ownerId, createdAt])
+  @@index([segmentId])
 }
 
 model Promotion {

@@ -14,7 +14,8 @@ export default function UploadListPage() {
           Upload CSV
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">
-          One email per row. Optional header: email, name, phone.
+          One email per row. Optional header: email, name, phone. You must confirm you
+          have permission to email these contacts before importing.
         </p>
       </div>
       <CsvUploadForm />

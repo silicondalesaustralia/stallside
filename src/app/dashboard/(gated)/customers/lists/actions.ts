@@ -4,8 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireOwnerWrite } from "@/lib/session";
 import { prisma } from "@/lib/prisma";
-import { ensureCustomer } from "@/lib/catalogue/customers";
-import { parseCustomerCsv } from "@/lib/crm/parse-customer-csv";
+import { createCsvCustomerList } from "@/lib/crm/create-csv-list";
 import { isStandingListPreset } from "@/lib/crm/segment-rules";
 import { rulesToJson, type SegmentRules } from "@/lib/crm/segments";
 
@@ -66,41 +65,13 @@ export async function createListFromRules(formData: FormData) {
 }
 
 export async function createListFromCsv(formData: FormData) {
-  const { owner } = await requireOwnerWrite();
-  const name = String(formData.get("name") ?? "").trim().slice(0, 120);
-  if (!name) return { error: "Name is required." };
-
-  const csvText = String(formData.get("csv") ?? "");
-  const parsed = parseCustomerCsv(csvText);
-  if (parsed.error) return { error: parsed.error };
-
-  const ids: string[] = [];
-  for (const row of parsed.rows) {
-    const customer = await ensureCustomer({
-      ownerId: owner.id,
-      email: row.email,
-      name: row.name,
-      phone: row.phone,
-      source: "csv_list",
-    });
-    if (customer) ids.push(customer.id);
-  }
-  if (ids.length === 0) return { error: "Could not import any contacts." };
-
-  const rules: SegmentRules = {
-    staticCustomerIds: ids,
-    requireEmail: true,
-  };
-
-  await prisma.customerSegment.create({
-    data: {
-      ownerId: owner.id,
-      name,
-      description: `Imported ${ids.length} contacts from CSV`,
-      presetKey: "csv",
-      rules: rulesToJson(rules),
-    },
+  const { owner, user } = await requireOwnerWrite();
+  const result = await createCsvCustomerList({
+    ownerId: owner.id,
+    userId: user.id,
+    formData,
   });
+  if ("error" in result) return { error: result.error };
 
   revalidatePath("/dashboard/customers/lists");
   redirect("/dashboard/customers/lists");
