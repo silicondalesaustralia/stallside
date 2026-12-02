@@ -19,7 +19,8 @@ export default function DiscountCtaFields({
       <legend className="px-1 text-sm font-semibold">Messages &amp; where they show</legend>
       <p className="text-xs text-[var(--muted)]">
         Use {"{offer}"}, {"{remaining}"} and {"{threshold}"}. Shown when the trigger is not met yet, then when it
-        applies. Website → Site Wide controls whether header / cart / shop may show these.
+        applies.         Website → Site Wide (or Header → Discount CTAs) controls whether header / cart / shop / product may show
+        these. On product and cart pages you can also move the message under Page blocks / cart order.
       </p>
       <label className="flex flex-col gap-2 text-sm">
         <span className="font-medium">Tease (not started)</span>
@@ -77,6 +78,15 @@ export default function DiscountCtaFields({
           className="size-4"
         />
         Shop pages
+      </label>
+      <label className="flex items-center gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={value.ctaShowProduct}
+          onChange={(e) => onChange({ ctaShowProduct: e.target.checked })}
+          className="size-4"
+        />
+        Product pages
       </label>
     </fieldset>
   );

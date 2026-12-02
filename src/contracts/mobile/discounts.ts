@@ -49,6 +49,7 @@ export const discountInput = z
     ctaShowHeader: z.boolean(),
     ctaShowCart: z.boolean(),
     ctaShowShop: z.boolean(),
+    ctaShowProduct: z.boolean(),
   })
   .superRefine((d, ctx) => {
     if (d.applyMode === "CODE" && d.code.trim().length < 2) {
@@ -85,6 +86,7 @@ export const EMPTY_DISCOUNT_INPUT: DiscountInputValues = {
   ctaShowHeader: true,
   ctaShowCart: true,
   ctaShowShop: false,
+  ctaShowProduct: false,
 };
 
 export const discountsQuery = z.object({ standId: z.string().min(1) });

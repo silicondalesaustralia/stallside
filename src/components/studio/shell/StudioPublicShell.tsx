@@ -47,7 +47,7 @@ export default function StudioPublicShell({
             standSlug={metadata.standSlug}
             channel="website"
             surface="header"
-            className="border-b border-[var(--line)] px-4 py-2.5 text-center text-sm font-medium text-[var(--field)]"
+            className="border-b border-[var(--line)] bg-[var(--discount-cta-bg,transparent)] px-4 py-2.5 text-center text-sm font-medium text-[var(--discount-cta-fg,var(--field))]"
           />
         ) : null}
         <StudioStorefrontNav

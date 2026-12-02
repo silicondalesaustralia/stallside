@@ -80,6 +80,7 @@ export async function loadPrimaryDiscountCta(
       showHeader: promo.ctaShowHeader,
       showCart: promo.ctaShowCart,
       showShop: promo.ctaShowShop,
+      showProduct: promo.ctaShowProduct,
     };
     const surfaces = ctaSurfaces(copy);
     if (surfaces.length === 0) continue;

@@ -40,7 +40,12 @@ export function siteThemeVars(style: SiteStyle, palette: ThemePalette): Record<s
     vars["--ink"] = text;
     vars["--muted"] = `color-mix(in srgb, ${text} 78%, transparent)`;
   }
-  return { ...vars, ...saleBadgeVars(style, palette), ...photoBackgroundVars(style, palette) };
+  return {
+    ...vars,
+    ...saleBadgeVars(style, palette),
+    ...discountCtaVars(style, palette),
+    ...photoBackgroundVars(style, palette),
+  };
 }
 
 /** The "Sale" badge next to on-sale prices; CSS reads these so the editor previews changes live. */
@@ -51,6 +56,15 @@ function saleBadgeVars(style: SiteStyle, palette: ThemePalette): Record<string, 
   if (style.saleBadgeBackground) vars["--sale-badge-bg"] = ink(style.saleBadgeBackground, palette);
   if (style.saleBadgeColour) vars["--sale-badge-fg"] = ink(style.saleBadgeColour, palette);
   if (style.saleBadgeShape) vars["--sale-badge-radius"] = BUTTON_RADIUS[style.saleBadgeShape];
+  return vars;
+}
+
+/** Discount progress CTA chrome (header strip, cart, shop, product). */
+function discountCtaVars(style: SiteStyle, palette: ThemePalette): Record<string, string> {
+  const vars: Record<string, string> = {};
+  if (style.discountCtaBackground) vars["--discount-cta-bg"] = ink(style.discountCtaBackground, palette);
+  if (style.discountCtaColour) vars["--discount-cta-fg"] = ink(style.discountCtaColour, palette);
+  if (style.discountCtaShape) vars["--discount-cta-radius"] = BUTTON_RADIUS[style.discountCtaShape];
   return vars;
 }
 

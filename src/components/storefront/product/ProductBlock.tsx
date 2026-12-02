@@ -11,6 +11,8 @@ import ProductBuyBox from "./ProductBuyBox";
 import ProductInfoRows from "./ProductInfoRows";
 import ProductInfoTabs from "./ProductInfoTabs";
 import ProductRatingLink from "./ProductRatingLink";
+import DiscountOfferCta from "@/components/storefront/DiscountOfferCta";
+import { discountCtaBoxClass } from "@/lib/storefront/discount-cta-style";
 
 export type ProductBlockInfo = {
   product: PublicProductCard;
@@ -66,5 +68,28 @@ export default function ProductBlock({ id, info }: { id: ProductBlockId; info: P
       return <ProductInfoRows rows={view.infoRows} />;
     case "tabs":
       return <ProductInfoTabs tabs={view.tabs} />;
+    case "discountCta": {
+      if (meta.resolvedBranding.siteStyle.discountCtaProduct === false) return null;
+      if (!meta.standSlug) return null;
+      return (
+        <DiscountOfferCta
+          standSlug={meta.standSlug}
+          channel="website"
+          surface="product"
+          className={discountCtaBoxClass()}
+          fallback={
+            isEditing ? (
+              <span>
+                Add $12.00 more for 10% off
+                <span className="mt-1 block text-xs text-[var(--muted)]">
+                  Automatic discount progress — drag this block to any area. Toggle under Header → Discount CTAs
+                  or Site Wide → Shop.
+                </span>
+              </span>
+            ) : null
+          }
+        />
+      );
+    }
   }
 }

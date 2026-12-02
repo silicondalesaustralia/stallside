@@ -233,7 +233,12 @@ export default function StudioSettingsPanel() {
         {selected.type === "CraftCategoryDetailSection" ? (
           <CategoryDetailSettings props={selected.props as CraftCategoryDetailProps} setProp={setProp} />
         ) : null}
-        {selected.type === "CraftCartSection" ? <CartUpsellSettings divided={false} /> : null}
+        {selected.type === "CraftCartSection" ? (
+          <>
+            <DiscountCtaSettings divided={false} />
+            <CartUpsellSettings />
+          </>
+        ) : null}
         {selected.type === "CraftPreOrderSection" || selected.type === "CraftSubscriptionSection" ? (
           <OfferPageSettings
             props={selected.props}

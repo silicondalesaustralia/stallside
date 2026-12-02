@@ -1,5 +1,14 @@
 /** Parts of the product page a seller can move between zones. */
-export const PRODUCT_BLOCKS = ["name", "rating", "price", "description", "buy", "infoRows", "tabs"] as const;
+export const PRODUCT_BLOCKS = [
+  "name",
+  "rating",
+  "price",
+  "description",
+  "buy",
+  "discountCta",
+  "infoRows",
+  "tabs",
+] as const;
 export type ProductBlockId = (typeof PRODUCT_BLOCKS)[number];
 
 /** Under the photos, the details column beside them, and full width below both. */
@@ -14,6 +23,7 @@ export const PRODUCT_BLOCK_LABELS: Record<ProductBlockId, string> = {
   price: "Price",
   description: "Description",
   buy: "Quantity & cart buttons",
+  discountCta: "Discount progress",
   infoRows: "Info lines",
   tabs: "Info tabs",
 };
@@ -51,9 +61,21 @@ export function parseBlockLayout(raw: unknown): ProductBlockLayout {
   for (const block of PRODUCT_BLOCKS) {
     if (seen.has(block)) continue;
     seen.add(block);
-    const nameZone = block === "rating" ? PRODUCT_ZONES.find((zone) => out[zone].includes("name")) : undefined;
-    if (nameZone) out[nameZone].splice(out[nameZone].indexOf("name") + 1, 0, block);
-    else out.details.push(block);
+    if (block === "rating") {
+      const nameZone = PRODUCT_ZONES.find((zone) => out[zone].includes("name"));
+      if (nameZone) {
+        out[nameZone].splice(out[nameZone].indexOf("name") + 1, 0, block);
+        continue;
+      }
+    }
+    if (block === "discountCta") {
+      const buyZone = PRODUCT_ZONES.find((zone) => out[zone].includes("buy"));
+      if (buyZone) {
+        out[buyZone].splice(out[buyZone].indexOf("buy") + 1, 0, block);
+        continue;
+      }
+    }
+    out.details.push(block);
   }
   return out;
 }

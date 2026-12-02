@@ -13,14 +13,30 @@ describe("product page block layout", () => {
     const layout = parseBlockLayout({ photo: ["infoRows", "bogus", "infoRows"], below: ["tabs", "infoRows"] });
     assert.deepEqual(layout.photo, ["infoRows"]);
     assert.deepEqual(layout.below, ["tabs"]);
-    assert.deepEqual(layout.details, ["name", "rating", "price", "description", "buy"]);
+    assert.deepEqual(layout.details, ["name", "rating", "price", "description", "buy", "discountCta"]);
   });
 
   it("puts the rating straight after the name in layouts saved before it existed", () => {
     const layout = parseBlockLayout({ photo: ["name", "price"], details: ["buy", "description"], below: [] });
     assert.deepEqual(layout.photo, ["name", "rating", "price"]);
-    assert.deepEqual(layout.details, ["buy", "description", "infoRows", "tabs"]);
+    assert.deepEqual(layout.details, ["buy", "discountCta", "description", "infoRows", "tabs"]);
     assert.deepEqual(parseBlockLayout({ details: ["rating", "name"] }).details.slice(0, 2), ["rating", "name"]);
+  });
+
+  it("puts discount progress straight after the buy box in layouts saved before it existed", () => {
+    const layout = parseBlockLayout({
+      details: ["name", "rating", "price", "description", "buy", "infoRows", "tabs"],
+    });
+    assert.deepEqual(layout.details, [
+      "name",
+      "rating",
+      "price",
+      "description",
+      "buy",
+      "discountCta",
+      "infoRows",
+      "tabs",
+    ]);
   });
 
   it("moves a block into another zone at the drop position", () => {

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, useTransition } from "react";
 import DemoCardHint from "@/components/DemoCardHint";
 import CheckoutCashConfirm from "./CheckoutCashConfirm";
 import CheckoutLocalTransferConfirm from "./CheckoutLocalTransferConfirm";
@@ -75,6 +75,7 @@ import { shippingCostCents, type ShippingSettings } from "@/lib/shipping/shippin
 import { cartAddedTaxCents, cartShippingTaxCents, type CartAddedTax } from "@/lib/tax/cart-tax";
 import { formatTaxRate } from "@/lib/tax/config";
 import type { SiteStyle } from "@/lib/storefront/site-style";
+import { parseCartBlockLayout } from "@/lib/studio/cart-blocks";
 
 type LocalTransferInfo = {
   methodId: string;
@@ -620,56 +621,133 @@ export default function StandCartCheckout({
 
   if (lines.length === 0) return <CartEmptyView shopHref={backHref} />;
 
+  const cartLayout = parseCartBlockLayout(siteStyle.cartBlockLayout);
+
   return (
     <div ref={rootRef} className="mt-6 flex flex-col gap-4 pb-40">
-      <StandCartLineList
-        lines={lines}
-        currency={currency}
-        step={step}
-        cartLines={cartLines}
-        onBump={bump}
-      />
+      {cartLayout.map((block) => {
+        if (block === "lines") {
+          return (
+            <Fragment key="lines">
+              <StandCartLineList
+                lines={lines}
+                currency={currency}
+                step={step}
+                cartLines={cartLines}
+                onBump={bump}
+              />
+              {handoverNote &&
+              !preOrderOnly &&
+              !hasMixedCart &&
+              (step === "cart" || (step === "pay" && !canChooseHandover)) ? (
+                <p className="rounded-lg border border-[var(--line)] bg-[var(--panel)] px-4 py-3 text-base font-medium">
+                  {handoverNote}
+                </p>
+              ) : null}
+              {hasMixedCart ? (
+                <p className="text-lg text-[var(--gone)]">{CART_MIX_TAKE_NOW_PREORDER}</p>
+              ) : handoverConflict ? (
+                <p className="text-lg text-[var(--gone)]">{CART_MIX_HANDOVER}</p>
+              ) : error ? (
+                <p className="text-lg text-[var(--gone)]">{error}</p>
+              ) : null}
+              {cardTabHint ? (
+                <p className="rounded-lg border border-[var(--line)] bg-[var(--panel)] px-4 py-3 text-sm">
+                  Stripe Checkout opened in a new tab.
+                </p>
+              ) : null}
+              {step === "cart" && demoProduct && cardEnabled ? <DemoCardHint /> : null}
+            </Fragment>
+          );
+        }
 
-      {showUpsell && activeUpsell ? (
-        <CartUpsellOffer
-          name={activeUpsell.name}
-          priceCents={activeUpsell.priceCents}
-          compareAtCents={activeUpsell.compareAtCents}
-          imageUrl={activeUpsell.imageUrl}
-          currency={currency}
-          siteStyle={siteStyle}
-          onAdd={() => {
-            persist([
-              ...cartLines,
-              {
-                productId: activeUpsell.productId,
-                quantity: 1,
-                choiceIds: [],
-                asUpsell: true,
-              },
-            ]);
-          }}
-        />
-      ) : null}
+        if (step !== "cart") return null;
 
-      {handoverNote && !preOrderOnly && !hasMixedCart && (step === "cart" || (step === "pay" && !canChooseHandover)) ? (
-        <p className="rounded-lg border border-[var(--line)] bg-[var(--panel)] px-4 py-3 text-base font-medium">
-          {handoverNote}
-        </p>
-      ) : null}
-      {hasMixedCart ? (
-        <p className="text-lg text-[var(--gone)]">{CART_MIX_TAKE_NOW_PREORDER}</p>
-      ) : handoverConflict ? (
-        <p className="text-lg text-[var(--gone)]">{CART_MIX_HANDOVER}</p>
-      ) : error ? (
-        <p className="text-lg text-[var(--gone)]">{error}</p>
-      ) : null}
-      {cardTabHint ? (
-        <p className="rounded-lg border border-[var(--line)] bg-[var(--panel)] px-4 py-3 text-sm">
-          Stripe Checkout opened in a new tab.
-        </p>
-      ) : null}
-      {step === "cart" && demoProduct && cardEnabled ? <DemoCardHint /> : null}
+        if (block === "upsell") {
+          if (!showUpsell || !activeUpsell) return null;
+          return (
+            <CartUpsellOffer
+              key="upsell"
+              name={activeUpsell.name}
+              priceCents={activeUpsell.priceCents}
+              compareAtCents={activeUpsell.compareAtCents}
+              imageUrl={activeUpsell.imageUrl}
+              currency={currency}
+              siteStyle={siteStyle}
+              onAdd={() => {
+                persist([
+                  ...cartLines,
+                  {
+                    productId: activeUpsell.productId,
+                    quantity: 1,
+                    choiceIds: [],
+                    asUpsell: true,
+                  },
+                ]);
+              }}
+            />
+          );
+        }
+
+        if (block === "discountCta") {
+          if (siteStyle.discountCtaCart === false) return null;
+          return (
+            <DiscountOfferCta
+              key="discountCta"
+              standSlug={standSlug}
+              channel={discountChannel ?? "website"}
+              surface="cart"
+              enabled={Boolean(discountChannel)}
+            />
+          );
+        }
+
+        if (block === "code") {
+          if (!discountChannel) return null;
+          return (
+            <DiscountCodeField
+              key="code"
+              currency={currency}
+              applied={discount.applied}
+              automatic={discount.automatic}
+              check={discount.check}
+              onApplied={discount.onApplied}
+              showCodeEntry={discountCodesEnabled}
+              showFirstOrderNote={Boolean(firstOrder?.enabled)}
+            />
+          );
+        }
+
+        if (block === "total") {
+          return (
+            <CartTotalBar
+              key="total"
+              totalLabel={formatMoney(total, currency)}
+              taxNote={
+                addedTax && taxAddedCents > 0
+                  ? `Includes ${addedTax.name.toLowerCase()} ${formatMoney(taxAddedCents, currency)} (${formatTaxRate(addedTax.rateBps)})`
+                  : null
+              }
+              disabled={pending || total <= 0}
+              onContinue={() => {
+                if (hasMixedCart) {
+                  setError(CART_MIX_TAKE_NOW_PREORDER);
+                  return;
+                }
+                if (handoverConflict) {
+                  setError(CART_MIX_HANDOVER);
+                  return;
+                }
+                setError(null);
+                trackBeginCheckout(lines, total, currency);
+                setStep("pay");
+              }}
+            />
+          );
+        }
+
+        return null;
+      })}
 
       {step === "pay" ? (
         <CheckoutPayStep
@@ -755,50 +833,6 @@ export default function StandCartCheckout({
           pending={pending}
           onConfirm={payLocalTransfer}
           onBack={() => setStep("pay")}
-        />
-      ) : null}
-
-      {step === "cart" && siteStyle.discountCtaCart !== false ? (
-        <DiscountOfferCta
-          standSlug={standSlug}
-          channel={discountChannel ?? "website"}
-          surface="cart"
-          enabled={Boolean(discountChannel)}
-        />
-      ) : null}
-      {step === "cart" && discountChannel ? (
-        <DiscountCodeField
-          currency={currency}
-          applied={discount.applied}
-          automatic={discount.automatic}
-          check={discount.check}
-          onApplied={discount.onApplied}
-          showCodeEntry={discountCodesEnabled}
-          showFirstOrderNote={Boolean(firstOrder?.enabled)}
-        />
-      ) : null}
-      {step === "cart" ? (
-        <CartTotalBar
-          totalLabel={formatMoney(total, currency)}
-          taxNote={
-            addedTax && taxAddedCents > 0
-              ? `Includes ${addedTax.name.toLowerCase()} ${formatMoney(taxAddedCents, currency)} (${formatTaxRate(addedTax.rateBps)})`
-              : null
-          }
-          disabled={pending || total <= 0}
-          onContinue={() => {
-            if (hasMixedCart) {
-              setError(CART_MIX_TAKE_NOW_PREORDER);
-              return;
-            }
-            if (handoverConflict) {
-              setError(CART_MIX_HANDOVER);
-              return;
-            }
-            setError(null);
-            trackBeginCheckout(lines, total, currency);
-            setStep("pay");
-          }}
         />
       ) : null}
     </div>

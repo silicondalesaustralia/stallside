@@ -2959,6 +2959,7 @@ model Promotion {
   ctaShowHeader    Boolean       @default(true)
   ctaShowCart      Boolean       @default(true)
   ctaShowShop      Boolean       @default(false)
+  ctaShowProduct   Boolean       @default(false)
   /**
    * Null = every business the owner runs.
    */

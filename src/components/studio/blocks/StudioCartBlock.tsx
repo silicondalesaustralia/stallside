@@ -27,7 +27,12 @@ export default function StudioCartBlock({
         <SectionCopy k="heading" fallback="Your cart" />
       </SectionHeadingTag>
       {isEditing || !cart ? (
-        <CartBlockPreview products={meta.commerceContext?.catalogProducts ?? []} currency={meta.currency} shopHref={shopHref} />
+        <CartBlockPreview
+          products={meta.commerceContext?.catalogProducts ?? []}
+          currency={meta.currency}
+          shopHref={shopHref}
+          siteStyle={meta.resolvedBranding.siteStyle}
+        />
       ) : (
         <StandCartCheckout {...cart} shopHref={shopHref} siteStyle={meta.resolvedBranding.siteStyle} />
       )}

@@ -122,5 +122,6 @@ export function discountToInput(p: Promotion, timeZone: string): DiscountInput {
     ctaShowHeader: p.ctaShowHeader,
     ctaShowCart: p.ctaShowCart,
     ctaShowShop: p.ctaShowShop,
+    ctaShowProduct: p.ctaShowProduct,
   };
 }

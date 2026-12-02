@@ -131,6 +131,7 @@ export async function saveOwnerDiscount(
     ctaShowHeader: d.ctaShowHeader,
     ctaShowCart: d.ctaShowCart,
     ctaShowShop: d.ctaShowShop,
+    ctaShowProduct: d.ctaShowProduct,
   };
   try {
     const saved = id

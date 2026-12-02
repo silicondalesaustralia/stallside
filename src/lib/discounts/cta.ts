@@ -1,7 +1,7 @@
 import { formatMoney } from "@/lib/money";
 import type { TriggerProgress } from "./triggers";
 
-export type DiscountCtaSurface = "header" | "cart" | "shop";
+export type DiscountCtaSurface = "header" | "cart" | "shop" | "product";
 
 export type DiscountCtaCopy = {
   tease: string | null;
@@ -10,6 +10,7 @@ export type DiscountCtaCopy = {
   showHeader: boolean;
   showCart: boolean;
   showShop: boolean;
+  showProduct: boolean;
 };
 
 export type DiscountCtaState = {
@@ -65,6 +66,7 @@ export function ctaSurfaces(copy: DiscountCtaCopy): DiscountCtaSurface[] {
   if (copy.showHeader !== false) out.push("header");
   if (copy.showCart !== false) out.push("cart");
   if (copy.showShop) out.push("shop");
+  if (copy.showProduct) out.push("product");
   return out;
 }
 

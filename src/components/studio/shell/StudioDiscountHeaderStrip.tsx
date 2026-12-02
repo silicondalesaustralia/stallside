@@ -2,6 +2,7 @@
 
 import DiscountOfferCta from "@/components/storefront/DiscountOfferCta";
 import { useStudioEditorChrome } from "@/components/studio/StudioEditorContext";
+import { discountCtaStripClass } from "@/lib/storefront/discount-cta-style";
 
 /** Header discount progress strip in the Studio canvas — always visible when enabled. */
 export default function StudioDiscountHeaderStrip({
@@ -39,12 +40,12 @@ export default function StudioDiscountHeaderStrip({
         standSlug={standSlug}
         channel="website"
         surface="header"
-        className="text-center text-sm font-medium text-[var(--field)]"
+        className={discountCtaStripClass()}
         fallback={
-          <span className="block text-center text-sm font-medium text-[var(--field)]">
+          <span className="block">
             Unlock Spend $25 or more and get 10% OFF — sample
-            <span className="mt-0.5 block text-xs font-normal text-[var(--muted)]">
-              Live wording comes from each automatic discount. Toggle surfaces here or Site Wide → Shop.
+            <span className="mt-0.5 block text-xs font-normal opacity-80">
+              Live wording comes from each automatic discount. Style and surfaces: Discount CTAs.
             </span>
           </span>
         }

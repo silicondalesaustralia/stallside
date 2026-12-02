@@ -8,9 +8,10 @@ import {
   subscribeStandCart,
 } from "@/lib/stand-cart-storage";
 import { useCallback, useSyncExternalStore } from "react";
-import type { DiscountCtaState } from "@/lib/discounts/cta";
+import type { DiscountCtaState, DiscountCtaSurface } from "@/lib/discounts/cta";
 import type { DiscountChannel } from "@/lib/discounts/resolve-code";
 import { previewDiscountCtaForLines } from "@/app/s/[standSlug]/discount-cta-actions";
+import { discountCtaBoxClass } from "@/lib/storefront/discount-cta-style";
 
 /** Live automatic-discount progress / applied message for one surface. */
 export default function DiscountOfferCta({
@@ -18,13 +19,13 @@ export default function DiscountOfferCta({
   channel,
   surface,
   enabled = true,
-  className = "",
+  className,
   /** Shown in Studio when there is no live offer yet (so the strip stays visible). */
   fallback = null,
 }: {
   standSlug: string;
   channel: DiscountChannel;
-  surface: "header" | "cart" | "shop";
+  surface: DiscountCtaSurface;
   enabled?: boolean;
   className?: string;
   fallback?: ReactNode;
@@ -73,10 +74,7 @@ export default function DiscountOfferCta({
 
   return (
     <div
-      className={
-        className ||
-        "rounded-lg border border-[var(--line)] bg-[var(--wash)] px-4 py-2.5 text-sm text-[var(--field)]"
-      }
+      className={className ?? discountCtaBoxClass()}
       data-discount-cta={surface}
       data-discount-met={cta?.met ? "1" : "0"}
     >

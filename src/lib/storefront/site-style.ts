@@ -87,6 +87,12 @@ export const siteStyleSchema = z.object({
   discountCtaHeader: z.boolean().optional(),
   discountCtaCart: z.boolean().optional(),
   discountCtaShop: z.boolean().optional(),
+  discountCtaProduct: z.boolean().optional(),
+  discountCtaBackground: colourValue.optional(),
+  discountCtaColour: colourValue.optional(),
+  discountCtaShape: z.enum(BUTTON_SHAPES).optional(),
+  /** Order of cart page parts (lines, discount progress, upsell, code, total). */
+  cartBlockLayout: z.array(z.enum(["lines", "discountCta", "upsell", "code", "total"])).max(5).optional(),
   /** Sort menu and filter sidebar on shop and category pages; shown unless set to false. */
   shopSort: z.boolean().optional(),
   shopFilters: z.boolean().optional(),

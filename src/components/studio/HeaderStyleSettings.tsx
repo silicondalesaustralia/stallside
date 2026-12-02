@@ -33,7 +33,12 @@ export default function HeaderStyleSettings({ focus }: { focus: "header" | "anno
     setChromeTarget,
   } = useStudioEditorChrome();
   const hasLogo = Boolean(useStudioMetadata().resolvedBranding.logoUrl);
-  const [open, setOpen] = useState({ style: focus === "header", menu: false, announcement: focus === "announcement" });
+  const [open, setOpen] = useState({
+    style: focus === "header",
+    menu: false,
+    discounts: false,
+    announcement: focus === "announcement",
+  });
   const toggle = (group: keyof typeof open, value: boolean) => setOpen((prev) => ({ ...prev, [group]: value }));
 
   return (
@@ -96,7 +101,6 @@ export default function HeaderStyleSettings({ focus }: { focus: "header" | "anno
         <BrandNameSizeField disabled={brandMark === "logo-only" && hasLogo} />
         <HeaderColourFields />
         <CartButtonSettings />
-        <DiscountCtaSettings />
         {headerStyleStatus === "saving" ? (
           <p className="text-xs text-[var(--muted)]">Saving…</p>
         ) : null}
@@ -106,6 +110,9 @@ export default function HeaderStyleSettings({ focus }: { focus: "header" | "anno
         {headerStyleStatus === "error" ? (
           <p className="text-xs text-red-700">{headerStyleError ?? "Couldn’t save. Try again."}</p>
         ) : null}
+        </SettingsGroup>
+        <SettingsGroup title="Discount CTAs" open={open.discounts} onToggle={(v) => toggle("discounts", v)}>
+          <DiscountCtaSettings divided={false} />
         </SettingsGroup>
         <SettingsGroup title="Menu links" open={open.menu} onToggle={(v) => toggle("menu", v)}>
           <NavTextSizeField />
