@@ -1,6 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { resolveAddonPricing } from "@/lib/preorder-upsell-pricing";
-import type { CartUpsellOffer, PagePreOrderUpsell } from "@/lib/cart-upsell";
+import { takeNowCompareAt, type CartUpsellOffer, type PagePreOrderUpsell } from "@/lib/cart-upsell";
 
 type StockedProduct = {
   id: string;
@@ -27,10 +27,12 @@ export function standCartUpsell(stand: UpsellStand): CartUpsellOffer | null {
     ? stand.products.find((p) => p.id === stand.upsellProductId)
     : null;
   if (!product || product.stockQuantity <= 0) return null;
+  const priceCents = stand.upsellPriceCents ?? product.priceCents;
   return {
     productId: product.id,
     name: product.name,
-    priceCents: stand.upsellPriceCents ?? product.priceCents,
+    priceCents,
+    compareAtCents: takeNowCompareAt(priceCents, product.priceCents),
     stockQuantity: product.stockQuantity,
     imageUrl: product.imageUrl ?? null,
   };

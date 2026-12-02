@@ -132,6 +132,11 @@ export function useCraftEditorChrome(): CraftEditorChrome {
   return ctx;
 }
 
+/** Chrome when inside the Studio editor; null on the public storefront. */
+export function useOptionalCraftEditorChrome(): CraftEditorChrome | null {
+  return useContext(CraftEditorContext);
+}
+
 export function useCraftMetadata(): CraftSpikeMetadata {
   return useCraftEditorChrome().metadata;
 }

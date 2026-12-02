@@ -12,6 +12,11 @@ export type CartUpsellOffer = {
   imageUrl?: string | null;
 };
 
+/** List price when the special upsell price is lower; otherwise null. */
+export function takeNowCompareAt(saleCents: number, listCents: number): number | null {
+  return saleCents < listCents ? listCents : null;
+}
+
 export type StandPreOrderUpsell = CartUpsellOffer | null;
 
 /** Pre-order page add-on keyed to the products on that page. */
@@ -158,10 +163,12 @@ export function resolveCartUpsell(input: {
   if (pick.source === "legacy-stand" && input.standUpsell) return input.standUpsell;
   const offer = byId.get(pick.productId);
   if (!offer) return null;
+  const priceCents = pick.priceCents ?? offer.priceCents;
   return {
     productId: offer.id,
     name: offer.name,
-    priceCents: pick.priceCents ?? offer.priceCents,
+    priceCents,
+    compareAtCents: takeNowCompareAt(priceCents, offer.priceCents),
     stockQuantity: offer.stockQuantity,
     imageUrl: offer.imageUrl,
   };

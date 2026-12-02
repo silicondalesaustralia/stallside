@@ -18,8 +18,10 @@ export const CARD_HOVERS = ["none", "lift", "zoom"] as const;
 export const SECTION_ANIMATIONS = ["none", "fade"] as const;
 export const SECTION_DIVIDERS = ["none", "line", "alternate"] as const;
 export const CART_BUTTON_STYLES = ["outline", "filled", "text"] as const;
+export const UPSELL_LAYOUTS = ["row", "stack"] as const;
 export const SHOP_PARTS = ["count", "category", "price", "stock", "sale", "rating"] as const;
 export type ShopPart = (typeof SHOP_PARTS)[number];
+export type UpsellLayout = (typeof UPSELL_LAYOUTS)[number];
 
 /** Badge text is rendered through CSS `content`, so quotes and backslashes are not allowed. */
 const SALE_BADGE_TEXT = /^[\p{L}\p{N} !%&+\-.,:/$€£¥]+$/u;
@@ -76,6 +78,11 @@ export const siteStyleSchema = z.object({
   saleBadgeBackground: colourValue.optional(),
   saleBadgeColour: colourValue.optional(),
   saleBadgeShape: z.enum(BUTTON_SHAPES).optional(),
+  /** Cart upsell card chrome; shown unless set to false. */
+  upsellShowImage: z.boolean().optional(),
+  upsellShowStrike: z.boolean().optional(),
+  upsellShowBadge: z.boolean().optional(),
+  upsellLayout: z.enum(UPSELL_LAYOUTS).optional(),
   /** Sort menu and filter sidebar on shop and category pages; shown unless set to false. */
   shopSort: z.boolean().optional(),
   shopFilters: z.boolean().optional(),

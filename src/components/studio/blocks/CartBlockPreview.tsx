@@ -4,6 +4,7 @@ import SectionCopy from "@/components/studio/SectionCopy";
 import CartTotalBar from "@/app/s/[standSlug]/CartTotalBar";
 import CartEmptyView from "@/app/s/[standSlug]/CartEmptyView";
 import CheckoutCopyPreview from "./CheckoutCopyPreview";
+import CartUpsellPreview from "./CartUpsellPreview";
 
 const caption = "mt-8 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]";
 
@@ -19,6 +20,7 @@ export default function CartBlockPreview({
 }) {
   const sample = products.slice(0, 2);
   const total = sample.reduce((sum, p) => sum + p.priceCents, 0);
+  const upsellSample = products[2] ?? products[0] ?? null;
   return (
     <div className="mt-6 flex flex-col gap-4">
       <ul className="flex flex-col gap-3">
@@ -37,6 +39,8 @@ export default function CartBlockPreview({
           ))
         )}
       </ul>
+      <p className={caption}>Cart upsell offer</p>
+      <CartUpsellPreview product={upsellSample} currency={currency} />
       <CartTotalBar inline totalLabel={formatMoney(total, currency)} disabled={false} onContinue={() => {}} />
       <p className={caption}>When the cart is empty</p>
       <CartEmptyView shopHref={shopHref} />

@@ -32,6 +32,7 @@ import ReviewsSettings from "@/components/studio/ReviewsSettings";
 import type { CraftReviewsProps } from "@/components/studio/sections/CraftReviewsSection";
 import SiteCardsEffectsSettings from "./SiteCardsEffectsSettings";
 import SaleBadgeSettings from "./SaleBadgeSettings";
+import CartUpsellSettings from "./CartUpsellSettings";
 import ShopBrowseSettings from "./ShopBrowseSettings";
 import CartButtonSettings from "./CartButtonSettings";
 import SiteStyleSaveStatus from "./SiteStyleSaveStatus";
@@ -146,6 +147,7 @@ export default function StudioSettingsPanel() {
         <CartButtonSettings />
         <ShopBrowseSettings />
         <SaleBadgeSettings />
+        <CartUpsellSettings />
         <SiteStyleSaveStatus />
         <PageStyleSettings />
         <SiteButtonSettings />
@@ -229,6 +231,7 @@ export default function StudioSettingsPanel() {
         {selected.type === "CraftCategoryDetailSection" ? (
           <CategoryDetailSettings props={selected.props as CraftCategoryDetailProps} setProp={setProp} />
         ) : null}
+        {selected.type === "CraftCartSection" ? <CartUpsellSettings divided={false} /> : null}
         {selected.type === "CraftPreOrderSection" || selected.type === "CraftSubscriptionSection" ? (
           <OfferPageSettings
             props={selected.props}

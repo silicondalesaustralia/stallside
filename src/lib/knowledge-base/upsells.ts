@@ -14,7 +14,8 @@ export const upsellArticles: KnowledgeArticle[] = [
       "Under Stall cart upsell, pick a Product to offer and an optional Special upsell price, then tap Save upsells. That is your business default for take-now carts.",
       "Optional: tap + New upsell to add a scoped cart upsell for everywhere, certain categories, or certain products. Those appear in Cart upsells above the business default.",
       "To offer something different with a particular product, open that product and set Cart upsell (take-now) after Add-on options and Variants. It overrides the business default.",
-      "Shoppers see Get this right now at a discount in their cart and can tap Add to cart.",
+      "Shoppers see the cart upsell offer in their cart and can tap Add to cart.",
+      "To change the upsell headline, button label, photo, strikethrough price, sale badge or layout, open Website → Cart & checkout (or Site Wide → Shop → Cart upsell).",
       "For pre-orders, edit a pre-order page and fill in Pre-order add-on (name, price and optional percent or amount off). It uses the same collection day and payment settings as the page.",
       "Under Scarcity, tick Show “Only N left” when stock is low to nudge shoppers.",
     ],
@@ -22,6 +23,7 @@ export const upsellArticles: KnowledgeArticle[] = [
       "The upsell is hidden when the offered product is sold out or already in the cart.",
       "Products marked Available for pre-order pages can't have their own cart upsell.",
       "To offer something only as an upsell, open that product and tap Hide from shop. It stays buyable in the cart offer.",
+      "A special upsell price below the product's normal price shows as a strikethrough with the site Sale badge (unless you turn those off in Studio).",
     ],
   },
   {

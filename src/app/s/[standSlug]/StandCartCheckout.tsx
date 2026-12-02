@@ -73,6 +73,7 @@ import { trackBeginCheckout, trackPurchase } from "@/lib/website/tracking/emit-c
 import { shippingCostCents, type ShippingSettings } from "@/lib/shipping/shipping-cost";
 import { cartAddedTaxCents, cartShippingTaxCents, type CartAddedTax } from "@/lib/tax/cart-tax";
 import { formatTaxRate } from "@/lib/tax/config";
+import type { SiteStyle } from "@/lib/storefront/site-style";
 
 type LocalTransferInfo = {
   methodId: string;
@@ -137,6 +138,7 @@ export default function StandCartCheckout({
   discountChannel = null,
   firstOrder = null,
   shopHref,
+  siteStyle = {},
 }: {
   standSlug: string;
   currency: string;
@@ -167,6 +169,8 @@ export default function StandCartCheckout({
   firstOrder?: FirstOrderOffer | null;
   /** Continue-shopping link; defaults to the website products page or the stand. */
   shopHref?: string;
+  /** Site-wide cart upsell chrome (image, strike, badge, layout). */
+  siteStyle?: SiteStyle;
 }) {
   const defaultShopHref = useShopHref(standSlug);
   const backHref = shopHref ?? defaultShopHref;
@@ -629,6 +633,7 @@ export default function StandCartCheckout({
           compareAtCents={activeUpsell.compareAtCents}
           imageUrl={activeUpsell.imageUrl}
           currency={currency}
+          siteStyle={siteStyle}
           onAdd={() => {
             persist([
               ...cartLines,

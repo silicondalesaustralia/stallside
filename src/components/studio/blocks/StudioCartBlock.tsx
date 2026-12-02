@@ -29,7 +29,7 @@ export default function StudioCartBlock({
       {isEditing || !cart ? (
         <CartBlockPreview products={meta.commerceContext?.catalogProducts ?? []} currency={meta.currency} shopHref={shopHref} />
       ) : (
-        <StandCartCheckout {...cart} shopHref={shopHref} />
+        <StandCartCheckout {...cart} shopHref={shopHref} siteStyle={meta.resolvedBranding.siteStyle} />
       )}
     </div>
   );
