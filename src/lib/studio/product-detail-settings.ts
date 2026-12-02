@@ -1,6 +1,11 @@
 import { z } from "zod";
 import { WEBSITE_LIMITS as L } from "@/lib/website/schema/limits";
-import { parseBlockLayout, type ProductBlockLayout } from "./product-blocks";
+import {
+  parseBlockLayout,
+  parseHiddenBlocks,
+  type ProductBlockId,
+  type ProductBlockLayout,
+} from "./product-blocks";
 import { buttonWidthOf, productButtonsOf, type ProductButtons } from "./product-buttons";
 import { PRODUCT_IMAGE_RATIOS, type ProductImageRatio } from "./product-image-ratio";
 
@@ -60,10 +65,14 @@ export type ProductDetailView = {
   showPayments: boolean;
   /** Stars and rating block; shown when the product has approved reviews unless switched off. */
   showRating: boolean;
+  /** Discount progress block on this product page; site-wide Discount CTAs can still turn it off. */
+  showDiscountCta: boolean;
   infoRows: InfoRow[];
   tabs: ProductTab[];
   /** Which zone each block sits in, in order. */
   blocks: ProductBlockLayout;
+  /** Page blocks the seller disabled (still listed so they can be turned back on). */
+  hiddenBlocks: ProductBlockId[];
 };
 
 /** Saved rows for editing, including blank ones; none when malformed. */
@@ -102,8 +111,18 @@ export function productDetailView(props: Record<string, unknown>): ProductDetail
     buttonWidth: buttonWidthOf(props.buttonWidth),
     showPayments: props.showPayments === true,
     showRating: props.showRating !== false,
+    showDiscountCta: props.showDiscountCta !== false,
     infoRows: parseInfoRows(props.infoRows).filter((r) => r.text.trim()),
     tabs: parseProductTabs(props.tabs).filter((t) => t.title.trim()),
     blocks: parseBlockLayout(props.blockLayout),
+    hiddenBlocks: parseHiddenBlocks(props.hiddenBlocks),
   };
+}
+
+/** Whether a movable product page block should render. */
+export function isProductBlockEnabled(id: ProductBlockId, view: ProductDetailView): boolean {
+  if (view.hiddenBlocks.includes(id)) return false;
+  if (id === "rating" && !view.showRating) return false;
+  if (id === "discountCta" && !view.showDiscountCta) return false;
+  return true;
 }

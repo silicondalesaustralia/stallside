@@ -1,7 +1,7 @@
 import type { StudioMetadata } from "@/lib/studio/types";
 import type { PublicProductCard } from "@/lib/public-product";
 import SalePrice from "@/components/storefront/SalePrice";
-import type { ProductDetailView } from "@/lib/studio/product-detail-settings";
+import { isProductBlockEnabled, type ProductDetailView } from "@/lib/studio/product-detail-settings";
 import type { ProductBlockId } from "@/lib/studio/product-blocks";
 import SectionHeadingTag from "@/components/studio/SectionHeadingTag";
 import SectionCopy from "@/components/studio/SectionCopy";
@@ -25,6 +25,7 @@ export type ProductBlockInfo = {
 /** One movable part of the product page (name, price, description, buy box, info lines or tabs). */
 export default function ProductBlock({ id, info }: { id: ProductBlockId; info: ProductBlockInfo }) {
   const { product, catalog, meta, view, isEditing } = info;
+  if (!isProductBlockEnabled(id, view)) return null;
   switch (id) {
     case "name":
       return (
@@ -40,7 +41,7 @@ export default function ProductBlock({ id, info }: { id: ProductBlockId; info: P
         </div>
       );
     case "rating":
-      return view.showRating ? <ProductRatingLink productId={product.id} meta={meta} isEditing={isEditing} /> : null;
+      return <ProductRatingLink productId={product.id} meta={meta} isEditing={isEditing} />;
     case "price":
       return (
         <SectionElement el="price" className="mt-3 font-receipt text-2xl text-[var(--stand-secondary,var(--ok))]">
@@ -72,23 +73,25 @@ export default function ProductBlock({ id, info }: { id: ProductBlockId; info: P
       if (meta.resolvedBranding.siteStyle.discountCtaProduct === false) return null;
       if (!meta.standSlug) return null;
       return (
-        <DiscountOfferCta
-          standSlug={meta.standSlug}
-          channel="website"
-          surface="product"
-          className={discountCtaBoxClass()}
-          fallback={
-            isEditing ? (
-              <span>
-                Add $12.00 more for 10% off
-                <span className="mt-1 block text-xs text-[var(--muted)]">
-                  Automatic discount progress — drag this block to any area. Toggle under Header → Discount CTAs
-                  or Site Wide → Shop.
+        <div className="mt-6 border-t border-[var(--line)] pt-5">
+          <DiscountOfferCta
+            standSlug={meta.standSlug}
+            channel="website"
+            surface="product"
+            className={discountCtaBoxClass()}
+            fallback={
+              isEditing ? (
+                <span>
+                  Add $12.00 more for 10% off
+                  <span className="mt-1 block text-xs text-[var(--muted)]">
+                    Automatic discount progress — drag this block to any area. Toggle under Page blocks or Show
+                    discount progress above.
+                  </span>
                 </span>
-              </span>
-            ) : null
-          }
-        />
+              ) : null
+            }
+          />
+        </div>
       );
     }
   }

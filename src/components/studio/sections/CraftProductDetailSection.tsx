@@ -12,7 +12,7 @@ import {
   type ProductLayout,
   type ProductTab,
 } from "@/lib/studio/product-detail-settings";
-import type { ProductBlockLayout } from "@/lib/studio/product-blocks";
+import type { ProductBlockId, ProductBlockLayout } from "@/lib/studio/product-blocks";
 import type { ProductButtons } from "@/lib/studio/product-buttons";
 import ProductReviewsPreview from "@/components/storefront/reviews/ProductReviewsPreview";
 
@@ -31,11 +31,15 @@ export type CraftProductDetailProps = {
   imageSide?: "left" | "right";
   imageSize?: number;
   blockLayout?: ProductBlockLayout;
+  /** Page blocks turned off in settings; still listed in the layout. */
+  hiddenBlocks?: ProductBlockId[];
   enlarge?: boolean;
   stickyCart?: boolean;
   buttons?: ProductButtons;
   buttonWidth?: number;
   showPayments?: boolean;
+  showRating?: boolean;
+  showDiscountCta?: boolean;
   infoRows?: InfoRow[];
   tabs?: ProductTab[];
 };

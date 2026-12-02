@@ -1,7 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { DEFAULT_BLOCK_LAYOUT, moveBlock, parseBlockLayout } from "@/lib/studio/product-blocks";
-import { productDetailView } from "@/lib/studio/product-detail-settings";
+import {
+  DEFAULT_BLOCK_LAYOUT,
+  moveBlock,
+  parseBlockLayout,
+  parseHiddenBlocks,
+  setBlockHidden,
+} from "@/lib/studio/product-blocks";
+import { isProductBlockEnabled, productDetailView } from "@/lib/studio/product-detail-settings";
 
 describe("product page block layout", () => {
   it("defaults to every block in the details column", () => {
@@ -49,5 +55,17 @@ describe("product page block layout", () => {
     const moved = moveBlock(DEFAULT_BLOCK_LAYOUT, "name", "details", 1);
     assert.deepEqual(moved.details.slice(0, 2), ["rating", "name"]);
     assert.deepEqual(moveBlock(DEFAULT_BLOCK_LAYOUT, "tabs", "details", 99).details.at(-1), "tabs");
+  });
+
+  it("parses and toggles hidden blocks", () => {
+    assert.deepEqual(parseHiddenBlocks(["price", "bogus", "price"]), ["price"]);
+    assert.deepEqual(setBlockHidden([], "discountCta", true), ["discountCta"]);
+    assert.deepEqual(setBlockHidden(["discountCta", "tabs"], "discountCta", false), ["tabs"]);
+    const view = productDetailView({
+      hiddenBlocks: ["discountCta"],
+      showDiscountCta: false,
+    });
+    assert.equal(isProductBlockEnabled("discountCta", view), false);
+    assert.equal(isProductBlockEnabled("price", view), true);
   });
 });

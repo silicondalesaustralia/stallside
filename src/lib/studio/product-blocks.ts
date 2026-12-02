@@ -100,3 +100,27 @@ export function moveBlock(
 export function zoneOfBlock(layout: ProductBlockLayout, block: ProductBlockId): ProductZone {
   return PRODUCT_ZONES.find((zone) => layout[zone].includes(block)) ?? "details";
 }
+
+/** Blocks the seller turned off; still listed in the layout so they can be shown again. */
+export function parseHiddenBlocks(raw: unknown): ProductBlockId[] {
+  if (!Array.isArray(raw)) return [];
+  const out: ProductBlockId[] = [];
+  const seen = new Set<ProductBlockId>();
+  for (const id of raw) {
+    if (!(PRODUCT_BLOCKS as readonly unknown[]).includes(id)) continue;
+    const block = id as ProductBlockId;
+    if (seen.has(block)) continue;
+    seen.add(block);
+    out.push(block);
+  }
+  return out;
+}
+
+export function setBlockHidden(
+  hidden: ProductBlockId[],
+  block: ProductBlockId,
+  hide: boolean,
+): ProductBlockId[] {
+  if (hide) return hidden.includes(block) ? hidden : [...hidden, block];
+  return hidden.filter((id) => id !== block);
+}

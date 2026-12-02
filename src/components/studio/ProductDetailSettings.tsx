@@ -14,6 +14,7 @@ import ProductTabsEditor from "./ProductTabsEditor";
 import ProductBlockLayoutEditor from "./ProductBlockLayoutEditor";
 import CartBarSettings from "./CartBarSettings";
 import ProductButtonSettings from "./ProductButtonSettings";
+import { setBlockHidden } from "@/lib/studio/product-blocks";
 
 const LAYOUTS = { featured: "Featured", classic: "Classic", gallery: "Gallery", simple: "Simple" } as const;
 const LAYOUT_HINTS = {
@@ -83,12 +84,36 @@ export default function ProductDetailSettings({
       <Toggle label="Show payment options under the buttons" checked={view.showPayments} onChange={(v) => setProp("showPayments", v)} />
       <Toggle label="Show breadcrumbs" checked={props.showBreadcrumbs !== false} onChange={(v) => setProp("showBreadcrumbs", v)} />
       <Toggle label="Show back to shop link" checked={props.showBackLink !== false} onChange={(v) => setProp("showBackLink", v)} />
-      <Toggle label="Show review stars & rating" checked={view.showRating} onChange={(v) => setProp("showRating", v)} />
+      <Toggle
+        label="Show review stars & rating"
+        checked={view.showRating && !view.hiddenBlocks.includes("rating")}
+        onChange={(v) => {
+          setProp("showRating", v);
+          setProp("hiddenBlocks", setBlockHidden(view.hiddenBlocks, "rating", !v));
+        }}
+      />
+      <Toggle
+        label="Show discount progress"
+        checked={view.showDiscountCta && !view.hiddenBlocks.includes("discountCta")}
+        onChange={(v) => {
+          setProp("showDiscountCta", v);
+          setProp("hiddenBlocks", setBlockHidden(view.hiddenBlocks, "discountCta", !v));
+        }}
+      />
       <Toggle label="Show product reviews" checked={props.showReviews} onChange={(v) => setProp("showReviews", v)} />
       {props.showReviews ? (
         <Toggle label="Let customers leave a review" checked={props.showReviewForm !== false} onChange={(v) => setProp("showReviewForm", v)} />
       ) : null}
-      <ProductBlockLayoutEditor layout={view.blocks} onChange={(next) => setProp("blockLayout", next)} />
+      <ProductBlockLayoutEditor
+        layout={view.blocks}
+        hiddenBlocks={view.hiddenBlocks}
+        onChange={(next) => setProp("blockLayout", next)}
+        onHiddenChange={(next) => {
+          setProp("hiddenBlocks", next);
+          setProp("showRating", !next.includes("rating"));
+          setProp("showDiscountCta", !next.includes("discountCta"));
+        }}
+      />
       <ProductInfoRowsEditor value={props.infoRows} onChange={(rows) => setProp("infoRows", rows)} />
       <ProductTabsEditor value={props.tabs} onChange={(tabs) => setProp("tabs", tabs)} />
     </>
