@@ -14,8 +14,8 @@ export default function DiscountCtaPreview() {
     >
       Add $12.00 more for 10% off
       <span className="mt-1 block text-xs text-[var(--muted)]">
-        Automatic discount progress — wording comes from each discount under Discounts. Surfaces: Site Wide → Shop →
-        Discount CTAs.
+        Automatic discount progress — wording comes from each discount. Surfaces: Header settings or Site Wide →
+        Shop → Discount CTAs.
       </span>
     </div>
   );

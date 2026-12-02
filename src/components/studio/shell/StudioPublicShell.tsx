@@ -43,14 +43,12 @@ export default function StudioPublicShell({
           palette={paletteOf(branding)}
         />
         {branding.siteStyle.discountCtaHeader !== false && metadata.standSlug ? (
-          <div className="storefront-page-content border-b border-[var(--line)] py-2">
-            <DiscountOfferCta
-              standSlug={metadata.standSlug}
-              channel="website"
-              surface="header"
-              className="text-center text-sm font-medium text-[var(--field)]"
-            />
-          </div>
+          <DiscountOfferCta
+            standSlug={metadata.standSlug}
+            channel="website"
+            surface="header"
+            className="border-b border-[var(--line)] px-4 py-2.5 text-center text-sm font-medium text-[var(--field)]"
+          />
         ) : null}
         <StudioStorefrontNav
           storefrontSlug={metadata.storefrontSlug}
@@ -67,7 +65,11 @@ export default function StudioPublicShell({
         />
         {branding.siteStyle.discountCtaShop !== false && metadata.standSlug && activePage === "shop" ? (
           <div className="storefront-page-content pt-3">
-            <DiscountOfferCta standSlug={metadata.standSlug} channel="website" surface="shop" />
+            <DiscountOfferCta
+              standSlug={metadata.standSlug}
+              channel="website"
+              surface="shop"
+            />
           </div>
         ) : null}
         <main>{children}</main>

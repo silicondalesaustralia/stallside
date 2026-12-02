@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, useTransition } from "react";
+import { useEffect, useState, useTransition, type ReactNode } from "react";
 import {
   cartItemCount,
   getStandCartEpoch,
@@ -19,12 +19,15 @@ export default function DiscountOfferCta({
   surface,
   enabled = true,
   className = "",
+  /** Shown in Studio when there is no live offer yet (so the strip stays visible). */
+  fallback = null,
 }: {
   standSlug: string;
   channel: DiscountChannel;
   surface: "header" | "cart" | "shop";
   enabled?: boolean;
   className?: string;
+  fallback?: ReactNode;
 }) {
   const [cta, setCta] = useState<DiscountCtaState | null>(null);
   const [, start] = useTransition();
@@ -65,7 +68,8 @@ export default function DiscountOfferCta({
     };
   }, [standSlug, channel, surface, enabled, count]);
 
-  if (!cta) return null;
+  if (!enabled) return null;
+  if (!cta && !fallback) return null;
 
   return (
     <div
@@ -74,9 +78,9 @@ export default function DiscountOfferCta({
         "rounded-lg border border-[var(--line)] bg-[var(--wash)] px-4 py-2.5 text-sm text-[var(--field)]"
       }
       data-discount-cta={surface}
-      data-discount-met={cta.met ? "1" : "0"}
+      data-discount-met={cta?.met ? "1" : "0"}
     >
-      {cta.message}
+      {cta ? cta.message : fallback}
     </div>
   );
 }
