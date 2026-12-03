@@ -554,6 +554,7 @@ model Owner {
   customerListImportAcks        CustomerListImportAck[]
   promotions                    Promotion[]
   campaigns                     Campaign[]
+  emailSequences                EmailSequence[]
   emailCreditLedgers            EmailCreditLedger[]
   marketingSuppressions         MarketingSuppression[]
   loyaltyProgram                LoyaltyProgram?
@@ -3044,6 +3045,8 @@ model Campaign {
   templateKey            String?
   sentAt                 DateTime?
   scheduledAt            DateTime?
+  /** Soft-hide from Communication UI; rows stay for audit. */
+  hiddenAt               DateTime?
   recipientCount         Int                 @default(0)
   sentCount              Int                 @default(0)
   failedCount            Int                 @default(0)
@@ -3057,7 +3060,57 @@ model Campaign {
   updatedAt              DateTime            @updatedAt
 
   @@index([ownerId, status])
+  @@index([ownerId, hiddenAt])
   @@index([status, scheduledAt])
+}
+
+/** Linear email automation (abandoned cart now; Flow later). */
+model EmailSequence {
+  id        String              @id @default(cuid())
+  ownerId   String
+  owner     Owner               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  /** abandoned_cart | flow */
+  kind      String
+  name      String
+  enabled   Boolean             @default(false)
+  steps     EmailSequenceStep[]
+  createdAt DateTime            @default(now())
+  updatedAt DateTime            @updatedAt
+
+  @@unique([ownerId, kind])
+  @@index([kind, enabled])
+}
+
+model EmailSequenceStep {
+  id           String              @id @default(cuid())
+  sequenceId   String
+  sequence     EmailSequence       @relation(fields: [sequenceId], references: [id], onDelete: Cascade)
+  position     Int
+  /** Minutes after trigger (step 0) or after previous send. */
+  delayMinutes Int
+  subject      String
+  previewText  String?
+  document     Json?
+  body         String              @default("")
+  sends        EmailSequenceSend[]
+  createdAt    DateTime            @default(now())
+  updatedAt    DateTime            @updatedAt
+
+  @@unique([sequenceId, position])
+  @@index([sequenceId])
+}
+
+model EmailSequenceSend {
+  id        String            @id @default(cuid())
+  stepId    String
+  step      EmailSequenceStep @relation(fields: [stepId], references: [id], onDelete: Cascade)
+  orderId   String
+  email     String
+  sentAt    DateTime          @default(now())
+
+  @@unique([stepId, orderId])
+  @@index([orderId])
+  @@index([sentAt])
 }
 
 /// Email campaign credits. Purchased packs add credits; sends write `consume` rows

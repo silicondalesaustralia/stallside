@@ -3,6 +3,7 @@ import DataTable, { cellClass, type DataColumn } from "@/components/dashboard/ui
 import DataTableRow from "@/components/dashboard/ui/DataTableRow";
 import StatusPill, { type PillSpec } from "@/components/dashboard/ui/StatusPill";
 import type { CampaignStatus } from "@/generated/prisma/client";
+import HideCampaignButton from "./HideCampaignButton";
 
 export type CampaignRow = {
   id: string;
@@ -24,6 +25,7 @@ const COLUMNS: DataColumn[] = [
   { label: "Date", hideBelow: "sm" },
   { label: "Sent", align: "right" },
   { label: "Clicks", align: "right", hideBelow: "sm" },
+  { label: "", align: "right" },
 ];
 
 const STATUS: Record<CampaignStatus, PillSpec> = {
@@ -66,6 +68,9 @@ export default function CampaignsTable({ campaigns, footer }: { campaigns: Campa
             </td>
             <td className={`${cellClass(COLUMNS[5])} font-receipt whitespace-nowrap`}>
               {c.clickCount}
+            </td>
+            <td className={`${cellClass(COLUMNS[6])} whitespace-nowrap`}>
+              <HideCampaignButton campaignId={c.id} />
             </td>
           </DataTableRow>
         );

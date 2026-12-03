@@ -5,10 +5,10 @@ import { STANDING_LIST_PRESET_KEYS } from "@/lib/crm/segment-rules";
 import { listEmailableCustomers } from "@/lib/crm/list-emailable-customers";
 import { shopFullUrl } from "@/lib/storefront/paths";
 
-/** Latest 50 messages. */
+/** Latest 50 messages (hidden rows stay in DB but leave the UI). */
 export function listOwnerCampaigns(ownerId: string) {
   return prisma.campaign.findMany({
-    where: { ownerId },
+    where: { ownerId, hiddenAt: null },
     orderBy: { createdAt: "desc" },
     take: 50,
   });

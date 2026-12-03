@@ -83,6 +83,20 @@ export async function retryCommunication(campaignId: string) {
   redirect(`/dashboard/communication/${result.id}`);
 }
 
+/** Soft-hide a message from the Communication UI (keeps DB rows). */
+export async function hideCommunication(campaignId: string) {
+  const { owner } = await requireOwner();
+  const id = campaignId.trim();
+  if (!id) return { error: "Message not found." };
+  const updated = await prisma.campaign.updateMany({
+    where: { id, ownerId: owner.id, hiddenAt: null },
+    data: { hiddenAt: new Date() },
+  });
+  if (updated.count === 0) return { error: "Message not found." };
+  revalidatePath("/dashboard/communication");
+  return { ok: true as const };
+}
+
 export async function previewCommunicationAudience(formData: FormData) {
   const { owner } = await requireOwner();
   const result = await countOwnerAudience(owner.id, {
