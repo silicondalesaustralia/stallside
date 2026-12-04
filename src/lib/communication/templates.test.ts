@@ -13,7 +13,7 @@ test("every template is a valid EmailDocument that compiles", () => {
     const doc = templateToDocument(t.key, "https://shop.test");
     assert.equal(parseEmailDocument(doc)?.version, 1);
     const html = compileEmailDocument(doc, { businessName: "Test Farm" });
-    assert.match(html, /width="600"/);
+    assert.match(html, /max-width:600px/);
     assert.ok(doc.blocks.length > 0, t.key);
   }
 });

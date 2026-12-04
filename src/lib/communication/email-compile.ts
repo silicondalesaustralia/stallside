@@ -34,7 +34,7 @@ export function compileEmailDocument(doc: EmailDocument, opts: CompileOptions): 
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
 <body style="margin:0;padding:0;background:#f4f4f4">${pre}
 <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#f4f4f4"><tr><td align="center" style="padding:16px 8px">
-<table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:600px;max-width:100%;background:#ffffff;font-family:${FONT}">
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#ffffff" style="width:100%;max-width:600px;background:#ffffff;font-family:${FONT}">
 ${body}
 ${footer}
 </table></td></tr></table></body></html>`;

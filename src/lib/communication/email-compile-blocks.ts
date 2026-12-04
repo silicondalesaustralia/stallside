@@ -53,6 +53,23 @@ function img(src: string, alt: string, width: number): string {
   return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="${width}" style="display:block;width:100%;max-width:${width}px;height:auto;border:0" />`;
 }
 
+function mediaMargin(align: TextAlign): string {
+  if (align === "center") return "0 auto";
+  if (align === "right") return "0 0 0 auto";
+  return "0";
+}
+
+/** Nested table so left/center/right media stays put when the shell is fluid. */
+function alignedMedia(inner: string, align: TextAlign): string {
+  const a = align === "right" ? "right" : align === "center" ? "center" : "left";
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="${a}" style="margin:${mediaMargin(a)}"><tr><td align="${a}" style="text-align:${a}">${inner}</td></tr></table>`;
+}
+
+function linkedMedia(inner: string, href: string | null): string {
+  if (!href) return inner;
+  return `<a href="${escapeHtml(href)}" style="display:block;text-decoration:none;border:0;line-height:0">${inner}</a>`;
+}
+
 function row(inner: string, padding = "0 24px", align: TextAlign | "left" = "left"): string {
   return `<tr><td align="${align}" style="padding:${padding};font-family:${FONT};text-align:${align}">${inner}</td></tr>`;
 }
@@ -142,9 +159,10 @@ function sizedImg(
   alt: string,
   size: ImageSize,
   map: Record<ImageSize, number>,
+  align: TextAlign = "center",
 ): string {
   const width = map[size];
-  return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="${width}" style="display:inline-block;width:100%;max-width:${width}px;height:auto;border:0" />`;
+  return `<img src="${escapeHtml(src)}" alt="${escapeHtml(alt)}" width="${width}" style="display:block;width:${width}px;max-width:100%;height:auto;border:0;margin:${mediaMargin(align)}" />`;
 }
 
 export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
@@ -154,7 +172,7 @@ export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
       const size = block.imageSize ?? "full";
       const align = block.align ?? "left";
       const image = src
-        ? `<!-- hero image: recommended 1200x600 -->\n${row(sizedImg(src, block.alt ?? "", size, IMAGE_SIZE_PX), "0", align)}`
+        ? `<!-- hero image: recommended 1200x600 -->\n${row(alignedMedia(sizedImg(src, block.alt ?? "", size, IMAGE_SIZE_PX, align), align), "0", align)}`
         : "";
       const color = ctx.brand.primaryColor || "#1a1a1a";
       const text = [
@@ -181,7 +199,9 @@ export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
     case "button": {
       const url = safeUrl(block.url);
       if (!url || !block.label.trim()) return "";
-      return row(button(block.label.trim(), url, block.align ?? "left", ctx.brand), "12px 24px");
+      const align = block.align ?? "left";
+      const rowAlign = align === "full" ? "center" : align === "right" || align === "center" ? align : "left";
+      return row(button(block.label.trim(), url, align, ctx.brand), "12px 24px", rowAlign);
     }
     case "divider":
       return row(`<hr style="border:0;border-top:1px solid #e5e5e5;margin:0" />`, "12px 24px");
@@ -190,18 +210,18 @@ export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
       if (!src) return "";
       const size = block.size ?? "full";
       const align = block.align ?? "center";
-      const tag = sizedImg(src, block.alt ?? "", size, IMAGE_SIZE_PX);
+      const tag = sizedImg(src, block.alt ?? "", size, IMAGE_SIZE_PX, align);
       const href = safeUrl(block.href);
-      return row(href ? `<a href="${escapeHtml(href)}">${tag}</a>` : tag, "8px 24px", align);
+      return row(alignedMedia(linkedMedia(tag, href), align), "8px 24px", align);
     }
     case "logo": {
       const src = safeUrl(block.imageUrl, false);
       if (!src) return "";
       const size = block.size ?? "md";
       const align = block.align ?? "center";
-      const tag = sizedImg(src, block.alt ?? "", size, LOGO_SIZE_PX);
+      const tag = sizedImg(src, block.alt ?? "", size, LOGO_SIZE_PX, align);
       const href = safeUrl(block.href) ?? safeUrl(ctx.shopHref);
-      return row(href ? `<a href="${escapeHtml(href)}">${tag}</a>` : tag, "16px 24px 8px", align);
+      return row(alignedMedia(linkedMedia(tag, href), align), "16px 24px 8px", align);
     }
     case "products": {
       const limit = block.limit ?? Math.min(6, Math.max(1, block.productIds.length || 6));
@@ -222,8 +242,11 @@ export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
       const label = block.label?.trim();
       const align = block.align ?? "left";
       if (!href || (!src && !label)) return "";
-      const inner = `${src ? img(src, label ?? "", 552) : ""}${label ? `<div style="padding:8px 0 0;font-size:18px;font-weight:600;color:#1a1a1a;text-align:${align}">${escapeHtml(label)} &rarr;</div>` : ""}`;
-      return row(`<a href="${escapeHtml(href)}" style="text-decoration:none">${inner}</a>`, "12px 24px", align);
+      const media = src ? alignedMedia(img(src, label ?? "", 552), align) : "";
+      const caption = label
+        ? `<div style="padding:8px 0 0;font-size:18px;font-weight:600;color:#1a1a1a;text-align:${align}">${escapeHtml(label)} &rarr;</div>`
+        : "";
+      return row(linkedMedia(`${media}${caption}`, href), "12px 24px", align);
     }
     case "spacer": {
       const h = SPACER_PX[block.size ?? "md"];

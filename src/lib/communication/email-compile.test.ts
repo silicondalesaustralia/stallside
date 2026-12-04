@@ -10,9 +10,10 @@ import {
 
 const opts = { businessName: "Green Valley" };
 
-test("default document compiles with width 600 and footer", () => {
+test("default document compiles with fluid 600 shell and footer", () => {
   const html = compileEmailDocument(createDefaultDocument(), opts);
-  assert.match(html, /width="600"/);
+  assert.match(html, /max-width:600px/);
+  assert.match(html, /width:100%/);
   assert.match(html, /Green Valley/);
   assert.match(html, /\{\{UNSUB_URL\}\}/);
 });
@@ -149,8 +150,12 @@ test("logo and image size compile with alignment", () => {
     },
     opts,
   );
-  assert.match(html, /max-width:96px/);
-  assert.match(html, /max-width:280px/);
+  assert.match(html, /display:block;width:96px;max-width:100%/);
+  assert.match(html, /display:block;width:280px;max-width:100%/);
+  assert.match(html, /margin:0 auto/);
+  assert.match(html, /margin:0 0 0 auto/);
+  assert.match(html, /align="center"/);
+  assert.match(html, /align="right"/);
   assert.match(html, /text-align:center/);
   assert.match(html, /text-align:right/);
 });
