@@ -22,17 +22,59 @@ import EmailCreditsPanel from "./EmailCreditsPanel";
 import EmailKindTabs, { emailKindFrom } from "./EmailKindTabs";
 import AbandonedCartPanel from "./AbandonedCartPanel";
 import FlowComingSoon from "./FlowComingSoon";
-import { listOwnerSmsMessages } from "@/lib/sms/send";
+import { countOwnerSmsMessages, listOwnerSmsMessages } from "@/lib/sms/send";
 import { loadSmsCreditSummary } from "@/lib/sms/ledger";
 import { isSmsFeatureVisibleForOwner } from "@/lib/sms/flags";
-import { listOwnerSmsCustomers, listOwnerStandSlugs } from "@/lib/sms/consent-db";
+import {
+  countOwnerEligibleMarketingSms,
+  listOwnerSmsCustomers,
+  listOwnerStandSlugs,
+  searchOwnerSmsCustomers,
+} from "@/lib/sms/consent-db";
 import { loadOwnerSmsOverviewStats } from "@/lib/sms/stats";
 import { smsSectionFrom } from "./SmsSectionTabs";
+import type { SmsAudienceFilter } from "@/lib/sms/audience";
+import type { SmsPurpose } from "@/generated/prisma/client";
+import { sortSmsAudienceForCompose } from "@/lib/sms/audience";
+
+function audienceFilterFrom(raw: string | undefined): SmsAudienceFilter {
+  const allowed: SmsAudienceFilter[] = [
+    "all",
+    "eligible_marketing",
+    "missing_phone",
+    "opted_out",
+    "no_consent",
+    "suppressed",
+  ];
+  return allowed.includes(raw as SmsAudienceFilter) ? (raw as SmsAudienceFilter) : "all";
+}
+
+function historyPurposeFrom(raw: string | undefined): "all" | SmsPurpose {
+  if (raw === "MARKETING" || raw === "TRANSACTIONAL") return raw;
+  return "all";
+}
+
+function historyModeFrom(raw: string | undefined): "all" | "practice" | "test" | "live" {
+  if (raw === "practice" || raw === "test" || raw === "live") return raw;
+  return "all";
+}
 
 export default async function CommunicationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string; messages?: string; kind?: string; sms?: string }>;
+  searchParams: Promise<{
+    tab?: string;
+    messages?: string;
+    kind?: string;
+    sms?: string;
+    aq?: string;
+    afilter?: string;
+    apage?: string;
+    hq?: string;
+    hpurpose?: string;
+    hmode?: string;
+    hpage?: string;
+  }>;
 }) {
   const { owner, user } = await requireOwner();
   const sp = await searchParams;
@@ -54,18 +96,119 @@ export default async function CommunicationPage({
     ownerIdHasProAccess(owner.id),
   ]);
   const smsTabActive = tab === "sms" && smsVisible;
-  const [summary, sentToday, smsCustomers, smsMessages, practiceCredits, liveCredits, smsStats] =
-    await Promise.all([
-      loadEmailCreditSummary(owner.id, isPro),
-      countSentToday(owner.id),
-      smsTabActive ? listOwnerSmsCustomers(owner.id, 500) : Promise.resolve([]),
-      smsTabActive ? listOwnerSmsMessages(owner.id, { take: 100 }) : Promise.resolve([]),
-      // Practice UI uses simulated balances only for practice send metering.
-      smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "dry_run") : Promise.resolve(null),
-      // Genuine live ledger shown separately and never consumed by practice sends.
-      smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "live") : Promise.resolve(null),
-      smsTabActive ? loadOwnerSmsOverviewStats(owner.id) : Promise.resolve(null),
-    ]);
+
+  const aFilter = audienceFilterFrom(sp.afilter);
+  const aQuery = sp.aq?.trim() ?? "";
+  const aPage = Math.max(1, Number.parseInt(sp.apage ?? "1", 10) || 1);
+  const hQuery = sp.hq?.trim() ?? "";
+  const hPurpose = historyPurposeFrom(sp.hpurpose);
+  const hMode = historyModeFrom(sp.hmode);
+  const hPage = Math.max(1, Number.parseInt(sp.hpage ?? "1", 10) || 1);
+  const historyPageSize = 20;
+
+  const [
+    summary,
+    sentToday,
+    practiceCredits,
+    smsStats,
+    eligibleCount,
+    composeCustomers,
+    audiencePage,
+    audienceCounts,
+    historyRows,
+    historyTotal,
+    recentRows,
+  ] = await Promise.all([
+    loadEmailCreditSummary(owner.id, isPro),
+    countSentToday(owner.id),
+    smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "dry_run") : Promise.resolve(null),
+    smsTabActive ? loadOwnerSmsOverviewStats(owner.id) : Promise.resolve(null),
+    smsTabActive ? countOwnerEligibleMarketingSms(owner.id) : Promise.resolve(0),
+    smsTabActive && (smsSection === "compose" || smsSection === "overview")
+      ? listOwnerSmsCustomers(owner.id, 80).then((rows) =>
+          sortSmsAudienceForCompose(rows, "MARKETING"),
+        )
+      : Promise.resolve([]),
+    smsTabActive && smsSection === "audience"
+      ? searchOwnerSmsCustomers(owner.id, {
+          q: aQuery,
+          filter: aFilter,
+          page: aPage,
+          pageSize: 25,
+        })
+      : Promise.resolve({
+          customers: [],
+          total: 0,
+          page: 1,
+          pageSize: 25,
+          pageCount: 1,
+        }),
+    smsTabActive && smsSection === "audience"
+      ? Promise.all([
+          searchOwnerSmsCustomers(owner.id, { filter: "all", page: 1, pageSize: 1 }),
+          searchOwnerSmsCustomers(owner.id, {
+            filter: "eligible_marketing",
+            page: 1,
+            pageSize: 1,
+          }),
+          searchOwnerSmsCustomers(owner.id, { filter: "missing_phone", page: 1, pageSize: 1 }),
+          searchOwnerSmsCustomers(owner.id, { filter: "opted_out", page: 1, pageSize: 1 }),
+          searchOwnerSmsCustomers(owner.id, { filter: "no_consent", page: 1, pageSize: 1 }),
+          searchOwnerSmsCustomers(owner.id, { filter: "suppressed", page: 1, pageSize: 1 }),
+        ]).then(([all, elig, missing, opted, noCons, supp]) => ({
+          all: all.total,
+          eligibleMarketing: elig.total,
+          missingPhone: missing.total,
+          optedOut: opted.total,
+          noConsent: noCons.total,
+          suppressed: supp.total,
+        }))
+      : Promise.resolve({
+          all: 0,
+          eligibleMarketing: 0,
+          missingPhone: 0,
+          optedOut: 0,
+          noConsent: 0,
+          suppressed: 0,
+        }),
+    smsTabActive && smsSection === "history"
+      ? listOwnerSmsMessages(owner.id, {
+          take: historyPageSize,
+          skip: (hPage - 1) * historyPageSize,
+          q: hQuery || undefined,
+          purpose: hPurpose === "all" ? undefined : hPurpose,
+          mode: hMode === "all" ? undefined : hMode,
+        })
+      : Promise.resolve([]),
+    smsTabActive && smsSection === "history"
+      ? countOwnerSmsMessages(owner.id, {
+          q: hQuery || undefined,
+          purpose: hPurpose === "all" ? undefined : hPurpose,
+          mode: hMode === "all" ? undefined : hMode,
+        })
+      : Promise.resolve(0),
+    smsTabActive && smsSection === "overview"
+      ? listOwnerSmsMessages(owner.id, { take: 8 })
+      : Promise.resolve([]),
+  ]);
+
+  const historyPageCount = Math.max(1, Math.ceil(historyTotal / historyPageSize) || 1);
+  const mapMsg = (
+    m: Awaited<ReturnType<typeof listOwnerSmsMessages>>[number],
+  ) => ({
+    id: m.id,
+    toE164: m.toE164,
+    body: m.body,
+    purpose: m.purpose,
+    provider: m.provider,
+    status: m.status,
+    segmentCount: m.segmentCount,
+    createdAt: m.createdAt.toISOString(),
+    customerName: m.customer?.name ?? null,
+    customerEmail: m.customer?.email ?? null,
+    attribution: m.attribution,
+    idempotencyKey: m.idempotencyKey,
+  });
 
   const filtered = campaigns.filter((c) => {
     if (messages === "drafts") return c.status === "DRAFT";
@@ -100,31 +243,36 @@ export default async function CommunicationPage({
 
       <CommunicationTabs active={tab} smsVisible={smsVisible} />
 
-      {tab === "sms" && smsVisible && practiceCredits && liveCredits && smsStats ? (
+      {tab === "sms" && smsVisible && practiceCredits && smsStats ? (
         <SmsDashboard
           section={smsSection}
           businessName={owner.businessName}
-          customers={smsCustomers}
-          practiceCredits={practiceCredits}
-          liveCredits={liveCredits}
+          customers={audiencePage.customers}
+          composeCustomers={composeCustomers}
+          practiceCreditsRemaining={practiceCredits.available}
+          practiceCreditsUsed={smsStats.practiceCreditsUsed}
           stats={smsStats}
-          messages={smsMessages.map((m) => ({
-            id: m.id,
-            toE164: m.toE164,
-            body: m.body,
-            purpose: m.purpose,
-            provider: m.provider,
-            status: m.status,
-            segmentCount: m.segmentCount,
-            createdAt: m.createdAt.toISOString(),
-            customerName: m.customer?.name ?? null,
-            customerEmail: m.customer?.email ?? null,
-          }))}
+          eligibleCount={eligibleCount}
+          messages={(smsSection === "history" ? historyRows : recentRows).map(mapMsg)}
+          audience={{
+            total: audiencePage.total,
+            page: audiencePage.page,
+            pageCount: audiencePage.pageCount,
+            filter: aFilter,
+            query: aQuery,
+            counts: audienceCounts,
+          }}
+          history={{
+            total: historyTotal,
+            page: Math.min(hPage, historyPageCount),
+            pageCount: historyPageCount,
+            query: hQuery,
+            purpose: hPurpose,
+            mode: hMode,
+          }}
         />
       ) : null}
 
-      {/* When feature flag is off, ?tab=sms is coerced to email by communicationTabFrom.
-          Keep Coming soon reachable only if a stale client still lands here somehow. */}
       {tab === "sms" && !smsVisible ? <SmsComingSoon /> : null}
 
       {tab === "email" ? (

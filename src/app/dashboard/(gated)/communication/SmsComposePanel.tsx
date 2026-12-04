@@ -22,22 +22,21 @@ function newRequestId(): string {
 export default function SmsComposePanel({
   customers,
   businessName,
-  practiceCreditsAvailable,
+  practiceCreditsRemaining,
 }: {
   customers: SmsAudienceCustomer[];
   businessName: string;
-  practiceCreditsAvailable: number;
+  practiceCreditsRemaining: number;
 }) {
   const router = useRouter();
   const reactId = useId().replace(/:/g, "");
   const [requestId, setRequestId] = useState(() => `${reactId}${newRequestId()}`.slice(0, 128));
-  const [query, setQuery] = useState("");
   const [customerId, setCustomerId] = useState("");
+  const [selected, setSelected] = useState<SmsAudienceCustomer | null>(null);
   const [purpose, setPurpose] = useState<"MARKETING" | "TRANSACTIONAL">("MARKETING");
   const [body, setBody] = useState("");
   const [confirmed, setConfirmed] = useState(false);
 
-  const selected = customers.find((c) => c.id === customerId) ?? null;
   const eligibility = selected ? smsAudienceEligibility(selected) : null;
 
   const finalBody = useMemo(
@@ -49,8 +48,10 @@ export default function SmsComposePanel({
       }),
     [purpose, body, businessName],
   );
-  const analysis = useMemo(() => analyzeSmsBody(finalBody || body), [finalBody, body]);
+  const analysis = useMemo(() => analyzeSmsBody(finalBody), [finalBody]);
   const estimatedCredits = analysis.segmentCount;
+  const unitCount = analysis.unitCount;
+  const unitsPerSegment = analysis.unitsPerSegment || 160;
 
   const canSubmit =
     Boolean(customerId) &&
@@ -91,11 +92,12 @@ export default function SmsComposePanel({
           <input type="hidden" name="confirmPractice" value={confirmed ? "1" : "0"} />
 
           <SmsCustomerSearch
-            customers={customers}
-            query={query}
-            onQueryChange={setQuery}
+            initialCustomers={customers}
             selectedId={customerId}
-            onSelect={setCustomerId}
+            onSelect={(id, c) => {
+              setCustomerId(id);
+              setSelected(c);
+            }}
             purpose={purpose}
           />
 
@@ -105,7 +107,7 @@ export default function SmsComposePanel({
               <span className="font-medium text-[var(--ink)]">
                 {displayCustomerName(selected)}
               </span>
-              {selected.phone ? ` · ${selected.phone}` : null}
+              {eligibility?.e164 ? ` · ${eligibility.e164}` : null}
             </p>
           ) : null}
 
@@ -158,16 +160,11 @@ export default function SmsComposePanel({
             />
           </label>
 
-          <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--muted)]">
-            <span>
-              {analysis.encoding} · {analysis.unitCount} / {analysis.unitsPerSegment} in this part
-            </span>
-            <span>
-              {analysis.segmentCount || 0} message part
-              {analysis.segmentCount === 1 ? "" : "s"}
-            </span>
-            <span>{analysis.remainingInSegment} left before another part</span>
-          </div>
+          <p className="text-xs text-[var(--muted)]">
+            {unitCount} of {unitsPerSegment} characters · {estimatedCredits} SMS credit
+            {estimatedCredits === 1 ? "" : "s"}
+            {analysis.encoding === "Unicode" ? " · Unicode" : ""}
+          </p>
 
           <label className="flex items-start gap-2 text-sm">
             <input
@@ -193,9 +190,9 @@ export default function SmsComposePanel({
           {state?.ok === true ? (
             <p className="text-sm text-emerald-800" role="status">
               Practice SMS saved
-              {state.replayed ? " (same as last submit)" : ""} · {state.segmentCount} part
-              {state.segmentCount === 1 ? "" : "s"} · no phone message sent · live credits
-              unchanged.
+              {state.replayed ? " (same as last submit)" : ""} · {state.segmentCount} SMS credit
+              {state.segmentCount === 1 ? "" : "s"} deducted · preview matched stored message · no
+              phone message sent.
             </p>
           ) : null}
           {state?.ok === false ? (
@@ -209,7 +206,7 @@ export default function SmsComposePanel({
       <aside className="dash-card flex flex-col gap-3 px-5 py-6 lg:sticky lg:top-4">
         <h3 className="text-base font-semibold">Phone preview</h3>
         <p className="text-xs text-[var(--muted)]">
-          Final text as it would look — including your name and unsubscribe line for marketing.
+          Final text as saved — including your name and unsubscribe line for marketing.
         </p>
         <div className="rounded-2xl border border-[var(--line)] bg-[var(--wash)] px-4 py-4">
           <p className="whitespace-pre-wrap text-sm leading-relaxed text-[var(--ink)]">
@@ -223,7 +220,7 @@ export default function SmsComposePanel({
           </div>
           <div>
             <dt className="text-xs text-[var(--muted)]">Practice credits left</dt>
-            <dd className="font-semibold">{practiceCreditsAvailable.toLocaleString("en-AU")}</dd>
+            <dd className="font-semibold">{practiceCreditsRemaining.toLocaleString("en-AU")}</dd>
           </div>
         </dl>
         {purpose === "MARKETING" && body.trim() ? (

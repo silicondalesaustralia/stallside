@@ -3,12 +3,14 @@ import { prisma } from "@/lib/prisma";
 export type SmsOverviewStats = {
   totalMessages: number;
   practiceMessages: number;
-  liveOrTestMessages: number;
+  testMessages: number;
+  liveMessages: number;
   delivered: number;
   failed: number;
   marketing: number;
   transactional: number;
-  segmentsUsedPractice: number;
+  /** Practice credits (segments) deducted this period from stored practice messages. */
+  practiceCreditsUsed: number;
 };
 
 /**
@@ -18,37 +20,45 @@ export type SmsOverviewStats = {
 export async function loadOwnerSmsOverviewStats(
   ownerId: string,
 ): Promise<SmsOverviewStats> {
-  const rows = await prisma.smsMessage.groupBy({
-    by: ["provider", "status", "purpose"],
+  const rows = await prisma.smsMessage.findMany({
     where: { ownerId, direction: "OUTBOUND" },
-    _count: { _all: true },
-    _sum: { segmentCount: true },
+    select: {
+      provider: true,
+      status: true,
+      purpose: true,
+      segmentCount: true,
+      attribution: true,
+      idempotencyKey: true,
+    },
   });
 
   const stats: SmsOverviewStats = {
     totalMessages: 0,
     practiceMessages: 0,
-    liveOrTestMessages: 0,
+    testMessages: 0,
+    liveMessages: 0,
     delivered: 0,
     failed: 0,
     marketing: 0,
     transactional: 0,
-    segmentsUsedPractice: 0,
+    practiceCreditsUsed: 0,
   };
 
   for (const row of rows) {
-    const count = row._count._all;
-    const segs = row._sum.segmentCount ?? 0;
-    stats.totalMessages += count;
-    if (row.purpose === "MARKETING") stats.marketing += count;
-    if (row.purpose === "TRANSACTIONAL") stats.transactional += count;
-    if (row.status === "DELIVERED") stats.delivered += count;
-    if (row.status === "FAILED") stats.failed += count;
+    stats.totalMessages += 1;
+    if (row.purpose === "MARKETING") stats.marketing += 1;
+    if (row.purpose === "TRANSACTIONAL") stats.transactional += 1;
+    if (row.status === "DELIVERED") stats.delivered += 1;
+    if (row.status === "FAILED") stats.failed += 1;
     if (row.provider === "DRY_RUN") {
-      stats.practiceMessages += count;
-      stats.segmentsUsedPractice += segs;
+      stats.practiceMessages += 1;
+      stats.practiceCreditsUsed += row.segmentCount;
     } else {
-      stats.liveOrTestMessages += count;
+      const attr = (row.attribution ?? "").toLowerCase();
+      const key = (row.idempotencyKey ?? "").toLowerCase();
+      const isTest = attr.includes("test") || key.startsWith("test:");
+      if (isTest) stats.testMessages += 1;
+      else stats.liveMessages += 1;
     }
   }
 

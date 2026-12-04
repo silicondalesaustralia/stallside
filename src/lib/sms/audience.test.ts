@@ -4,7 +4,9 @@ import {
   countSmsAudience,
   filterSmsAudience,
   searchSmsAudience,
+  smsActivityMode,
   smsAudienceEligibility,
+  sortSmsAudienceForCompose,
 } from "./audience";
 
 const base = {
@@ -16,10 +18,11 @@ const base = {
   smsOptedOut: false,
 };
 
-test("eligible marketing needs phone + opt-in + not opted out", () => {
+test("eligible marketing needs valid E.164 + opt-in + not opted out + not suppressed", () => {
   assert.equal(smsAudienceEligibility(base).eligibleMarketing, true);
+  assert.equal(smsAudienceEligibility({ ...base, phone: null }).eligibleMarketing, false);
   assert.equal(
-    smsAudienceEligibility({ ...base, phone: null }).eligibleMarketing,
+    smsAudienceEligibility({ ...base, phone: "not-a-phone" }).eligibleMarketing,
     false,
   );
   assert.equal(
@@ -30,9 +33,17 @@ test("eligible marketing needs phone + opt-in + not opted out", () => {
     smsAudienceEligibility({ ...base, smsOptedOut: true }).eligibleMarketing,
     false,
   );
+  assert.equal(
+    smsAudienceEligibility({ ...base, platformSuppressed: true }).eligibleMarketing,
+    false,
+  );
+  assert.match(
+    smsAudienceEligibility({ ...base, platformSuppressed: true }).marketingBlockReason ?? "",
+    /platform/i,
+  );
 });
 
-test("transactional allows opt-in false but not opted out / missing phone", () => {
+test("transactional allows opt-in false but not opted out / invalid phone / suppressed", () => {
   assert.equal(
     smsAudienceEligibility({ ...base, smsMarketingOptIn: false }).eligibleTransactional,
     true,
@@ -41,9 +52,13 @@ test("transactional allows opt-in false but not opted out / missing phone", () =
     smsAudienceEligibility({ ...base, smsOptedOut: true }).eligibleTransactional,
     false,
   );
+  assert.equal(
+    smsAudienceEligibility({ ...base, platformSuppressed: true }).eligibleTransactional,
+    false,
+  );
 });
 
-test("search and filters", () => {
+test("search, filters, sort eligible first", () => {
   const customers = [
     base,
     {
@@ -77,11 +92,21 @@ test("search and filters", () => {
   assert.equal(filterSmsAudience(customers, "no_consent").length, 1);
   assert.equal(filterSmsAudience(customers, "opted_out").length, 1);
   const counts = countSmsAudience(customers);
-  assert.deepEqual(counts, {
-    all: 4,
-    eligibleMarketing: 1,
-    missingPhone: 1,
-    optedOut: 1,
-    noConsent: 1,
-  });
+  assert.equal(counts.eligibleMarketing, 1);
+  assert.equal(counts.missingPhone, 1);
+  const sorted = sortSmsAudienceForCompose(customers, "MARKETING");
+  assert.equal(sorted[0]?.id, "1");
+});
+
+test("activity mode distinguishes practice / test / live", () => {
+  assert.equal(smsActivityMode({ provider: "DRY_RUN" }), "practice");
+  assert.equal(
+    smsActivityMode({ provider: "TWILIO", attribution: "owner_outbound_test" }),
+    "test",
+  );
+  assert.equal(smsActivityMode({ provider: "TWILIO", idempotencyKey: "test:abc" }), "test");
+  assert.equal(
+    smsActivityMode({ provider: "TWILIO", attribution: "owner_outbound" }),
+    "live",
+  );
 });

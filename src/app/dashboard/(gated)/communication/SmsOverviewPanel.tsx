@@ -1,5 +1,4 @@
 import Link from "next/link";
-import type { SmsCreditSummary } from "@/lib/sms/ledger";
 import type { SmsOverviewStats } from "@/lib/sms/stats";
 import SmsStatusChip from "./SmsStatusLabel";
 
@@ -13,17 +12,21 @@ type RecentRow = {
   segmentCount: number;
   createdAt: string;
   customerName: string | null;
+  attribution?: string | null;
+  idempotencyKey?: string | null;
 };
 
 export default function SmsOverviewPanel({
-  practiceCredits,
-  liveCredits,
+  practiceCreditsUsed,
+  practiceCreditsRemaining,
   stats,
   recent,
   eligibleCount,
 }: {
-  practiceCredits: SmsCreditSummary;
-  liveCredits: SmsCreditSummary;
+  /** Simulated practice credits deducted (from stored practice messages). */
+  practiceCreditsUsed: number;
+  /** Simulated practice credits still available this month. */
+  practiceCreditsRemaining: number;
   stats: SmsOverviewStats;
   recent: RecentRow[];
   eligibleCount: number;
@@ -40,9 +43,8 @@ export default function SmsOverviewPanel({
             </p>
             <h2 className="mt-1 text-xl font-semibold">Text your customers</h2>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Write a short text, see how many message parts it uses, and save a practice send.
-              Nothing goes out over the phone network while practice mode is on. Real SMS credits
-              stay untouched.
+              Write a short text, see how many SMS credits it uses, and save a practice send.
+              Nothing goes out over the phone network while practice mode is on.
             </p>
           </div>
           <Link
@@ -56,39 +58,35 @@ export default function SmsOverviewPanel({
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <Stat
             label="Practice credits left"
-            value={practiceCredits.available.toLocaleString("en-AU")}
-            hint={`of ${practiceCredits.allowance} practice this month`}
+            value={practiceCreditsRemaining.toLocaleString("en-AU")}
+            hint={`${practiceCreditsUsed.toLocaleString("en-AU")} practice credits used`}
           />
           <Stat
             label="Ready for marketing texts"
             value={eligibleCount.toLocaleString("en-AU")}
-            hint="Customers with phone + opt-in"
+            hint="Valid phone + opt-in, not blocked"
           />
           <Stat
             label="Practice messages"
             value={stats.practiceMessages.toLocaleString("en-AU")}
-            hint={`${stats.segmentsUsedPractice} practice segments used`}
+            hint={`${stats.testMessages} controlled test · ${stats.liveMessages} live`}
           />
           <Stat
             label="Delivered (live)"
             value={stats.delivered.toLocaleString("en-AU")}
             hint={
-              stats.liveOrTestMessages === 0
-                ? "No live texts yet"
-                : `${stats.failed} failed · ${stats.liveOrTestMessages} non-practice`
+              stats.liveMessages + stats.testMessages === 0
+                ? "No live or test texts yet"
+                : `${stats.failed} failed`
             }
           />
         </div>
 
         <div className="rounded-lg bg-[var(--wash)] px-4 py-3 text-sm text-[var(--muted)]">
           <p>
-            <span className="font-medium text-[var(--ink)]">Practice credits</span> are a
-            simulated balance for trying the feature.{" "}
-            <span className="font-medium text-[var(--ink)]">Live credits</span> (
-            {liveCredits.available.toLocaleString("en-AU")} available of {liveCredits.allowance}{" "}
-            placeholder allowance
-            {liveCredits.purchased > 0 ? ` + ${liveCredits.purchased} bought` : ""}) are not used
-            in practice mode. Final plan amounts are not set yet.
+            <span className="font-medium text-[var(--ink)]">Practice credits</span> are simulated
+            for trying the feature — they are not a paid plan and do not touch live SMS credits.
+            Controlled test and live activity stay labelled separately in History.
           </p>
         </div>
       </section>
@@ -119,10 +117,18 @@ export default function SmsOverviewPanel({
         ) : (
           <ul className="divide-y divide-[var(--line)]">
             {recent.map((m) => (
-              <li key={m.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+              <li
+                key={m.id}
+                className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4"
+              >
                 <div className="min-w-0 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <SmsStatusChip provider={m.provider} status={m.status} />
+                    <SmsStatusChip
+                      provider={m.provider}
+                      status={m.status}
+                      attribution={m.attribution}
+                      idempotencyKey={m.idempotencyKey}
+                    />
                     <span className="text-xs text-[var(--muted)]">
                       {m.purpose === "MARKETING" ? "Marketing" : "Order update"}
                     </span>
@@ -134,7 +140,7 @@ export default function SmsOverviewPanel({
                   <p className="mt-0.5 line-clamp-2 text-sm text-[var(--muted)]">{m.body}</p>
                 </div>
                 <p className="shrink-0 text-xs text-[var(--muted)]">
-                  {m.segmentCount} part{m.segmentCount === 1 ? "" : "s"} ·{" "}
+                  {m.segmentCount} SMS credit{m.segmentCount === 1 ? "" : "s"} ·{" "}
                   {new Date(m.createdAt).toLocaleString("en-AU", {
                     dateStyle: "medium",
                     timeStyle: "short",

@@ -1,9 +1,11 @@
-/** Plain-language status chip for SMS history / overview. */
+import { smsActivityMode, type SmsActivityMode } from "@/lib/sms/audience";
 
-export function smsModeLabel(provider: string): { label: string; tone: "practice" | "test" | "live" } {
-  if (provider === "DRY_RUN") return { label: "Practice", tone: "practice" };
-  if (provider === "TWILIO") return { label: "Live", tone: "live" };
-  return { label: provider, tone: "test" };
+export function smsModeLabelFromActivity(
+  mode: SmsActivityMode,
+): { label: string; tone: SmsActivityMode } {
+  if (mode === "practice") return { label: "Practice", tone: "practice" };
+  if (mode === "test") return { label: "Controlled test", tone: "test" };
+  return { label: "Live", tone: "live" };
 }
 
 export function smsStatusLabel(status: string): string {
@@ -28,11 +30,17 @@ export function smsStatusLabel(status: string): string {
 export default function SmsStatusChip({
   provider,
   status,
+  attribution,
+  idempotencyKey,
 }: {
   provider: string;
   status: string;
+  attribution?: string | null;
+  idempotencyKey?: string | null;
 }) {
-  const mode = smsModeLabel(provider);
+  const mode = smsModeLabelFromActivity(
+    smsActivityMode({ provider, attribution, idempotencyKey }),
+  );
   return (
     <span className="inline-flex flex-wrap items-center gap-1.5">
       <span
@@ -41,7 +49,7 @@ export default function SmsStatusChip({
             ? "bg-amber-50 text-amber-900 outline outline-amber-200"
             : mode.tone === "live"
               ? "bg-emerald-50 text-emerald-900 outline outline-emerald-200"
-              : "bg-[var(--wash)] text-[var(--ink)] outline outline-[var(--line)]"
+              : "bg-sky-50 text-sky-900 outline outline-sky-200"
         }`}
       >
         {mode.label}

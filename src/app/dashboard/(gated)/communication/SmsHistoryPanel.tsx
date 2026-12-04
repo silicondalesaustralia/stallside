@@ -1,6 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import SmsStatusChip from "./SmsStatusLabel";
 
 export type SmsHistoryRow = {
@@ -14,35 +16,47 @@ export type SmsHistoryRow = {
   createdAt: string;
   customerName: string | null;
   customerEmail: string | null;
+  attribution?: string | null;
+  idempotencyKey?: string | null;
 };
 
-const PAGE_SIZE = 20;
+function hrefFor(opts: {
+  q: string;
+  purpose: string;
+  mode: string;
+  page: number;
+}) {
+  const params = new URLSearchParams();
+  params.set("tab", "sms");
+  params.set("sms", "history");
+  if (opts.q.trim()) params.set("hq", opts.q.trim());
+  if (opts.purpose !== "all") params.set("hpurpose", opts.purpose);
+  if (opts.mode !== "all") params.set("hmode", opts.mode);
+  if (opts.page > 1) params.set("hpage", String(opts.page));
+  return `/dashboard/communication?${params.toString()}`;
+}
 
-export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[] }) {
-  const [query, setQuery] = useState("");
-  const [purpose, setPurpose] = useState<"all" | "MARKETING" | "TRANSACTIONAL">("all");
-  const [mode, setMode] = useState<"all" | "practice" | "live">("all");
-  const [page, setPage] = useState(0);
+export default function SmsHistoryPanel({
+  messages,
+  total,
+  page,
+  pageCount,
+  query,
+  purpose,
+  mode,
+}: {
+  messages: SmsHistoryRow[];
+  total: number;
+  page: number;
+  pageCount: number;
+  query: string;
+  purpose: "all" | "MARKETING" | "TRANSACTIONAL";
+  mode: "all" | "practice" | "test" | "live";
+}) {
+  const router = useRouter();
+  const [draft, setDraft] = useState(query);
   const [openId, setOpenId] = useState<string | null>(null);
-
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return messages.filter((m) => {
-      if (purpose !== "all" && m.purpose !== purpose) return false;
-      if (mode === "practice" && m.provider !== "DRY_RUN") return false;
-      if (mode === "live" && m.provider === "DRY_RUN") return false;
-      if (!q) return true;
-      const hay = [m.customerName, m.customerEmail, m.toE164, m.body, m.status]
-        .filter(Boolean)
-        .join(" ")
-        .toLowerCase();
-      return hay.includes(q);
-    });
-  }, [messages, query, purpose, mode]);
-
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
-  const safePage = Math.min(page, pageCount - 1);
-  const slice = filtered.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE);
+  const [pending, startTransition] = useTransition();
 
   return (
     <div className="flex flex-col gap-6">
@@ -50,19 +64,34 @@ export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[
         <div>
           <h2 className="text-lg font-semibold">History</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            Practice and live texts for this business. Practice rows never reached a phone.
+            Practice, controlled test, and live texts for this business. Practice rows never
+            reached a phone.
           </p>
         </div>
-        <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <form
+          className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-end"
+          onSubmit={(e) => {
+            e.preventDefault();
+            const fd = new FormData(e.currentTarget);
+            startTransition(() => {
+              router.push(
+                hrefFor({
+                  q: String(fd.get("q") ?? ""),
+                  purpose: String(fd.get("purpose") ?? "all"),
+                  mode: String(fd.get("mode") ?? "all"),
+                  page: 1,
+                }),
+              );
+            });
+          }}
+        >
           <label className="flex min-w-[12rem] flex-1 flex-col gap-1 text-sm">
             <span className="font-medium">Search</span>
             <input
+              name="q"
               type="search"
-              value={query}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(0);
-              }}
+              value={draft}
+              onChange={(e) => setDraft(e.target.value)}
               placeholder="Name, phone, or message"
               className="rounded-md border border-[var(--line)] bg-white px-3 py-2"
             />
@@ -70,11 +99,8 @@ export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium">Type</span>
             <select
-              value={purpose}
-              onChange={(e) => {
-                setPurpose(e.target.value as typeof purpose);
-                setPage(0);
-              }}
+              name="purpose"
+              defaultValue={purpose}
               className="rounded-md border border-[var(--line)] bg-white px-3 py-2"
             >
               <option value="all">All</option>
@@ -85,31 +111,36 @@ export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium">Mode</span>
             <select
-              value={mode}
-              onChange={(e) => {
-                setMode(e.target.value as typeof mode);
-                setPage(0);
-              }}
+              name="mode"
+              defaultValue={mode}
               className="rounded-md border border-[var(--line)] bg-white px-3 py-2"
             >
               <option value="all">All</option>
               <option value="practice">Practice</option>
-              <option value="live">Live / test</option>
+              <option value="test">Controlled test</option>
+              <option value="live">Live</option>
             </select>
           </label>
-        </div>
+          <button
+            type="submit"
+            disabled={pending}
+            className="rounded-md border border-[var(--line)] bg-white px-4 py-2 text-sm font-medium hover:bg-[var(--wash)] disabled:opacity-50"
+          >
+            {pending ? "Searching…" : "Apply"}
+          </button>
+        </form>
       </section>
 
       <section className="dash-card overflow-hidden">
-        {slice.length === 0 ? (
+        {messages.length === 0 ? (
           <div className="px-5 py-10 text-center text-sm text-[var(--muted)]">
-            {messages.length === 0
+            {total === 0 && !query && purpose === "all" && mode === "all"
               ? "No SMS history yet. Create a practice message to see it here."
               : "No messages match these filters."}
           </div>
         ) : (
           <ul className="divide-y divide-[var(--line)]">
-            {slice.map((m) => {
+            {messages.map((m) => {
               const open = openId === m.id;
               return (
                 <li key={m.id} className="px-4 py-3 sm:px-5">
@@ -121,7 +152,12 @@ export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[
                   >
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-2">
-                        <SmsStatusChip provider={m.provider} status={m.status} />
+                        <SmsStatusChip
+                          provider={m.provider}
+                          status={m.status}
+                          attribution={m.attribution}
+                          idempotencyKey={m.idempotencyKey}
+                        />
                         <span className="text-xs text-[var(--muted)]">
                           {m.purpose === "MARKETING" ? "Marketing" : "Order update"}
                         </span>
@@ -134,8 +170,7 @@ export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[
                     </div>
                     <div className="shrink-0 text-xs text-[var(--muted)] sm:text-right">
                       <p>
-                        {m.segmentCount} credit{m.segmentCount === 1 ? "" : "s"} ·{" "}
-                        {m.segmentCount} part{m.segmentCount === 1 ? "" : "s"}
+                        {m.segmentCount} SMS credit{m.segmentCount === 1 ? "" : "s"}
                       </p>
                       <p className="mt-0.5">
                         {new Date(m.createdAt).toLocaleString("en-AU", {
@@ -164,12 +199,8 @@ export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[
                           <dd>{m.toE164}</dd>
                         </div>
                         <div>
-                          <dt className="text-xs text-[var(--muted)]">Mode</dt>
-                          <dd>
-                            {m.provider === "DRY_RUN"
-                              ? "Practice (not delivered)"
-                              : m.provider}
-                          </dd>
+                          <dt className="text-xs text-[var(--muted)]">Credits</dt>
+                          <dd>{m.segmentCount}</dd>
                         </div>
                         <div>
                           <dt className="text-xs text-[var(--muted)]">Status</dt>
@@ -185,29 +216,36 @@ export default function SmsHistoryPanel({ messages }: { messages: SmsHistoryRow[
         )}
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--line)] px-4 py-3 text-sm">
           <p className="text-[var(--muted)]">
-            {filtered.length} message{filtered.length === 1 ? "" : "s"}
-            {filtered.length !== messages.length ? ` (filtered from ${messages.length})` : ""}
+            {total} message{total === 1 ? "" : "s"}
+            {pending ? " · updating…" : ""}
           </p>
           <div className="flex items-center gap-2">
-            <button
-              type="button"
-              disabled={safePage <= 0}
-              onClick={() => setPage((p) => Math.max(0, p - 1))}
-              className="rounded-md border border-[var(--line)] px-3 py-1.5 disabled:opacity-40"
+            <Link
+              href={hrefFor({ q: query, purpose, mode, page: Math.max(1, page - 1) })}
+              className={`rounded-md border border-[var(--line)] px-3 py-1.5 ${
+                page <= 1 ? "pointer-events-none opacity-40" : "hover:bg-[var(--wash)]"
+              }`}
             >
               Previous
-            </button>
+            </Link>
             <span className="text-xs text-[var(--muted)]">
-              Page {safePage + 1} / {pageCount}
+              Page {page} / {pageCount}
             </span>
-            <button
-              type="button"
-              disabled={safePage >= pageCount - 1}
-              onClick={() => setPage((p) => Math.min(pageCount - 1, p + 1))}
-              className="rounded-md border border-[var(--line)] px-3 py-1.5 disabled:opacity-40"
+            <Link
+              href={hrefFor({
+                q: query,
+                purpose,
+                mode,
+                page: Math.min(pageCount, page + 1),
+              })}
+              className={`rounded-md border border-[var(--line)] px-3 py-1.5 ${
+                page >= pageCount
+                  ? "pointer-events-none opacity-40"
+                  : "hover:bg-[var(--wash)]"
+              }`}
             >
               Next
-            </button>
+            </Link>
           </div>
         </div>
       </section>
