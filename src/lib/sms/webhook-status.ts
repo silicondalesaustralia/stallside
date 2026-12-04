@@ -1,12 +1,19 @@
 import { prisma } from "@/lib/prisma";
+import { normalizeToE164 } from "./phone";
 import {
   loadTwilioPlatformConfig,
   parseTwilioFormBody,
   twilioSignatureCandidateUrls,
   verifyTwilioSignatureAgainstUrls,
 } from "./providers/twilio";
-import { isExpectedTwilioAccountSid } from "./platform-numbers";
-import { canProgressSmsStatus, mapTwilioMessageStatus } from "./status";
+import { isExpectedTwilioAccountSid, parsePlatformSmsToNumbers } from "./platform-numbers";
+import { mapTwilioMessageStatus } from "./status";
+import { applySmsStatusTransition } from "./status-transitions";
+import {
+  claimSmsWebhookEvent,
+  completeSmsWebhookEvent,
+  failSmsWebhookEvent,
+} from "./webhook-claim";
 
 export type StatusWebhookResult = {
   status: number;
@@ -15,27 +22,8 @@ export type StatusWebhookResult = {
   detail?: string;
 };
 
-async function claimStatusEvent(sid: string, mapped: string): Promise<"claimed" | "duplicate"> {
-  try {
-    await prisma.smsWebhookEvent.create({
-      data: {
-        providerMessageSid: sid,
-        eventKind: `status:${mapped.toLowerCase()}`,
-      },
-    });
-    return "claimed";
-  } catch {
-    return "duplicate";
-  }
-}
-
 /**
- * Delivery status webhook.
- * - Signature vs actual public URL candidates.
- * - Account SID must match platform.
- * - Resolve message by MessageSid and/or ?mid= internal id (never invent owner).
- * - No status regression; OOO / duplicate events are idempotent.
- * - Unknown MessageSid → 200 no-op (must not wrongly attribute).
+ * Delivery status webhook with recoverable claim + atomic conditional transitions.
  */
 export async function handleTwilioSmsStatusWebhook(input: {
   rawBody: string;
@@ -85,59 +73,130 @@ export async function handleTwilioSmsStatusWebhook(input: {
     return { status: 200, body: "", mutated: false, detail: "noop_params" };
   }
 
-  // Prefer SID match; optional mid must agree with same row (anti-confusion).
-  let message = await prisma.smsMessage.findFirst({
-    where: { providerMessageSid: messageSid },
-    select: { id: true, status: true, ownerId: true, providerMessageSid: true },
-  });
+  const callbackTo =
+    normalizeToE164(params.To ?? "") || ((params.To ?? "").trim() || null);
+  const callbackFrom =
+    normalizeToE164(params.From ?? "") || ((params.From ?? "").trim() || null);
 
-  if (!message && mid) {
-    const byMid = await prisma.smsMessage.findFirst({
-      where: { id: mid, provider: "TWILIO", direction: "OUTBOUND" },
-      select: { id: true, status: true, ownerId: true, providerMessageSid: true },
+  let claim;
+  try {
+    claim = await claimSmsWebhookEvent({
+      providerMessageSid: messageSid,
+      eventKind: `status:${mapped.toLowerCase()}`,
+      accountSid,
+      toE164: callbackTo,
+      fromE164: callbackFrom,
     });
-    if (byMid) {
-      // Attach SID only if empty — never overwrite a different SID.
-      if (!byMid.providerMessageSid) {
-        await prisma.smsMessage.update({
-          where: { id: byMid.id },
-          data: { providerMessageSid: messageSid },
-        });
-        message = { ...byMid, providerMessageSid: messageSid };
-      } else if (byMid.providerMessageSid === messageSid) {
-        message = byMid;
-      } else {
-        return { status: 200, body: "", mutated: false, detail: "mid_sid_conflict" };
-      }
-    }
+  } catch {
+    return { status: 503, body: "Temporary failure", mutated: false, detail: "claim_db_error" };
   }
 
-  if (!message) {
-    // Unknown MessageSid — do not attribute / create orphan owner-scoped rows.
-    return { status: 200, body: "", mutated: false, detail: "unknown_sid" };
-  }
-
-  const claim = await claimStatusEvent(messageSid, mapped);
-  if (claim === "duplicate") {
+  if (claim.kind === "duplicate") {
     return { status: 200, body: "", mutated: false, detail: "duplicate" };
   }
 
-  if (!canProgressSmsStatus(message.status, mapped)) {
-    return { status: 200, body: "", mutated: false, detail: "no_regression" };
+  const eventId = claim.eventId;
+
+  try {
+    const detail = await prisma.$transaction(async (tx) => {
+      let message = await tx.smsMessage.findFirst({
+        where: { providerMessageSid: messageSid },
+        select: {
+          id: true,
+          status: true,
+          ownerId: true,
+          providerMessageSid: true,
+          toE164: true,
+          fromE164: true,
+        },
+      });
+
+      if (!message && mid) {
+        const byMid = await tx.smsMessage.findFirst({
+          where: { id: mid, provider: "TWILIO", direction: "OUTBOUND" },
+          select: {
+            id: true,
+            status: true,
+            ownerId: true,
+            providerMessageSid: true,
+            toE164: true,
+            fromE164: true,
+          },
+        });
+        if (byMid) {
+          if (byMid.providerMessageSid && byMid.providerMessageSid !== messageSid) {
+            await completeSmsWebhookEvent(eventId, tx);
+            return "mid_sid_conflict";
+          }
+          message = byMid;
+        }
+      }
+
+      if (!message) {
+        await completeSmsWebhookEvent(eventId, tx);
+        return "unknown_sid";
+      }
+
+      // When both mid and sid present, they must resolve to the same row.
+      if (mid && message.id !== mid) {
+        await completeSmsWebhookEvent(eventId, tx);
+        return "mid_sid_conflict";
+      }
+
+      // Validate callback addressing against stored message / platform From pool.
+      if (callbackTo && callbackTo !== message.toE164) {
+        await completeSmsWebhookEvent(eventId, tx);
+        return "to_mismatch";
+      }
+      if (callbackFrom) {
+        const platformNumbers = parsePlatformSmsToNumbers(
+          env.TWILIO_SMS_FROM,
+          env.TWILIO_PLATFORM_TO_NUMBERS,
+        );
+        // Messaging Service may use a pool From; allow stored From or any platform number.
+        const fromOk =
+          callbackFrom === message.fromE164 || platformNumbers.includes(callbackFrom);
+        if (!fromOk) {
+          await completeSmsWebhookEvent(eventId, tx);
+          return "from_mismatch";
+        }
+      }
+
+      const errorCode = (params.ErrorCode ?? "").trim();
+      const errorMessage = (params.ErrorMessage ?? "").trim();
+      const applied = await applySmsStatusTransition(
+        {
+          messageId: message.id,
+          nextStatus: mapped,
+          providerMessageSid: messageSid,
+          expectedSid: message.providerMessageSid,
+          error:
+            mapped === "FAILED"
+              ? (errorMessage || errorCode || rawStatus || "failed").slice(0, 500)
+              : null,
+        },
+        tx,
+      );
+
+      await completeSmsWebhookEvent(eventId, tx);
+      if (!applied.ok) return applied.reason;
+      return applied.changed ? mapped : "no_regression";
+    });
+
+    return {
+      status: 200,
+      body: "",
+      mutated: detail === mapped,
+      detail,
+    };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    await failSmsWebhookEvent(eventId, message).catch(() => {});
+    return {
+      status: 503,
+      body: "Temporary failure",
+      mutated: false,
+      detail: "status_processing_failed",
+    };
   }
-
-  const errorCode = (params.ErrorCode ?? "").trim();
-  const errorMessage = (params.ErrorMessage ?? "").trim();
-  await prisma.smsMessage.update({
-    where: { id: message.id },
-    data: {
-      status: mapped,
-      error:
-        mapped === "FAILED"
-          ? (errorMessage || errorCode || rawStatus || "failed").slice(0, 500)
-          : undefined,
-    },
-  });
-
-  return { status: 200, body: "", mutated: true, detail: mapped };
 }

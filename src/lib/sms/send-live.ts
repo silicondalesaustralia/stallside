@@ -1,28 +1,41 @@
 import type { SmsPurpose } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
-import { composeFinalSmsBody } from "./body";
+import { composeFinalSmsBody, hasCompliantMarketingFooter } from "./body";
 import { assertCanSendSms } from "./consent";
-import { getOwnerCustomer } from "./consent-db";
+import { getOwnerCustomer, listOwnerStandSlugs } from "./consent-db";
 import {
   canAttemptLiveTwilioSend,
   isSmsSendingEnabled,
-  parseSmsTestRecipientAllowlist,
+  isSmsTestModeEnabled,
   smsTestSendDailyLimit,
+  type SmsFeatureOwnerContext,
 } from "./flags";
-import { consumeSmsCredits, refundSmsCredits, SmsCreditsExhaustedError } from "./ledger";
+import {
+  consumeSmsCredits,
+  refundSmsCredits,
+  SmsCreditsExhaustedError,
+  type SmsCreditMode,
+} from "./ledger";
 import {
   buildSmsStatusCallbackUrl,
   loadTwilioPlatformConfig,
   sendTwilioSms,
   type TwilioHttpTransport,
 } from "./providers/twilio";
+import { reconcileProviderSegments } from "./segment-reconcile";
 import { smsSegmentCount } from "./segments";
+import { apiAcceptanceStatus, applySmsStatusTransition } from "./status-transitions";
 import { SMS_STATUS } from "./status";
+import { isPeerPlatformSuppressed } from "./suppression";
 import {
   isApprovedTransactionalTemplateId,
   renderTransactionalSmsTemplate,
   type TransactionalSmsTemplateId,
 } from "./templates";
+import {
+  loadTrustedTransactionalContext,
+  type TransactionalEventRef,
+} from "./transactional-event";
 
 export type LiveSendInput = {
   ownerId: string;
@@ -31,14 +44,17 @@ export type LiveSendInput = {
   idempotencyKey: string;
   isPro?: boolean;
   campaignId?: string;
-  /** Free-form marketing body (footer applied). Ignored for TRANSACTIONAL. */
   body?: string;
-  /** Required for TRANSACTIONAL — approved template only. */
   transactionalTemplateId?: string;
-  transactionalVars?: Record<string, string>;
-  /** Injectable transport for tests. */
+  /** Ignored for vars — server loads trusted vars from transactionalEvent. */
+  transactionalEvent?: TransactionalEventRef;
+  /**
+   * SYSTEM purpose requires an explicit trusted platform caller.
+   * Dashboard / customer paths must not set this.
+   */
+  trustedPlatformCaller?: boolean;
+  ownerContext?: SmsFeatureOwnerContext;
   transport?: TwilioHttpTransport;
-  /** Clock override for daily test limit window. */
   now?: Date;
 };
 
@@ -51,7 +67,7 @@ export type LiveSendResult =
       provider: "TWILIO";
       providerMessageSid?: string | null;
       replayed?: boolean;
-      mode: "live" | "test";
+      mode: "test";
     }
   | { ok: false; reason: string };
 
@@ -61,14 +77,22 @@ function payloadMatches(
     body: string;
     purpose: SmsPurpose;
     segmentCount: number;
+    toE164: string;
   },
-  expected: { customerId: string; body: string; purpose: SmsPurpose; segmentCount: number },
+  expected: {
+    customerId: string;
+    body: string;
+    purpose: SmsPurpose;
+    segmentCount: number;
+    toE164: string;
+  },
 ): boolean {
   return (
     existing.customerId === expected.customerId &&
     existing.body === expected.body &&
     existing.purpose === expected.purpose &&
-    existing.segmentCount === expected.segmentCount
+    existing.segmentCount === expected.segmentCount &&
+    existing.toE164 === expected.toE164
   );
 }
 
@@ -76,72 +100,81 @@ function utcDayKey(d: Date): string {
   return d.toISOString().slice(0, 10);
 }
 
-async function countOwnerTestSendsToday(ownerId: string, now: Date): Promise<number> {
-  const day = utcDayKey(now);
-  const start = new Date(`${day}T00:00:00.000Z`);
-  const end = new Date(`${day}T23:59:59.999Z`);
-  return prisma.smsMessage.count({
-    where: {
-      ownerId,
-      provider: "TWILIO",
-      direction: "OUTBOUND",
-      createdAt: { gte: start, lte: end },
-      status: { not: SMS_STATUS.DRY_RUN },
-    },
-  });
-}
-
 /**
- * Live / controlled-test Twilio send.
- *
- * 1. Compose FINAL body → segment count.
- * 2. Atomic DB txn: owner lock, idempotency, reserve live credits, persist QUEUED intent.
- * 3. Twilio HTTP **outside** any DB transaction.
- * 4. Definitive rejection → FAILED + refund. Uncertain timeout → UNCERTAIN, **no refund**, no auto-resend.
+ * Phase 2 controlled Twilio send (test mode only).
+ * Master kill-switch OFF blocks all Twilio HTTP including test recipients.
  */
 export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendResult> {
   const now = input.now ?? new Date();
-  const customer = await getOwnerCustomer(input.ownerId, input.customerId);
+
+  // Absolute master kill-switch — no bypass via recipient allowlist alone.
+  if (!isSmsSendingEnabled()) {
+    return { ok: false, reason: "sending_disabled" };
+  }
+  if (!isSmsTestModeEnabled()) {
+    return { ok: false, reason: "test_mode_disabled" };
+  }
+
+  if (input.purpose === "SYSTEM" && input.trustedPlatformCaller !== true) {
+    return { ok: false, reason: "system_requires_trusted_caller" };
+  }
+
+  const ownerRow = await prisma.owner.findUnique({
+    where: { id: input.ownerId },
+    select: { id: true, businessName: true, contactEmail: true, user: { select: { email: true } } },
+  });
+  if (!ownerRow) return { ok: false, reason: "owner_not_found" };
+
+  const standSlugs =
+    input.ownerContext?.standSlugs ?? (await listOwnerStandSlugs(input.ownerId));
+  const ownerCtx: SmsFeatureOwnerContext = {
+    ownerId: input.ownerId,
+    contactEmail: input.ownerContext?.contactEmail ?? ownerRow.contactEmail,
+    userEmail: input.ownerContext?.userEmail ?? ownerRow.user?.email,
+    standSlugs,
+  };
+
+  let customer = await getOwnerCustomer(input.ownerId, input.customerId);
   if (!customer) return { ok: false, reason: "customer_not_found" };
   if (customer.ownerId !== input.ownerId) return { ok: false, reason: "tenant_mismatch" };
 
-  const gate = assertCanSendSms(customer, input.purpose);
+  let gate = assertCanSendSms(customer, input.purpose);
   if (!gate.ok) return { ok: false, reason: gate.reason };
 
-  const attempt = canAttemptLiveTwilioSend(gate.toE164);
+  const attempt = canAttemptLiveTwilioSend({ toE164: gate.toE164, owner: ownerCtx });
   if (!attempt.ok) return { ok: false, reason: attempt.reason ?? "sending_disabled" };
 
-  if (attempt.mode === "test") {
-    const used = await countOwnerTestSendsToday(input.ownerId, now);
-    if (used >= smsTestSendDailyLimit()) {
-      return { ok: false, reason: "test_send_limit" };
-    }
+  if (await isPeerPlatformSuppressed(gate.toE164)) {
+    return { ok: false, reason: "platform_suppressed" };
   }
 
-  const owner = await prisma.owner.findUnique({
-    where: { id: input.ownerId },
-    select: { businessName: true },
-  });
-  if (!owner) return { ok: false, reason: "owner_not_found" };
-
+  let trustedVars: Record<string, string> = {};
   let rawBody: string;
   if (input.purpose === "TRANSACTIONAL") {
+    if (!input.transactionalEvent) {
+      return { ok: false, reason: "transactional_event_required" };
+    }
     const tid = (input.transactionalTemplateId ?? "").trim();
     if (!isApprovedTransactionalTemplateId(tid)) {
       return { ok: false, reason: "transactional_template_required" };
     }
+    const trusted = await loadTrustedTransactionalContext({
+      ownerId: input.ownerId,
+      customerId: customer.id,
+      event: input.transactionalEvent,
+    });
+    if (!trusted.ok) return { ok: false, reason: trusted.reason };
+    trustedVars = trusted.vars;
     rawBody = renderTransactionalSmsTemplate(tid as TransactionalSmsTemplateId, {
       name: customer.name?.split(" ")[0] || "there",
-      business: owner.businessName,
-      orderRef: input.transactionalVars?.orderRef ?? "",
-      ...input.transactionalVars,
+      business: ownerRow.businessName,
+      ...trustedVars,
     });
   } else if (input.purpose === "MARKETING") {
     const body = (input.body ?? "").trim();
     if (!body) return { ok: false, reason: "missing_body" };
     rawBody = body;
   } else {
-    // SYSTEM — allow short free-form for platform notices only (still no TRANSACTIONAL bypass).
     const body = (input.body ?? "").trim();
     if (!body) return { ok: false, reason: "missing_body" };
     rawBody = body;
@@ -150,15 +183,21 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
   const finalBody = composeFinalSmsBody({
     purpose: input.purpose,
     body: rawBody,
-    businessName: owner.businessName,
+    businessName: ownerRow.businessName,
   });
+  if (input.purpose === "MARKETING" && !hasCompliantMarketingFooter(finalBody)) {
+    return { ok: false, reason: "marketing_footer_required" };
+  }
+
   const segmentCount = Math.max(1, smsSegmentCount(finalBody));
   const actionId = `sms:${input.idempotencyKey}`;
+  const creditMode: SmsCreditMode = "test";
   const expected = {
     customerId: customer.id,
     body: finalBody,
     purpose: input.purpose,
     segmentCount,
+    toE164: gate.toE164,
   };
 
   const cfg = loadTwilioPlatformConfig();
@@ -170,11 +209,48 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
   }
 
   let messageId: string;
-  let replayed = false;
 
   try {
     const reserved = await prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${input.ownerId} FOR UPDATE`;
+
+      // Recheck consent under lock immediately before dispatch reservation.
+      const fresh = await tx.customer.findFirst({
+        where: { id: input.customerId, ownerId: input.ownerId },
+        select: {
+          id: true,
+          ownerId: true,
+          phone: true,
+          name: true,
+          smsMarketingOptIn: true,
+          smsOptedOut: true,
+        },
+      });
+      if (!fresh) return { kind: "fail" as const, reason: "customer_not_found" };
+      const gate2 = assertCanSendSms(fresh, input.purpose);
+      if (!gate2.ok) return { kind: "fail" as const, reason: gate2.reason };
+      if (gate2.toE164 !== expected.toE164) {
+        return { kind: "fail" as const, reason: "consent_destination_changed" };
+      }
+      if (await isPeerPlatformSuppressed(gate2.toE164, tx)) {
+        return { kind: "fail" as const, reason: "platform_suppressed" };
+      }
+
+      const day = utcDayKey(now);
+      const start = new Date(`${day}T00:00:00.000Z`);
+      const end = new Date(`${day}T23:59:59.999Z`);
+      const usedToday = await tx.smsMessage.count({
+        where: {
+          ownerId: input.ownerId,
+          provider: "TWILIO",
+          direction: "OUTBOUND",
+          createdAt: { gte: start, lte: end },
+          status: { not: SMS_STATUS.DRY_RUN },
+        },
+      });
+      if (usedToday >= smsTestSendDailyLimit()) {
+        return { kind: "fail" as const, reason: "test_send_limit" };
+      }
 
       const existing = await tx.smsMessage.findFirst({
         where: { ownerId: input.ownerId, idempotencyKey: input.idempotencyKey },
@@ -186,6 +262,7 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
           body: true,
           purpose: true,
           providerMessageSid: true,
+          toE164: true,
         },
       });
       if (existing) {
@@ -203,36 +280,36 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
 
       const thread = await tx.smsThread.upsert({
         where: {
-          ownerId_peerE164: { ownerId: input.ownerId, peerE164: gate.toE164 },
+          ownerId_peerE164: { ownerId: input.ownerId, peerE164: gate2.toE164 },
         },
         create: {
           ownerId: input.ownerId,
-          customerId: customer.id,
-          peerE164: gate.toE164,
+          customerId: fresh.id,
+          peerE164: gate2.toE164,
         },
         update: {
           lastMessageAt: new Date(),
-          customerId: customer.id,
+          customerId: fresh.id,
         },
       });
 
+      // Test ledger only — never genuine customer entitlements.
       await consumeSmsCredits({
         ownerId: input.ownerId,
         isPro: input.isPro ?? false,
         actionId,
         segments: segmentCount,
-        mode: "live",
+        mode: creditMode,
         db: tx,
-        // Always write live history for live/test Twilio; enforcement flag still gates balance check.
       });
 
       const message = await tx.smsMessage.create({
         data: {
           ownerId: input.ownerId,
-          customerId: customer.id,
+          customerId: fresh.id,
           threadId: thread.id,
           direction: "OUTBOUND",
-          toE164: gate.toE164,
+          toE164: gate2.toE164,
           fromE164: cfg.fromE164,
           body: finalBody,
           purpose: input.purpose,
@@ -245,15 +322,14 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
         },
       });
 
+      customer = fresh;
+      gate = gate2;
       return { kind: "created" as const, messageId: message.id };
     });
 
-    if (reserved.kind === "conflict") {
-      return { ok: false, reason: "idempotency_conflict" };
-    }
+    if (reserved.kind === "fail") return { ok: false, reason: reserved.reason };
+    if (reserved.kind === "conflict") return { ok: false, reason: "idempotency_conflict" };
     if (reserved.kind === "replay") {
-      // Never auto-resend. If still QUEUED without SID, a prior attempt may be in-flight/uncertain —
-      // do not call Twilio again.
       return {
         ok: true,
         messageId: reserved.messageId,
@@ -262,7 +338,7 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
         provider: "TWILIO",
         providerMessageSid: reserved.providerMessageSid,
         replayed: true,
-        mode: attempt.mode,
+        mode: "test",
       };
     }
     messageId = reserved.messageId;
@@ -280,6 +356,7 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
         body: true,
         purpose: true,
         providerMessageSid: true,
+        toE164: true,
       },
     });
     if (existing) {
@@ -294,7 +371,7 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
         provider: "TWILIO",
         providerMessageSid: existing.providerMessageSid,
         replayed: true,
-        mode: attempt.mode,
+        mode: "test",
       };
     }
     throw err;
@@ -324,67 +401,77 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
   );
 
   if (twilioResult.ok) {
+    const nextStatus = apiAcceptanceStatus(twilioResult.status);
     const reconciledSegments =
       twilioResult.numSegments && twilioResult.numSegments > 0
         ? twilioResult.numSegments
         : segmentCount;
-    await prisma.smsMessage.update({
-      where: { id: messageId },
-      data: {
-        providerMessageSid: twilioResult.sid,
-        status: SMS_STATUS.SENT,
-        segmentCount: reconciledSegments,
-        error: null,
-      },
+
+    // Conditional transition — never overwrite earlier DELIVERED/FAILED webhook.
+    const applied = await applySmsStatusTransition({
+      messageId,
+      nextStatus,
+      providerMessageSid: twilioResult.sid,
+      segmentCount: reconciledSegments,
+      expectedSid: twilioResult.sid,
     });
-    // If Twilio billed more segments than reserved, consume the delta (best-effort).
-    if (reconciledSegments > segmentCount) {
-      await consumeSmsCredits({
+
+    if (reconciledSegments !== segmentCount) {
+      await reconcileProviderSegments({
+        messageId,
         ownerId: input.ownerId,
+        actionId,
+        expectedSegments: segmentCount,
+        providerSegments: reconciledSegments,
         isPro: input.isPro ?? false,
-        actionId: `${actionId}:seg-delta`,
-        segments: reconciledSegments - segmentCount,
-        mode: "live",
-      }).catch(() => {
-        /* leave audit; do not fail the send after Twilio accepted */
+        mode: creditMode,
       });
     }
+
+    const latest = await prisma.smsMessage.findUniqueOrThrow({
+      where: { id: messageId },
+      select: { status: true, providerMessageSid: true, segmentCount: true },
+    });
+
     return {
       ok: true,
       messageId,
-      status: SMS_STATUS.SENT,
-      segmentCount: reconciledSegments,
+      status: applied.ok ? latest.status : latest.status,
+      segmentCount: latest.segmentCount,
       provider: "TWILIO",
-      providerMessageSid: twilioResult.sid,
-      replayed,
-      mode: attempt.mode,
+      providerMessageSid: latest.providerMessageSid,
+      mode: "test",
     };
   }
 
   if (twilioResult.kind === "definitive") {
-    await prisma.smsMessage.update({
-      where: { id: messageId },
-      data: {
-        status: SMS_STATUS.FAILED,
-        error: twilioResult.message.slice(0, 500),
-      },
-    });
-    await refundSmsCredits({
-      ownerId: input.ownerId,
-      actionId,
-      segments: segmentCount,
-      mode: "live",
+    // Atomic fail + refund under owner lock.
+    await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${input.ownerId} FOR UPDATE`;
+      await applySmsStatusTransition(
+        {
+          messageId,
+          nextStatus: SMS_STATUS.FAILED,
+          error: twilioResult.message.slice(0, 500),
+        },
+        tx,
+      );
+      await refundSmsCredits({
+        ownerId: input.ownerId,
+        actionId,
+        segments: segmentCount,
+        mode: creditMode,
+        db: tx,
+      });
     });
     return { ok: false, reason: "twilio_rejected" };
   }
 
-  // Uncertain: may have been accepted by Twilio — no refund, no auto-resend.
-  await prisma.smsMessage.update({
-    where: { id: messageId },
-    data: {
-      status: SMS_STATUS.UNCERTAIN,
-      error: twilioResult.message.slice(0, 500),
-    },
+  // Uncertain — no refund, no auto-resend; recoverable via status webhooks / mid+sid.
+  await applySmsStatusTransition({
+    messageId,
+    nextStatus: SMS_STATUS.UNCERTAIN,
+    error: twilioResult.message.slice(0, 500),
   });
   return {
     ok: true,
@@ -392,12 +479,10 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
     status: SMS_STATUS.UNCERTAIN,
     segmentCount,
     provider: "TWILIO",
-    replayed,
-    mode: attempt.mode,
+    mode: "test",
   };
 }
 
-/** Kill-switch helper for callers / tests. */
 export function liveSmsKillSwitchEngaged(): boolean {
-  return !isSmsSendingEnabled() && parseSmsTestRecipientAllowlist().length === 0;
+  return !isSmsSendingEnabled();
 }

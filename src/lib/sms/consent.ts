@@ -3,7 +3,7 @@ import { normalizeToE164 } from "./phone";
 
 export type ConsentCustomer = Pick<
   Customer,
-  "id" | "ownerId" | "phone" | "smsMarketingOptIn" | "smsOptedOut"
+  "id" | "ownerId" | "phone" | "name" | "smsMarketingOptIn" | "smsOptedOut"
 >;
 
 export function canReceiveMarketingSms(customer: ConsentCustomer): boolean {

@@ -121,6 +121,7 @@ test("inbound attribution regressions on empty-cell only", async (t) => {
       body: "null-from",
       purpose: "TRANSACTIONAL",
       provider: "TWILIO",
+      providerMessageSid: `SMattr${stamp}null`,
       status: "SENT",
       segmentCount: 1,
       attribution: "owner_outbound",
@@ -152,6 +153,7 @@ test("inbound attribution regressions on empty-cell only", async (t) => {
       body: "wrong-platform",
       purpose: "TRANSACTIONAL",
       provider: "TWILIO",
+      providerMessageSid: `SMattr${stamp}wrong`,
       status: "SENT",
       segmentCount: 1,
       attribution: "owner_outbound",
@@ -164,6 +166,45 @@ test("inbound attribution regressions on empty-cell only", async (t) => {
     platformToE164: platform,
   });
   assert.equal(unattrWrongPlatform.kind, "unattributed");
+
+  // QUEUED without MessageSid must not attribute
+  const queuedNoSid = await prisma.smsMessage.create({
+    data: {
+      ownerId: a.id,
+      customerId: custA.id,
+      direction: "OUTBOUND",
+      toE164: peer,
+      fromE164: platform,
+      body: "queued-no-sid",
+      purpose: "MARKETING",
+      provider: "TWILIO",
+      status: "QUEUED",
+      segmentCount: 1,
+    },
+  });
+  createdMessageIds.push(queuedNoSid.id);
+  const unattrQueued = await attributeInboundSms({ peerE164: peer, platformToE164: platform });
+  assert.equal(unattrQueued.kind, "unattributed");
+
+  // Definitive reject without SID must not attribute
+  const failedNoSid = await prisma.smsMessage.create({
+    data: {
+      ownerId: a.id,
+      customerId: custA.id,
+      direction: "OUTBOUND",
+      toE164: peer,
+      fromE164: platform,
+      body: "failed-no-sid",
+      purpose: "MARKETING",
+      provider: "TWILIO",
+      status: "FAILED",
+      segmentCount: 1,
+      error: "rejected",
+    },
+  });
+  createdMessageIds.push(failedNoSid.id);
+  const unattrFailed = await attributeInboundSms({ peerE164: peer, platformToE164: platform });
+  assert.equal(unattrFailed.kind, "unattributed");
 
   // --- Single live outbound on correct platform → attributed ---
   // Reuse owner A's existing thread (unique ownerId+peerE164); attach live evidence.
@@ -180,6 +221,7 @@ test("inbound attribution regressions on empty-cell only", async (t) => {
       body: "live",
       purpose: "TRANSACTIONAL",
       provider: "TWILIO",
+      providerMessageSid: `SMattr${stamp}live`,
       status: "SENT",
       segmentCount: 1,
       attribution: "owner_outbound",
@@ -207,6 +249,7 @@ test("inbound attribution regressions on empty-cell only", async (t) => {
       body: "live-b",
       purpose: "TRANSACTIONAL",
       provider: "TWILIO",
+      providerMessageSid: `SMattr${stamp}liveb`,
       status: "SENT",
       segmentCount: 1,
       attribution: "owner_outbound",
@@ -236,6 +279,7 @@ test("inbound attribution regressions on empty-cell only", async (t) => {
         body: `flood-${i}`,
         purpose: "TRANSACTIONAL",
         provider: "TWILIO",
+        providerMessageSid: `SMattr${stamp}flood${i}`,
         status: "SENT",
         segmentCount: 1,
         attribution: "owner_outbound",

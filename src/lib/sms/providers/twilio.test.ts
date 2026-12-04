@@ -47,7 +47,7 @@ test("status callback URL embeds internal message id", () => {
   assert.equal(url, "https://beta.vendl.app/api/webhooks/twilio/sms-status?mid=msg_123");
 });
 
-test("sendTwilioSms definitive rejection vs uncertain timeout", async () => {
+test("sendTwilioSms definitive 4xx vs uncertain 5xx/timeout/malformed", async () => {
   const definitive = await sendTwilioSms(
     {
       accountSid: "ACxxx",
@@ -60,6 +60,32 @@ test("sendTwilioSms definitive rejection vs uncertain timeout", async () => {
   );
   assert.equal(definitive.ok, false);
   if (!definitive.ok) assert.equal(definitive.kind, "definitive");
+
+  const five = await sendTwilioSms(
+    {
+      accountSid: "ACxxx",
+      authToken: "tok",
+      toE164: "+61400000000",
+      fromE164: "+61411111111",
+      body: "hi",
+    },
+    async () => ({ status: 503, json: { message: "unavailable" } }),
+  );
+  assert.equal(five.ok, false);
+  if (!five.ok) assert.equal(five.kind, "uncertain");
+
+  const malformed = await sendTwilioSms(
+    {
+      accountSid: "ACxxx",
+      authToken: "tok",
+      toE164: "+61400000000",
+      fromE164: "+61411111111",
+      body: "hi",
+    },
+    async () => ({ status: 200, json: { status: "queued" } }),
+  );
+  assert.equal(malformed.ok, false);
+  if (!malformed.ok) assert.equal(malformed.kind, "uncertain");
 
   const uncertain = await sendTwilioSms(
     {

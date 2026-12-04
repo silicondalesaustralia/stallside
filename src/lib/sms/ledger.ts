@@ -8,6 +8,9 @@ export const PURCHASED_REASON = "credits";
 /** Simulated dry-run balance — never counted toward live customer credits. */
 export const DRY_RUN_REASON = "dry_run_sim";
 export const DRY_RUN_SOURCE = "dry_run";
+/** Phase 2 controlled-test ledger — never counted toward genuine customer entitlements. */
+export const TEST_REASON = "test_sim";
+export const TEST_SOURCE = "test";
 
 export type SmsCreditSummary = {
   allowance: number;
@@ -29,7 +32,7 @@ export class SmsCreditsExhaustedError extends Error {
 
 export type LedgerDb = Prisma.TransactionClient | typeof prisma;
 
-export type SmsCreditMode = "live" | "dry_run";
+export type SmsCreditMode = "live" | "dry_run" | "test";
 
 export async function summaryWithDb(
   db: LedgerDb,
@@ -37,9 +40,10 @@ export async function summaryWithDb(
   isPro: boolean,
   mode: SmsCreditMode = "live",
 ): Promise<SmsCreditSummary> {
-  if (mode === "dry_run") {
+  if (mode === "dry_run" || mode === "test") {
+    const reason = mode === "test" ? TEST_REASON : DRY_RUN_REASON;
     const rows = await db.smsCreditLedger.aggregate({
-      where: { ownerId, reason: DRY_RUN_REASON, periodKey: smsCreditPeriodKey() },
+      where: { ownerId, reason, periodKey: smsCreditPeriodKey() },
       _sum: { delta: true },
     });
     const allowance = monthlySmsAllowance(isPro);
@@ -62,7 +66,7 @@ export async function summaryWithDb(
     db.smsCreditLedger.aggregate({
       where: {
         ownerId,
-        reason: { notIn: [ALLOWANCE_REASON, DRY_RUN_REASON] },
+        reason: { notIn: [ALLOWANCE_REASON, DRY_RUN_REASON, TEST_REASON] },
       },
       _sum: { delta: true },
     }),
@@ -99,9 +103,21 @@ type ConsumeInput = {
   skipIfDisabled?: boolean;
 };
 
+function consumeSourceForMode(mode: SmsCreditMode): string {
+  if (mode === "dry_run") return DRY_RUN_SOURCE;
+  if (mode === "test") return TEST_SOURCE;
+  return "consume";
+}
+
+function refundSourceForMode(mode: SmsCreditMode): string {
+  if (mode === "dry_run") return "dry_run_refund";
+  if (mode === "test") return "test_refund";
+  return "refund";
+}
+
 /**
  * Reserve/deduct segments for a send. Idempotent on actionId.
- * Dry-run mode writes only `dry_run_sim` rows and never touches live balances.
+ * Dry-run / test modes never touch genuine live allowance/purchased entitlements.
  */
 export async function consumeSmsCredits(input: ConsumeInput): Promise<void> {
   const { ownerId, actionId, segments } = input;
@@ -114,7 +130,7 @@ export async function consumeSmsCredits(input: ConsumeInput): Promise<void> {
     const already = await tx.smsCreditLedger.findFirst({
       where: {
         ownerId,
-        source: mode === "dry_run" ? DRY_RUN_SOURCE : "consume",
+        source: consumeSourceForMode(mode),
         actionId,
       },
       select: { id: true },
@@ -125,17 +141,15 @@ export async function consumeSmsCredits(input: ConsumeInput): Promise<void> {
     if (mode === "live" && isSmsCreditEnforcementEnabled() && summary.available < segments) {
       throw new SmsCreditsExhaustedError(segments, summary.available);
     }
-    // Dry-run never enforces against live; simulated balance is informational only
-    // unless a future dry-run enforcement flag is added.
 
-    if (mode === "dry_run") {
+    if (mode === "dry_run" || mode === "test") {
       await tx.smsCreditLedger.createMany({
         data: [
           {
             ownerId,
             actionId,
-            source: DRY_RUN_SOURCE,
-            reason: DRY_RUN_REASON,
+            source: consumeSourceForMode(mode),
+            reason: mode === "test" ? TEST_REASON : DRY_RUN_REASON,
             delta: -segments,
             periodKey: smsCreditPeriodKey(),
             segments,
@@ -193,8 +207,8 @@ export async function refundSmsCredits(input: {
 
   const run = async (tx: LedgerDb) => {
     await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${ownerId} FOR UPDATE`;
-    const refundSource = mode === "dry_run" ? "dry_run_refund" : "refund";
-    const consumeSource = mode === "dry_run" ? DRY_RUN_SOURCE : "consume";
+    const refundSource = refundSourceForMode(mode);
+    const consumeSource = consumeSourceForMode(mode);
     const already = await tx.smsCreditLedger.findFirst({
       where: { ownerId, source: refundSource, actionId },
       select: { id: true },

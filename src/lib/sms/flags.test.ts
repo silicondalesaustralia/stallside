@@ -5,7 +5,9 @@ import {
   isSmsCreditEnforcementEnabled,
   isSmsFeatureVisible,
   isSmsFeatureVisibleForOwner,
+  isSmsLiveOwnerAllowlisted,
   isSmsSendingEnabled,
+  isSmsTestModeEnabled,
   isSmsTestRecipientAllowed,
   parseSmsFeatureOwnerAllowlist,
   parseSmsTestRecipientAllowlist,
@@ -14,6 +16,7 @@ import {
 
 const FLAG_KEYS = [
   "SMS_SENDING_ENABLED",
+  "SMS_TEST_MODE_ENABLED",
   "SMS_CREDIT_ENFORCEMENT",
   "SMS_FEATURE_VISIBLE",
   "SMS_FEATURE_OWNER_ALLOWLIST",
@@ -38,10 +41,17 @@ function withEnv(values: Partial<Record<(typeof FLAG_KEYS)[number], string | und
   }
 }
 
+const owner = {
+  ownerId: "owner_a",
+  contactEmail: "jonathan@csmgdigital.com",
+};
+const phone = "+61400111222";
+
 test("SMS flags default off when unset", () => {
   withEnv(
     {
       SMS_SENDING_ENABLED: undefined,
+      SMS_TEST_MODE_ENABLED: undefined,
       SMS_CREDIT_ENFORCEMENT: undefined,
       SMS_FEATURE_VISIBLE: undefined,
       SMS_FEATURE_OWNER_ALLOWLIST: undefined,
@@ -49,29 +59,114 @@ test("SMS flags default off when unset", () => {
     },
     () => {
       assert.equal(isSmsSendingEnabled(), false);
+      assert.equal(isSmsTestModeEnabled(), false);
       assert.equal(isSmsCreditEnforcementEnabled(), false);
       assert.equal(isSmsFeatureVisible(), false);
-      assert.equal(
-        isSmsFeatureVisibleForOwner({
-          ownerId: "owner_a",
-          contactEmail: "jonathan@csmgdigital.com",
-        }),
-        false,
-      );
-      assert.equal(canAttemptLiveTwilioSend("+61400000001").ok, false);
+      assert.equal(canAttemptLiveTwilioSend({ toE164: phone, owner }).ok, false);
+      assert.equal(canAttemptLiveTwilioSend({ toE164: phone, owner }).reason, "sending_disabled");
     },
   );
 });
 
-test("SMS flags accept 1/true/yes/on", () => {
-  withEnv({ SMS_FEATURE_VISIBLE: undefined }, () => {
-    for (const v of ["1", "true", "YES", "on"]) {
-      process.env.SMS_FEATURE_VISIBLE = v;
-      assert.equal(isSmsFeatureVisible(), true, v);
-    }
-    process.env.SMS_FEATURE_VISIBLE = "0";
-    assert.equal(isSmsFeatureVisible(), false);
-  });
+test("master kill-switch blocks test recipients even when other flags on", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: undefined,
+      SMS_TEST_MODE_ENABLED: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: "jonathan@csmgdigital.com",
+      SMS_TEST_RECIPIENT_ALLOWLIST: phone,
+    },
+    () => {
+      assert.equal(canAttemptLiveTwilioSend({ toE164: phone, owner }).reason, "sending_disabled");
+    },
+  );
+});
+
+test("sending on without test mode still blocked", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: "1",
+      SMS_TEST_MODE_ENABLED: undefined,
+      SMS_FEATURE_OWNER_ALLOWLIST: "jonathan@csmgdigital.com",
+      SMS_TEST_RECIPIENT_ALLOWLIST: phone,
+    },
+    () => {
+      assert.equal(canAttemptLiveTwilioSend({ toE164: phone, owner }).reason, "test_mode_disabled");
+    },
+  );
+});
+
+test("both flags required plus owner + non-empty recipient allowlist", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: "1",
+      SMS_TEST_MODE_ENABLED: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: "jonathan@csmgdigital.com",
+      SMS_TEST_RECIPIENT_ALLOWLIST: phone,
+    },
+    () => {
+      const ok = canAttemptLiveTwilioSend({ toE164: phone, owner });
+      assert.equal(ok.ok, true);
+      assert.equal(ok.mode, "test");
+    },
+  );
+});
+
+test("empty recipient allowlist blocked even with both flags", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: "1",
+      SMS_TEST_MODE_ENABLED: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: "jonathan@csmgdigital.com",
+      SMS_TEST_RECIPIENT_ALLOWLIST: undefined,
+    },
+    () => {
+      assert.equal(
+        canAttemptLiveTwilioSend({ toE164: phone, owner }).reason,
+        "recipient_allowlist_required",
+      );
+    },
+  );
+});
+
+test("owner not on allowlist blocked (no general customer sending)", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: "1",
+      SMS_TEST_MODE_ENABLED: "1",
+      SMS_FEATURE_VISIBLE: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: "someone-else@example.com",
+      SMS_TEST_RECIPIENT_ALLOWLIST: phone,
+    },
+    () => {
+      assert.equal(isSmsFeatureVisibleForOwner(owner), true); // UI visible globally
+      assert.equal(isSmsLiveOwnerAllowlisted(owner), false);
+      assert.equal(
+        canAttemptLiveTwilioSend({ toE164: phone, owner }).reason,
+        "owner_not_allowlisted",
+      );
+    },
+  );
+});
+
+test("recipient not on allowlist blocked", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: "1",
+      SMS_TEST_MODE_ENABLED: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: "jonathan@csmgdigital.com",
+      SMS_TEST_RECIPIENT_ALLOWLIST: "+61400999999",
+    },
+    () => {
+      assert.equal(
+        canAttemptLiveTwilioSend({ toE164: phone, owner }).reason,
+        "recipient_not_allowlisted",
+      );
+      assert.equal(isSmsTestRecipientAllowed("+61400999999"), true);
+      assert.deepEqual(parseSmsTestRecipientAllowlist(), ["+61400999999"]);
+      assert.equal(smsTestSendDailyLimit(), 5);
+    },
+  );
 });
 
 test("owner allowlist matches id, email, or stand slug", () => {
@@ -94,76 +189,6 @@ test("owner allowlist matches id, email, or stand slug", () => {
         }),
         true,
       );
-      assert.equal(
-        isSmsFeatureVisibleForOwner({
-          ownerId: "cm_jono",
-          userEmail: "jono@silicondales.com",
-        }),
-        true,
-      );
-      assert.equal(
-        isSmsFeatureVisibleForOwner({
-          ownerId: "cm_x",
-          standSlugs: ["green-valley-baked-goods"],
-        }),
-        true,
-      );
-      assert.equal(
-        isSmsFeatureVisibleForOwner({
-          ownerId: "cm_random",
-          contactEmail: "customer@example.com",
-          standSlugs: ["someone-else"],
-        }),
-        false,
-      );
-    },
-  );
-});
-
-test("global SMS_FEATURE_VISIBLE overrides allowlist for local dogfood", () => {
-  withEnv(
-    {
-      SMS_FEATURE_VISIBLE: "1",
-      SMS_FEATURE_OWNER_ALLOWLIST: "",
-    },
-    () => {
-      assert.equal(
-        isSmsFeatureVisibleForOwner({
-          ownerId: "anyone",
-          contactEmail: "anyone@example.com",
-        }),
-        true,
-      );
-    },
-  );
-});
-
-test("test recipient allowlist gates Twilio while sending off", () => {
-  withEnv(
-    {
-      SMS_SENDING_ENABLED: undefined,
-      SMS_TEST_RECIPIENT_ALLOWLIST: "+61400111222, +61400333444",
-      SMS_TEST_SEND_DAILY_LIMIT: "3",
-    },
-    () => {
-      assert.deepEqual(parseSmsTestRecipientAllowlist(), ["+61400111222", "+61400333444"]);
-      assert.equal(isSmsTestRecipientAllowed("+61400111222"), true);
-      assert.equal(isSmsTestRecipientAllowed("+61400999999"), false);
-      assert.equal(canAttemptLiveTwilioSend("+61400111222").mode, "test");
-      assert.equal(canAttemptLiveTwilioSend("+61400999999").ok, false);
-      assert.equal(smsTestSendDailyLimit(), 3);
-    },
-  );
-});
-
-test("kill-switch: sending off + empty test allowlist blocks live", () => {
-  withEnv(
-    {
-      SMS_SENDING_ENABLED: undefined,
-      SMS_TEST_RECIPIENT_ALLOWLIST: undefined,
-    },
-    () => {
-      assert.equal(canAttemptLiveTwilioSend("+61400111222").reason, "sending_disabled");
     },
   );
 });

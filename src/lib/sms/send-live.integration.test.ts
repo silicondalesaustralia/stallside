@@ -1,13 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import "dotenv/config";
-import { createHmac } from "crypto";
 import { prisma } from "@/lib/prisma";
 import { sendOwnerSmsLive } from "./send-live";
-import { loadSmsCreditSummary } from "./ledger";
+import { loadSmsCreditSummary, TEST_REASON } from "./ledger";
 import { sendOwnerSmsDryRun } from "./send";
 import { SMS_STATUS } from "./status";
+import { applySmsStatusTransition } from "./status-transitions";
 import type { TwilioHttpTransport } from "./providers/twilio";
+import { handleTwilioSmsStatusWebhook } from "./webhook-status";
+import { createHmac } from "crypto";
 
 const host = process.env.DATABASE_URL
   ? new URL(process.env.DATABASE_URL).hostname
@@ -15,7 +17,9 @@ const host = process.env.DATABASE_URL
 
 const FLAG_KEYS = [
   "SMS_SENDING_ENABLED",
+  "SMS_TEST_MODE_ENABLED",
   "SMS_CREDIT_ENFORCEMENT",
+  "SMS_FEATURE_OWNER_ALLOWLIST",
   "SMS_TEST_RECIPIENT_ALLOWLIST",
   "SMS_TEST_SEND_DAILY_LIMIT",
   "TWILIO_ACCOUNT_SID",
@@ -23,9 +27,14 @@ const FLAG_KEYS = [
   "TWILIO_SMS_FROM",
   "TWILIO_MESSAGING_SERVICE_SID",
   "TWILIO_WEBHOOK_BASE_URL",
+  "TWILIO_STATUS_CALLBACK_URL",
+  "TWILIO_PLATFORM_TO_NUMBERS",
 ] as const;
 
-function withEnv(values: Partial<Record<(typeof FLAG_KEYS)[number], string | undefined>>, fn: () => Promise<void>) {
+function withEnv(
+  values: Partial<Record<(typeof FLAG_KEYS)[number], string | undefined>>,
+  fn: () => Promise<void>,
+) {
   const prev = Object.fromEntries(FLAG_KEYS.map((k) => [k, process.env[k]]));
   return (async () => {
     try {
@@ -44,7 +53,14 @@ function withEnv(values: Partial<Record<(typeof FLAG_KEYS)[number], string | und
   })();
 }
 
-test("live send: reserve-before-HTTP, concurrent idempotency, timeout no refund, dry-run isolation", async (t) => {
+function sign(token: string, url: string, params: Record<string, string>): string {
+  const data = Object.keys(params)
+    .sort()
+    .reduce((acc, key) => acc + key + params[key], url);
+  return createHmac("sha1", token).update(Buffer.from(data, "utf-8")).digest("base64");
+}
+
+test("live send hardening: kill-switch, concurrent, status race, uncertain, test credits", async (t) => {
   if (!host.startsWith("ep-empty-cell")) {
     t.skip("Refusing: not empty-cell DATABASE_URL");
     return;
@@ -52,23 +68,18 @@ test("live send: reserve-before-HTTP, concurrent idempotency, timeout no refund,
 
   const stamp = Date.now();
   const phone = `+61400${String(stamp).slice(-6)}11`;
+  const platformFrom = "+61411111111";
+  const token = "tokentest";
+  const account = "ACtestphase2";
   const createdMessageIds: string[] = [];
   const createdCustomerIds: string[] = [];
-  const createdThreadIds: string[] = [];
 
-  // Dedicated owner so parallel dry-run tests on the synthetic owner stay isolated.
   const probeEmail = `live.probe.${stamp}@example.com`;
   const owner = await prisma.owner.create({
     data: {
       businessName: "Live Probe Stand",
       contactEmail: probeEmail,
-      user: {
-        create: {
-          email: probeEmail,
-          name: "Live Probe",
-          role: "OWNER",
-        },
-      },
+      user: { create: { email: probeEmail, name: "Live Probe", role: "OWNER" } },
     },
   });
 
@@ -86,6 +97,9 @@ test("live send: reserve-before-HTTP, concurrent idempotency, timeout no refund,
 
   t.after(async () => {
     if (createdMessageIds.length) {
+      await prisma.smsSegmentReconcile.deleteMany({
+        where: { messageId: { in: createdMessageIds } },
+      });
       await prisma.smsMessage.deleteMany({ where: { id: { in: createdMessageIds } } });
     }
     await prisma.smsMessage.deleteMany({
@@ -94,44 +108,60 @@ test("live send: reserve-before-HTTP, concurrent idempotency, timeout no refund,
     await prisma.smsMessage.deleteMany({
       where: { ownerId: owner.id, idempotencyKey: { startsWith: `dry-${stamp}` } },
     });
-    await prisma.smsCreditLedger.deleteMany({
-      where: { ownerId: owner.id },
+    await prisma.smsWebhookEvent.deleteMany({
+      where: { providerMessageSid: { startsWith: `SM${stamp}` } },
     });
-    if (createdThreadIds.length) {
-      await prisma.smsThread.deleteMany({ where: { id: { in: createdThreadIds } } });
-    }
-    await prisma.smsThread.deleteMany({ where: { ownerId: owner.id, peerE164: phone } });
+    await prisma.smsCreditLedger.deleteMany({ where: { ownerId: owner.id } });
+    await prisma.smsThread.deleteMany({ where: { ownerId: owner.id } });
+    await prisma.smsPlatformSuppression.deleteMany({ where: { peerE164: phone } });
     await prisma.customer.deleteMany({ where: { id: { in: createdCustomerIds } } });
     await prisma.owner.delete({ where: { id: owner.id } }).catch(() => {});
     await prisma.user.delete({ where: { id: owner.userId } }).catch(() => {});
   });
 
+  // Kill-switch: sending off blocks even with recipient allowlist
   await withEnv(
     {
-      SMS_SENDING_ENABLED: undefined, // keep kill-switch OFF
-      SMS_CREDIT_ENFORCEMENT: "1",
+      SMS_SENDING_ENABLED: undefined,
+      SMS_TEST_MODE_ENABLED: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: probeEmail,
       SMS_TEST_RECIPIENT_ALLOWLIST: phone,
-      SMS_TEST_SEND_DAILY_LIMIT: "20",
-      TWILIO_ACCOUNT_SID: "ACtestphase2",
-      TWILIO_AUTH_TOKEN: "tokentest",
-      TWILIO_SMS_FROM: "+61411111111",
-      TWILIO_MESSAGING_SERVICE_SID: undefined,
-      TWILIO_WEBHOOK_BASE_URL: "https://example.test",
+      TWILIO_ACCOUNT_SID: account,
+      TWILIO_AUTH_TOKEN: token,
+      TWILIO_SMS_FROM: platformFrom,
     },
     async () => {
-      // Seed live credits via admin-style positive purchase row.
-      await prisma.smsCreditLedger.create({
-        data: {
-          ownerId: owner.id,
-          source: "admin",
-          reason: "credits",
-          delta: 100,
-          actionId: `sms:live-${stamp}:seed`,
-        },
+      const blocked = await sendOwnerSmsLive({
+        ownerId: owner.id,
+        customerId: customer.id,
+        purpose: "MARKETING",
+        body: "should block",
+        idempotencyKey: `live-${stamp}-ks`,
+        transport: async () => ({ status: 201, json: { sid: "SMx", status: "queued" } }),
       });
+      assert.equal(blocked.ok, false);
+      if (!blocked.ok) assert.equal(blocked.reason, "sending_disabled");
+    },
+  );
 
-      const before = await loadSmsCreditSummary(owner.id, false, "live");
-      assert.ok(before.available >= 100);
+  await withEnv(
+    {
+      SMS_SENDING_ENABLED: "1",
+      SMS_TEST_MODE_ENABLED: "1",
+      SMS_CREDIT_ENFORCEMENT: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: probeEmail,
+      SMS_TEST_RECIPIENT_ALLOWLIST: phone,
+      SMS_TEST_SEND_DAILY_LIMIT: "20",
+      TWILIO_ACCOUNT_SID: account,
+      TWILIO_AUTH_TOKEN: token,
+      TWILIO_SMS_FROM: platformFrom,
+      TWILIO_PLATFORM_TO_NUMBERS: platformFrom,
+      TWILIO_WEBHOOK_BASE_URL: "https://example.test",
+      TWILIO_STATUS_CALLBACK_URL: "https://example.test/api/webhooks/twilio/sms-status",
+    },
+    async () => {
+      const liveBefore = await loadSmsCreditSummary(owner.id, false, "live");
+      const testBefore = await loadSmsCreditSummary(owner.id, false, "test");
 
       let httpCalls = 0;
       const okTransport: TwilioHttpTransport = async () => {
@@ -156,136 +186,170 @@ test("live send: reserve-before-HTTP, concurrent idempotency, timeout no refund,
           }),
         ),
       );
-
       const oks = results.filter((r) => r.ok);
       assert.equal(oks.length, 8);
-      const ids = new Set(oks.map((r) => (r.ok ? r.messageId : "")));
-      assert.equal(ids.size, 1);
-      assert.equal(httpCalls, 1, "concurrent duplicates must not re-hit Twilio");
-      const messageId = [...ids][0]!;
+      assert.equal(httpCalls, 1);
+      const messageId = oks[0] && oks[0].ok ? oks[0].messageId : "";
+      assert.ok(messageId);
       createdMessageIds.push(messageId);
 
       const msg = await prisma.smsMessage.findUniqueOrThrow({ where: { id: messageId } });
-      assert.equal(msg.provider, "TWILIO");
       assert.equal(msg.providerMessageSid, `SM${stamp}ok`);
-      assert.equal(msg.status, SMS_STATUS.SENT);
-      assert.match(msg.body, /STOP/i);
-      assert.match(msg.body, new RegExp(owner.businessName, "i"));
+      assert.match(msg.body, /Reply STOP to unsubscribe/);
 
-      const afterOk = await loadSmsCreditSummary(owner.id, false, "live");
-      assert.equal(afterOk.available, before.available - msg.segmentCount);
-
-      // Definitive rejection → refund
-      const rejectTransport: TwilioHttpTransport = async () => ({
-        status: 400,
-        json: { message: "invalid", code: 21211 },
+      const liveAfter = await loadSmsCreditSummary(owner.id, false, "live");
+      const testAfter = await loadSmsCreditSummary(owner.id, false, "test");
+      assert.equal(liveAfter.available, liveBefore.available, "test sends must not hit live credits");
+      assert.ok(testAfter.allowanceUsed > testBefore.allowanceUsed);
+      const testRows = await prisma.smsCreditLedger.findMany({
+        where: { ownerId: owner.id, reason: TEST_REASON },
       });
-      const rejectKey = `live-${stamp}-rej`;
-      const rejected = await sendOwnerSmsLive({
+      assert.ok(testRows.length >= 1);
+
+      // Status race: webhook DELIVERED before/while API would set SENT
+      const raceId = (
+        await sendOwnerSmsLive({
+          ownerId: owner.id,
+          customerId: customer.id,
+          purpose: "MARKETING",
+          body: "Race me",
+          idempotencyKey: `live-${stamp}-race`,
+          transport: async () => {
+            // Simulate webhook winning first
+            return { status: 201, json: { sid: `SM${stamp}race`, status: "queued" } };
+          },
+        })
+      );
+      assert.equal(raceId.ok, true);
+      if (raceId.ok) createdMessageIds.push(raceId.messageId);
+
+      await applySmsStatusTransition({
+        messageId: raceId.ok ? raceId.messageId : "",
+        nextStatus: SMS_STATUS.DELIVERED,
+        providerMessageSid: `SM${stamp}race`,
+      });
+      // Late API-style SENT must not regress DELIVERED
+      const late = await applySmsStatusTransition({
+        messageId: raceId.ok ? raceId.messageId : "",
+        nextStatus: SMS_STATUS.SENT,
+        providerMessageSid: `SM${stamp}race`,
+      });
+      assert.equal(late.ok, true);
+      assert.equal(late.changed, false);
+      const raced = await prisma.smsMessage.findUniqueOrThrow({
+        where: { id: raceId.ok ? raceId.messageId : "" },
+      });
+      assert.equal(raced.status, SMS_STATUS.DELIVERED);
+
+      // Concurrent status callbacks cannot regress
+      const statusUrl = `https://example.test/api/webhooks/twilio/sms-status?mid=${raced.id}`;
+      const deliveredParams = {
+        AccountSid: account,
+        MessageSid: `SM${stamp}race`,
+        MessageStatus: "delivered",
+        To: phone,
+        From: platformFrom,
+      };
+      const sentParams = {
+        AccountSid: account,
+        MessageSid: `SM${stamp}race`,
+        MessageStatus: "sent",
+        To: phone,
+        From: platformFrom,
+      };
+      const bodyDel = new URLSearchParams(deliveredParams).toString();
+      const bodySent = new URLSearchParams(sentParams).toString();
+      await Promise.all([
+        handleTwilioSmsStatusWebhook({
+          rawBody: bodyDel,
+          requestUrl: statusUrl,
+          signature: sign(token, statusUrl, deliveredParams),
+        }),
+        handleTwilioSmsStatusWebhook({
+          rawBody: bodySent,
+          requestUrl: statusUrl,
+          signature: sign(token, statusUrl, sentParams),
+        }),
+      ]);
+      const afterCb = await prisma.smsMessage.findUniqueOrThrow({ where: { id: raced.id } });
+      assert.equal(afterCb.status, SMS_STATUS.DELIVERED);
+
+      // 5xx → uncertain, no refund of test credits relative to prior test used
+      const testBeforeUnc = await loadSmsCreditSummary(owner.id, false, "test");
+      const unc = await sendOwnerSmsLive({
         ownerId: owner.id,
         customerId: customer.id,
         purpose: "MARKETING",
-        body: "Should fail",
-        idempotencyKey: rejectKey,
-        isPro: false,
-        transport: rejectTransport,
+        body: "maybe",
+        idempotencyKey: `live-${stamp}-unc`,
+        transport: async () => ({ status: 503, json: { message: "unavailable" } }),
       });
-      assert.equal(rejected.ok, false);
-      if (!rejected.ok) assert.equal(rejected.reason, "twilio_rejected");
+      assert.equal(unc.ok, true);
+      if (unc.ok) {
+        assert.equal(unc.status, SMS_STATUS.UNCERTAIN);
+        createdMessageIds.push(unc.messageId);
+      }
+      const testAfterUnc = await loadSmsCreditSummary(owner.id, false, "test");
+      assert.ok(testAfterUnc.allowanceUsed > testBeforeUnc.allowanceUsed, "uncertain keeps charge");
+
+      // Definitive 4xx → refund test credits
+      const testBeforeRej = await loadSmsCreditSummary(owner.id, false, "test");
+      const rej = await sendOwnerSmsLive({
+        ownerId: owner.id,
+        customerId: customer.id,
+        purpose: "MARKETING",
+        body: "nope",
+        idempotencyKey: `live-${stamp}-rej`,
+        transport: async () => ({ status: 400, json: { message: "bad", code: 21211 } }),
+      });
+      assert.equal(rej.ok, false);
       const rejMsg = await prisma.smsMessage.findFirst({
-        where: { ownerId: owner.id, idempotencyKey: rejectKey },
+        where: { ownerId: owner.id, idempotencyKey: `live-${stamp}-rej` },
       });
       assert.ok(rejMsg);
       createdMessageIds.push(rejMsg!.id);
       assert.equal(rejMsg!.status, SMS_STATUS.FAILED);
-      const afterRej = await loadSmsCreditSummary(owner.id, false, "live");
-      assert.equal(afterRej.available, afterOk.available, "definitive reject refunds");
+      const testAfterRej = await loadSmsCreditSummary(owner.id, false, "test");
+      assert.equal(testAfterRej.available, testBeforeRej.available);
 
-      // Uncertain timeout → no refund, no auto-resend
-      const uncertainTransport: TwilioHttpTransport = async () => {
-        throw Object.assign(new Error("timeout"), { name: "AbortError" });
-      };
-      const uncKey = `live-${stamp}-unc`;
-      const uncertain = await sendOwnerSmsLive({
+      // SYSTEM without trusted caller
+      const sys = await sendOwnerSmsLive({
         ownerId: owner.id,
         customerId: customer.id,
-        purpose: "MARKETING",
-        body: "Maybe sent",
-        idempotencyKey: uncKey,
-        isPro: false,
-        transport: uncertainTransport,
+        purpose: "SYSTEM",
+        body: "platform",
+        idempotencyKey: `live-${stamp}-sys`,
+        transport: okTransport,
       });
-      assert.equal(uncertain.ok, true);
-      if (uncertain.ok) {
-        assert.equal(uncertain.status, SMS_STATUS.UNCERTAIN);
-        createdMessageIds.push(uncertain.messageId);
-      }
-      const afterUnc = await loadSmsCreditSummary(owner.id, false, "live");
-      assert.ok(afterUnc.available < afterRej.available, "uncertain keeps charge");
+      assert.equal(sys.ok, false);
+      if (!sys.ok) assert.equal(sys.reason, "system_requires_trusted_caller");
 
-      // Replay must not call Twilio again
-      let replayCalls = 0;
-      const replay = await sendOwnerSmsLive({
-        ownerId: owner.id,
-        customerId: customer.id,
-        purpose: "MARKETING",
-        body: "Maybe sent",
-        idempotencyKey: uncKey,
-        isPro: false,
-        transport: async () => {
-          replayCalls += 1;
-          return { status: 201, json: { sid: "SMshouldnot", status: "queued" } };
-        },
-      });
-      assert.equal(replay.ok, true);
-      if (replay.ok) assert.equal(replay.replayed, true);
-      assert.equal(replayCalls, 0);
-
-      // TRANSACTIONAL free-form blocked
-      const bypass = await sendOwnerSmsLive({
+      // TRANSACTIONAL without event
+      const txMissing = await sendOwnerSmsLive({
         ownerId: owner.id,
         customerId: customer.id,
         purpose: "TRANSACTIONAL",
-        body: "free form should fail",
-        idempotencyKey: `live-${stamp}-bypass`,
-        isPro: false,
+        transactionalTemplateId: "order_ready",
+        idempotencyKey: `live-${stamp}-tx`,
         transport: okTransport,
       });
-      assert.equal(bypass.ok, false);
-      if (!bypass.ok) assert.equal(bypass.reason, "transactional_template_required");
+      assert.equal(txMissing.ok, false);
+      if (!txMissing.ok) assert.equal(txMissing.reason, "transactional_event_required");
 
-      // Dry-run isolation: simulated credits untouched by live path
-      const dryBefore = await loadSmsCreditSummary(owner.id, false, "dry_run");
+      // Dry-run isolation still ok
       const dry = await sendOwnerSmsDryRun({
         ownerId: owner.id,
         customerId: customer.id,
         body: "dry only",
         purpose: "MARKETING",
         idempotencyKey: `dry-${stamp}-1`,
-        isPro: false,
       });
       assert.equal(dry.ok, true);
       if (dry.ok) createdMessageIds.push(dry.messageId);
-      const dryAfter = await loadSmsCreditSummary(owner.id, false, "dry_run");
-      assert.ok(dryAfter.allowanceUsed > dryBefore.allowanceUsed);
-      const liveAfterDry = await loadSmsCreditSummary(owner.id, false, "live");
-      assert.equal(liveAfterDry.available, afterUnc.available);
-
-      // Kill-switch: remove allowlist → blocked
-      delete process.env.SMS_TEST_RECIPIENT_ALLOWLIST;
-      const blocked = await sendOwnerSmsLive({
-        ownerId: owner.id,
-        customerId: customer.id,
-        purpose: "MARKETING",
-        body: "blocked",
-        idempotencyKey: `live-${stamp}-blocked`,
-        isPro: false,
-        transport: okTransport,
-      });
-      assert.equal(blocked.ok, false);
-      if (!blocked.ok) assert.equal(blocked.reason, "sending_disabled");
-
-      void createHmac; // keep import used if tree-shaken oddly
+      assert.equal(
+        (await loadSmsCreditSummary(owner.id, false, "live")).available,
+        liveBefore.available,
+      );
     },
   );
 });

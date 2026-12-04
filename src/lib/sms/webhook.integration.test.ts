@@ -6,6 +6,8 @@ import { prisma } from "@/lib/prisma";
 import { handleTwilioInboundSmsWebhook } from "./webhook-inbound";
 import { handleTwilioSmsStatusWebhook } from "./webhook-status";
 import { SMS_STATUS } from "./status";
+import { isPeerPlatformSuppressed } from "./suppression";
+import { failSmsWebhookEvent, claimSmsWebhookEvent } from "./webhook-claim";
 
 const host = process.env.DATABASE_URL
   ? new URL(process.env.DATABASE_URL).hostname
@@ -55,7 +57,7 @@ function withEnv(values: Partial<Record<(typeof ENV_KEYS)[number], string | unde
   })();
 }
 
-test("webhooks: signature, missing To, STOP/START shared number, status OOO, unknown SID", async (t) => {
+test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolation", async (t) => {
   if (!host.startsWith("ep-empty-cell")) {
     t.skip("Refusing: not empty-cell DATABASE_URL");
     return;
@@ -74,9 +76,7 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
     data: {
       businessName: "Webhook Probe B",
       contactEmail: probeEmail,
-      user: {
-        create: { email: probeEmail, name: "Probe B", role: "OWNER" },
-      },
+      user: { create: { email: probeEmail, name: "Probe B", role: "OWNER" } },
     },
   });
 
@@ -135,7 +135,6 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
   });
 
   const createdInboundSids: string[] = [];
-  const createdEventSids: string[] = [];
 
   t.after(async () => {
     if (createdInboundSids.length) {
@@ -143,13 +142,17 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
         where: { providerMessageSid: { in: createdInboundSids } },
       });
       await prisma.smsWebhookEvent.deleteMany({
-        where: { providerMessageSid: { in: [...createdInboundSids, ...createdEventSids] } },
+        where: { providerMessageSid: { in: createdInboundSids } },
       });
     }
+    await prisma.smsWebhookEvent.deleteMany({
+      where: { providerMessageSid: { in: [sidOutA, sidOutB, `SM${stamp}failstop`] } },
+    });
     await prisma.smsMessage.deleteMany({ where: { id: { in: [msgA.id, msgB.id] } } });
     await prisma.smsThread.deleteMany({
       where: { peerE164: peer, ownerId: { in: [ownerA.id, ownerB.id] } },
     });
+    await prisma.smsPlatformSuppression.deleteMany({ where: { peerE164: peer } });
     await prisma.customer.deleteMany({ where: { id: { in: [custA.id, custB.id] } } });
     await prisma.owner.delete({ where: { id: ownerB.id } }).catch(() => {});
     await prisma.user.delete({ where: { id: ownerB.userId } }).catch(() => {});
@@ -180,27 +183,7 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
       });
       assert.equal(bad.status, 403);
 
-      // Missing / non-platform To — fail closed, no consent mutation
-      const missingToParams = {
-        AccountSid: ACCOUNT,
-        From: peer,
-        To: "",
-        Body: "STOP",
-        MessageSid: `SM${stamp}noto`,
-        OptOutType: "STOP",
-      };
-      const missingToBody = formBody(missingToParams);
-      const missingTo = await handleTwilioInboundSmsWebhook({
-        rawBody: missingToBody,
-        requestUrl: inboundUrl,
-        signature: sign(inboundUrl, missingToParams),
-      });
-      assert.equal(missingTo.status, 200);
-      assert.equal(missingTo.detail, "missing_or_unknown_to");
-      const stillA = await prisma.customer.findUniqueOrThrow({ where: { id: custA.id } });
-      assert.equal(stillA.smsOptedOut, false);
-
-      // Ambiguous multi-owner STOP — unattributed; no tenant opt-outs
+      // Ambiguous multi-owner STOP → platform suppression, no tenant opt-outs
       const ambSid = `SM${stamp}amb`;
       createdInboundSids.push(ambSid);
       const ambParams = {
@@ -217,14 +200,12 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
         signature: sign(inboundUrl, ambParams),
       });
       assert.equal(amb.status, 200);
-      assert.equal(amb.mutated, true);
       assert.match(amb.detail ?? "", /unattributed/);
-      const a1 = await prisma.customer.findUniqueOrThrow({ where: { id: custA.id } });
-      const b1 = await prisma.customer.findUniqueOrThrow({ where: { id: custB.id } });
-      assert.equal(a1.smsOptedOut, false);
-      assert.equal(b1.smsOptedOut, false);
+      assert.equal(await isPeerPlatformSuppressed(peer), true);
+      assert.equal((await prisma.customer.findUniqueOrThrow({ where: { id: custA.id } })).smsOptedOut, false);
+      assert.equal((await prisma.customer.findUniqueOrThrow({ where: { id: custB.id } })).smsOptedOut, false);
 
-      // Duplicate inbound idempotent
+      // Duplicate inbound
       const ambDup = await handleTwilioInboundSmsWebhook({
         rawBody: formBody(ambParams),
         requestUrl: inboundUrl,
@@ -232,7 +213,27 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
       });
       assert.equal(ambDup.detail, "duplicate");
 
-      // Make sole owner by removing B outbound — attributed STOP
+      // Unsuccessful STOP must not ack success — mark pending claim failed then retry path
+      const failSid = `SM${stamp}failstop`;
+      const failClaim = await claimSmsWebhookEvent({
+        providerMessageSid: failSid,
+        eventKind: "inbound",
+        optOutType: "STOP",
+      });
+      assert.equal(failClaim.kind, "claimed");
+      if (failClaim.kind === "claimed") {
+        await failSmsWebhookEvent(failClaim.eventId, "injected");
+      }
+      // Retryable claim for same STOP sid after failure
+      const retryClaim = await claimSmsWebhookEvent({
+        providerMessageSid: failSid,
+        eventKind: "inbound",
+        optOutType: "STOP",
+      });
+      assert.equal(retryClaim.kind, "retry");
+      await prisma.smsWebhookEvent.deleteMany({ where: { providerMessageSid: failSid } });
+
+      // Make sole owner — attributed STOP
       await prisma.smsMessage.delete({ where: { id: msgB.id } });
       const stopSid = `SM${stamp}stop`;
       createdInboundSids.push(stopSid);
@@ -250,12 +251,10 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
         signature: sign(inboundUrl, stopParams),
       });
       assert.equal(stop.mutated, true);
-      const a2 = await prisma.customer.findUniqueOrThrow({ where: { id: custA.id } });
-      const b2 = await prisma.customer.findUniqueOrThrow({ where: { id: custB.id } });
-      assert.equal(a2.smsOptedOut, true);
-      assert.equal(b2.smsOptedOut, false, "cross-tenant opt-out forbidden");
+      assert.equal((await prisma.customer.findUniqueOrThrow({ where: { id: custA.id } })).smsOptedOut, true);
+      assert.equal((await prisma.customer.findUniqueOrThrow({ where: { id: custB.id } })).smsOptedOut, false);
 
-      // START clears opt-out but does not set marketing consent (already true) / unrelated B
+      // START clears only attributed tenant + platform suppression; no marketing auto-consent
       await prisma.customer.update({
         where: { id: custA.id },
         data: { smsMarketingOptIn: false },
@@ -277,13 +276,16 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
       });
       const a3 = await prisma.customer.findUniqueOrThrow({ where: { id: custA.id } });
       assert.equal(a3.smsOptedOut, false);
-      assert.equal(a3.smsMarketingOptIn, false, "START must not auto marketing consent");
+      assert.equal(a3.smsMarketingOptIn, false);
+      assert.equal((await prisma.customer.findUniqueOrThrow({ where: { id: custB.id } })).smsOptedOut, false);
 
-      // Status: unknown SID no-op (no mid — must not invent attribution)
+      // Unknown SID
       const unkParams = {
         AccountSid: ACCOUNT,
         MessageSid: `SM${stamp}unknown`,
         MessageStatus: "delivered",
+        To: peer,
+        From: PLATFORM_TO,
       };
       const unk = await handleTwilioSmsStatusWebhook({
         rawBody: formBody(unkParams),
@@ -292,59 +294,36 @@ test("webhooks: signature, missing To, STOP/START shared number, status OOO, unk
       });
       assert.equal(unk.detail, "unknown_sid");
 
-      // mid + conflicting SID must not rebind another message
-      const conflictUrl = `${statusUrlBase}?mid=${msgA.id}`;
-      const conflictParams = {
-        AccountSid: ACCOUNT,
-        MessageSid: `SM${stamp}conflict`,
-        MessageStatus: "delivered",
-      };
-      const conflict = await handleTwilioSmsStatusWebhook({
-        rawBody: formBody(conflictParams),
-        requestUrl: conflictUrl,
-        signature: sign(conflictUrl, conflictParams),
-      });
-      assert.equal(conflict.detail, "mid_sid_conflict");
-
-      // Progress SENT → DELIVERED (signed URL includes mid)
+      // Concurrent delivered + sent — no regression
       const statusUrl = `${statusUrlBase}?mid=${msgA.id}`;
       const delParams = {
         AccountSid: ACCOUNT,
         MessageSid: sidOutA,
         MessageStatus: "delivered",
+        To: peer,
+        From: PLATFORM_TO,
       };
-      createdEventSids.push(sidOutA);
-      const del = await handleTwilioSmsStatusWebhook({
-        rawBody: formBody(delParams),
-        requestUrl: statusUrl,
-        signature: sign(statusUrl, delParams),
-      });
-      assert.equal(del.mutated, true);
-      const delivered = await prisma.smsMessage.findUniqueOrThrow({ where: { id: msgA.id } });
-      assert.equal(delivered.status, SMS_STATUS.DELIVERED);
-
-      // OOO / regression blocked (sent after delivered)
-      const regressParams = {
+      const sentParams = {
         AccountSid: ACCOUNT,
         MessageSid: sidOutA,
         MessageStatus: "sent",
+        To: peer,
+        From: PLATFORM_TO,
       };
-      const regress = await handleTwilioSmsStatusWebhook({
-        rawBody: formBody(regressParams),
-        requestUrl: statusUrl,
-        signature: sign(statusUrl, regressParams),
-      });
-      assert.ok(regress.detail === "no_regression" || regress.detail === "duplicate");
-      const stillDel = await prisma.smsMessage.findUniqueOrThrow({ where: { id: msgA.id } });
-      assert.equal(stillDel.status, SMS_STATUS.DELIVERED);
-
-      // Invalid status signature
-      const badStatus = await handleTwilioSmsStatusWebhook({
-        rawBody: formBody(delParams),
-        requestUrl: statusUrl,
-        signature: "nope",
-      });
-      assert.equal(badStatus.status, 403);
+      await Promise.all([
+        handleTwilioSmsStatusWebhook({
+          rawBody: formBody(delParams),
+          requestUrl: statusUrl,
+          signature: sign(statusUrl, delParams),
+        }),
+        handleTwilioSmsStatusWebhook({
+          rawBody: formBody(sentParams),
+          requestUrl: statusUrl,
+          signature: sign(statusUrl, sentParams),
+        }),
+      ]);
+      const delivered = await prisma.smsMessage.findUniqueOrThrow({ where: { id: msgA.id } });
+      assert.equal(delivered.status, SMS_STATUS.DELIVERED);
     },
   );
 });

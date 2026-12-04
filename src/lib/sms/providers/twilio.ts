@@ -152,8 +152,9 @@ const defaultTransport: TwilioHttpTransport = async ({ url, headers, body, timeo
 
 /**
  * Send one SMS via platform Account SID.
- * Definitive Twilio 4xx/5xx with body → kind=definitive.
- * Timeout / network / abort after request may have left → kind=uncertain (never auto-resend).
+ * - Definitive: clear 4xx client errors (and config errors).
+ * - Uncertain: timeouts, transport failures, ambiguous 5xx, malformed 2xx without SID.
+ * Uncertain → never auto-resend, never premature refund.
  */
 export async function sendTwilioSms(
   input: TwilioSendInput,
@@ -194,18 +195,25 @@ export async function sendTwilioSms(
       body: form.toString(),
       timeoutMs,
     });
-    if (status >= 200 && status < 300 && typeof json.sid === "string" && json.sid) {
-      const numSegments =
-        typeof json.num_segments === "string"
-          ? Number.parseInt(json.num_segments, 10)
-          : typeof json.num_segments === "number"
-            ? json.num_segments
-            : undefined;
+    if (status >= 200 && status < 300) {
+      if (typeof json.sid === "string" && json.sid) {
+        const numSegments =
+          typeof json.num_segments === "string"
+            ? Number.parseInt(json.num_segments, 10)
+            : typeof json.num_segments === "number"
+              ? json.num_segments
+              : undefined;
+        return {
+          ok: true,
+          sid: json.sid,
+          status: typeof json.status === "string" ? json.status : "queued",
+          numSegments: Number.isFinite(numSegments) ? numSegments : undefined,
+        };
+      }
       return {
-        ok: true,
-        sid: json.sid,
-        status: typeof json.status === "string" ? json.status : "queued",
-        numSegments: Number.isFinite(numSegments) ? numSegments : undefined,
+        ok: false,
+        kind: "uncertain",
+        message: "twilio_malformed_success",
       };
     }
     const message =
@@ -213,10 +221,13 @@ export async function sendTwilioSms(
       (typeof json.error_message === "string" && json.error_message) ||
       `twilio_http_${status}`;
     const code = typeof json.code === "number" ? json.code : undefined;
+    // Ambiguous 5xx — provider may have accepted; treat as uncertain.
+    if (status >= 500) {
+      return { ok: false, kind: "uncertain", message };
+    }
     return { ok: false, kind: "definitive", statusCode: status, code, message };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    // Timeout / network after the request may have been accepted → uncertain.
     return { ok: false, kind: "uncertain", message: message || "twilio_uncertain" };
   }
 }

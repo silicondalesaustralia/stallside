@@ -2,6 +2,12 @@
  * SMS kill-switches / visibility — all default OFF.
  * Shared envs (beta/prod) must leave global visibility and live sending unset
  * so unfinished SMS is not exposed to all customers.
+ *
+ * Phase 2 absolute master kill-switch:
+ * - `SMS_SENDING_ENABLED=false` blocks ALL outbound Twilio HTTP (including test recipients).
+ * - Controlled testing additionally requires `SMS_TEST_MODE_ENABLED=true` + non-empty
+ *   `SMS_TEST_RECIPIENT_ALLOWLIST` + owner allowlist match.
+ * - General customer sending is unavailable in Phase 2.
  */
 
 import { isE164, normalizeToE164 } from "./phone";
@@ -11,12 +17,20 @@ function envOn(name: string): boolean {
   return v === "1" || v === "true" || v === "yes" || v === "on";
 }
 
-/** Live Twilio path for general traffic. Default OFF — do not enable on shared beta yet. */
+/** Master kill-switch for any Twilio outbound HTTP. Default OFF. */
 export function isSmsSendingEnabled(): boolean {
   return envOn("SMS_SENDING_ENABLED");
 }
 
-/** Enforce credit balances on live consumes. Default OFF. */
+/**
+ * Controlled Phase 2 test mode. Default OFF.
+ * Initial live testing requires BOTH `SMS_SENDING_ENABLED` and this flag.
+ */
+export function isSmsTestModeEnabled(): boolean {
+  return envOn("SMS_TEST_MODE_ENABLED");
+}
+
+/** Enforce credit balances on live (non-test) consumes. Default OFF. */
 export function isSmsCreditEnforcementEnabled(): boolean {
   return envOn("SMS_CREDIT_ENFORCEMENT");
 }
@@ -32,7 +46,7 @@ export function isSmsFeatureVisible(): boolean {
 
 /**
  * Comma/space/semicolon-separated owner ids, contact emails, user emails,
- * or stand slugs allowed to see SMS dry-run UI when global visibility is off.
+ * or stand slugs allowed to see SMS dry-run UI / Phase 2 test sends.
  */
 export function parseSmsFeatureOwnerAllowlist(
   raw = process.env.SMS_FEATURE_OWNER_ALLOWLIST ?? "",
@@ -50,11 +64,6 @@ export type SmsFeatureOwnerContext = {
   standSlugs?: readonly string[] | null;
 };
 
-/**
- * SMS foundations / dry-run UI for this owner.
- * Visible when global `SMS_FEATURE_VISIBLE` is on, or when the owner matches
- * `SMS_FEATURE_OWNER_ALLOWLIST` (id / email / stand slug).
- */
 export function isSmsFeatureVisibleForOwner(owner: SmsFeatureOwnerContext): boolean {
   if (isSmsFeatureVisible()) return true;
   const allow = parseSmsFeatureOwnerAllowlist();
@@ -71,8 +80,25 @@ export function isSmsFeatureVisibleForOwner(owner: SmsFeatureOwnerContext): bool
 }
 
 /**
- * E.164 recipients allowed for controlled Twilio test sends while
- * `SMS_SENDING_ENABLED` remains OFF. Empty = no test recipients.
+ * Owner must match `SMS_FEATURE_OWNER_ALLOWLIST` for Phase 2 Twilio HTTP.
+ * Global `SMS_FEATURE_VISIBLE` alone is not enough (no general customer sending).
+ */
+export function isSmsLiveOwnerAllowlisted(owner: SmsFeatureOwnerContext): boolean {
+  const allow = parseSmsFeatureOwnerAllowlist();
+  if (!allow.length) return false;
+  const candidates = new Set<string>();
+  candidates.add(owner.ownerId.trim().toLowerCase());
+  if (owner.contactEmail) candidates.add(owner.contactEmail.trim().toLowerCase());
+  if (owner.userEmail) candidates.add(owner.userEmail.trim().toLowerCase());
+  for (const slug of owner.standSlugs ?? []) {
+    if (slug) candidates.add(slug.trim().toLowerCase());
+  }
+  return allow.some((entry) => candidates.has(entry));
+}
+
+/**
+ * E.164 recipients allowed for Phase 2 controlled Twilio test sends.
+ * Must be non-empty when attempting any Twilio HTTP in Phase 2.
  */
 export function parseSmsTestRecipientAllowlist(
   raw = process.env.SMS_TEST_RECIPIENT_ALLOWLIST ?? "",
@@ -92,7 +118,7 @@ export function isSmsTestRecipientAllowed(toE164: string): boolean {
   return allow.includes(toE164);
 }
 
-/** Max live test sends per owner per UTC day while sending kill-switch is off. Default 5. */
+/** Max Phase 2 test sends per owner per UTC day. Default 5, hard cap 20. */
 export function smsTestSendDailyLimit(
   raw = process.env.SMS_TEST_SEND_DAILY_LIMIT ?? "",
 ): number {
@@ -102,24 +128,34 @@ export function smsTestSendDailyLimit(
 }
 
 /**
- * May attempt Twilio HTTP for this recipient.
- * - General live traffic requires `SMS_SENDING_ENABLED`.
- * - While sending is OFF, only allowlisted test recipients (conservative daily limit enforced by caller).
+ * Phase 2 gate for outbound Twilio HTTP.
+ * Master kill-switch OFF → block everything (including test recipients).
+ * Both sending + test mode required; non-empty recipient allowlist required;
+ * general customer sending unavailable.
  */
-export function canAttemptLiveTwilioSend(toE164: string): {
+export function canAttemptLiveTwilioSend(input: {
+  toE164: string;
+  owner: SmsFeatureOwnerContext;
+}): {
   ok: boolean;
-  mode: "live" | "test" | "blocked";
+  mode: "test" | "blocked";
   reason?: string;
 } {
-  if (isSmsSendingEnabled()) {
-    const allow = parseSmsTestRecipientAllowlist();
-    if (allow.length && !allow.includes(toE164)) {
-      return { ok: false, mode: "blocked", reason: "recipient_not_allowlisted" };
-    }
-    return { ok: true, mode: "live" };
+  if (!isSmsSendingEnabled()) {
+    return { ok: false, mode: "blocked", reason: "sending_disabled" };
   }
-  if (isSmsTestRecipientAllowed(toE164)) {
-    return { ok: true, mode: "test" };
+  if (!isSmsTestModeEnabled()) {
+    return { ok: false, mode: "blocked", reason: "test_mode_disabled" };
   }
-  return { ok: false, mode: "blocked", reason: "sending_disabled" };
+  if (!isSmsLiveOwnerAllowlisted(input.owner)) {
+    return { ok: false, mode: "blocked", reason: "owner_not_allowlisted" };
+  }
+  const recipients = parseSmsTestRecipientAllowlist();
+  if (!recipients.length) {
+    return { ok: false, mode: "blocked", reason: "recipient_allowlist_required" };
+  }
+  if (!recipients.includes(input.toE164)) {
+    return { ok: false, mode: "blocked", reason: "recipient_not_allowlisted" };
+  }
+  return { ok: true, mode: "test" };
 }

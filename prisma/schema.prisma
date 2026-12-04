@@ -3287,11 +3287,54 @@ model SmsWebhookEvent {
   toE164             String?
   fromE164           String?
   optOutType         String?
-  processed          Boolean  @default(true)
+  /// pending | completed | failed — only unique conflicts are duplicates; failed is retryable
+  processingStatus   String   @default("pending")
+  lastError          String?
+  processed          Boolean  @default(false)
   createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
 
   @@unique([providerMessageSid, eventKind])
   @@index([createdAt])
+  @@index([processingStatus])
+}
+
+
+/**
+ * Platform-level SMS suppression (shared From / Advanced Opt-Out).
+ * Independent of per-tenant Customer.smsOptedOut.
+ */
+model SmsPlatformSuppression {
+  peerE164  String    @id
+  reason    String
+  source    String
+  optOutType String?
+  clearedAt DateTime?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([clearedAt])
+}
+
+/**
+ * Durable segment reconciliation when provider num_segments differs from reserved.
+ */
+model SmsSegmentReconcile {
+  id               String   @id @default(cuid())
+  messageId        String   @unique
+  ownerId          String
+  actionId         String
+  expectedSegments Int
+  providerSegments Int?
+  delta            Int?
+  /// pending | applied | failed
+  status           String   @default("pending")
+  lastError        String?
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([ownerId, status])
+  @@index([status])
 }
 
 model CampaignRecipient {
