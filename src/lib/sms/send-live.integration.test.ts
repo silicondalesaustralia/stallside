@@ -395,6 +395,7 @@ test("live send hardening: kill-switch, concurrent, status race, uncertain, test
         customerId: customer.id,
         body: "dry only",
         purpose: "MARKETING",
+        businessName: owner.businessName,
         idempotencyKey: `dry-${stamp}-1`,
       });
       assert.equal(dry.ok, true);

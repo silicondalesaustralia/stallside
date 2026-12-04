@@ -321,7 +321,8 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
           idempotencyKey: input.idempotencyKey,
           campaignId: input.campaignId,
           segmentCount,
-          attribution: "owner_outbound",
+          // Distinguish controlled test activity from genuine live (no schema migration).
+          attribution: "owner_outbound_test",
         },
       });
 

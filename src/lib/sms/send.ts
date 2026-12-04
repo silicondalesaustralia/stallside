@@ -1,5 +1,6 @@
 import type { SmsPurpose } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
+import { composeFinalSmsBody } from "./body";
 import { assertCanSendSms } from "./consent";
 import { getOwnerCustomer } from "./consent-db";
 import { isSmsSendingEnabled } from "./flags";
@@ -9,8 +10,11 @@ import { smsSegmentCount } from "./segments";
 export type DryRunSendInput = {
   ownerId: string;
   customerId: string;
+  /** Draft body from the editor — FINAL body is composed before save. */
   body: string;
   purpose: SmsPurpose;
+  /** Business name used for marketing identity prefix. */
+  businessName: string;
   /**
    * Stable client/request id (no timestamps). Unique per owner via @@unique([ownerId, idempotencyKey]).
    */
@@ -26,6 +30,8 @@ export type DryRunSendResult =
       status: "DRY_RUN";
       segmentCount: number;
       provider: "DRY_RUN";
+      /** FINAL stored body (identity + STOP for marketing). */
+      finalBody: string;
       replayed?: boolean;
     }
   | { ok: false; reason: string };
@@ -61,11 +67,16 @@ export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRun
   const gate = assertCanSendSms(customer, input.purpose);
   if (!gate.ok) return { ok: false, reason: gate.reason };
 
-  const segmentCount = Math.max(1, smsSegmentCount(input.body));
+  const finalBody = composeFinalSmsBody({
+    purpose: input.purpose,
+    body: input.body,
+    businessName: input.businessName,
+  });
+  const segmentCount = Math.max(1, smsSegmentCount(finalBody));
   const actionId = `sms:${input.idempotencyKey}`;
   const expected = {
     customerId: customer.id,
-    body: input.body,
+    body: finalBody,
     purpose: input.purpose,
     segmentCount,
   };
@@ -98,6 +109,7 @@ export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRun
           status: "DRY_RUN" as const,
           segmentCount: existing.segmentCount,
           provider: "DRY_RUN" as const,
+          finalBody: existing.body,
           replayed: true,
         };
       }
@@ -135,7 +147,7 @@ export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRun
           direction: "OUTBOUND",
           toE164: gate.toE164,
           fromE164: process.env.TWILIO_SMS_FROM || null,
-          body: input.body,
+          body: finalBody,
           purpose: input.purpose,
           provider: "DRY_RUN",
           status: "DRY_RUN",
@@ -152,6 +164,7 @@ export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRun
         status: "DRY_RUN" as const,
         segmentCount,
         provider: "DRY_RUN" as const,
+        finalBody,
       };
     });
   } catch (err) {
@@ -177,6 +190,7 @@ export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRun
         status: "DRY_RUN",
         segmentCount: existing.segmentCount,
         provider: "DRY_RUN",
+        finalBody: existing.body,
         replayed: true,
       };
     }
@@ -184,11 +198,72 @@ export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRun
   }
 }
 
-/** List recent SMS for an owner only. */
-export async function listOwnerSmsMessages(ownerId: string, take = 50) {
+export type ListOwnerSmsMessagesOpts = {
+  take?: number;
+  skip?: number;
+  purpose?: SmsPurpose;
+  /** practice | controlled test | genuine live | all */
+  mode?: "practice" | "test" | "live" | "all";
+  q?: string;
+};
+
+/** List recent SMS for an owner only (with customer name for History). */
+export async function listOwnerSmsMessages(
+  ownerId: string,
+  takeOrOpts: number | ListOwnerSmsMessagesOpts = 50,
+) {
+  const opts: ListOwnerSmsMessagesOpts =
+    typeof takeOrOpts === "number" ? { take: takeOrOpts } : takeOrOpts;
+  const take = Math.min(Math.max(opts.take ?? 50, 1), 200);
+  const skip = Math.max(opts.skip ?? 0, 0);
+  const q = opts.q?.trim();
+
+  const modeWhere =
+    opts.mode === "practice"
+      ? { provider: "DRY_RUN" as const }
+      : opts.mode === "test"
+        ? {
+            provider: { not: "DRY_RUN" as const },
+            OR: [
+              { attribution: { contains: "test" } },
+              { idempotencyKey: { startsWith: "test:" } },
+            ],
+          }
+        : opts.mode === "live"
+          ? {
+              provider: { not: "DRY_RUN" as const },
+              AND: [
+                {
+                  OR: [{ attribution: null }, { NOT: { attribution: { contains: "test" } } }],
+                },
+                {
+                  OR: [
+                    { idempotencyKey: null },
+                    { NOT: { idempotencyKey: { startsWith: "test:" } } },
+                  ],
+                },
+              ],
+            }
+          : {};
+
   return prisma.smsMessage.findMany({
-    where: { ownerId },
+    where: {
+      ownerId,
+      ...(opts.purpose ? { purpose: opts.purpose } : {}),
+      ...modeWhere,
+      ...(q
+        ? {
+            OR: [
+              { toE164: { contains: q } },
+              { body: { contains: q, mode: "insensitive" } },
+              { customer: { name: { contains: q, mode: "insensitive" } } },
+              { customer: { email: { contains: q, mode: "insensitive" } } },
+            ],
+          }
+        : {}),
+    },
     orderBy: { createdAt: "desc" },
+    skip,
     take,
     select: {
       id: true,
@@ -200,6 +275,60 @@ export async function listOwnerSmsMessages(ownerId: string, take = 50) {
       segmentCount: true,
       createdAt: true,
       customerId: true,
+      attribution: true,
+      idempotencyKey: true,
+      customer: { select: { id: true, name: true, email: true } },
+    },
+  });
+}
+
+export async function countOwnerSmsMessages(
+  ownerId: string,
+  opts: Omit<ListOwnerSmsMessagesOpts, "take" | "skip"> = {},
+) {
+  const q = opts.q?.trim();
+  const modeWhere =
+    opts.mode === "practice"
+      ? { provider: "DRY_RUN" as const }
+      : opts.mode === "test"
+        ? {
+            provider: { not: "DRY_RUN" as const },
+            OR: [
+              { attribution: { contains: "test" } },
+              { idempotencyKey: { startsWith: "test:" } },
+            ],
+          }
+        : opts.mode === "live"
+          ? {
+              provider: { not: "DRY_RUN" as const },
+              AND: [
+                {
+                  OR: [{ attribution: null }, { NOT: { attribution: { contains: "test" } } }],
+                },
+                {
+                  OR: [
+                    { idempotencyKey: null },
+                    { NOT: { idempotencyKey: { startsWith: "test:" } } },
+                  ],
+                },
+              ],
+            }
+          : {};
+  return prisma.smsMessage.count({
+    where: {
+      ownerId,
+      ...(opts.purpose ? { purpose: opts.purpose } : {}),
+      ...modeWhere,
+      ...(q
+        ? {
+            OR: [
+              { toE164: { contains: q } },
+              { body: { contains: q, mode: "insensitive" } },
+              { customer: { name: { contains: q, mode: "insensitive" } } },
+              { customer: { email: { contains: q, mode: "insensitive" } } },
+            ],
+          }
+        : {}),
     },
   });
 }

@@ -119,6 +119,7 @@ test("dry-run send: isolation, concurrent idempotency, credit reconciliation", a
     customerId: optedOut.id,
     body: "Should not send",
     purpose: "MARKETING",
+    businessName: owner.businessName,
     idempotencyKey: `test-${stamp}-out`,
   });
   assert.equal(blockedOut.ok, false);
@@ -129,6 +130,7 @@ test("dry-run send: isolation, concurrent idempotency, credit reconciliation", a
     customerId: foreign.id,
     body: "Cross tenant",
     purpose: "MARKETING",
+    businessName: owner.businessName,
     idempotencyKey: `test-${stamp}-x`,
   });
   assert.equal(blockedTenant.ok, false);
@@ -140,6 +142,7 @@ test("dry-run send: isolation, concurrent idempotency, credit reconciliation", a
     customerId: optedIn.id,
     body,
     purpose: "MARKETING",
+    businessName: owner.businessName,
     idempotencyKey: key,
   });
   assert.equal(ok.ok, true);
@@ -153,6 +156,7 @@ test("dry-run send: isolation, concurrent idempotency, credit reconciliation", a
     customerId: optedIn.id,
     body,
     purpose: "MARKETING",
+    businessName: owner.businessName,
     idempotencyKey: key,
   });
   assert.equal(dup.ok, true);
@@ -167,6 +171,7 @@ test("dry-run send: isolation, concurrent idempotency, credit reconciliation", a
     customerId: optedIn.id,
     body: "Different body for same key",
     purpose: "MARKETING",
+    businessName: owner.businessName,
     idempotencyKey: key,
   });
   assert.equal(conflict.ok, false);
@@ -177,6 +182,8 @@ test("dry-run send: isolation, concurrent idempotency, credit reconciliation", a
   });
   assert.ok(row);
   assert.equal(row?.provider, "DRY_RUN");
+  assert.ok(row?.body.includes("Reply STOP to unsubscribe"));
+  assert.ok(row?.body.toLowerCase().includes(owner.businessName.toLowerCase()) || row?.body.includes(body));
 
   const msgCount = await prisma.smsMessage.count({
     where: { ownerId: owner.id, idempotencyKey: key },
@@ -211,6 +218,7 @@ test("dry-run send: isolation, concurrent idempotency, credit reconciliation", a
         customerId: optedIn.id,
         body: concurrentBody,
         purpose: "MARKETING",
+        businessName: owner.businessName,
         idempotencyKey: concurrentKey,
       }),
     ),
