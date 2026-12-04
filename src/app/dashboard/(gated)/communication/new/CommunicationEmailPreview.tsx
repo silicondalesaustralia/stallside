@@ -3,7 +3,7 @@
 import { useDeferredValue, useMemo, useState } from "react";
 import { compileEmailDocument } from "@/lib/communication/email-compile";
 import type { EmailDocument } from "@/lib/communication/email-document";
-import type { ProductView } from "@/lib/communication/email-compile-blocks";
+import type { CartView, ProductView } from "@/lib/communication/email-compile-blocks";
 import { formatMoney } from "@/lib/money";
 import { isOnSale, salePercentOff } from "@/lib/product-sale-price";
 
@@ -55,16 +55,56 @@ export default function CommunicationEmailPreview({
     [products, shopUrl],
   );
 
+  const cartView: CartView | undefined = useMemo(() => {
+    if (!deferred.document.blocks.some((b) => b.type === "cart")) return undefined;
+    const sample = products.slice(0, 3);
+    if (sample.length === 0) {
+      return {
+        totalLabel: formatMoney(1200, "AUD"),
+        checkoutHref: shopUrl || undefined,
+        lines: [
+          {
+            name: "Sample item",
+            quantity: 1,
+            unitPriceLabel: formatMoney(1200, "AUD"),
+            lineTotalLabel: formatMoney(1200, "AUD"),
+            imageUrl: null,
+          },
+        ],
+      };
+    }
+    const currency = sample[0]?.currency || "AUD";
+    const lines = sample.map((p) => {
+      const unit = p.priceCents ?? 0;
+      const qty = 1;
+      return {
+        name: p.name,
+        quantity: qty,
+        unitPriceLabel: formatMoney(unit, currency),
+        lineTotalLabel: formatMoney(unit * qty, currency),
+        imageUrl: p.imageUrl ?? null,
+        href: p.href || shopUrl || undefined,
+      };
+    });
+    const total = lines.reduce((sum, _, i) => sum + (sample[i]?.priceCents ?? 0), 0);
+    return {
+      lines,
+      totalLabel: formatMoney(total, currency),
+      checkoutHref: shopUrl || undefined,
+    };
+  }, [deferred.document.blocks, products, shopUrl]);
+
   const html = useMemo(
     () =>
       compileEmailDocument(deferred.document, {
         businessName,
         preheader: deferred.previewText,
         productViews,
+        cartView,
         shopHref: shopUrl || undefined,
         unsubHref: "#unsubscribe",
       }),
-    [deferred, businessName, productViews, shopUrl],
+    [deferred, businessName, productViews, cartView, shopUrl],
   );
 
   return (

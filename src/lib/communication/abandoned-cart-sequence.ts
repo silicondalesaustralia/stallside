@@ -31,8 +31,16 @@ function defaultAbandonedDocument(shopUrl: string, siteBrand?: EmailBrand): Emai
     {
       id: newBlockId(),
       type: "text",
-      html: "<p>You started an order but didn&apos;t finish paying. Tap below to head back to the shop.</p>",
+      html: "<p>You started an order but didn&apos;t finish paying. Here&apos;s what you left behind:</p>",
       align: "left",
+    },
+    {
+      id: newBlockId(),
+      type: "cart",
+      imageSize: "md",
+      showTotal: true,
+      showButton: true,
+      buttonLabel: "Complete order",
     },
     {
       id: newBlockId(),

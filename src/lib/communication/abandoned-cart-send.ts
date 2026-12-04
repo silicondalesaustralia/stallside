@@ -3,6 +3,7 @@ import { isMarketingSuppressed, signUnsubLink } from "@/lib/grow/consent";
 import { sendOwnerEmail } from "@/lib/notify-email";
 import { appBaseUrl } from "@/lib/app-url";
 import { compileEmailDocument } from "@/lib/communication/email-compile";
+import { cartViewFromOrder } from "@/lib/communication/email-cart-from-order";
 import {
   documentFromLegacyFields,
   parseEmailDocument,
@@ -104,12 +105,33 @@ export async function processAbandonedCartSequences(limit = 40): Promise<{ sent:
             ctaLabel: "Return to shop",
             ctaUrl: shop,
           });
+        const needsCart = doc.blocks.some((b) => b.type === "cart");
+        const orderCart = needsCart
+          ? await prisma.order.findUnique({
+              where: { id: order.id },
+              select: {
+                totalCents: true,
+                currency: true,
+                items: {
+                  select: {
+                    productNameSnapshot: true,
+                    optionsSnapshot: true,
+                    quantity: true,
+                    unitPriceCents: true,
+                    lineTotalCents: true,
+                    product: { select: { imageUrl: true, slug: true } },
+                  },
+                },
+              },
+            })
+          : null;
         const unsub = `${appBaseUrl()}/unsubscribe/marketing?t=${signUnsubLink(seq.ownerId, email)}`;
         const html = compileEmailDocument(doc, {
           businessName: seq.owner.businessName,
           preheader: step.previewText ?? undefined,
           shopHref: shop,
           unsubHref: unsub,
+          cartView: orderCart ? cartViewFromOrder(orderCart, shop) : undefined,
         });
 
         try {

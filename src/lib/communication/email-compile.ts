@@ -1,8 +1,8 @@
 import { escapeHtml } from "@/lib/grow/campaign-html";
-import { compileBlock, FONT, type ProductView } from "./email-compile-blocks";
+import { compileBlock, FONT, type CartView, type ProductView } from "./email-compile-blocks";
 import type { EmailDocument } from "./email-document";
 
-export type { ProductView } from "./email-compile-blocks";
+export type { ProductView, CartView } from "./email-compile-blocks";
 
 export const UNSUB_PLACEHOLDER = "{{UNSUB_URL}}";
 
@@ -12,6 +12,8 @@ export type CompileOptions = {
   unsubHref?: string;
   preheader?: string;
   productViews?: ProductView[];
+  /** Abandoned-checkout lines for cart blocks. */
+  cartView?: CartView;
   /** Fallback link for category blocks without their own href. */
   shopHref?: string;
   /** Custom footer HTML (may contain {{UNSUB_URL}}). Overrides the default footer. */
@@ -24,7 +26,12 @@ function defaultFooter(businessName: string): string {
 
 /** Compile an EmailDocument to email-safe HTML. Pure: no I/O. */
 export function compileEmailDocument(doc: EmailDocument, opts: CompileOptions): string {
-  const ctx = { brand: doc.brand ?? {}, productViews: opts.productViews ?? [], shopHref: opts.shopHref };
+  const ctx = {
+    brand: doc.brand ?? {},
+    productViews: opts.productViews ?? [],
+    cartView: opts.cartView,
+    shopHref: opts.shopHref,
+  };
   const body = doc.blocks.map((b) => compileBlock(b, ctx)).join("\n");
   const pre = opts.preheader?.trim()
     ? `<div style="display:none;max-height:0;overflow:hidden;opacity:0;font-size:1px;line-height:1px;color:#ffffff">${escapeHtml(opts.preheader.trim())}</div>`

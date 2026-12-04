@@ -63,6 +63,16 @@ export const productsBlockSchema = z.object({
   buttonLabel: z.string().optional(),
   showButton: z.boolean().optional(),
 });
+/** Dynamic abandoned-checkout / order lines filled at send time. */
+export const cartBlockSchema = z.object({
+  id,
+  type: z.literal("cart"),
+  limit: z.number().int().min(1).max(20).optional(),
+  imageSize: imageSizeSchema.optional(),
+  showTotal: z.boolean().optional(),
+  buttonLabel: z.string().optional(),
+  showButton: z.boolean().optional(),
+});
 export const categoryBlockSchema = z.object({
   id,
   type: z.literal("category"),
@@ -86,6 +96,7 @@ export const emailBlockSchema = z.discriminatedUnion("type", [
   imageBlockSchema,
   logoBlockSchema,
   productsBlockSchema,
+  cartBlockSchema,
   categoryBlockSchema,
   spacerBlockSchema,
 ]);

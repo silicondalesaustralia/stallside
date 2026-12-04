@@ -1,5 +1,8 @@
 import { escapeHtml, sanitizeCampaignHtml } from "@/lib/grow/campaign-html";
+import { compileCartHtml, type CartView } from "./email-cart";
 import type { EmailBlock, EmailBrand, ImageSize, TextAlign } from "./email-document";
+
+export type { CartView, CartLineView } from "./email-cart";
 
 export type ProductView = {
   id: string;
@@ -16,6 +19,8 @@ export type ProductView = {
 export type BlockContext = {
   brand: EmailBrand;
   productViews: ProductView[];
+  /** Abandoned-checkout / order lines for cart blocks. */
+  cartView?: CartView;
   /** Fallback link for category blocks without their own href. */
   shopHref?: string;
 };
@@ -249,6 +254,8 @@ export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
       );
       return grid ? row(grid, "12px 18px") : "";
     }
+    case "cart":
+      return row(compileCartHtml(block, ctx.cartView, ctx.brand, ctx.shopHref), "12px 24px");
     case "category": {
       const href = safeUrl(block.href) ?? safeUrl(ctx.shopHref);
       const src = safeUrl(block.imageUrl, false);

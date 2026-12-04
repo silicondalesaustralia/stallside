@@ -19,11 +19,25 @@ const ADD: { type: EmailBlockType; label: string }[] = [
   { type: "text", label: "Text" },
   { type: "button", label: "Button" },
   { type: "products", label: "Product cards" },
+  { type: "cart", label: "Order card" },
   { type: "category", label: "Category" },
   { type: "image", label: "Image" },
   { type: "divider", label: "Divider" },
   { type: "spacer", label: "Spacer" },
 ];
+
+const BLOCK_LABEL: Record<EmailBlockType, string> = {
+  logo: "Logo",
+  hero: "Hero",
+  text: "Text",
+  button: "Button",
+  products: "Product cards",
+  cart: "Order card",
+  category: "Category",
+  image: "Image",
+  divider: "Divider",
+  spacer: "Spacer",
+};
 
 function emptyBlock(type: EmailBlockType, opts: { shopUrl: string; logoUrl: string }): EmailBlock {
   const id = newBlockId();
@@ -44,6 +58,15 @@ function emptyBlock(type: EmailBlockType, opts: { shopUrl: string; logoUrl: stri
         imageSize: "md",
         buttonLabel: "Shop",
         showButton: true,
+      };
+    case "cart":
+      return {
+        id,
+        type,
+        imageSize: "md",
+        showTotal: true,
+        showButton: true,
+        buttonLabel: "Complete order",
       };
     case "category":
       return { id, type, categoryId: "", align: "left" };
@@ -74,6 +97,8 @@ export default function EmailBlockEditor({
   shopUrl,
   logoUrl = "",
   siteBrand,
+  /** Extra block types (e.g. cart for abandoned-cart sequences). */
+  extraBlockTypes = [],
 }: {
   document: EmailDocument;
   onChange: (doc: EmailDocument) => void;
@@ -83,8 +108,12 @@ export default function EmailBlockEditor({
   logoUrl?: string;
   /** Website colours — used for “Reset to site colours”. */
   siteBrand?: EmailDocument["brand"];
+  extraBlockTypes?: EmailBlockType[];
 }) {
   const blocks = document.blocks;
+  const addButtons = ADD.filter(
+    (b) => b.type !== "cart" || extraBlockTypes.includes("cart"),
+  );
   const [dragFrom, setDragFrom] = useState<number | null>(null);
   const [over, setOver] = useState<number | null>(null);
 
@@ -222,7 +251,7 @@ export default function EmailBlockEditor({
       </div>
 
       <div className="flex flex-wrap gap-1.5">
-        {ADD.map((a) => (
+        {addButtons.map((a) => (
           <button
             key={a.type}
             type="button"
@@ -286,7 +315,7 @@ export default function EmailBlockEditor({
                   ⋮⋮
                 </button>
                 <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
-                  {block.type}
+                  {BLOCK_LABEL[block.type]}
                 </span>
               </div>
               <div className="flex gap-1">

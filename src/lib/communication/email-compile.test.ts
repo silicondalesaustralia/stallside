@@ -171,6 +171,55 @@ test("product cards respect limit and buy button label", () => {
   assert.match(html, />Buy</);
 });
 
+test("cart block renders abandoned order lines", () => {
+  const html = compileEmailDocument(
+    {
+      version: 1,
+      blocks: [
+        {
+          id: "c",
+          type: "cart",
+          imageSize: "sm",
+          showTotal: true,
+          buttonLabel: "Finish checkout",
+        },
+      ],
+    },
+    {
+      ...opts,
+      shopHref: "https://shop.test",
+      cartView: {
+        totalLabel: "$11.00",
+        checkoutHref: "https://shop.test",
+        lines: [
+          {
+            name: "Dozen Eggs",
+            quantity: 2,
+            unitPriceLabel: "$5.50",
+            lineTotalLabel: "$11.00",
+            imageUrl: "https://i.test/eggs.jpg",
+            optionsLabel: "Free range",
+          },
+        ],
+      },
+    },
+  );
+  assert.match(html, /Dozen Eggs/);
+  assert.match(html, /Free range/);
+  assert.match(html, /2&nbsp;×&nbsp;\$5\.50/);
+  assert.match(html, /Total \$11\.00/);
+  assert.match(html, /Finish checkout/);
+  assert.match(html, /width="56"/);
+});
+
+test("cart block shows placeholder without cartView", () => {
+  const html = compileEmailDocument(
+    { version: 1, blocks: [{ id: "c", type: "cart" }] },
+    opts,
+  );
+  assert.match(html, /abandoned checkout appear here/i);
+});
+
 test("logo and image size compile with alignment", () => {
   const html = compileEmailDocument(
     {

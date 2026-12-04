@@ -103,6 +103,7 @@ export default function SequenceStepEditor({
           shopUrl={shopUrl}
           logoUrl={logoUrl}
           siteBrand={siteBrand}
+          extraBlockTypes={["cart"]}
         />
       </div>
     </fieldset>

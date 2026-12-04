@@ -213,6 +213,47 @@ export default function EmailBlockFields({
         </div>
       );
     }
+    case "cart":
+      return (
+        <div className="space-y-2 text-sm">
+          <p className="text-xs text-[var(--muted)]">
+            Shows this customer&apos;s abandoned checkout items when the email sends. Preview uses
+            sample products.
+          </p>
+          <EmailImageSizeField
+            label="Thumbnail size"
+            value={block.imageSize ?? "md"}
+            onChange={(imageSize) => onChange({ ...block, imageSize })}
+          />
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={block.showTotal !== false}
+              onChange={(e) => onChange({ ...block, showTotal: e.target.checked ? undefined : false })}
+            />
+            Show order total
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="checkbox"
+              checked={block.showButton !== false}
+              onChange={(e) => onChange({ ...block, showButton: e.target.checked ? undefined : false })}
+            />
+            Show complete-order button
+          </label>
+          {block.showButton !== false ? (
+            <label className="block">
+              Button label
+              <input
+                className={field}
+                value={block.buttonLabel ?? "Complete order"}
+                maxLength={32}
+                onChange={(e) => onChange({ ...block, buttonLabel: e.target.value })}
+              />
+            </label>
+          ) : null}
+        </div>
+      );
     case "category":
       return (
         <div className="space-y-2 text-sm">
