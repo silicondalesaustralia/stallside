@@ -1,6 +1,7 @@
 /**
  * Practice-mode synthetic inbound for two-way SMS.
  * Never calls Twilio; never influences live attribution (DRY_RUN provider).
+ * Must not mutate genuine unread / archive / consent state.
  */
 
 import { prisma } from "@/lib/prisma";
@@ -15,6 +16,7 @@ export type PracticeInboundResult =
 /**
  * Inject a synthetic inbound message into an owner thread (practice only).
  * Isolated from live attribution — provider DRY_RUN, attribution practice_synthetic.
+ * Does not bump genuine unreadCount, does not unarchive, does not touch consent.
  */
 export async function injectPracticeInboundSms(input: {
   ownerId: string;
@@ -57,6 +59,7 @@ export async function injectPracticeInboundSms(input: {
       }
 
       const now = new Date();
+      // Practice must not bump genuine unreadCount or clear archivedAt.
       const thread = await tx.smsThread.upsert({
         where: { ownerId_peerE164: { ownerId: input.ownerId, peerE164 } },
         create: {
@@ -65,17 +68,14 @@ export async function injectPracticeInboundSms(input: {
           peerE164,
           lastMessageAt: now,
           lastInboundAt: now,
-          unreadCount: 1,
-          lastPreview: smsPreview(body),
-          archivedAt: null,
+          unreadCount: 0,
+          lastPreview: smsPreview(`[practice] ${body}`),
         },
         update: {
           customerId: customer.id,
           lastMessageAt: now,
           lastInboundAt: now,
-          unreadCount: { increment: 1 },
-          lastPreview: smsPreview(body),
-          archivedAt: null,
+          lastPreview: smsPreview(`[practice] ${body}`),
         },
       });
 

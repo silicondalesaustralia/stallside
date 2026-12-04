@@ -86,12 +86,17 @@ export default function SmsDashboard({
   conversations?: {
     rows: ConversationListRow[];
     total: number;
+    page: number;
+    pageCount: number;
     query: string;
     archivedOnly: boolean;
     unreadOnly: boolean;
     selectedThreadId: string | null;
     selected: ConversationListRow | null;
     messages: ConversationMessageRow[];
+    hasOlder: boolean;
+    oldestCursor: string | null;
+    practiceSimulatorAllowed: boolean;
   };
   audience: {
     total: number;
@@ -161,14 +166,19 @@ export default function SmsDashboard({
         <SmsConversationsPanel
           rows={conversations.rows}
           total={conversations.total}
+          page={conversations.page}
+          pageCount={conversations.pageCount}
           query={conversations.query}
           archivedOnly={conversations.archivedOnly}
           unreadOnly={conversations.unreadOnly}
           selectedThreadId={conversations.selectedThreadId}
           selected={conversations.selected}
           messages={conversations.messages}
+          hasOlder={conversations.hasOlder}
+          oldestCursor={conversations.oldestCursor}
           practiceCreditsRemaining={practiceCreditsRemaining}
           businessName={businessName}
+          practiceSimulatorAllowed={conversations.practiceSimulatorAllowed}
           composeCustomers={composeCustomers.map((c) => ({
             id: c.id,
             name: c.name,

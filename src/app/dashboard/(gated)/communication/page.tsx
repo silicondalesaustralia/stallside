@@ -99,6 +99,8 @@ export default async function CommunicationPage({
     carch?: string;
     cunread?: string;
     cthread?: string;
+    cpage?: string;
+    colder?: string;
   }>;
 }) {
   const { owner, user } = await requireOwner();
@@ -269,11 +271,15 @@ export default async function CommunicationPage({
           q: sp.cq?.trim() || undefined,
           archivedOnly: sp.carch === "1",
           unreadOnly: sp.cunread === "1",
-          take: 40,
+          take: 25,
+          skip:
+            (Math.max(1, Number.parseInt(sp.cpage ?? "1", 10) || 1) - 1) * 25,
         })
-      : Promise.resolve({ rows: [], total: 0 }),
+      : Promise.resolve({ rows: [], total: 0, page: 1, pageCount: 1 }),
     smsTabActive && smsSection === "conversations" && sp.cthread
-      ? getOwnerSmsConversation(owner.id, sp.cthread)
+      ? getOwnerSmsConversation(owner.id, sp.cthread, {
+          before: sp.colder ? new Date(sp.colder) : null,
+        })
       : Promise.resolve(null),
   ]);
 
@@ -435,6 +441,8 @@ export default async function CommunicationPage({
               archivedAt: r.archivedAt?.toISOString() ?? null,
             })),
             total: conversationList.total,
+            page: conversationList.page,
+            pageCount: conversationList.pageCount,
             query: sp.cq?.trim() ?? "",
             archivedOnly: sp.carch === "1",
             unreadOnly: sp.cunread === "1",
@@ -452,6 +460,9 @@ export default async function CommunicationPage({
               ...m,
               createdAt: m.createdAt.toISOString(),
             })),
+            hasOlder: conversationDetail?.hasOlder ?? false,
+            oldestCursor: conversationDetail?.oldestCursor ?? null,
+            practiceSimulatorAllowed: smsVisible,
           }}
         />
       ) : null}

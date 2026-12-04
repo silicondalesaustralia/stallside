@@ -6,6 +6,7 @@ import { isSmsFeatureVisibleForOwner } from "@/lib/sms/flags";
 import { listOwnerStandSlugs } from "@/lib/sms/consent-db";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import {
+  isSmsPracticeSimulatorAllowedForOwner,
   markOwnerSmsConversationRead,
   replyOwnerSmsConversationDryRun,
   setOwnerSmsConversationArchived,
@@ -29,7 +30,7 @@ async function assertSmsUiOwner() {
   ) {
     return { ok: false as const, error: "SMS isn’t available for this business yet." };
   }
-  return { ok: true as const, owner, user };
+  return { ok: true as const, owner, user, standSlugs };
 }
 
 export type ConversationReplyState =
@@ -66,7 +67,7 @@ export async function replySmsConversationAction(
   }
 
   const expectedFinal = composeFinalSmsBody({
-    purpose: "TRANSACTIONAL",
+    purpose: "MARKETING",
     body,
     businessName: owner.businessName,
   });
@@ -89,11 +90,14 @@ export async function replySmsConversationAction(
       customer_not_found: "We couldn’t find that customer.",
       tenant_mismatch: "That customer doesn’t belong to this business.",
       opted_out: "That customer has opted out of SMS.",
+      platform_suppressed: "That number is suppressed on the shared SMS number.",
+      no_marketing_consent: "That customer hasn’t opted in to marketing texts.",
       missing_phone: "That customer doesn’t have a usable phone number.",
       phone_mismatch: "The customer phone no longer matches this conversation.",
       empty_body: "Write a reply first.",
       body_too_long: "That message is too long.",
-      idempotency_conflict: "This reply was already used with a different message. Refresh and try again.",
+      idempotency_conflict:
+        "This reply was already used with a different message. Refresh and try again.",
     };
     return { ok: false, error: map[result.reason] ?? result.reason };
   }
@@ -145,6 +149,17 @@ export async function injectPracticeInboundAction(
 ): Promise<PracticeInboundState> {
   const gate = await assertSmsUiOwner();
   if (!gate.ok) return { ok: false, error: gate.error };
+
+  if (
+    !isSmsPracticeSimulatorAllowedForOwner({
+      ownerId: gate.owner.id,
+      contactEmail: gate.owner.contactEmail,
+      userEmail: gate.user.email,
+      standSlugs: gate.standSlugs,
+    })
+  ) {
+    return { ok: false, error: "Practice simulator isn’t available for this business." };
+  }
 
   const customerId = String(formData.get("customerId") ?? "").trim();
   const body = String(formData.get("body") ?? "").trim();

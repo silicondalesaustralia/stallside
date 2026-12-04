@@ -213,53 +213,59 @@ export async function handleTwilioInboundSmsWebhook(input: {
         attributionNote = `optout:${optOutType.toLowerCase()}:${attributionNote}`;
       }
 
-      if (ownerId && !threadId) {
-        const thread = await tx.smsThread.upsert({
-          where: { ownerId_peerE164: { ownerId, peerE164 } },
-          create: {
-            ownerId,
-            customerId: customerId ?? undefined,
-            peerE164,
-            lastMessageAt: now,
-            lastInboundAt: now,
-            lastPreview: smsPreview(body),
-            unreadCount: isOrdinaryReply ? 1 : 0,
-          },
-          update: {
-            lastMessageAt: now,
-            lastInboundAt: now,
-            lastPreview: smsPreview(body),
-            customerId: customerId ?? undefined,
-            ...(isOrdinaryReply
-              ? { unreadCount: { increment: 1 }, archivedAt: null }
-              : {}),
-          },
-        });
-        threadId = thread.id;
-      } else if (ownerId && threadId) {
-        await tx.smsThread.updateMany({
-          where: { id: threadId, ownerId },
-          data: {
-            lastMessageAt: now,
-            lastInboundAt: now,
-            lastPreview: smsPreview(body),
-            customerId: customerId ?? undefined,
-            ...(isOrdinaryReply
-              ? { unreadCount: { increment: 1 }, archivedAt: null }
-              : {}),
-          },
-        });
-      }
-
       // Unattributed inbound: persist for audit with null ownerId — never create
       // a vendor-visible SmsThread (fail closed; no inbox exposure).
-
+      // Duplicate MessageSid must not bump unread or create a second notification.
       const existingInbound = await tx.smsMessage.findFirst({
         where: { providerMessageSid: messageSid },
-        select: { id: true },
+        select: { id: true, threadId: true },
       });
       let createdMessageId: string | null = null;
+
       if (!existingInbound) {
+        if (ownerId) {
+          // Serialize concurrent inbound for this owner (race-safe unread).
+          await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${ownerId} FOR UPDATE`;
+        }
+
+        if (ownerId && !threadId) {
+          const thread = await tx.smsThread.upsert({
+            where: { ownerId_peerE164: { ownerId, peerE164 } },
+            create: {
+              ownerId,
+              customerId: customerId ?? undefined,
+              peerE164,
+              lastMessageAt: now,
+              lastInboundAt: now,
+              lastPreview: smsPreview(body),
+              unreadCount: isOrdinaryReply ? 1 : 0,
+            },
+            update: {
+              lastMessageAt: now,
+              lastInboundAt: now,
+              lastPreview: smsPreview(body),
+              customerId: customerId ?? undefined,
+              ...(isOrdinaryReply
+                ? { unreadCount: { increment: 1 }, archivedAt: null }
+                : {}),
+            },
+          });
+          threadId = thread.id;
+        } else if (ownerId && threadId) {
+          await tx.smsThread.updateMany({
+            where: { id: threadId, ownerId },
+            data: {
+              lastMessageAt: now,
+              lastInboundAt: now,
+              lastPreview: smsPreview(body),
+              customerId: customerId ?? undefined,
+              ...(isOrdinaryReply
+                ? { unreadCount: { increment: 1 }, archivedAt: null }
+                : {}),
+            },
+          });
+        }
+
         const created = await tx.smsMessage.create({
           data: {
             ownerId,
@@ -279,25 +285,27 @@ export async function handleTwilioInboundSmsWebhook(input: {
           select: { id: true },
         });
         createdMessageId = created.id;
-      }
 
-      if (ownerId && threadId && isOrdinaryReply && createdMessageId) {
-        await tx.notification.create({
-          data: {
-            ownerId,
-            type: "SMS_INBOUND",
-            status: "OPEN",
-            title: "New SMS reply",
-            message: smsPreview(body),
-            metadata: {
-              threadId,
-              messageId: createdMessageId,
-              customerId,
-              peerE164,
-              practice: false,
+        if (ownerId && threadId && isOrdinaryReply) {
+          await tx.notification.create({
+            data: {
+              ownerId,
+              type: "SMS_INBOUND",
+              status: "OPEN",
+              title: "New SMS reply",
+              message: smsPreview(body),
+              metadata: {
+                threadId,
+                messageId: createdMessageId,
+                customerId,
+                peerE164,
+                practice: false,
+              },
             },
-          },
-        });
+          });
+        }
+      } else {
+        threadId = existingInbound.threadId ?? threadId;
       }
 
       if (ownerId && (optOutType === "STOP" || optOutType === "START")) {
