@@ -23,6 +23,8 @@ type TemplateOpt = { id: string; name: string; body: string };
 export default function SmsCampaignComposer({
   businessName,
   practiceCreditsRemaining,
+  commercialCreditsAvailable = 0,
+  commercialCreditsLow = false,
   lists,
   products,
   templates,
@@ -32,6 +34,8 @@ export default function SmsCampaignComposer({
 }: {
   businessName: string;
   practiceCreditsRemaining: number;
+  commercialCreditsAvailable?: number;
+  commercialCreditsLow?: boolean;
   lists: ListOpt[];
   products: ProductOpt[];
   templates: TemplateOpt[];
@@ -252,6 +256,26 @@ export default function SmsCampaignComposer({
         <p className="mt-2 text-xs text-[var(--muted)]">
           Practice balance remaining: {practiceCreditsRemaining}
         </p>
+        {estimate.estimatedCredits != null &&
+        estimate.estimatedCredits > practiceCreditsRemaining ? (
+          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            Estimated practice credits ({estimate.estimatedCredits}) exceed practice
+            balance ({practiceCreditsRemaining}). Reduce audience or wait for the
+            monthly practice reset.
+          </p>
+        ) : null}
+        {commercialCreditsLow ||
+        (estimate.estimatedCredits != null &&
+          estimate.estimatedCredits > commercialCreditsAvailable) ? (
+          <p className="mt-2 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
+            Commercial SMS credits look low ({commercialCreditsAvailable} available
+            {estimate.estimatedCredits != null
+              ? `; this campaign would need about ${estimate.estimatedCredits}`
+              : ""}
+            ). Live enforcement stays off until `SMS_CREDIT_ENFORCEMENT` is enabled;
+            buy packs remain disabled until commercial approval.
+          </p>
+        ) : null}
       </div>
       <div>
         <h3 className="text-sm font-semibold">Delivery</h3>

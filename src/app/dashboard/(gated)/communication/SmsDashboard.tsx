@@ -13,6 +13,23 @@ import SmsAutomationsPanel, {
   type AutomationActivityRow,
   type AutomationRow,
 } from "./SmsAutomationsPanel";
+import SmsCreditsPanel from "./SmsCreditsPanel";
+import type { SmsCreditSummary } from "@/lib/sms/ledger";
+import type { BillingCurrency } from "@/lib/saas-pricing";
+
+type CreditHistoryClientRow = {
+  id: string;
+  source: string;
+  reason: string;
+  delta: number;
+  segments: number | null;
+  packId: string | null;
+  amountCents: number | null;
+  currency: string | null;
+  note: string | null;
+  actionId: string;
+  createdAt: string;
+};
 
 export default function SmsDashboard({
   section,
@@ -34,6 +51,14 @@ export default function SmsDashboard({
   timezone,
   automations,
   automationActivity,
+  liveCredits,
+  practiceCreditsSummary,
+  creditCurrency,
+  isPro,
+  purchaseEnabled,
+  creditHistory,
+  commercialCreditsAvailable,
+  commercialCreditsLow,
 }: {
   section: SmsSection;
   customers: SmsAudienceCustomer[];
@@ -45,6 +70,14 @@ export default function SmsDashboard({
   businessName: string;
   timezone: string;
   eligibleCount: number;
+  liveCredits?: SmsCreditSummary | null;
+  practiceCreditsSummary?: SmsCreditSummary | null;
+  creditCurrency?: BillingCurrency;
+  isPro?: boolean;
+  purchaseEnabled?: boolean;
+  creditHistory?: CreditHistoryClientRow[];
+  commercialCreditsAvailable?: number;
+  commercialCreditsLow?: boolean;
   audience: {
     total: number;
     page: number;
@@ -114,6 +147,8 @@ export default function SmsDashboard({
           <SmsCampaignComposer
             businessName={businessName}
             practiceCreditsRemaining={practiceCreditsRemaining}
+            commercialCreditsAvailable={commercialCreditsAvailable ?? 0}
+            commercialCreditsLow={commercialCreditsLow ?? false}
             lists={campaignComposeOptions.lists}
             products={campaignComposeOptions.products}
             templates={campaignComposeOptions.templates}
@@ -148,6 +183,19 @@ export default function SmsDashboard({
           query={history.query}
           purpose={history.purpose}
           mode={history.mode}
+        />
+      ) : null}
+      {section === "credits" && liveCredits && practiceCreditsSummary ? (
+        <SmsCreditsPanel
+          liveSummary={liveCredits}
+          practiceSummary={practiceCreditsSummary}
+          isPro={isPro ?? false}
+          currency={creditCurrency ?? "AUD"}
+          purchaseEnabled={purchaseEnabled ?? false}
+          history={(creditHistory ?? []).map((row) => ({
+            ...row,
+            createdAt: new Date(row.createdAt),
+          }))}
         />
       ) : null}
     </div>

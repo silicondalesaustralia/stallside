@@ -558,6 +558,7 @@ model Owner {
   emailTemplates                EmailTemplate[]
   emailCreditLedgers            EmailCreditLedger[]
   smsCreditLedgers              SmsCreditLedger[]
+  smsCreditPurchases            SmsCreditPurchase[]
   smsMessages                   SmsMessage[]
   smsThreads                    SmsThread[]
   smsCampaigns                  SmsCampaign[]
@@ -3178,13 +3179,14 @@ model EmailCreditLedger {
   @@index([ownerId, periodKey])
 }
 
-/// SMS credits foundations (Phase 1). Mirrors EmailCreditLedger; no purchase UI yet.
+/// SMS credits foundations (Phase 1+) + Phase 6 billing notes/audit.
 /// Allowance vs purchased balance; segment-based consume; idempotent actionId.
+/// Practice (dry_run) and controlled-test ledgers stay isolated from live/commercial.
 model SmsCreditLedger {
   id          String   @id @default(cuid())
   ownerId     String
   owner       Owner    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  /// purchased | consume | refund | admin | reserve | release
+  /// purchased | consume | refund | admin | reserve | release | purchase_refund | chargeback
   source      String
   reason      String
   delta       Int
@@ -3197,11 +3199,40 @@ model SmsCreditLedger {
   currency    String?
   /// Segments charged on this row (for usage history).
   segments    Int?
+  /// Optional admin / ops audit note (Phase 6).
+  note        String?
   createdAt   DateTime @default(now())
 
   @@unique([ownerId, reason, source, actionId])
   @@index([ownerId, periodKey])
   @@index([ownerId, createdAt])
+}
+
+/// Phase 6 SMS pack purchase intents (platform Stripe Billing — never Connect).
+/// Fulfilment writes SmsCreditLedger; status prevents duplicate grants.
+model SmsCreditPurchase {
+  id                      String    @id @default(cuid())
+  ownerId                 String
+  owner                   Owner     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  packId                  String
+  credits                 Int
+  amountCents             Int
+  currency                String
+  /// PENDING | PAID | FULFILLED | FAILED | REFUNDED | CHARGEBACK
+  status                  String    @default("PENDING")
+  stripeCheckoutSessionId String?
+  stripePaymentIntentId   String?
+  requestId               String
+  fulfilledAt             DateTime?
+  refundedAt              DateTime?
+  errorMessage            String?
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  @@unique([ownerId, requestId])
+  @@unique([stripePaymentIntentId])
+  @@index([ownerId, createdAt])
+  @@index([status])
 }
 
 enum SmsDirection {

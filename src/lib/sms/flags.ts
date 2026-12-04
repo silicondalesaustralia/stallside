@@ -36,6 +36,15 @@ export function isSmsCreditEnforcementEnabled(): boolean {
 }
 
 /**
+ * Commercial SMS pack purchase (Stripe Checkout / saved card). Default OFF.
+ * Architecture is wired; keep unset until Jonathan commercial + pricing GO.
+ * Does not enable live Twilio sending.
+ */
+export function isSmsCreditPurchaseEnabled(): boolean {
+  return envOn("SMS_CREDIT_PURCHASE_ENABLED");
+}
+
+/**
  * Global SMS UI override. Default OFF.
  * Prefer `SMS_FEATURE_OWNER_ALLOWLIST` on shared beta so only named test
  * businesses see dry-run UI. Use `SMS_FEATURE_VISIBLE=1` for local/empty-cell.

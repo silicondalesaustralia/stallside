@@ -23,8 +23,12 @@ import EmailKindTabs, { emailKindFrom } from "./EmailKindTabs";
 import AbandonedCartPanel from "./AbandonedCartPanel";
 import FlowComingSoon from "./FlowComingSoon";
 import { countOwnerSmsMessages, listOwnerSmsMessages } from "@/lib/sms/send";
-import { loadSmsCreditSummary } from "@/lib/sms/ledger";
-import { isSmsFeatureVisibleForOwner } from "@/lib/sms/flags";
+import { listSmsCreditHistory, loadSmsCreditSummary } from "@/lib/sms/ledger";
+import {
+  isSmsCreditPurchaseEnabled,
+  isSmsFeatureVisibleForOwner,
+} from "@/lib/sms/flags";
+import { creditCurrency as smsCreditCurrency } from "@/lib/sms/commercial-config";
 import {
   countOwnerEligibleMarketingSms,
   listOwnerSmsCustomers,
@@ -141,6 +145,8 @@ export default async function CommunicationPage({
     summary,
     sentToday,
     practiceCredits,
+    liveSmsCredits,
+    smsCreditHistory,
     smsStats,
     eligibleCount,
     composeCustomers,
@@ -158,6 +164,10 @@ export default async function CommunicationPage({
     loadEmailCreditSummary(owner.id, isPro),
     countSentToday(owner.id),
     smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "dry_run") : Promise.resolve(null),
+    smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "live") : Promise.resolve(null),
+    smsTabActive && smsSection === "credits"
+      ? listSmsCreditHistory(owner.id, { limit: 40 })
+      : Promise.resolve([]),
     smsTabActive ? loadOwnerSmsOverviewStats(owner.id) : Promise.resolve(null),
     smsTabActive ? countOwnerEligibleMarketingSms(owner.id) : Promise.resolve(0),
     smsTabActive &&
@@ -385,6 +395,17 @@ export default async function CommunicationPage({
             messageId: a.messageId,
             isPracticeTest: a.isPracticeTest,
           }))}
+          liveCredits={liveSmsCredits}
+          practiceCreditsSummary={practiceCredits}
+          creditCurrency={smsCreditCurrency(owner.billingCurrency)}
+          isPro={isPro}
+          purchaseEnabled={isSmsCreditPurchaseEnabled()}
+          creditHistory={smsCreditHistory.map((row) => ({
+            ...row,
+            createdAt: row.createdAt.toISOString(),
+          }))}
+          commercialCreditsAvailable={liveSmsCredits?.available ?? 0}
+          commercialCreditsLow={liveSmsCredits?.lowCredit ?? false}
         />
       ) : null}
 

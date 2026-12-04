@@ -88,6 +88,15 @@ export default function SmsOverviewPanel({
             for trying the feature — they are not a paid plan and do not touch live SMS credits.
             Controlled test and live activity stay labelled separately in History.
           </p>
+          <p className="mt-2">
+            <Link
+              href="/dashboard/communication?tab=sms&sms=credits"
+              className="font-medium text-[var(--ink)] underline-offset-2 hover:underline"
+            >
+              View commercial SMS credits
+            </Link>{" "}
+            (balances, reset date, purchase UI — purchasing stays off until approval).
+          </p>
         </div>
       </section>
 
