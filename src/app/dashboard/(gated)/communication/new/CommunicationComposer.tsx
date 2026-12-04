@@ -16,7 +16,7 @@ import {
   type EmailBrand,
   type EmailDocument,
 } from "@/lib/communication/email-document";
-import { withEmailBrand } from "@/lib/communication/email-brand-from-site";
+import { withEmailBrand } from "@/lib/communication/email-brand";
 import { COMMUNICATION_TEMPLATES, templateToDocument } from "@/lib/communication/templates";
 import CommunicationAudienceFields from "./CommunicationAudienceFields";
 import CommunicationEmailPreview from "./CommunicationEmailPreview";

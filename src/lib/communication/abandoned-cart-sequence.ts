@@ -6,7 +6,7 @@ import {
   type EmailBrand,
   type EmailDocument,
 } from "@/lib/communication/email-document";
-import { withEmailBrand } from "@/lib/communication/email-brand-from-site";
+import { withEmailBrand } from "@/lib/communication/email-brand";
 
 export const ABANDONED_CART_KIND = "abandoned_cart";
 

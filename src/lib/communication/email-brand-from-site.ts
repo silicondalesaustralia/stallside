@@ -3,16 +3,11 @@ import { resolveStorefrontBranding } from "@/lib/storefront/branding";
 import { parseStorefrontConfig } from "@/lib/storefront/config";
 import { colourHex, paletteOf, resolvedTextColour } from "@/lib/website/sections/colour";
 import type { EmailBrand } from "./email-document";
+import { EMAIL_BRAND_FALLBACK } from "./email-brand";
 
-export const EMAIL_BRAND_FALLBACK: Required<EmailBrand> = {
-  primaryColor: "#1a1a1a",
-  buttonColor: "#2e7d3f",
-  buttonTextColor: "#ffffff",
-  saleBadgeColor: "#8a2e2e",
-  saleBadgeTextColor: "#ffffff",
-};
+export { EMAIL_BRAND_FALLBACK, withEmailBrand } from "./email-brand";
 
-/** Hex brand colours for email, taken from the website when possible. */
+/** Hex brand colours for email, taken from the website when possible. Server-only. */
 export async function loadEmailBrandFromSite(ownerId: string): Promise<Required<EmailBrand>> {
   const [owner, stand, storefront] = await Promise.all([
     prisma.owner.findUnique({ where: { id: ownerId } }),
@@ -54,11 +49,10 @@ export async function loadEmailBrandFromSite(ownerId: string): Promise<Required<
     primaryColor: colourHex(style.headingColour ?? "dark", palette),
     buttonColor: colourHex(buttonBg, palette),
     buttonTextColor: colourHex(buttonFg, palette),
-    saleBadgeColor: colourHex(style.saleBadgeBackground ?? EMAIL_BRAND_FALLBACK.saleBadgeColor, palette),
+    saleBadgeColor: colourHex(
+      style.saleBadgeBackground ?? EMAIL_BRAND_FALLBACK.saleBadgeColor,
+      palette,
+    ),
     saleBadgeTextColor: colourHex(style.saleBadgeColour ?? "light", palette),
   };
-}
-
-export function withEmailBrand<T extends { brand?: EmailBrand }>(doc: T, brand: EmailBrand): T {
-  return { ...doc, brand: { ...brand } };
 }
