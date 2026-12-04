@@ -12,6 +12,7 @@ export async function getOwnerCustomer(
       id: true,
       ownerId: true,
       phone: true,
+      name: true,
       smsMarketingOptIn: true,
       smsOptedOut: true,
     },

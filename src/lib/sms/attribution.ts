@@ -33,6 +33,13 @@ export type AttributeInboundInput = {
   platformToE164?: string | null;
 };
 
+/**
+ * Live attribution evidence only:
+ * - Dry-run never counts.
+ * - QUEUED without Twilio acceptance (no MessageSid) never counts.
+ * - Definitive reject (FAILED without SID) never counts.
+ * Requires provider MessageSid (Twilio accepted the send).
+ */
 function liveOutboundWhere(
   peerE164: string,
   platformToE164: string | null | undefined,
@@ -46,9 +53,9 @@ function liveOutboundWhere(
     direction: "OUTBOUND",
     toE164: peerE164,
     ownerId: { not: null },
-    // Live evidence only — dry-run foundations never attribute inbound.
-    provider: { not: "DRY_RUN" },
-    status: { not: "DRY_RUN" },
+    provider: "TWILIO",
+    providerMessageSid: { not: null },
+    status: { notIn: ["DRY_RUN", "FAILED"] },
     createdAt: { gte: since },
     // Unknown sending numbers cannot false-match (null From excluded).
     fromE164: fromFilter,

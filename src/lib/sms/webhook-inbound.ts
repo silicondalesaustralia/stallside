@@ -1,0 +1,322 @@
+import { prisma } from "@/lib/prisma";
+import { attributeInboundSms } from "./attribution";
+import { resolveOptOutType, type SmsOptOutType } from "./opt-out";
+import { normalizeToE164 } from "./phone";
+import {
+  emptyTwilioSmsTwiml,
+  loadTwilioPlatformConfig,
+  parseTwilioFormBody,
+  twilioSignatureCandidateUrls,
+  verifyTwilioSignatureAgainstUrls,
+} from "./providers/twilio";
+import { isExpectedTwilioAccountSid, isPlatformReceivingNumber } from "./platform-numbers";
+import { SMS_STATUS } from "./status";
+import { clearPlatformSuppression, upsertPlatformSuppression } from "./suppression";
+import {
+  claimSmsWebhookEvent,
+  completeSmsWebhookEvent,
+  failSmsWebhookEvent,
+} from "./webhook-claim";
+
+export type InboundWebhookResult = {
+  status: number;
+  body: string;
+  mutated: boolean;
+  detail?: string;
+};
+
+/**
+ * Apply tenant-scoped STOP/START after attribution.
+ * START clears smsOptedOut only for that owner; never unrelated tenants / marketing auto-consent.
+ */
+export async function applyAttributedOptOut(input: {
+  ownerId: string;
+  customerId: string | null;
+  peerE164: string;
+  optOutType: SmsOptOutType;
+}): Promise<"stop" | "start" | "help" | "none"> {
+  if (!input.optOutType || input.optOutType === "HELP") {
+    return input.optOutType === "HELP" ? "help" : "none";
+  }
+
+  let customerId = input.customerId;
+  if (!customerId) {
+    const match = await prisma.customer.findFirst({
+      where: { ownerId: input.ownerId, phone: input.peerE164 },
+      select: { id: true },
+    });
+    customerId = match?.id ?? null;
+  }
+  if (!customerId) return "none";
+
+  if (input.optOutType === "STOP") {
+    await prisma.customer.updateMany({
+      where: { id: customerId, ownerId: input.ownerId },
+      data: {
+        smsOptedOut: true,
+        smsOptedOutAt: new Date(),
+        smsConsentSource: "inbound_stop",
+        smsConsentUpdatedAt: new Date(),
+      },
+    });
+    return "stop";
+  }
+
+  await prisma.customer.updateMany({
+    where: { id: customerId, ownerId: input.ownerId },
+    data: {
+      smsOptedOut: false,
+      smsOptedOutAt: null,
+      smsConsentSource: "inbound_start",
+      smsConsentUpdatedAt: new Date(),
+    },
+  });
+  return "start";
+}
+
+export async function handleTwilioInboundSmsWebhook(input: {
+  rawBody: string;
+  requestUrl: string;
+  signature: string | null;
+  forwardedProto?: string | null;
+  forwardedHost?: string | null;
+  env?: NodeJS.ProcessEnv;
+}): Promise<InboundWebhookResult> {
+  const env = input.env ?? process.env;
+  const cfg = loadTwilioPlatformConfig(env);
+  const params = parseTwilioFormBody(input.rawBody);
+  const canonical =
+    (env.TWILIO_INBOUND_URL ?? "").trim() ||
+    (cfg.webhookBaseUrl ? `${cfg.webhookBaseUrl.replace(/\/$/, "")}/api/webhooks/twilio/sms` : "");
+
+  const urls = twilioSignatureCandidateUrls({
+    requestUrl: input.requestUrl,
+    canonicalUrl: canonical || null,
+    forwardedProto: input.forwardedProto,
+    forwardedHost: input.forwardedHost,
+  });
+
+  if (!verifyTwilioSignatureAgainstUrls(cfg.authToken, input.signature, urls, params)) {
+    return { status: 403, body: "Forbidden", mutated: false, detail: "invalid_signature" };
+  }
+
+  const accountSid = (params.AccountSid ?? "").trim();
+  if (!isExpectedTwilioAccountSid(accountSid, env)) {
+    return { status: 403, body: "Forbidden", mutated: false, detail: "account_mismatch" };
+  }
+
+  const messageSid = (params.MessageSid ?? params.SmsSid ?? "").trim();
+  if (!messageSid) {
+    return { status: 200, body: emptyTwilioSmsTwiml(), mutated: false, detail: "missing_sid" };
+  }
+
+  const peerE164 = normalizeToE164(params.From ?? "") ?? (params.From ?? "").trim();
+  const platformTo = normalizeToE164(params.To ?? "") ?? (params.To ?? "").trim();
+
+  if (!platformTo || !isPlatformReceivingNumber(platformTo)) {
+    return {
+      status: 200,
+      body: emptyTwilioSmsTwiml(),
+      mutated: false,
+      detail: "missing_or_unknown_to",
+    };
+  }
+  if (!peerE164) {
+    return { status: 200, body: emptyTwilioSmsTwiml(), mutated: false, detail: "missing_from" };
+  }
+
+  const body = params.Body ?? "";
+  const optOutType = resolveOptOutType({
+    optOutType: params.OptOutType,
+    body,
+  });
+
+  let claim;
+  try {
+    claim = await claimSmsWebhookEvent({
+      providerMessageSid: messageSid,
+      eventKind: "inbound",
+      accountSid,
+      toE164: platformTo,
+      fromE164: peerE164,
+      optOutType,
+    });
+  } catch {
+    // Non-unique DB failure — do not ack as success (Twilio should retry).
+    return {
+      status: 503,
+      body: "Temporary failure",
+      mutated: false,
+      detail: "claim_db_error",
+    };
+  }
+
+  if (claim.kind === "duplicate") {
+    return { status: 200, body: emptyTwilioSmsTwiml(), mutated: false, detail: "duplicate" };
+  }
+  if (claim.kind === "busy") {
+    // Another handler owns this event — Twilio should retry briefly.
+    return {
+      status: 503,
+      body: "Temporary failure",
+      mutated: false,
+      detail: "claim_busy",
+    };
+  }
+
+  const eventId = claim.eventId;
+
+  // Attribution read outside txn (uses live accepted outbound only); mutations atomic below.
+  const attribution = await attributeInboundSms({
+    peerE164,
+    platformToE164: platformTo,
+  });
+
+  try {
+    const result = await prisma.$transaction(async (tx) => {
+      let ownerId: string | null = null;
+      let customerId: string | null = null;
+      let threadId: string | null = null;
+      let attributionNote: string;
+
+      if (attribution.kind === "unattributed") {
+        attributionNote = `unattributed:${attribution.reason ?? "unknown"}`;
+        if (optOutType === "STOP") {
+          // Ambiguous STOP at provider/platform scope — never guess business.
+          await upsertPlatformSuppression(
+            {
+              peerE164,
+              reason: "ambiguous_or_unattributed_stop",
+              source: "inbound_webhook",
+              optOutType: "STOP",
+            },
+            tx,
+          );
+        }
+      } else if (attribution.kind === "thread") {
+        ownerId = attribution.ownerId;
+        customerId = attribution.customerId;
+        threadId = attribution.threadId;
+        attributionNote = "thread";
+      } else {
+        ownerId = attribution.ownerId;
+        customerId = attribution.customerId;
+        attributionNote = "recent_outbound";
+      }
+
+      if (ownerId && !threadId) {
+        const thread = await tx.smsThread.upsert({
+          where: { ownerId_peerE164: { ownerId, peerE164 } },
+          create: { ownerId, customerId: customerId ?? undefined, peerE164 },
+          update: { lastMessageAt: new Date(), customerId: customerId ?? undefined },
+        });
+        threadId = thread.id;
+      }
+
+      const existingInbound = await tx.smsMessage.findFirst({
+        where: { providerMessageSid: messageSid },
+        select: { id: true },
+      });
+      if (!existingInbound) {
+        await tx.smsMessage.create({
+          data: {
+            ownerId,
+            customerId,
+            threadId,
+            direction: "INBOUND",
+            toE164: platformTo,
+            fromE164: peerE164,
+            body,
+            purpose: "SYSTEM",
+            provider: "TWILIO",
+            providerMessageSid: messageSid,
+            status: SMS_STATUS.RECEIVED,
+            attribution: attributionNote,
+            segmentCount: 1,
+          },
+        });
+      }
+
+      if (ownerId && (optOutType === "STOP" || optOutType === "START")) {
+        // Apply opt-out inside same txn using tx client via raw updates.
+        let cid = customerId;
+        if (!cid) {
+          const match = await tx.customer.findFirst({
+            where: { ownerId, phone: peerE164 },
+            select: { id: true },
+          });
+          cid = match?.id ?? null;
+        }
+        const consentAt = new Date();
+        if (cid && optOutType === "STOP") {
+          // Do not overwrite a newer consent update from a later webhook.
+          await tx.$executeRaw`
+            UPDATE "Customer"
+            SET "smsOptedOut" = true,
+                "smsOptedOutAt" = ${consentAt},
+                "smsConsentSource" = 'inbound_stop',
+                "smsConsentUpdatedAt" = ${consentAt}
+            WHERE id = ${cid}
+              AND "ownerId" = ${ownerId}
+              AND ("smsConsentUpdatedAt" IS NULL OR "smsConsentUpdatedAt" <= ${consentAt})`;
+          await upsertPlatformSuppression(
+            {
+              peerE164,
+              reason: "attributed_stop",
+              source: "inbound_webhook",
+              optOutType: "STOP",
+            },
+            tx,
+          );
+        } else if (cid && optOutType === "START") {
+          await tx.$executeRaw`
+            UPDATE "Customer"
+            SET "smsOptedOut" = false,
+                "smsOptedOutAt" = NULL,
+                "smsConsentSource" = 'inbound_start',
+                "smsConsentUpdatedAt" = ${consentAt}
+            WHERE id = ${cid}
+              AND "ownerId" = ${ownerId}
+              AND ("smsConsentUpdatedAt" IS NULL OR "smsConsentUpdatedAt" <= ${consentAt})`;
+          await clearPlatformSuppression(peerE164, tx);
+        } else if (optOutType === "STOP") {
+          // Attributed owner but no customer row — still suppress at platform.
+          await upsertPlatformSuppression(
+            {
+              peerE164,
+              reason: "attributed_stop_no_customer",
+              source: "inbound_webhook",
+              optOutType: "STOP",
+            },
+            tx,
+          );
+        }
+      } else if (!ownerId && optOutType === "STOP") {
+        // already upserted above for unattributed
+      }
+
+      await completeSmsWebhookEvent(eventId, tx);
+      return attributionNote;
+    });
+
+    return { status: 200, body: emptyTwilioSmsTwiml(), mutated: true, detail: result };
+  } catch (err) {
+    const message = err instanceof Error ? err.message : String(err);
+    await failSmsWebhookEvent(eventId, message).catch(() => {});
+    // Never ack unsuccessful STOP processing as success — Twilio retries.
+    if (optOutType === "STOP") {
+      return {
+        status: 503,
+        body: "Temporary failure",
+        mutated: false,
+        detail: "stop_processing_failed",
+      };
+    }
+    return {
+      status: 503,
+      body: "Temporary failure",
+      mutated: false,
+      detail: "inbound_processing_failed",
+    };
+  }
+}

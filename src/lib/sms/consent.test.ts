@@ -9,6 +9,7 @@ import {
 const base = {
   id: "c1",
   ownerId: "o1",
+  name: "Sam",
   phone: "+61412345678",
   smsMarketingOptIn: true,
   smsOptedOut: false,
