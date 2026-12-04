@@ -6,9 +6,9 @@ export function communicationTabFrom(tab: string | undefined): CommunicationTab 
   return tab === "sms" ? "sms" : "email";
 }
 
-const TABS: { id: CommunicationTab; label: string; soon?: boolean }[] = [
+const TABS: { id: CommunicationTab; label: string; badge?: string }[] = [
   { id: "email", label: "Email" },
-  { id: "sms", label: "SMS", soon: true },
+  { id: "sms", label: "SMS", badge: "Dry-run" },
 ];
 
 export default function CommunicationTabs({ active }: { active: CommunicationTab }) {
@@ -26,7 +26,7 @@ export default function CommunicationTabs({ active }: { active: CommunicationTab
           }`}
         >
           {tab.label}
-          {tab.soon ? <span className="ml-1.5 text-xs font-normal opacity-70">Coming soon</span> : null}
+          {tab.badge ? <span className="ml-1.5 text-xs font-normal opacity-70">{tab.badge}</span> : null}
         </Link>
       ))}
     </nav>

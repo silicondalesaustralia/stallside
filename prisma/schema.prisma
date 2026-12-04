@@ -557,6 +557,9 @@ model Owner {
   emailSequences                EmailSequence[]
   emailTemplates                EmailTemplate[]
   emailCreditLedgers            EmailCreditLedger[]
+  smsCreditLedgers              SmsCreditLedger[]
+  smsMessages                   SmsMessage[]
+  smsThreads                    SmsThread[]
   marketingSuppressions         MarketingSuppression[]
   loyaltyProgram                LoyaltyProgram?
   reviews                       Review[]
@@ -1077,6 +1080,21 @@ model Customer {
   marketingConsent     Boolean               @default(false)
   marketingConsentAt   DateTime?
   /**
+   * SMS marketing opt-in (checkout / profile). Independent of email marketingConsent.
+   */
+  smsMarketingOptIn    Boolean               @default(false)
+  smsMarketingOptInAt  DateTime?
+  /**
+   * STOP / provider opt-out for this owner+phone (tenant-scoped).
+   */
+  smsOptedOut          Boolean               @default(false)
+  smsOptedOutAt        DateTime?
+  /**
+   * Last consent change source e.g. checkout | dashboard | inbound_stop | admin
+   */
+  smsConsentSource     String?
+  smsConsentUpdatedAt  DateTime?
+  /**
    * First-seen channel hint e.g. order | subscription | restock
    */
   source               String?
@@ -1088,11 +1106,14 @@ model Customer {
   reviews              Review[]
   campaignRecipients   CampaignRecipient[]
   giftCardsIssued      GiftCard[]
+  smsMessages          SmsMessage[]
+  smsThreads           SmsThread[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
 
   @@unique([ownerId, email])
   @@index([ownerId, createdAt])
+  @@index([ownerId, phone])
 }
 
 /**
@@ -3150,6 +3171,105 @@ model EmailCreditLedger {
 
   @@unique([ownerId, reason, source, actionId])
   @@index([ownerId, periodKey])
+}
+
+/// SMS credits foundations (Phase 1). Mirrors EmailCreditLedger; no purchase UI yet.
+/// Allowance vs purchased balance; segment-based consume; idempotent actionId.
+model SmsCreditLedger {
+  id          String   @id @default(cuid())
+  ownerId     String
+  owner       Owner    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  /// purchased | consume | refund | admin | reserve | release
+  source      String
+  reason      String
+  delta       Int
+  /// YYYY-MM for allowance rows.
+  periodKey   String?
+  /// Idempotency key for consume/refund/reserve (e.g. sms:<messageId>).
+  actionId    String
+  packId      String?
+  amountCents Int?
+  currency    String?
+  /// Segments charged on this row (for usage history).
+  segments    Int?
+  createdAt   DateTime @default(now())
+
+  @@unique([ownerId, reason, source, actionId])
+  @@index([ownerId, periodKey])
+  @@index([ownerId, createdAt])
+}
+
+enum SmsDirection {
+  OUTBOUND
+  INBOUND
+}
+
+enum SmsPurpose {
+  MARKETING
+  TRANSACTIONAL
+  SYSTEM
+}
+
+enum SmsProvider {
+  TWILIO
+  DRY_RUN
+}
+
+/**
+ * SMS audit log. Supports outbound dry-run/live and inbound (shared platform From).
+ * ownerId nullable for unattributed inbound on shared number (do not guess tenant).
+ */
+model SmsMessage {
+  id               String       @id @default(cuid())
+  ownerId          String?
+  owner            Owner?       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  customerId       String?
+  customer         Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  threadId         String?
+  thread           SmsThread?   @relation(fields: [threadId], references: [id], onDelete: SetNull)
+  direction        SmsDirection @default(OUTBOUND)
+  toE164           String
+  fromE164         String?
+  body             String
+  purpose          SmsPurpose   @default(MARKETING)
+  provider         SmsProvider  @default(DRY_RUN)
+  providerMessageSid String?
+  status           String
+  error            String?
+  /// Duplicate-send protection within an owner (outbound).
+  idempotencyKey   String?
+  campaignId       String?
+  segmentCount     Int          @default(1)
+  /**
+   * Shared-From attribution note e.g. recent_outbound | thread | unattributed
+   */
+  attribution      String?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+
+  @@unique([ownerId, idempotencyKey])
+  @@index([ownerId, createdAt])
+  @@index([toE164, createdAt])
+  @@index([threadId])
+  @@index([customerId])
+}
+
+/**
+ * Stub for future two-way SMS inbox. Created when first message attributed.
+ */
+model SmsThread {
+  id           String       @id @default(cuid())
+  ownerId      String
+  owner        Owner        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  customerId   String?
+  customer     Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  peerE164     String
+  lastMessageAt DateTime    @default(now())
+  createdAt    DateTime     @default(now())
+  messages     SmsMessage[]
+
+  @@unique([ownerId, peerE164])
+  @@index([ownerId, lastMessageAt])
 }
 
 model CampaignRecipient {

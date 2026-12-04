@@ -15,12 +15,15 @@ import DashPrimaryCta from "@/components/DashPrimaryCta";
 import CampaignsTable from "./CampaignsTable";
 import StandingListsTable from "./StandingListsTable";
 import CommunicationTabs, { communicationTabFrom } from "./CommunicationTabs";
-import SmsComingSoon from "./SmsComingSoon";
+import SmsFoundationsPanel from "./SmsFoundationsPanel";
 import CampaignStatusTabs, { messageFilterFrom } from "./CampaignStatusTabs";
 import EmailCreditsPanel from "./EmailCreditsPanel";
 import EmailKindTabs, { emailKindFrom } from "./EmailKindTabs";
 import AbandonedCartPanel from "./AbandonedCartPanel";
 import FlowComingSoon from "./FlowComingSoon";
+import { prisma } from "@/lib/prisma";
+import { listOwnerSmsMessages } from "@/lib/sms/send";
+import { loadSmsCreditSummary } from "@/lib/sms/ledger";
 
 export default async function CommunicationPage({
   searchParams,
@@ -38,9 +41,25 @@ export default async function CommunicationPage({
     listOwnerAbandonedCartSequences(owner.id),
     ownerIdHasProAccess(owner.id),
   ]);
-  const [summary, sentToday] = await Promise.all([
+  const [summary, sentToday, smsCustomers, smsMessages, smsCredits] = await Promise.all([
     loadEmailCreditSummary(owner.id, isPro),
     countSentToday(owner.id),
+    tab === "sms"
+      ? prisma.customer.findMany({
+          where: { ownerId: owner.id },
+          orderBy: { updatedAt: "desc" },
+          take: 100,
+          select: {
+            id: true,
+            name: true,
+            phone: true,
+            smsMarketingOptIn: true,
+            smsOptedOut: true,
+          },
+        })
+      : Promise.resolve([]),
+    tab === "sms" ? listOwnerSmsMessages(owner.id, 30) : Promise.resolve([]),
+    tab === "sms" ? loadSmsCreditSummary(owner.id, isPro) : Promise.resolve(null),
   ]);
 
   const filtered = campaigns.filter((c) => {
@@ -74,7 +93,17 @@ export default async function CommunicationPage({
 
       <CommunicationTabs active={tab} />
 
-      {tab === "sms" ? <SmsComingSoon /> : null}
+      {tab === "sms" ? (
+        <SmsFoundationsPanel
+          customers={smsCustomers}
+          messages={smsMessages.map((m) => ({
+            ...m,
+            createdAt: m.createdAt.toISOString(),
+          }))}
+          creditAvailable={smsCredits?.available ?? 0}
+          creditAllowance={smsCredits?.allowance ?? 0}
+        />
+      ) : null}
 
       {tab === "email" ? (
         <>
