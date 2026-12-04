@@ -7,7 +7,7 @@ import { handleTwilioInboundSmsWebhook } from "./webhook-inbound";
 import { handleTwilioSmsStatusWebhook } from "./webhook-status";
 import { SMS_STATUS } from "./status";
 import { isPeerPlatformSuppressed } from "./suppression";
-import { failSmsWebhookEvent, claimSmsWebhookEvent } from "./webhook-claim";
+import { failSmsWebhookEvent, claimSmsWebhookEvent, completeSmsWebhookEvent } from "./webhook-claim";
 
 const host = process.env.DATABASE_URL
   ? new URL(process.env.DATABASE_URL).hostname
@@ -213,7 +213,7 @@ test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolati
       });
       assert.equal(ambDup.detail, "duplicate");
 
-      // Unsuccessful STOP must not ack success — mark pending claim failed then retry path
+      // Failed claim recoverable; concurrent ownership exclusive
       const failSid = `SM${stamp}failstop`;
       const failClaim = await claimSmsWebhookEvent({
         providerMessageSid: failSid,
@@ -224,13 +224,15 @@ test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolati
       if (failClaim.kind === "claimed") {
         await failSmsWebhookEvent(failClaim.eventId, "injected");
       }
-      // Retryable claim for same STOP sid after failure
       const retryClaim = await claimSmsWebhookEvent({
         providerMessageSid: failSid,
         eventKind: "inbound",
         optOutType: "STOP",
       });
-      assert.equal(retryClaim.kind, "retry");
+      assert.equal(retryClaim.kind, "claimed");
+      if (retryClaim.kind === "claimed") {
+        await completeSmsWebhookEvent(retryClaim.eventId);
+      }
       await prisma.smsWebhookEvent.deleteMany({ where: { providerMessageSid: failSid } });
 
       // Make sole owner — attributed STOP

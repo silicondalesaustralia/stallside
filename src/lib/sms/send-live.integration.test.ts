@@ -195,6 +195,7 @@ test("live send hardening: kill-switch, concurrent, status race, uncertain, test
 
       const msg = await prisma.smsMessage.findUniqueOrThrow({ where: { id: messageId } });
       assert.equal(msg.providerMessageSid, `SM${stamp}ok`);
+      assert.equal(msg.status, SMS_STATUS.QUEUED, "accepted/queued stays QUEUED");
       assert.match(msg.body, /Reply STOP to unsubscribe/);
 
       const liveAfter = await loadSmsCreditSummary(owner.id, false, "live");
@@ -311,6 +312,58 @@ test("live send hardening: kill-switch, concurrent, status race, uncertain, test
       assert.equal(rejMsg!.status, SMS_STATUS.FAILED);
       const testAfterRej = await loadSmsCreditSummary(owner.id, false, "test");
       assert.equal(testAfterRej.available, testBeforeRej.available);
+
+      // Refund skipped when acceptance evidence already present (webhook won)
+      const acceptKey = `live-${stamp}-accept-first`;
+      let acceptMsgId = "";
+      const accept = await sendOwnerSmsLive({
+        ownerId: owner.id,
+        customerId: customer.id,
+        purpose: "MARKETING",
+        body: "accept first",
+        idempotencyKey: acceptKey,
+        transport: async () => ({
+          status: 201,
+          json: { sid: `SM${stamp}accept`, status: "queued", from: platformFrom },
+        }),
+      });
+      assert.equal(accept.ok, true);
+      if (accept.ok) {
+        acceptMsgId = accept.messageId;
+        createdMessageIds.push(accept.messageId);
+      }
+      const beforeNoRefund = await loadSmsCreditSummary(owner.id, false, "test");
+      // Simulate late definitive path against a message that already has SID
+      const noRefund = await prisma.$transaction(async (tx) => {
+        const { applySmsStatusTransition, hasProviderAcceptanceEvidence } = await import(
+          "./status-transitions"
+        );
+        const { refundSmsCredits } = await import("./ledger");
+        await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${owner.id} FOR UPDATE`;
+        const rows = await tx.$queryRaw<
+          Array<{ id: string; status: string; providerMessageSid: string | null }>
+        >`SELECT id, status, "providerMessageSid" FROM "SmsMessage" WHERE id = ${acceptMsgId} FOR UPDATE`;
+        const current = rows[0]!;
+        assert.equal(hasProviderAcceptanceEvidence(current), true);
+        if (hasProviderAcceptanceEvidence(current)) return "skipped";
+        await applySmsStatusTransition(
+          { messageId: acceptMsgId, nextStatus: SMS_STATUS.FAILED, error: "late" },
+          tx,
+        );
+        await refundSmsCredits({
+          ownerId: owner.id,
+          actionId: `sms:${acceptKey}`,
+          segments: 1,
+          mode: "test",
+          db: tx,
+        });
+        return "refunded";
+      });
+      assert.equal(noRefund, "skipped");
+      assert.equal(
+        (await loadSmsCreditSummary(owner.id, false, "test")).available,
+        beforeNoRefund.available,
+      );
 
       // SYSTEM without trusted caller
       const sys = await sendOwnerSmsLive({

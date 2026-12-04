@@ -24,7 +24,11 @@ import {
 } from "./providers/twilio";
 import { reconcileProviderSegments } from "./segment-reconcile";
 import { smsSegmentCount } from "./segments";
-import { apiAcceptanceStatus, applySmsStatusTransition } from "./status-transitions";
+import {
+  apiAcceptanceStatus,
+  applySmsStatusTransition,
+  hasProviderAcceptanceEvidence,
+} from "./status-transitions";
 import { SMS_STATUS } from "./status";
 import { isPeerPlatformSuppressed } from "./suppression";
 import {
@@ -53,7 +57,6 @@ export type LiveSendInput = {
    * Dashboard / customer paths must not set this.
    */
   trustedPlatformCaller?: boolean;
-  ownerContext?: SmsFeatureOwnerContext;
   transport?: TwilioHttpTransport;
   now?: Date;
 };
@@ -125,12 +128,12 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
   });
   if (!ownerRow) return { ok: false, reason: "owner_not_found" };
 
-  const standSlugs =
-    input.ownerContext?.standSlugs ?? (await listOwnerStandSlugs(input.ownerId));
+  // Allowlist resolution uses trusted DB records only — callers cannot override emails/slugs.
+  const standSlugs = await listOwnerStandSlugs(input.ownerId);
   const ownerCtx: SmsFeatureOwnerContext = {
     ownerId: input.ownerId,
-    contactEmail: input.ownerContext?.contactEmail ?? ownerRow.contactEmail,
-    userEmail: input.ownerContext?.userEmail ?? ownerRow.user?.email,
+    contactEmail: ownerRow.contactEmail,
+    userEmail: ownerRow.user?.email,
     standSlugs,
   };
 
@@ -402,31 +405,30 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
 
   if (twilioResult.ok) {
     const nextStatus = apiAcceptanceStatus(twilioResult.status);
-    const reconciledSegments =
-      twilioResult.numSegments && twilioResult.numSegments > 0
-        ? twilioResult.numSegments
-        : segmentCount;
 
-    // Conditional transition — never overwrite earlier DELIVERED/FAILED webhook.
-    const applied = await applySmsStatusTransition({
-      messageId,
-      nextStatus,
-      providerMessageSid: twilioResult.sid,
-      segmentCount: reconciledSegments,
-      expectedSid: twilioResult.sid,
-    });
-
-    if (reconciledSegments !== segmentCount) {
+    // Entire read/validate/update under one txn so FOR UPDATE covers the transition.
+    await prisma.$transaction(async (tx) => {
+      await applySmsStatusTransition(
+        {
+          messageId,
+          nextStatus,
+          providerMessageSid: twilioResult.sid,
+          providerFromE164: twilioResult.fromE164 ?? null,
+          expectedSid: twilioResult.sid,
+        },
+        tx,
+      );
       await reconcileProviderSegments({
         messageId,
         ownerId: input.ownerId,
         actionId,
         expectedSegments: segmentCount,
-        providerSegments: reconciledSegments,
+        providerSegments: twilioResult.numSegments,
         isPro: input.isPro ?? false,
         mode: creditMode,
+        db: tx,
       });
-    }
+    });
 
     const latest = await prisma.smsMessage.findUniqueOrThrow({
       where: { id: messageId },
@@ -436,7 +438,7 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
     return {
       ok: true,
       messageId,
-      status: applied.ok ? latest.status : latest.status,
+      status: latest.status,
       segmentCount: latest.segmentCount,
       provider: "TWILIO",
       providerMessageSid: latest.providerMessageSid,
@@ -445,9 +447,18 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
   }
 
   if (twilioResult.kind === "definitive") {
-    // Atomic fail + refund under owner lock.
-    await prisma.$transaction(async (tx) => {
+    // Refund only when no conflicting acceptance evidence (webhook may have won).
+    const refunded = await prisma.$transaction(async (tx) => {
       await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${input.ownerId} FOR UPDATE`;
+      const rows = await tx.$queryRaw<
+        Array<{ id: string; status: string; providerMessageSid: string | null }>
+      >`SELECT id, status, "providerMessageSid" FROM "SmsMessage" WHERE id = ${messageId} FOR UPDATE`;
+      const current = rows[0];
+      if (!current) return false;
+      if (hasProviderAcceptanceEvidence(current)) {
+        // Provider/webhook already accepted — do not fail+refund.
+        return false;
+      }
       await applySmsStatusTransition(
         {
           messageId,
@@ -463,15 +474,30 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
         mode: creditMode,
         db: tx,
       });
+      return true;
     });
-    return { ok: false, reason: "twilio_rejected" };
+    return refunded
+      ? { ok: false, reason: "twilio_rejected" }
+      : {
+          ok: true,
+          messageId,
+          status: SMS_STATUS.UNCERTAIN,
+          segmentCount,
+          provider: "TWILIO",
+          mode: "test",
+        };
   }
 
   // Uncertain — no refund, no auto-resend; recoverable via status webhooks / mid+sid.
-  await applySmsStatusTransition({
-    messageId,
-    nextStatus: SMS_STATUS.UNCERTAIN,
-    error: twilioResult.message.slice(0, 500),
+  await prisma.$transaction(async (tx) => {
+    await applySmsStatusTransition(
+      {
+        messageId,
+        nextStatus: SMS_STATUS.UNCERTAIN,
+        error: twilioResult.message.slice(0, 500),
+      },
+      tx,
+    );
   });
   return {
     ok: true,

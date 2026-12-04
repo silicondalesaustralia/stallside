@@ -5,20 +5,24 @@ import type { LedgerDb } from "./ledger";
 export type WebhookClaim =
   | { kind: "claimed"; eventId: string }
   | { kind: "duplicate" }
-  | { kind: "retry"; eventId: string };
+  | { kind: "busy" };
 
 function isUniqueViolation(err: unknown): boolean {
-  return (
-    err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002"
-  );
+  return err instanceof Prisma.PrismaClientKnownRequestError && err.code === "P2002";
 }
 
 /**
- * Claim a webhook event for processing.
- * - New row → claimed (pending)
- * - Unique conflict + completed → duplicate
- * - Unique conflict + pending/failed → retryable (recoverable)
- * Non-unique DB errors propagate (do not treat as duplicate).
+ * Claim exclusive ownership of a webhook event.
+ *
+ * States: pending → processing → completed | failed
+ * - New row created as `processing` (this handler owns it).
+ * - Unique conflict + completed → duplicate (never reverts to failed).
+ * - Unique conflict + processing → busy (another handler owns it).
+ * - Unique conflict + pending/failed → CAS to `processing`; 0 rows → busy.
+ * Failed stays recoverable; completed never becomes failed.
+ *
+ * Twilio retry + recovery: non-2xx / 503 responses cause Twilio to retry.
+ * Failed events remain reclaimable on retry; completed events are no-ops.
  */
 export async function claimSmsWebhookEvent(
   input: {
@@ -40,7 +44,7 @@ export async function claimSmsWebhookEvent(
         toE164: input.toE164 ?? undefined,
         fromE164: input.fromE164 ?? undefined,
         optOutType: input.optOutType ?? undefined,
-        processingStatus: "pending",
+        processingStatus: "processing",
         processed: false,
       },
       select: { id: true },
@@ -48,6 +52,7 @@ export async function claimSmsWebhookEvent(
     return { kind: "claimed", eventId: row.id };
   } catch (err) {
     if (!isUniqueViolation(err)) throw err;
+
     const existing = await db.smsWebhookEvent.findUnique({
       where: {
         providerMessageSid_eventKind: {
@@ -58,38 +63,62 @@ export async function claimSmsWebhookEvent(
       select: { id: true, processingStatus: true },
     });
     if (!existing) throw err;
+
     if (existing.processingStatus === "completed") {
       return { kind: "duplicate" };
     }
-    return { kind: "retry", eventId: existing.id };
+    if (existing.processingStatus === "processing") {
+      return { kind: "busy" };
+    }
+
+    // pending | failed → exclusive CAS into processing
+    const taken = await db.$queryRaw<Array<{ id: string }>>`
+      UPDATE "SmsWebhookEvent"
+      SET "processingStatus" = 'processing',
+          "processed" = false,
+          "lastError" = NULL,
+          "updatedAt" = CURRENT_TIMESTAMP
+      WHERE id = ${existing.id}
+        AND "processingStatus" IN ('pending', 'failed')
+      RETURNING id`;
+
+    if (!taken.length) {
+      return { kind: "busy" };
+    }
+    return { kind: "claimed", eventId: existing.id };
   }
 }
 
+/** Mark completed — never called from fail path on already-completed rows. */
 export async function completeSmsWebhookEvent(
   eventId: string,
   db: LedgerDb = prisma,
 ): Promise<void> {
-  await db.smsWebhookEvent.update({
-    where: { id: eventId },
-    data: {
-      processingStatus: "completed",
-      processed: true,
-      lastError: null,
-    },
-  });
+  await db.$executeRaw`
+    UPDATE "SmsWebhookEvent"
+    SET "processingStatus" = 'completed',
+        "processed" = true,
+        "lastError" = NULL,
+        "updatedAt" = CURRENT_TIMESTAMP
+    WHERE id = ${eventId}
+      AND "processingStatus" = 'processing'`;
 }
 
+/**
+ * Mark failed only from `processing`. Completed is never reverted.
+ * Failed remains recoverable for Twilio retries.
+ */
 export async function failSmsWebhookEvent(
   eventId: string,
   error: string,
   db: LedgerDb = prisma,
 ): Promise<void> {
-  await db.smsWebhookEvent.update({
-    where: { id: eventId },
-    data: {
-      processingStatus: "failed",
-      processed: false,
-      lastError: error.slice(0, 500),
-    },
-  });
+  await db.$executeRaw`
+    UPDATE "SmsWebhookEvent"
+    SET "processingStatus" = 'failed',
+        "processed" = false,
+        "lastError" = ${error.slice(0, 500)},
+        "updatedAt" = CURRENT_TIMESTAMP
+    WHERE id = ${eventId}
+      AND "processingStatus" = 'processing'`;
 }

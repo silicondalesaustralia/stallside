@@ -94,13 +94,21 @@ export async function handleTwilioSmsStatusWebhook(input: {
   if (claim.kind === "duplicate") {
     return { status: 200, body: "", mutated: false, detail: "duplicate" };
   }
+  if (claim.kind === "busy") {
+    return { status: 503, body: "Temporary failure", mutated: false, detail: "claim_busy" };
+  }
 
   const eventId = claim.eventId;
 
   try {
     const detail = await prisma.$transaction(async (tx) => {
+      // Delivery status callbacks require outbound Twilio messages only.
       let message = await tx.smsMessage.findFirst({
-        where: { providerMessageSid: messageSid },
+        where: {
+          providerMessageSid: messageSid,
+          provider: "TWILIO",
+          direction: "OUTBOUND",
+        },
         select: {
           id: true,
           status: true,
@@ -143,7 +151,7 @@ export async function handleTwilioSmsStatusWebhook(input: {
         return "mid_sid_conflict";
       }
 
-      // Validate callback addressing against stored message / platform From pool.
+      // SID / mid / recipient must agree.
       if (callbackTo && callbackTo !== message.toE164) {
         await completeSmsWebhookEvent(eventId, tx);
         return "to_mismatch";
@@ -153,7 +161,6 @@ export async function handleTwilioSmsStatusWebhook(input: {
           env.TWILIO_SMS_FROM,
           env.TWILIO_PLATFORM_TO_NUMBERS,
         );
-        // Messaging Service may use a pool From; allow stored From or any platform number.
         const fromOk =
           callbackFrom === message.fromE164 || platformNumbers.includes(callbackFrom);
         if (!fromOk) {
@@ -170,6 +177,8 @@ export async function handleTwilioSmsStatusWebhook(input: {
           nextStatus: mapped,
           providerMessageSid: messageSid,
           expectedSid: message.providerMessageSid,
+          // Persist actual provider From after validation (MS pool number).
+          providerFromE164: callbackFrom,
           error:
             mapped === "FAILED"
               ? (errorMessage || errorCode || rawStatus || "failed").slice(0, 500)

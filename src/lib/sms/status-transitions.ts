@@ -3,25 +3,27 @@ import type { LedgerDb } from "./ledger";
 import { canProgressSmsStatus, smsStatusRank, SMS_STATUS } from "./status";
 
 export type TransitionResult =
-  | { ok: true; status: string; changed: boolean }
+  | { ok: true; status: string; changed: boolean; fromE164?: string | null }
   | { ok: false; reason: string };
 
-/**
- * Atomically apply a status transition that never regresses.
- * Optionally attach providerMessageSid when currently null (must agree if set).
- */
-export async function applySmsStatusTransition(
-  input: {
-    messageId: string;
-    nextStatus: string;
-    providerMessageSid?: string | null;
-    error?: string | null;
-    segmentCount?: number | null;
-    /** When both mid and sid present on caller side — verify agreement. */
-    expectedSid?: string | null;
-  },
-  db: LedgerDb = prisma,
+export type SmsStatusTransitionInput = {
+  messageId: string;
+  nextStatus: string;
+  providerMessageSid?: string | null;
+  error?: string | null;
+  /** Provider-confirmed segment count — does not replace reserved until reconcile applies. */
+  providerSegmentCount?: number | null;
+  /** Persist validated provider From (Messaging Service pool number). */
+  providerFromE164?: string | null;
+  expectedSid?: string | null;
+};
+
+async function runTransition(
+  input: SmsStatusTransitionInput,
+  db: LedgerDb,
 ): Promise<TransitionResult> {
+  // FOR UPDATE is only valid inside a real transaction — callers must pass tx
+  // or use the public wrapper which opens one.
   const rows = await db.$queryRaw<
     Array<{
       id: string;
@@ -29,8 +31,9 @@ export async function applySmsStatusTransition(
       providerMessageSid: string | null;
       toE164: string;
       fromE164: string | null;
+      segmentCount: number;
     }>
-  >`SELECT id, status, "providerMessageSid", "toE164", "fromE164"
+  >`SELECT id, status, "providerMessageSid", "toE164", "fromE164", "segmentCount"
     FROM "SmsMessage"
     WHERE id = ${input.messageId}
     FOR UPDATE`;
@@ -52,14 +55,12 @@ export async function applySmsStatusTransition(
   const nextSid = current.providerMessageSid ?? input.providerMessageSid ?? null;
   const shouldChangeStatus = canProgressSmsStatus(current.status, input.nextStatus);
   const shouldAttachSid = !current.providerMessageSid && !!input.providerMessageSid;
-  const shouldUpdateSegments =
-    typeof input.segmentCount === "number" &&
-    input.segmentCount > 0 &&
-    // Only bump segments when not regressing delivery state awkwardly; always ok on same/progress.
-    (shouldChangeStatus || current.status === input.nextStatus || shouldAttachSid);
+  const shouldUpdateFrom =
+    !!input.providerFromE164 &&
+    (!current.fromE164 || current.fromE164 !== input.providerFromE164);
 
-  if (!shouldChangeStatus && !shouldAttachSid && input.segmentCount == null) {
-    return { ok: true, status: current.status, changed: false };
+  if (!shouldChangeStatus && !shouldAttachSid && !shouldUpdateFrom && input.providerSegmentCount == null) {
+    return { ok: true, status: current.status, changed: false, fromE164: current.fromE164 };
   }
 
   const nextStatus = shouldChangeStatus ? input.nextStatus : current.status;
@@ -75,9 +76,7 @@ export async function applySmsStatusTransition(
     data: {
       status: nextStatus,
       providerMessageSid: nextSid ?? undefined,
-      ...(typeof input.segmentCount === "number" && shouldUpdateSegments
-        ? { segmentCount: input.segmentCount }
-        : {}),
+      ...(shouldUpdateFrom ? { fromE164: input.providerFromE164! } : {}),
       ...(error !== undefined ? { error } : {}),
     },
   });
@@ -85,11 +84,28 @@ export async function applySmsStatusTransition(
   return {
     ok: true,
     status: nextStatus,
-    changed: shouldChangeStatus || shouldAttachSid,
+    changed: shouldChangeStatus || shouldAttachSid || shouldUpdateFrom,
+    fromE164: shouldUpdateFrom ? input.providerFromE164 : current.fromE164,
   };
 }
 
-/** Map provider API acceptance onto non-regressing status (QUEUED/UNCERTAIN → SENT only). */
+/**
+ * Atomically apply a non-regressing status transition.
+ * Always runs inside a transaction so SELECT FOR UPDATE is valid.
+ * Pass `db` when already inside an interactive transaction.
+ */
+export async function applySmsStatusTransition(
+  input: SmsStatusTransitionInput,
+  db?: LedgerDb,
+): Promise<TransitionResult> {
+  if (db) return runTransition(input, db);
+  return prisma.$transaction(async (tx) => runTransition(input, tx));
+}
+
+/**
+ * Map Twilio create response status.
+ * accepted/queued/scheduled stay QUEUED (SID attached separately) — do not promote to SENT.
+ */
 export function apiAcceptanceStatus(providerStatus?: string | null): string {
   const raw = (providerStatus ?? "queued").toLowerCase();
   if (raw === "delivered" || raw === "read") return SMS_STATUS.DELIVERED;
@@ -97,8 +113,16 @@ export function apiAcceptanceStatus(providerStatus?: string | null): string {
     return SMS_STATUS.FAILED;
   }
   if (raw === "sent" || raw === "sending") return SMS_STATUS.SENT;
-  // accepted/queued/scheduled → SENT only if we got a SID (caller ensures); treat as SENT floor
-  return SMS_STATUS.SENT;
+  return SMS_STATUS.QUEUED;
+}
+
+/** True if message already shows provider acceptance (do not refund). */
+export function hasProviderAcceptanceEvidence(row: {
+  status: string;
+  providerMessageSid: string | null;
+}): boolean {
+  if (row.providerMessageSid) return true;
+  return row.status === SMS_STATUS.SENT || row.status === SMS_STATUS.DELIVERED;
 }
 
 export function statusRankSafe(status: string): number {

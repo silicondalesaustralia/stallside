@@ -154,6 +154,15 @@ export async function handleTwilioInboundSmsWebhook(input: {
   if (claim.kind === "duplicate") {
     return { status: 200, body: emptyTwilioSmsTwiml(), mutated: false, detail: "duplicate" };
   }
+  if (claim.kind === "busy") {
+    // Another handler owns this event — Twilio should retry briefly.
+    return {
+      status: 503,
+      body: "Temporary failure",
+      mutated: false,
+      detail: "claim_busy",
+    };
+  }
 
   const eventId = claim.eventId;
 
@@ -238,16 +247,18 @@ export async function handleTwilioInboundSmsWebhook(input: {
           });
           cid = match?.id ?? null;
         }
+        const consentAt = new Date();
         if (cid && optOutType === "STOP") {
-          await tx.customer.updateMany({
-            where: { id: cid, ownerId },
-            data: {
-              smsOptedOut: true,
-              smsOptedOutAt: new Date(),
-              smsConsentSource: "inbound_stop",
-              smsConsentUpdatedAt: new Date(),
-            },
-          });
+          // Do not overwrite a newer consent update from a later webhook.
+          await tx.$executeRaw`
+            UPDATE "Customer"
+            SET "smsOptedOut" = true,
+                "smsOptedOutAt" = ${consentAt},
+                "smsConsentSource" = 'inbound_stop',
+                "smsConsentUpdatedAt" = ${consentAt}
+            WHERE id = ${cid}
+              AND "ownerId" = ${ownerId}
+              AND ("smsConsentUpdatedAt" IS NULL OR "smsConsentUpdatedAt" <= ${consentAt})`;
           await upsertPlatformSuppression(
             {
               peerE164,
@@ -258,15 +269,15 @@ export async function handleTwilioInboundSmsWebhook(input: {
             tx,
           );
         } else if (cid && optOutType === "START") {
-          await tx.customer.updateMany({
-            where: { id: cid, ownerId },
-            data: {
-              smsOptedOut: false,
-              smsOptedOutAt: null,
-              smsConsentSource: "inbound_start",
-              smsConsentUpdatedAt: new Date(),
-            },
-          });
+          await tx.$executeRaw`
+            UPDATE "Customer"
+            SET "smsOptedOut" = false,
+                "smsOptedOutAt" = NULL,
+                "smsConsentSource" = 'inbound_start',
+                "smsConsentUpdatedAt" = ${consentAt}
+            WHERE id = ${cid}
+              AND "ownerId" = ${ownerId}
+              AND ("smsConsentUpdatedAt" IS NULL OR "smsConsentUpdatedAt" <= ${consentAt})`;
           await clearPlatformSuppression(peerE164, tx);
         } else if (optOutType === "STOP") {
           // Attributed owner but no customer row — still suppress at platform.

@@ -22,6 +22,8 @@ export type TwilioSendSuccess = {
   sid: string;
   status: string;
   numSegments?: number;
+  /** Actual From used by Twilio (Messaging Service pool). */
+  fromE164?: string;
 };
 
 export type TwilioSendFailure =
@@ -203,11 +205,14 @@ export async function sendTwilioSms(
             : typeof json.num_segments === "number"
               ? json.num_segments
               : undefined;
+        const from =
+          typeof json.from === "string" && json.from.trim() ? json.from.trim() : undefined;
         return {
           ok: true,
           sid: json.sid,
           status: typeof json.status === "string" ? json.status : "queued",
           numSegments: Number.isFinite(numSegments) ? numSegments : undefined,
+          fromE164: from,
         };
       }
       return {
