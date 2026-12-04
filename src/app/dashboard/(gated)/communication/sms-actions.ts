@@ -2,9 +2,10 @@
 
 import { requireOwner } from "@/lib/session";
 import { sendOwnerSmsDryRun } from "@/lib/sms/send";
-import { isSmsFeatureVisible } from "@/lib/sms/flags";
+import { isSmsFeatureVisibleForOwner } from "@/lib/sms/flags";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import type { SmsPurpose } from "@/generated/prisma/client";
+import { listOwnerStandSlugs } from "@/lib/sms/consent-db";
 
 export type DryRunSmsFormState =
   | { ok: true; messageId: string; segmentCount: number }
@@ -16,11 +17,20 @@ export async function dryRunSmsAction(
   _prev: DryRunSmsFormState | null,
   formData: FormData,
 ): Promise<DryRunSmsFormState> {
-  if (!isSmsFeatureVisible()) {
-    return { ok: false, error: "SMS foundations are not enabled in this environment." };
+  const { owner, user } = await requireOwner();
+  const standSlugs = await listOwnerStandSlugs(owner.id);
+
+  if (
+    !isSmsFeatureVisibleForOwner({
+      ownerId: owner.id,
+      contactEmail: owner.contactEmail,
+      userEmail: user.email,
+      standSlugs,
+    })
+  ) {
+    return { ok: false, error: "SMS foundations are not enabled for this business." };
   }
 
-  const { owner } = await requireOwner();
   const customerId = String(formData.get("customerId") ?? "").trim();
   const body = String(formData.get("body") ?? "").trim();
   const purposeRaw = String(formData.get("purpose") ?? "MARKETING").trim();

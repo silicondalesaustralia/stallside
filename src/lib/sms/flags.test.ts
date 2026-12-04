@@ -3,36 +3,129 @@ import assert from "node:assert/strict";
 import {
   isSmsCreditEnforcementEnabled,
   isSmsFeatureVisible,
+  isSmsFeatureVisibleForOwner,
   isSmsSendingEnabled,
+  parseSmsFeatureOwnerAllowlist,
 } from "./flags";
 
-test("SMS flags default off when unset", () => {
-  const keys = ["SMS_SENDING_ENABLED", "SMS_CREDIT_ENFORCEMENT", "SMS_FEATURE_VISIBLE"] as const;
-  const prev = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+const FLAG_KEYS = [
+  "SMS_SENDING_ENABLED",
+  "SMS_CREDIT_ENFORCEMENT",
+  "SMS_FEATURE_VISIBLE",
+  "SMS_FEATURE_OWNER_ALLOWLIST",
+] as const;
+
+function withEnv(values: Partial<Record<(typeof FLAG_KEYS)[number], string | undefined>>, fn: () => void) {
+  const prev = Object.fromEntries(FLAG_KEYS.map((k) => [k, process.env[k]]));
   try {
-    for (const k of keys) delete process.env[k];
-    assert.equal(isSmsSendingEnabled(), false);
-    assert.equal(isSmsCreditEnforcementEnabled(), false);
-    assert.equal(isSmsFeatureVisible(), false);
+    for (const k of FLAG_KEYS) {
+      const v = values[k];
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+    fn();
   } finally {
-    for (const k of keys) {
+    for (const k of FLAG_KEYS) {
       if (prev[k] === undefined) delete process.env[k];
       else process.env[k] = prev[k]!;
     }
   }
+}
+
+test("SMS flags default off when unset", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: undefined,
+      SMS_CREDIT_ENFORCEMENT: undefined,
+      SMS_FEATURE_VISIBLE: undefined,
+      SMS_FEATURE_OWNER_ALLOWLIST: undefined,
+    },
+    () => {
+      assert.equal(isSmsSendingEnabled(), false);
+      assert.equal(isSmsCreditEnforcementEnabled(), false);
+      assert.equal(isSmsFeatureVisible(), false);
+      assert.equal(
+        isSmsFeatureVisibleForOwner({
+          ownerId: "owner_a",
+          contactEmail: "jonathan@csmgdigital.com",
+        }),
+        false,
+      );
+    },
+  );
 });
 
 test("SMS flags accept 1/true/yes/on", () => {
-  const prev = process.env.SMS_FEATURE_VISIBLE;
-  try {
+  withEnv({ SMS_FEATURE_VISIBLE: undefined }, () => {
     for (const v of ["1", "true", "YES", "on"]) {
       process.env.SMS_FEATURE_VISIBLE = v;
       assert.equal(isSmsFeatureVisible(), true, v);
     }
     process.env.SMS_FEATURE_VISIBLE = "0";
     assert.equal(isSmsFeatureVisible(), false);
-  } finally {
-    if (prev === undefined) delete process.env.SMS_FEATURE_VISIBLE;
-    else process.env.SMS_FEATURE_VISIBLE = prev;
-  }
+  });
+});
+
+test("owner allowlist matches id, email, or stand slug", () => {
+  withEnv(
+    {
+      SMS_FEATURE_VISIBLE: undefined,
+      SMS_FEATURE_OWNER_ALLOWLIST:
+        "jonathan@csmgdigital.com, jono@silicondales.com, green-valley-baked-goods",
+    },
+    () => {
+      assert.deepEqual(parseSmsFeatureOwnerAllowlist(), [
+        "jonathan@csmgdigital.com",
+        "jono@silicondales.com",
+        "green-valley-baked-goods",
+      ]);
+      assert.equal(
+        isSmsFeatureVisibleForOwner({
+          ownerId: "cm_other",
+          contactEmail: "Jonathan@CsmgDigital.com",
+        }),
+        true,
+      );
+      assert.equal(
+        isSmsFeatureVisibleForOwner({
+          ownerId: "cm_jono",
+          userEmail: "jono@silicondales.com",
+        }),
+        true,
+      );
+      assert.equal(
+        isSmsFeatureVisibleForOwner({
+          ownerId: "cm_x",
+          standSlugs: ["green-valley-baked-goods"],
+        }),
+        true,
+      );
+      assert.equal(
+        isSmsFeatureVisibleForOwner({
+          ownerId: "cm_random",
+          contactEmail: "customer@example.com",
+          standSlugs: ["someone-else"],
+        }),
+        false,
+      );
+    },
+  );
+});
+
+test("global SMS_FEATURE_VISIBLE overrides allowlist for local dogfood", () => {
+  withEnv(
+    {
+      SMS_FEATURE_VISIBLE: "1",
+      SMS_FEATURE_OWNER_ALLOWLIST: "",
+    },
+    () => {
+      assert.equal(
+        isSmsFeatureVisibleForOwner({
+          ownerId: "anyone",
+          contactEmail: "anyone@example.com",
+        }),
+        true,
+      );
+    },
+  );
 });

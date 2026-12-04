@@ -34,6 +34,16 @@ export async function listOwnerSmsCustomers(ownerId: string, take = 100) {
   });
 }
 
+/** Stand slugs for SMS feature allowlist matching. */
+export async function listOwnerStandSlugs(ownerId: string, take = 100): Promise<string[]> {
+  const rows = await prisma.stand.findMany({
+    where: { ownerId },
+    select: { slug: true },
+    take,
+  });
+  return rows.map((s) => s.slug);
+}
+
 export async function setOwnerCustomerSmsOptOut(input: {
   ownerId: string;
   customerId: string;
