@@ -4,12 +4,14 @@
  * so unfinished SMS is not exposed to all customers.
  */
 
+import { isE164, normalizeToE164 } from "./phone";
+
 function envOn(name: string): boolean {
   const v = (process.env[name] ?? "").trim().toLowerCase();
   return v === "1" || v === "true" || v === "yes" || v === "on";
 }
 
-/** Live Twilio path. Default OFF. Phase 1 never calls Twilio regardless. */
+/** Live Twilio path for general traffic. Default OFF — do not enable on shared beta yet. */
 export function isSmsSendingEnabled(): boolean {
   return envOn("SMS_SENDING_ENABLED");
 }
@@ -66,4 +68,58 @@ export function isSmsFeatureVisibleForOwner(owner: SmsFeatureOwnerContext): bool
     if (slug) candidates.add(slug.trim().toLowerCase());
   }
   return allow.some((entry) => candidates.has(entry));
+}
+
+/**
+ * E.164 recipients allowed for controlled Twilio test sends while
+ * `SMS_SENDING_ENABLED` remains OFF. Empty = no test recipients.
+ */
+export function parseSmsTestRecipientAllowlist(
+  raw = process.env.SMS_TEST_RECIPIENT_ALLOWLIST ?? "",
+): string[] {
+  const parts = raw
+    .split(/[,;\s]+/)
+    .map((s) => s.trim())
+    .filter(Boolean)
+    .map((s) => (isE164(s) ? s : normalizeToE164(s)))
+    .filter((s): s is string => !!s);
+  return [...new Set(parts)];
+}
+
+export function isSmsTestRecipientAllowed(toE164: string): boolean {
+  const allow = parseSmsTestRecipientAllowlist();
+  if (!allow.length) return false;
+  return allow.includes(toE164);
+}
+
+/** Max live test sends per owner per UTC day while sending kill-switch is off. Default 5. */
+export function smsTestSendDailyLimit(
+  raw = process.env.SMS_TEST_SEND_DAILY_LIMIT ?? "",
+): number {
+  const n = Number.parseInt(raw.trim() || "5", 10);
+  if (!Number.isFinite(n) || n < 0) return 5;
+  return Math.min(n, 20);
+}
+
+/**
+ * May attempt Twilio HTTP for this recipient.
+ * - General live traffic requires `SMS_SENDING_ENABLED`.
+ * - While sending is OFF, only allowlisted test recipients (conservative daily limit enforced by caller).
+ */
+export function canAttemptLiveTwilioSend(toE164: string): {
+  ok: boolean;
+  mode: "live" | "test" | "blocked";
+  reason?: string;
+} {
+  if (isSmsSendingEnabled()) {
+    const allow = parseSmsTestRecipientAllowlist();
+    if (allow.length && !allow.includes(toE164)) {
+      return { ok: false, mode: "blocked", reason: "recipient_not_allowlisted" };
+    }
+    return { ok: true, mode: "live" };
+  }
+  if (isSmsTestRecipientAllowed(toE164)) {
+    return { ok: true, mode: "test" };
+  }
+  return { ok: false, mode: "blocked", reason: "sending_disabled" };
 }

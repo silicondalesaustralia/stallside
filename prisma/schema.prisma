@@ -3248,6 +3248,7 @@ model SmsMessage {
   updatedAt        DateTime     @updatedAt
 
   @@unique([ownerId, idempotencyKey])
+  @@unique([providerMessageSid])
   @@index([ownerId, createdAt])
   @@index([toE164, createdAt])
   @@index([threadId])
@@ -3270,6 +3271,27 @@ model SmsThread {
 
   @@unique([ownerId, peerE164])
   @@index([ownerId, lastMessageAt])
+}
+
+
+/**
+ * Idempotent Twilio webhook receipts (inbound + status). Prevents duplicate
+ * processing when Twilio retries out-of-order.
+ */
+model SmsWebhookEvent {
+  id                 String   @id @default(cuid())
+  providerMessageSid String
+  /// inbound | status:<normalizedStatus> | optout:<type>
+  eventKind          String
+  accountSid         String?
+  toE164             String?
+  fromE164           String?
+  optOutType         String?
+  processed          Boolean  @default(true)
+  createdAt          DateTime @default(now())
+
+  @@unique([providerMessageSid, eventKind])
+  @@index([createdAt])
 }
 
 model CampaignRecipient {

@@ -1,11 +1,15 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  canAttemptLiveTwilioSend,
   isSmsCreditEnforcementEnabled,
   isSmsFeatureVisible,
   isSmsFeatureVisibleForOwner,
   isSmsSendingEnabled,
+  isSmsTestRecipientAllowed,
   parseSmsFeatureOwnerAllowlist,
+  parseSmsTestRecipientAllowlist,
+  smsTestSendDailyLimit,
 } from "./flags";
 
 const FLAG_KEYS = [
@@ -13,6 +17,8 @@ const FLAG_KEYS = [
   "SMS_CREDIT_ENFORCEMENT",
   "SMS_FEATURE_VISIBLE",
   "SMS_FEATURE_OWNER_ALLOWLIST",
+  "SMS_TEST_RECIPIENT_ALLOWLIST",
+  "SMS_TEST_SEND_DAILY_LIMIT",
 ] as const;
 
 function withEnv(values: Partial<Record<(typeof FLAG_KEYS)[number], string | undefined>>, fn: () => void) {
@@ -39,6 +45,7 @@ test("SMS flags default off when unset", () => {
       SMS_CREDIT_ENFORCEMENT: undefined,
       SMS_FEATURE_VISIBLE: undefined,
       SMS_FEATURE_OWNER_ALLOWLIST: undefined,
+      SMS_TEST_RECIPIENT_ALLOWLIST: undefined,
     },
     () => {
       assert.equal(isSmsSendingEnabled(), false);
@@ -51,6 +58,7 @@ test("SMS flags default off when unset", () => {
         }),
         false,
       );
+      assert.equal(canAttemptLiveTwilioSend("+61400000001").ok, false);
     },
   );
 });
@@ -126,6 +134,36 @@ test("global SMS_FEATURE_VISIBLE overrides allowlist for local dogfood", () => {
         }),
         true,
       );
+    },
+  );
+});
+
+test("test recipient allowlist gates Twilio while sending off", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: undefined,
+      SMS_TEST_RECIPIENT_ALLOWLIST: "+61400111222, +61400333444",
+      SMS_TEST_SEND_DAILY_LIMIT: "3",
+    },
+    () => {
+      assert.deepEqual(parseSmsTestRecipientAllowlist(), ["+61400111222", "+61400333444"]);
+      assert.equal(isSmsTestRecipientAllowed("+61400111222"), true);
+      assert.equal(isSmsTestRecipientAllowed("+61400999999"), false);
+      assert.equal(canAttemptLiveTwilioSend("+61400111222").mode, "test");
+      assert.equal(canAttemptLiveTwilioSend("+61400999999").ok, false);
+      assert.equal(smsTestSendDailyLimit(), 3);
+    },
+  );
+});
+
+test("kill-switch: sending off + empty test allowlist blocks live", () => {
+  withEnv(
+    {
+      SMS_SENDING_ENABLED: undefined,
+      SMS_TEST_RECIPIENT_ALLOWLIST: undefined,
+    },
+    () => {
+      assert.equal(canAttemptLiveTwilioSend("+61400111222").reason, "sending_disabled");
     },
   );
 });
