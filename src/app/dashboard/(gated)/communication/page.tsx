@@ -24,17 +24,24 @@ import AbandonedCartPanel from "./AbandonedCartPanel";
 import FlowComingSoon from "./FlowComingSoon";
 import { listOwnerSmsMessages } from "@/lib/sms/send";
 import { loadSmsCreditSummary } from "@/lib/sms/ledger";
-import { isSmsFeatureVisible } from "@/lib/sms/flags";
-import { listOwnerSmsCustomers } from "@/lib/sms/consent-db";
+import { isSmsFeatureVisibleForOwner } from "@/lib/sms/flags";
+import { listOwnerSmsCustomers, listOwnerStandSlugs } from "@/lib/sms/consent-db";
 
 export default async function CommunicationPage({
   searchParams,
 }: {
   searchParams: Promise<{ tab?: string; messages?: string; kind?: string }>;
 }) {
-  const { owner } = await requireOwner();
+  const { owner, user } = await requireOwner();
   const sp = await searchParams;
-  const tab = communicationTabFrom(sp.tab);
+  const standSlugs = await listOwnerStandSlugs(owner.id);
+  const smsVisible = isSmsFeatureVisibleForOwner({
+    ownerId: owner.id,
+    contactEmail: owner.contactEmail,
+    userEmail: user.email,
+    standSlugs,
+  });
+  const tab = communicationTabFrom(sp.tab, smsVisible);
   const messages = messageFilterFrom(sp.messages);
   const kind = emailKindFrom(sp.kind);
   const [campaigns, standingLists, abandonedSequences, isPro] = await Promise.all([
@@ -43,7 +50,6 @@ export default async function CommunicationPage({
     listOwnerAbandonedCartSequences(owner.id),
     ownerIdHasProAccess(owner.id),
   ]);
-  const smsVisible = isSmsFeatureVisible();
   const smsTabActive = tab === "sms" && smsVisible;
   const [summary, sentToday, smsCustomers, smsMessages, smsCredits] = await Promise.all([
     loadEmailCreditSummary(owner.id, isPro),
@@ -83,7 +89,7 @@ export default async function CommunicationPage({
         }
       />
 
-      <CommunicationTabs active={tab} />
+      <CommunicationTabs active={tab} smsVisible={smsVisible} />
 
       {tab === "sms" && smsVisible ? (
         <SmsFoundationsPanel

@@ -1,16 +1,23 @@
 import Link from "next/link";
-import { isSmsFeatureVisible } from "@/lib/sms/flags";
 
 export type CommunicationTab = "email" | "sms";
 
-export function communicationTabFrom(tab: string | undefined): CommunicationTab {
-  // SMS tab only selectable when feature visibility is on; otherwise force email.
-  if (tab === "sms" && isSmsFeatureVisible()) return "sms";
+export function communicationTabFrom(
+  tab: string | undefined,
+  smsVisible: boolean,
+): CommunicationTab {
+  // SMS tab only selectable when this owner may see SMS foundations.
+  if (tab === "sms" && smsVisible) return "sms";
   return "email";
 }
 
-export default function CommunicationTabs({ active }: { active: CommunicationTab }) {
-  const smsVisible = isSmsFeatureVisible();
+export default function CommunicationTabs({
+  active,
+  smsVisible,
+}: {
+  active: CommunicationTab;
+  smsVisible: boolean;
+}) {
   const tabs: { id: CommunicationTab; label: string; badge?: string }[] = [
     { id: "email", label: "Email" },
   ];
