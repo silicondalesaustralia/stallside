@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { requireOwner } from "@/lib/session";
-import { creditCurrency } from "@/lib/sms/commercial-config";
+import { creditCurrency } from "@/lib/emailCredits/packs";
 import { findSmsCreditPack } from "@/lib/sms/packs";
 import { isSmsCreditPurchaseEnabled } from "@/lib/sms/flags";
 import {

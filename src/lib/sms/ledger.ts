@@ -432,34 +432,34 @@ export async function refundSmsCredits(input: {
   await prisma.$transaction(async (tx) => run(tx));
 }
 
-/** Grant a paid pack. Idempotent on Stripe PaymentIntent id. Live/commercial ledger only. */
+/** Grant a paid pack. Idempotent on Stripe PaymentIntent id (same pattern as Email). */
 export async function grantSmsCreditPack(input: {
   ownerId: string;
   pack: SmsCreditPack;
   paymentIntentId: string;
   amountCents: number;
   currency: string;
-  db?: LedgerDb;
 }): Promise<void> {
-  const data: Prisma.SmsCreditLedgerCreateManyInput = {
-    ownerId: input.ownerId,
-    source: "purchased",
-    reason: "purchase",
-    delta: input.pack.credits,
-    actionId: input.paymentIntentId,
-    packId: input.pack.id,
-    amountCents: input.amountCents,
-    currency: input.currency,
-  };
-  if (input.db) {
-    await input.db.smsCreditLedger.createMany({ data: [data], skipDuplicates: true });
-    return;
-  }
-  await prisma.smsCreditLedger.createMany({ data: [data], skipDuplicates: true });
+  await prisma.smsCreditLedger.createMany({
+    data: [
+      {
+        ownerId: input.ownerId,
+        source: "purchased",
+        reason: "purchase",
+        delta: input.pack.credits,
+        actionId: input.paymentIntentId,
+        packId: input.pack.id,
+        amountCents: input.amountCents,
+        currency: input.currency,
+      },
+    ],
+    skipDuplicates: true,
+  });
 }
 
 /**
- * Reverse a prior pack grant after Stripe refund / chargeback.
+ * SMS ledger clawback helper (admin/ops). Not wired to a parallel payment gateway —
+ * Email/Social rely on ledger PI idempotency for fulfilment; refunds are rare ops.
  * Idempotent on actionId suffix. Clamps so purchased balance never goes negative.
  */
 export async function reverseSmsCreditPurchase(input: {

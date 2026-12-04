@@ -6,7 +6,9 @@
  * Do not treat values as commercial commitments until Jonathan approves amounts.
  */
 
-import { isBillingCurrency, type BillingCurrency } from "@/lib/saas-pricing";
+import type { BillingCurrency } from "@/lib/saas-pricing";
+/** Re-export platform billing currency helper — same as Email/Social packs. */
+export { creditCurrency } from "@/lib/emailCredits/packs";
 
 function envInt(name: string, fallback: number): number {
   const raw = (process.env[name] ?? "").trim();
@@ -63,9 +65,4 @@ export function placeholderSmsPackPrices(): {
     sms_500: priceFromEnv("500", { AUD: 1200, USD: 800, GBP: 700, EUR: 800 }),
     sms_2000: priceFromEnv("2000", { AUD: 4000, USD: 2800, GBP: 2400, EUR: 2800 }),
   };
-}
-
-export function creditCurrency(value: string | null | undefined): BillingCurrency {
-  const code = (value ?? "").trim().toUpperCase();
-  return isBillingCurrency(code) ? code : "AUD";
 }

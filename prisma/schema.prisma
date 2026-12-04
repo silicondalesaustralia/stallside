@@ -558,7 +558,6 @@ model Owner {
   emailTemplates                EmailTemplate[]
   emailCreditLedgers            EmailCreditLedger[]
   smsCreditLedgers              SmsCreditLedger[]
-  smsCreditPurchases            SmsCreditPurchase[]
   smsMessages                   SmsMessage[]
   smsThreads                    SmsThread[]
   smsCampaigns                  SmsCampaign[]
@@ -3206,33 +3205,6 @@ model SmsCreditLedger {
   @@unique([ownerId, reason, source, actionId])
   @@index([ownerId, periodKey])
   @@index([ownerId, createdAt])
-}
-
-/// Phase 6 SMS pack purchase intents (platform Stripe Billing — never Connect).
-/// Fulfilment writes SmsCreditLedger; status prevents duplicate grants.
-model SmsCreditPurchase {
-  id                      String    @id @default(cuid())
-  ownerId                 String
-  owner                   Owner     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  packId                  String
-  credits                 Int
-  amountCents             Int
-  currency                String
-  /// PENDING | PAID | FULFILLED | FAILED | REFUNDED | CHARGEBACK
-  status                  String    @default("PENDING")
-  stripeCheckoutSessionId String?
-  stripePaymentIntentId   String?
-  requestId               String
-  fulfilledAt             DateTime?
-  refundedAt              DateTime?
-  errorMessage            String?
-  createdAt               DateTime  @default(now())
-  updatedAt               DateTime  @updatedAt
-
-  @@unique([ownerId, requestId])
-  @@unique([stripePaymentIntentId])
-  @@index([ownerId, createdAt])
-  @@index([status])
 }
 
 enum SmsDirection {

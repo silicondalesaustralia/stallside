@@ -1,9 +1,13 @@
+/**
+ * SMS credit pack purchase — mirrors Email/Social platform Billing add-ons.
+ * Reuses getStripe, ensureStripeCustomerForOwner, findSavedCard, PurchaseOwner/Result.
+ * SMS-only: purpose metadata, pack catalogue, SMS_CREDIT_PURCHASE_ENABLED gate.
+ */
 import Stripe from "stripe";
 import { appBaseUrl, getStripe } from "@/lib/stripe";
 import { ensureStripeCustomerForOwner } from "@/lib/domains/stripe-customer";
 import { findSavedCard } from "@/lib/socialCredits/stripeSavedCard";
 import type { PurchaseOwner, PurchaseResult } from "@/lib/socialCredits/purchase";
-import { prisma } from "@/lib/prisma";
 import { isSmsCreditPurchaseEnabled } from "./flags";
 import { smsCreditMetadata, fulfilSmsCreditPayment } from "./fulfil";
 import { smsCreditPackName, type SmsCreditPack } from "./packs";
@@ -47,11 +51,7 @@ async function chargeSavedCard(owner: PurchaseOwner, pack: SmsCreditPack, reques
   }
 }
 
-async function startCheckout(
-  owner: PurchaseOwner,
-  pack: SmsCreditPack,
-  requestId: string,
-): Promise<string> {
+async function startCheckout(owner: PurchaseOwner, pack: SmsCreditPack): Promise<string> {
   const customerId = await ensureStripeCustomerForOwner({
     ownerId: owner.id,
     existingCustomerId: owner.stripeCustomerId,
@@ -82,30 +82,6 @@ async function startCheckout(
     cancel_url: `${base}${SMS_CREDITS_PATH}&cancelled=1`,
   });
   if (!session.url) throw new Error("Stripe did not return a checkout link");
-
-  await prisma.smsCreditPurchase.upsert({
-    where: { ownerId_requestId: { ownerId: owner.id, requestId } },
-    create: {
-      ownerId: owner.id,
-      packId: pack.id,
-      credits: pack.credits,
-      amountCents: pack.prices[owner.currency],
-      currency: owner.currency,
-      status: "PENDING",
-      requestId,
-      stripeCheckoutSessionId: session.id,
-    },
-    update: {
-      stripeCheckoutSessionId: session.id,
-      packId: pack.id,
-      credits: pack.credits,
-      amountCents: pack.prices[owner.currency],
-      currency: owner.currency,
-      status: "PENDING",
-      errorMessage: null,
-    },
-  });
-
   return session.url;
 }
 
@@ -122,38 +98,13 @@ export async function purchaseSmsCreditPack(
   if (!isSmsCreditPurchaseEnabled()) {
     throw new SmsCreditPurchaseDisabledError();
   }
-
-  await prisma.smsCreditPurchase.upsert({
-    where: { ownerId_requestId: { ownerId: owner.id, requestId } },
-    create: {
-      ownerId: owner.id,
-      packId: pack.id,
-      credits: pack.credits,
-      amountCents: pack.prices[owner.currency],
-      currency: owner.currency,
-      status: "PENDING",
-      requestId,
-    },
-    update: {},
-  });
-
   const intent = await chargeSavedCard(owner, pack, requestId);
-  if (intent?.status === "processing") {
-    await prisma.smsCreditPurchase.update({
-      where: { ownerId_requestId: { ownerId: owner.id, requestId } },
-      data: { stripePaymentIntentId: intent.id },
-    });
-    return { status: "pending" };
-  }
+  if (intent?.status === "processing") return { status: "pending" };
   if (intent) {
-    await prisma.smsCreditPurchase.update({
-      where: { ownerId_requestId: { ownerId: owner.id, requestId } },
-      data: { stripePaymentIntentId: intent.id },
-    });
     if (await fulfilSmsCreditPayment(intent, owner.id)) return { status: "paid" };
     throw new Error(`Payment ${intent.id} succeeded but SMS credits were not granted`);
   }
-  return { status: "checkout", url: await startCheckout(owner, pack, requestId) };
+  return { status: "checkout", url: await startCheckout(owner, pack) };
 }
 
 /** Return-from-Checkout: add the credits now rather than waiting for the webhook. */
@@ -169,12 +120,5 @@ export async function confirmSmsCreditCheckout(
   if (session.metadata?.ownerId !== ownerId || !intent || typeof intent === "string") {
     return false;
   }
-  await prisma.smsCreditPurchase.updateMany({
-    where: { ownerId, OR: [{ stripeCheckoutSessionId: sessionId }, { status: "PENDING" }] },
-    data: {
-      stripeCheckoutSessionId: sessionId,
-      stripePaymentIntentId: intent.id,
-    },
-  });
   return fulfilSmsCreditPayment(intent, ownerId);
 }

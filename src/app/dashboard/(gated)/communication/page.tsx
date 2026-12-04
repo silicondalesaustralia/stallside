@@ -28,7 +28,6 @@ import {
   isSmsCreditPurchaseEnabled,
   isSmsFeatureVisibleForOwner,
 } from "@/lib/sms/flags";
-import { creditCurrency as smsCreditCurrency } from "@/lib/sms/commercial-config";
 import {
   countOwnerEligibleMarketingSms,
   listOwnerSmsCustomers,
@@ -397,7 +396,7 @@ export default async function CommunicationPage({
           }))}
           liveCredits={liveSmsCredits}
           practiceCreditsSummary={practiceCredits}
-          creditCurrency={smsCreditCurrency(owner.billingCurrency)}
+          creditCurrency={creditCurrency(owner.billingCurrency)}
           isPro={isPro}
           purchaseEnabled={isSmsCreditPurchaseEnabled()}
           creditHistory={smsCreditHistory.map((row) => ({

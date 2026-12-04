@@ -138,7 +138,6 @@ test("phase6: allowance then purchased; practice isolated; grant idempotent", as
     assert.equal(live.available, 25);
   } finally {
     await prisma.smsCreditLedger.deleteMany({ where: { ownerId: owner.id } });
-    await prisma.smsCreditPurchase.deleteMany({ where: { ownerId: owner.id } }).catch(() => undefined);
     await prisma.owner.delete({ where: { id: owner.id } }).catch(() => undefined);
     await prisma.user.delete({ where: { id: userId } }).catch(() => undefined);
   }
