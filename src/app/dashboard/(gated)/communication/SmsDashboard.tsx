@@ -14,6 +14,10 @@ import SmsAutomationsPanel, {
   type AutomationRow,
 } from "./SmsAutomationsPanel";
 import SmsCreditsPanel from "./SmsCreditsPanel";
+import SmsConversationsPanel, {
+  type ConversationListRow,
+  type ConversationMessageRow,
+} from "./SmsConversationsPanel";
 import type { SmsCreditSummary } from "@/lib/sms/ledger";
 import type { BillingCurrency } from "@/lib/saas-pricing";
 
@@ -59,6 +63,7 @@ export default function SmsDashboard({
   creditHistory,
   commercialCreditsAvailable,
   commercialCreditsLow,
+  conversations,
 }: {
   section: SmsSection;
   customers: SmsAudienceCustomer[];
@@ -78,6 +83,16 @@ export default function SmsDashboard({
   creditHistory?: CreditHistoryClientRow[];
   commercialCreditsAvailable?: number;
   commercialCreditsLow?: boolean;
+  conversations?: {
+    rows: ConversationListRow[];
+    total: number;
+    query: string;
+    archivedOnly: boolean;
+    unreadOnly: boolean;
+    selectedThreadId: string | null;
+    selected: ConversationListRow | null;
+    messages: ConversationMessageRow[];
+  };
   audience: {
     total: number;
     page: number;
@@ -140,6 +155,26 @@ export default function SmsDashboard({
           customers={composeCustomers}
           businessName={businessName}
           practiceCreditsRemaining={practiceCreditsRemaining}
+        />
+      ) : null}
+      {section === "conversations" && conversations ? (
+        <SmsConversationsPanel
+          rows={conversations.rows}
+          total={conversations.total}
+          query={conversations.query}
+          archivedOnly={conversations.archivedOnly}
+          unreadOnly={conversations.unreadOnly}
+          selectedThreadId={conversations.selectedThreadId}
+          selected={conversations.selected}
+          messages={conversations.messages}
+          practiceCreditsRemaining={practiceCreditsRemaining}
+          businessName={businessName}
+          composeCustomers={composeCustomers.map((c) => ({
+            id: c.id,
+            name: c.name,
+            phone: c.phone,
+            email: c.email ?? null,
+          }))}
         />
       ) : null}
       {section === "campaigns" ? (

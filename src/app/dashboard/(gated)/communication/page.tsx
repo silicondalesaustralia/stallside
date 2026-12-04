@@ -50,6 +50,10 @@ import {
   listRecentAutomationActivity,
 } from "@/lib/sms/automations";
 import { formatWallClockInZone } from "@/lib/sms/timezone";
+import {
+  getOwnerSmsConversation,
+  listOwnerSmsConversations,
+} from "@/lib/sms/conversations";
 
 function audienceFilterFrom(raw: string | undefined): SmsAudienceFilter {
   const allowed: SmsAudienceFilter[] = [
@@ -91,6 +95,10 @@ export default async function CommunicationPage({
     cstatus?: string;
     compose?: string;
     edit?: string;
+    cq?: string;
+    carch?: string;
+    cunread?: string;
+    cthread?: string;
   }>;
 }) {
   const { owner, user } = await requireOwner();
@@ -159,6 +167,8 @@ export default async function CommunicationPage({
     campaignEditRow,
     automationSettings,
     automationActivityRows,
+    conversationList,
+    conversationDetail,
   ] = await Promise.all([
     loadEmailCreditSummary(owner.id, isPro),
     countSentToday(owner.id),
@@ -172,6 +182,7 @@ export default async function CommunicationPage({
     smsTabActive &&
       (smsSection === "compose" ||
         smsSection === "overview" ||
+        smsSection === "conversations" ||
         (smsSection === "campaigns" && showCampaignComposer))
       ? listOwnerSmsCustomers(owner.id, 80).then((rows) =>
           sortSmsAudienceForCompose(rows, "MARKETING"),
@@ -253,6 +264,17 @@ export default async function CommunicationPage({
     smsTabActive && smsSection === "automations"
       ? listRecentAutomationActivity(owner.id, 25)
       : Promise.resolve([]),
+    smsTabActive && smsSection === "conversations"
+      ? listOwnerSmsConversations(owner.id, {
+          q: sp.cq?.trim() || undefined,
+          archivedOnly: sp.carch === "1",
+          unreadOnly: sp.cunread === "1",
+          take: 40,
+        })
+      : Promise.resolve({ rows: [], total: 0 }),
+    smsTabActive && smsSection === "conversations" && sp.cthread
+      ? getOwnerSmsConversation(owner.id, sp.cthread)
+      : Promise.resolve(null),
   ]);
 
   const campaignEdit =
@@ -405,6 +427,32 @@ export default async function CommunicationPage({
           }))}
           commercialCreditsAvailable={liveSmsCredits?.available ?? 0}
           commercialCreditsLow={liveSmsCredits?.lowCredit ?? false}
+          conversations={{
+            rows: conversationList.rows.map((r) => ({
+              ...r,
+              lastMessageAt: r.lastMessageAt.toISOString(),
+              lastInboundAt: r.lastInboundAt?.toISOString() ?? null,
+              archivedAt: r.archivedAt?.toISOString() ?? null,
+            })),
+            total: conversationList.total,
+            query: sp.cq?.trim() ?? "",
+            archivedOnly: sp.carch === "1",
+            unreadOnly: sp.cunread === "1",
+            selectedThreadId: sp.cthread ?? null,
+            selected: conversationDetail
+              ? {
+                  ...conversationDetail.thread,
+                  lastMessageAt: conversationDetail.thread.lastMessageAt.toISOString(),
+                  lastInboundAt:
+                    conversationDetail.thread.lastInboundAt?.toISOString() ?? null,
+                  archivedAt: conversationDetail.thread.archivedAt?.toISOString() ?? null,
+                }
+              : null,
+            messages: (conversationDetail?.messages ?? []).map((m) => ({
+              ...m,
+              createdAt: m.createdAt.toISOString(),
+            })),
+          }}
         />
       ) : null}
 

@@ -2518,6 +2518,7 @@ enum NotificationType {
   SUBSCRIPTION_CANCELLED
   PAYMENT_FAILED
   SUPPLIER_STOCK
+  SMS_INBOUND
   OTHER
 }
 
@@ -3264,21 +3265,31 @@ model SmsMessage {
 }
 
 /**
- * Stub for future two-way SMS inbox. Created when first message attributed.
+ * Two-way SMS inbox thread (owner ↔ peer phone). Unattributed inbound never
+ * creates a vendor-visible thread (ownerId required).
  */
 model SmsThread {
-  id           String       @id @default(cuid())
-  ownerId      String
-  owner        Owner        @relation(fields: [ownerId], references: [id], onDelete: Cascade)
-  customerId   String?
-  customer     Customer?    @relation(fields: [customerId], references: [id], onDelete: SetNull)
-  peerE164     String
-  lastMessageAt DateTime    @default(now())
-  createdAt    DateTime     @default(now())
-  messages     SmsMessage[]
+  id            String    @id @default(cuid())
+  ownerId       String
+  owner         Owner     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  customerId    String?
+  customer      Customer? @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  peerE164      String
+  lastMessageAt DateTime  @default(now())
+  /// Last attributed inbound at (ordinary reply or STOP/START body).
+  lastInboundAt DateTime?
+  /// Unread inbound count for this owner (ordinary replies). Cleared on open/reply.
+  unreadCount   Int       @default(0)
+  /// Soft archive — hidden from default inbox; restore clears this.
+  archivedAt    DateTime?
+  /// Truncated last message body for list preview.
+  lastPreview   String?
+  createdAt     DateTime  @default(now())
+  messages      SmsMessage[]
 
   @@unique([ownerId, peerE164])
   @@index([ownerId, lastMessageAt])
+  @@index([ownerId, archivedAt, lastMessageAt])
 }
 
 
