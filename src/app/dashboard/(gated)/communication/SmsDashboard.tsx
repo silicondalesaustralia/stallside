@@ -14,6 +14,10 @@ import SmsAutomationsPanel, {
   type AutomationRow,
 } from "./SmsAutomationsPanel";
 import SmsCreditsPanel from "./SmsCreditsPanel";
+import SmsConversationsPanel, {
+  type ConversationListRow,
+  type ConversationMessageRow,
+} from "./SmsConversationsPanel";
 import type { SmsCreditSummary } from "@/lib/sms/ledger";
 import type { BillingCurrency } from "@/lib/saas-pricing";
 
@@ -59,6 +63,7 @@ export default function SmsDashboard({
   creditHistory,
   commercialCreditsAvailable,
   commercialCreditsLow,
+  conversations,
 }: {
   section: SmsSection;
   customers: SmsAudienceCustomer[];
@@ -78,6 +83,21 @@ export default function SmsDashboard({
   creditHistory?: CreditHistoryClientRow[];
   commercialCreditsAvailable?: number;
   commercialCreditsLow?: boolean;
+  conversations?: {
+    rows: ConversationListRow[];
+    total: number;
+    page: number;
+    pageCount: number;
+    query: string;
+    archivedOnly: boolean;
+    unreadOnly: boolean;
+    selectedThreadId: string | null;
+    selected: ConversationListRow | null;
+    messages: ConversationMessageRow[];
+    hasOlder: boolean;
+    oldestCursor: string | null;
+    practiceSimulatorAllowed: boolean;
+  };
   audience: {
     total: number;
     page: number;
@@ -140,6 +160,31 @@ export default function SmsDashboard({
           customers={composeCustomers}
           businessName={businessName}
           practiceCreditsRemaining={practiceCreditsRemaining}
+        />
+      ) : null}
+      {section === "conversations" && conversations ? (
+        <SmsConversationsPanel
+          rows={conversations.rows}
+          total={conversations.total}
+          page={conversations.page}
+          pageCount={conversations.pageCount}
+          query={conversations.query}
+          archivedOnly={conversations.archivedOnly}
+          unreadOnly={conversations.unreadOnly}
+          selectedThreadId={conversations.selectedThreadId}
+          selected={conversations.selected}
+          messages={conversations.messages}
+          hasOlder={conversations.hasOlder}
+          oldestCursor={conversations.oldestCursor}
+          practiceCreditsRemaining={practiceCreditsRemaining}
+          businessName={businessName}
+          practiceSimulatorAllowed={conversations.practiceSimulatorAllowed}
+          composeCustomers={composeCustomers.map((c) => ({
+            id: c.id,
+            name: c.name,
+            phone: c.phone,
+            email: c.email ?? null,
+          }))}
         />
       ) : null}
       {section === "campaigns" ? (

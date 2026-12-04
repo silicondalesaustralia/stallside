@@ -17,6 +17,7 @@ import {
   completeSmsWebhookEvent,
   failSmsWebhookEvent,
 } from "./webhook-claim";
+import { smsPreview } from "./conversations";
 
 export type InboundWebhookResult = {
   status: number;
@@ -204,21 +205,68 @@ export async function handleTwilioInboundSmsWebhook(input: {
         attributionNote = "recent_outbound";
       }
 
-      if (ownerId && !threadId) {
-        const thread = await tx.smsThread.upsert({
-          where: { ownerId_peerE164: { ownerId, peerE164 } },
-          create: { ownerId, customerId: customerId ?? undefined, peerE164 },
-          update: { lastMessageAt: new Date(), customerId: customerId ?? undefined },
-        });
-        threadId = thread.id;
+      const now = new Date();
+      const isOrdinaryReply = !optOutType;
+      // STOP/START/HELP stay attributed on the thread when owner is known, but are
+      // not treated as ordinary conversation unread.
+      if (optOutType) {
+        attributionNote = `optout:${optOutType.toLowerCase()}:${attributionNote}`;
       }
 
+      // Unattributed inbound: persist for audit with null ownerId — never create
+      // a vendor-visible SmsThread (fail closed; no inbox exposure).
+      // Duplicate MessageSid must not bump unread or create a second notification.
       const existingInbound = await tx.smsMessage.findFirst({
         where: { providerMessageSid: messageSid },
-        select: { id: true },
+        select: { id: true, threadId: true },
       });
+      let createdMessageId: string | null = null;
+
       if (!existingInbound) {
-        await tx.smsMessage.create({
+        if (ownerId) {
+          // Serialize concurrent inbound for this owner (race-safe unread).
+          await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${ownerId} FOR UPDATE`;
+        }
+
+        if (ownerId && !threadId) {
+          const thread = await tx.smsThread.upsert({
+            where: { ownerId_peerE164: { ownerId, peerE164 } },
+            create: {
+              ownerId,
+              customerId: customerId ?? undefined,
+              peerE164,
+              lastMessageAt: now,
+              lastInboundAt: now,
+              lastPreview: smsPreview(body),
+              unreadCount: isOrdinaryReply ? 1 : 0,
+            },
+            update: {
+              lastMessageAt: now,
+              lastInboundAt: now,
+              lastPreview: smsPreview(body),
+              customerId: customerId ?? undefined,
+              ...(isOrdinaryReply
+                ? { unreadCount: { increment: 1 }, archivedAt: null }
+                : {}),
+            },
+          });
+          threadId = thread.id;
+        } else if (ownerId && threadId) {
+          await tx.smsThread.updateMany({
+            where: { id: threadId, ownerId },
+            data: {
+              lastMessageAt: now,
+              lastInboundAt: now,
+              lastPreview: smsPreview(body),
+              customerId: customerId ?? undefined,
+              ...(isOrdinaryReply
+                ? { unreadCount: { increment: 1 }, archivedAt: null }
+                : {}),
+            },
+          });
+        }
+
+        const created = await tx.smsMessage.create({
           data: {
             ownerId,
             customerId,
@@ -234,7 +282,30 @@ export async function handleTwilioInboundSmsWebhook(input: {
             attribution: attributionNote,
             segmentCount: 1,
           },
+          select: { id: true },
         });
+        createdMessageId = created.id;
+
+        if (ownerId && threadId && isOrdinaryReply) {
+          await tx.notification.create({
+            data: {
+              ownerId,
+              type: "SMS_INBOUND",
+              status: "OPEN",
+              title: "New SMS reply",
+              message: smsPreview(body),
+              metadata: {
+                threadId,
+                messageId: createdMessageId,
+                customerId,
+                peerE164,
+                practice: false,
+              },
+            },
+          });
+        }
+      } else {
+        threadId = existingInbound.threadId ?? threadId;
       }
 
       if (ownerId && (optOutType === "STOP" || optOutType === "START")) {

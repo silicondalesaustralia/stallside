@@ -23,6 +23,8 @@ export function smsStatusLabel(status: string): string {
       return "Failed";
     case "UNCERTAIN":
       return "Needs check";
+    case "RECEIVED":
+      return "Received";
     default:
       return status;
   }
