@@ -18,8 +18,18 @@ export default async function EditCommunicationPage({
     notFound();
   }
 
-  const { customers, products, lists, preOrderPages, promotions, categories, shopUrl, logoUrl } =
-    await loadComposeOptions(owner.id);
+  const {
+    customers,
+    products,
+    lists,
+    preOrderPages,
+    promotions,
+    categories,
+    shopUrl,
+    logoUrl,
+    siteBrand,
+    savedTemplates,
+  } = await loadComposeOptions(owner.id);
 
   const listId =
     campaign.audienceType === "list" ? campaign.audienceRefId : null;
@@ -54,6 +64,8 @@ export default async function EditCommunicationPage({
         shopUrl={shopUrl}
         logoUrl={logoUrl}
         businessName={owner.businessName}
+        siteBrand={siteBrand}
+        savedTemplates={savedTemplates}
         initialCustomerId={
           campaign.audienceType === "customer" ? campaign.audienceRefId : null
         }

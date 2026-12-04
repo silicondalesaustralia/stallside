@@ -64,6 +64,7 @@ export default function EmailBlockEditor({
   categories,
   shopUrl,
   logoUrl = "",
+  siteBrand,
 }: {
   document: EmailDocument;
   onChange: (doc: EmailDocument) => void;
@@ -71,6 +72,8 @@ export default function EmailBlockEditor({
   categories: CategoryOpt[];
   shopUrl: string;
   logoUrl?: string;
+  /** Website colours — used for “Reset to site colours”. */
+  siteBrand?: EmailDocument["brand"];
 }) {
   const blocks = document.blocks;
   const [dragFrom, setDragFrom] = useState<number | null>(null);
@@ -125,9 +128,18 @@ export default function EmailBlockEditor({
       </div>
 
       <div className="grid gap-2 rounded-lg border border-[var(--line)] bg-white p-3 sm:grid-cols-3 lg:grid-cols-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)] sm:col-span-3 lg:col-span-5">
-          Brand colours
-        </p>
+        <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-3 lg:col-span-5">
+          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Brand colours</p>
+          {siteBrand ? (
+            <button
+              type="button"
+              className="text-xs font-medium text-[var(--muted)] underline"
+              onClick={() => onChange({ ...document, brand: { ...siteBrand } })}
+            >
+              Reset to site colours
+            </button>
+          ) : null}
+        </div>
         <label className="text-xs">
           Heading
           <input

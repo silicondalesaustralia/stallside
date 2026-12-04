@@ -4,6 +4,8 @@ import { countSegmentAudience, parseSegmentRules } from "@/lib/crm/segments";
 import { STANDING_LIST_PRESET_KEYS } from "@/lib/crm/segment-rules";
 import { listEmailableCustomers } from "@/lib/crm/list-emailable-customers";
 import { shopFullUrl } from "@/lib/storefront/paths";
+import { loadEmailBrandFromSite } from "@/lib/communication/email-brand-from-site";
+import { listOwnerEmailTemplates } from "@/lib/communication/email-templates";
 
 /** Latest 50 messages (hidden rows stay in DB but leave the UI). */
 export function listOwnerCampaigns(ownerId: string) {
@@ -118,6 +120,11 @@ export async function loadComposeOptions(ownerId: string) {
     href: stand ? shopFullUrl(stand.slug, `/shop/${encodeURIComponent(c.slug)}`) : undefined,
   }));
 
+  const [siteBrand, savedTemplates] = await Promise.all([
+    loadEmailBrandFromSite(ownerId),
+    listOwnerEmailTemplates(ownerId),
+  ]);
+
   return {
     customers,
     products: productOpts,
@@ -127,5 +134,7 @@ export async function loadComposeOptions(ownerId: string) {
     categories: categoryOpts,
     shopUrl,
     logoUrl,
+    siteBrand,
+    savedTemplates,
   };
 }

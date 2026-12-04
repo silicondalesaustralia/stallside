@@ -3,23 +3,25 @@
 import { useEffect, useMemo, useState, useTransition } from "react";
 import {
   createAndSendCommunication,
+  deleteEmailTemplate,
   previewCommunicationAudience,
   saveCommunicationDraft,
+  saveEmailTemplate,
   sendCommunicationTest,
 } from "../actions";
 import {
   createDefaultDocument,
   documentFromLegacyFields,
   parseEmailDocument,
+  type EmailBrand,
   type EmailDocument,
 } from "@/lib/communication/email-document";
-import {
-  COMMUNICATION_TEMPLATES,
-  templateToDocument,
-} from "@/lib/communication/templates";
+import { withEmailBrand } from "@/lib/communication/email-brand-from-site";
+import { COMMUNICATION_TEMPLATES, templateToDocument } from "@/lib/communication/templates";
 import CommunicationAudienceFields from "./CommunicationAudienceFields";
 import CommunicationEmailPreview from "./CommunicationEmailPreview";
 import ComposerSplitPane from "./ComposerSplitPane";
+import ComposerTemplateControls from "./ComposerTemplateControls";
 import EmailBlockEditor from "./EmailBlockEditor";
 
 type CustomerOpt = { id: string; name: string | null; email: string | null };
@@ -35,7 +37,14 @@ type ProductOpt = {
 type ListOpt = { id: string; name: string };
 type PageOpt = { id: string; title: string };
 type PromoOpt = { id: string; name: string; code: string | null };
-type CategoryOpt = { id: string; title: string; imageUrl: string | null };
+type CategoryOpt = { id: string; title: string; imageUrl: string | null; href?: string };
+type SavedTemplateOpt = {
+  id: string;
+  name: string;
+  subject: string;
+  previewText: string | null;
+  document: EmailDocument;
+};
 
 export type ComposerDraft = {
   id: string;
@@ -57,13 +66,13 @@ export type ComposerDraft = {
 const field =
   "rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-sm";
 
-function initialDocument(draft?: ComposerDraft | null): EmailDocument {
+function initialDocument(draft: ComposerDraft | null | undefined, siteBrand: EmailBrand): EmailDocument {
   const fromJson = draft?.document ? parseEmailDocument(draft.document) : null;
-  if (fromJson) return fromJson;
+  if (fromJson) return fromJson.brand ? fromJson : withEmailBrand(fromJson, siteBrand);
   if (draft?.body || draft?.heading || draft?.imageUrl || draft?.ctaLabel) {
-    return documentFromLegacyFields(draft);
+    return withEmailBrand(documentFromLegacyFields(draft), siteBrand);
   }
-  return createDefaultDocument();
+  return withEmailBrand(createDefaultDocument(), siteBrand);
 }
 
 export default function CommunicationComposer({
@@ -76,6 +85,8 @@ export default function CommunicationComposer({
   shopUrl,
   logoUrl = "",
   businessName,
+  siteBrand,
+  savedTemplates: initialSaved = [],
   initialCustomerId,
   initialListId,
   initialListMembers,
@@ -90,6 +101,8 @@ export default function CommunicationComposer({
   shopUrl: string;
   logoUrl?: string;
   businessName: string;
+  siteBrand: EmailBrand;
+  savedTemplates?: SavedTemplateOpt[];
   initialCustomerId: string | null;
   initialListId: string | null;
   initialListMembers: { email: string }[];
@@ -113,7 +126,8 @@ export default function CommunicationComposer({
   const [previewText, setPreviewText] = useState(draft?.previewText ?? "");
   const [promotionId, setPromotionId] = useState(draft?.promotionId ?? "");
   const [templateKey, setTemplateKey] = useState(draft?.templateKey ?? "");
-  const [document, setDocument] = useState<EmailDocument>(() => initialDocument(draft));
+  const [document, setDocument] = useState<EmailDocument>(() => initialDocument(draft, siteBrand));
+  const [savedTemplates, setSavedTemplates] = useState(initialSaved);
   const [scheduledLocal, setScheduledLocal] = useState(() => {
     if (!draft?.scheduledAt) return "";
     const d = new Date(draft.scheduledAt);
@@ -124,6 +138,7 @@ export default function CommunicationComposer({
   const [audienceCount, setAudienceCount] = useState<number | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
+  const [saveTplPending, startSaveTpl] = useTransition();
 
   const documentJson = useMemo(() => JSON.stringify(document), [document]);
 
@@ -204,40 +219,70 @@ export default function CommunicationComposer({
               <input name="previewText" maxLength={200} value={previewText} onChange={(e) => setPreviewText(e.target.value)} className={field} />
             </label>
 
-            <div className="flex flex-col gap-1 text-sm">
-              <span className="font-medium">Start from a template</span>
-              <div className="flex flex-wrap gap-2">
-                <select
-                  className={field}
-                  value={templateKey}
-                  onChange={(e) => setTemplateKey(e.target.value)}
-                >
-                  <option value="">Blank / current layout</option>
-                  {COMMUNICATION_TEMPLATES.map((t) => (
-                    <option key={t.key} value={t.key}>
-                      {t.label}
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  className="rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-xs font-semibold hover:bg-[var(--wash)]"
-                  disabled={!templateKey}
-                  onClick={() => {
-                    const t = COMMUNICATION_TEMPLATES.find((x) => x.key === templateKey);
-                    if (!t) return;
-                    setDocument(templateToDocument(t.key, shopUrl));
-                    setSubject(t.subject);
-                    setPreviewText(t.previewText);
-                  }}
-                >
-                  Apply template
-                </button>
-              </div>
-              <p className="text-xs text-[var(--muted)]">
-                Apply replaces the current blocks. Save a draft first if you want to keep your work.
-              </p>
-            </div>
+            <ComposerTemplateControls
+              templateKey={templateKey}
+              setTemplateKey={setTemplateKey}
+              savedTemplates={savedTemplates}
+              savePending={saveTplPending}
+              onApplyBuiltin={(key) => {
+                const doc = withEmailBrand(templateToDocument(key, shopUrl), document.brand ?? siteBrand);
+                setDocument(doc);
+                const t = COMMUNICATION_TEMPLATES.find((x) => x.key === key);
+                if (t) {
+                  setSubject(t.subject);
+                  setPreviewText(t.previewText);
+                }
+              }}
+              onApplySaved={(id) => {
+                const t = savedTemplates.find((x) => x.id === id);
+                if (!t) return;
+                setDocument(t.document);
+                setSubject(t.subject);
+                setPreviewText(t.previewText ?? "");
+              }}
+              onSaveCurrent={() => {
+                const name = window.prompt("Template name");
+                if (!name?.trim()) return;
+                startSaveTpl(async () => {
+                  const fd = new FormData();
+                  fd.set("templateName", name.trim());
+                  fd.set("subject", subject);
+                  fd.set("previewText", previewText);
+                  fd.set("documentJson", JSON.stringify(document));
+                  const result = await saveEmailTemplate(fd);
+                  if (result && "error" in result && result.error) {
+                    setMessage(result.error);
+                    return;
+                  }
+                  if (result && "id" in result) {
+                    setSavedTemplates((prev) => [
+                      {
+                        id: result.id,
+                        name: name.trim(),
+                        subject,
+                        previewText: previewText || null,
+                        document,
+                      },
+                      ...prev,
+                    ]);
+                    setTemplateKey(`saved:${result.id}`);
+                    setMessage("Template saved.");
+                  }
+                });
+              }}
+              onDeleteSaved={(id) => {
+                if (!confirm("Delete this saved template?")) return;
+                startSaveTpl(async () => {
+                  const result = await deleteEmailTemplate(id);
+                  if (result?.error) {
+                    setMessage(result.error);
+                    return;
+                  }
+                  setSavedTemplates((prev) => prev.filter((t) => t.id !== id));
+                  if (templateKey === `saved:${id}`) setTemplateKey("");
+                });
+              }}
+            />
 
             <EmailBlockEditor
               document={document}
@@ -246,6 +291,7 @@ export default function CommunicationComposer({
               categories={categories}
               shopUrl={shopUrl}
               logoUrl={logoUrl}
+              siteBrand={siteBrand}
             />
 
             {promotions.length > 0 ? (

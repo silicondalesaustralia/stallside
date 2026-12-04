@@ -1,6 +1,6 @@
 "use client";
 
-import type { EmailDocument } from "@/lib/communication/email-document";
+import type { EmailBrand, EmailDocument } from "@/lib/communication/email-document";
 import EmailBlockEditor from "../new/EmailBlockEditor";
 
 const field =
@@ -35,6 +35,7 @@ export default function SequenceStepEditor({
   categories,
   shopUrl,
   logoUrl,
+  siteBrand,
 }: {
   index: number;
   step: StepDraft;
@@ -46,6 +47,7 @@ export default function SequenceStepEditor({
   categories: CategoryOpt[];
   shopUrl: string;
   logoUrl: string;
+  siteBrand?: EmailBrand;
 }) {
   return (
     <fieldset
@@ -100,6 +102,7 @@ export default function SequenceStepEditor({
           categories={categories}
           shopUrl={shopUrl}
           logoUrl={logoUrl}
+          siteBrand={siteBrand}
         />
       </div>
     </fieldset>

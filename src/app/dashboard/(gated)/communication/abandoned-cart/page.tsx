@@ -7,7 +7,7 @@ import AbandonedCartEditor from "./AbandonedCartEditor";
 export default async function AbandonedCartPage() {
   const { owner } = await requireOwner();
   const opts = await loadComposeOptions(owner.id);
-  const sequence = await ensureAbandonedCartSequence(owner.id, opts.shopUrl);
+  const sequence = await ensureAbandonedCartSequence(owner.id, opts.shopUrl, opts.siteBrand);
 
   return (
     <main className="flex flex-col gap-6">
@@ -32,6 +32,7 @@ export default async function AbandonedCartPage() {
         shopUrl={opts.shopUrl}
         logoUrl={opts.logoUrl}
         businessName={owner.businessName}
+        siteBrand={opts.siteBrand}
         products={opts.products}
         categories={opts.categories}
         steps={sequence.steps.map((s) => ({

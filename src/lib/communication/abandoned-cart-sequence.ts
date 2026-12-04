@@ -3,8 +3,10 @@ import {
   createDefaultDocument,
   documentFromLegacyFields,
   newBlockId,
+  type EmailBrand,
   type EmailDocument,
 } from "@/lib/communication/email-document";
+import { withEmailBrand } from "@/lib/communication/email-brand-from-site";
 
 export const ABANDONED_CART_KIND = "abandoned_cart";
 
@@ -16,8 +18,8 @@ export type SequenceStepInput = {
   body?: string;
 };
 
-function defaultAbandonedDocument(shopUrl: string): EmailDocument {
-  const doc = createDefaultDocument();
+function defaultAbandonedDocument(shopUrl: string, siteBrand?: EmailBrand): EmailDocument {
+  const doc = withEmailBrand(createDefaultDocument(), siteBrand ?? {});
   doc.blocks = [
     {
       id: newBlockId(),
@@ -44,14 +46,18 @@ function defaultAbandonedDocument(shopUrl: string): EmailDocument {
 }
 
 /** One abandoned-cart sequence per owner; creates a starter step when missing. */
-export async function ensureAbandonedCartSequence(ownerId: string, shopUrl = "") {
+export async function ensureAbandonedCartSequence(
+  ownerId: string,
+  shopUrl = "",
+  siteBrand?: EmailBrand,
+) {
   const existing = await prisma.emailSequence.findUnique({
     where: { ownerId_kind: { ownerId, kind: ABANDONED_CART_KIND } },
     include: { steps: { orderBy: { position: "asc" } } },
   });
   if (existing) return existing;
 
-  const document = defaultAbandonedDocument(shopUrl);
+  const document = defaultAbandonedDocument(shopUrl, siteBrand);
   return prisma.emailSequence.create({
     data: {
       ownerId,

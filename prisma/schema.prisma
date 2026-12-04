@@ -555,6 +555,7 @@ model Owner {
   promotions                    Promotion[]
   campaigns                     Campaign[]
   emailSequences                EmailSequence[]
+  emailTemplates                EmailTemplate[]
   emailCreditLedgers            EmailCreditLedger[]
   marketingSuppressions         MarketingSuppression[]
   loyaltyProgram                LoyaltyProgram?
@@ -3111,6 +3112,21 @@ model EmailSequenceSend {
   @@unique([stepId, orderId])
   @@index([orderId])
   @@index([sentAt])
+}
+
+/** Owner-saved email layout (blocks + brand + subject) for reuse. */
+model EmailTemplate {
+  id          String   @id @default(cuid())
+  ownerId     String
+  owner       Owner    @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name        String
+  subject     String   @default("")
+  previewText String?
+  document    Json
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([ownerId, updatedAt])
 }
 
 /// Email campaign credits. Purchased packs add credits; sends write `consume` rows

@@ -5,6 +5,7 @@ import ComposerSplitPane from "../new/ComposerSplitPane";
 import CommunicationEmailPreview from "../new/CommunicationEmailPreview";
 import { saveAbandonedCartForm } from "./actions";
 import SequenceStepEditor from "./SequenceStepEditor";
+import type { EmailBrand } from "@/lib/communication/email-document";
 import { blankStep, toDraft } from "./step-draft";
 
 type Step = {
@@ -38,6 +39,7 @@ export default function AbandonedCartEditor({
   shopUrl,
   logoUrl,
   businessName,
+  siteBrand,
   products,
   categories,
 }: {
@@ -48,11 +50,12 @@ export default function AbandonedCartEditor({
   shopUrl: string;
   logoUrl: string;
   businessName: string;
+  siteBrand: EmailBrand;
   products: ProductOpt[];
   categories: CategoryOpt[];
 }) {
   const [enabled, setEnabled] = useState(initialEnabled);
-  const [steps, setSteps] = useState(() => initialSteps.map((s) => toDraft(s, shopUrl)));
+  const [steps, setSteps] = useState(() => initialSteps.map((s) => toDraft(s, shopUrl, siteBrand)));
   const [active, setActive] = useState(0);
   const [message, setMessage] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
@@ -103,11 +106,12 @@ export default function AbandonedCartEditor({
                 categories={categories}
                 shopUrl={shopUrl}
                 logoUrl={logoUrl}
+                siteBrand={siteBrand}
               />
             ))}
             <div className="flex flex-wrap gap-2">
               {steps.length < 5 ? (
-                <button type="button" className="rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm font-semibold" onClick={() => { setSteps((p) => [...p, blankStep(shopUrl)]); setActive(steps.length); }}>
+                <button type="button" className="rounded-lg border border-[var(--line)] bg-white px-3 py-2 text-sm font-semibold" onClick={() => { setSteps((p) => [...p, blankStep(shopUrl, siteBrand)]); setActive(steps.length); }}>
                   + Add email step
                 </button>
               ) : null}

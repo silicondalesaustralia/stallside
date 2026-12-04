@@ -11,8 +11,18 @@ export default async function NewCommunicationPage({
 }) {
   const { owner } = await requireOwner();
   const { customerId, listId } = await searchParams;
-  const { customers, products, lists, preOrderPages, promotions, categories, shopUrl, logoUrl } =
-    await loadComposeOptions(owner.id);
+  const {
+    customers,
+    products,
+    lists,
+    preOrderPages,
+    promotions,
+    categories,
+    shopUrl,
+    logoUrl,
+    siteBrand,
+    savedTemplates,
+  } = await loadComposeOptions(owner.id);
 
   const initialListMembers = listId
     ? ((await listOwnerListMembers(owner.id, listId)) ?? []).map((email) => ({
@@ -45,6 +55,8 @@ export default async function NewCommunicationPage({
         shopUrl={shopUrl}
         logoUrl={logoUrl}
         businessName={owner.businessName}
+        siteBrand={siteBrand}
+        savedTemplates={savedTemplates}
         initialCustomerId={customerId ?? null}
         initialListId={listId ?? null}
         initialListMembers={initialListMembers}

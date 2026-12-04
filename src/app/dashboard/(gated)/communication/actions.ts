@@ -97,6 +97,38 @@ export async function hideCommunication(campaignId: string) {
   return { ok: true as const };
 }
 
+export async function saveEmailTemplate(formData: FormData) {
+  const { owner } = await requireOwner();
+  const { parseEmailDocument } = await import("@/lib/communication/email-document");
+  const { saveOwnerEmailTemplate } = await import("@/lib/communication/email-templates");
+  let document;
+  try {
+    document = parseEmailDocument(JSON.parse(text(formData, "documentJson")));
+  } catch {
+    return { error: "Email layout is invalid." };
+  }
+  if (!document) return { error: "Email layout is invalid." };
+  const result = await saveOwnerEmailTemplate({
+    ownerId: owner.id,
+    name: text(formData, "templateName"),
+    subject: text(formData, "subject"),
+    previewText: text(formData, "previewText"),
+    document,
+  });
+  if ("error" in result) return { error: result.error };
+  revalidatePath("/dashboard/communication/new");
+  return { ok: true as const, id: result.id };
+}
+
+export async function deleteEmailTemplate(templateId: string) {
+  const { owner } = await requireOwner();
+  const { deleteOwnerEmailTemplate } = await import("@/lib/communication/email-templates");
+  const ok = await deleteOwnerEmailTemplate(owner.id, templateId.trim());
+  if (!ok) return { error: "Template not found." };
+  revalidatePath("/dashboard/communication/new");
+  return { ok: true as const };
+}
+
 export async function previewCommunicationAudience(formData: FormData) {
   const { owner } = await requireOwner();
   const result = await countOwnerAudience(owner.id, {
