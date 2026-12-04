@@ -180,6 +180,7 @@ test("cart block renders abandoned order lines", () => {
           id: "c",
           type: "cart",
           imageSize: "sm",
+          align: "center",
           showTotal: true,
           buttonLabel: "Finish checkout",
         },
@@ -210,6 +211,8 @@ test("cart block renders abandoned order lines", () => {
   assert.match(html, /Total \$11\.00/);
   assert.match(html, /Finish checkout/);
   assert.match(html, /width="56"/);
+  assert.match(html, /text-align:center/);
+  assert.match(html, /align="center"/);
 });
 
 test("cart block shows placeholder without cartView", () => {

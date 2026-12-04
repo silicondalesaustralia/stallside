@@ -69,6 +69,7 @@ export const cartBlockSchema = z.object({
   type: z.literal("cart"),
   limit: z.number().int().min(1).max(20).optional(),
   imageSize: imageSizeSchema.optional(),
+  align: textAlignSchema.optional(),
   showTotal: z.boolean().optional(),
   buttonLabel: z.string().optional(),
   showButton: z.boolean().optional(),

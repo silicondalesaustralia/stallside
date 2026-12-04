@@ -34,6 +34,7 @@ function abandonedStarter(shopUrl: string, siteBrand: EmailBrand): EmailDocument
       id: newBlockId(),
       type: "cart",
       imageSize: "md",
+      align: "left",
       showTotal: true,
       showButton: true,
       buttonLabel: "Complete order",

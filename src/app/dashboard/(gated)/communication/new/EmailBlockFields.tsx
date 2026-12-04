@@ -225,6 +225,10 @@ export default function EmailBlockFields({
             value={block.imageSize ?? "md"}
             onChange={(imageSize) => onChange({ ...block, imageSize })}
           />
+          <EmailAlignField
+            value={block.align ?? "left"}
+            onChange={(align) => onChange({ ...block, align })}
+          />
           <label className="flex items-center gap-2">
             <input
               type="checkbox"

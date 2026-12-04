@@ -64,6 +64,7 @@ function emptyBlock(type: EmailBlockType, opts: { shopUrl: string; logoUrl: stri
         id,
         type,
         imageSize: "md",
+        align: "left",
         showTotal: true,
         showButton: true,
         buttonLabel: "Complete order",

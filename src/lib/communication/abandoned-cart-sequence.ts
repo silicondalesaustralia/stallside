@@ -38,6 +38,7 @@ function defaultAbandonedDocument(shopUrl: string, siteBrand?: EmailBrand): Emai
       id: newBlockId(),
       type: "cart",
       imageSize: "md",
+      align: "left",
       showTotal: true,
       showButton: true,
       buttonLabel: "Complete order",

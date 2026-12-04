@@ -1,5 +1,5 @@
 import { escapeHtml } from "@/lib/grow/campaign-html";
-import type { EmailBrand, ImageSize } from "./email-document";
+import type { EmailBrand, ImageSize, TextAlign } from "./email-document";
 
 export type CartLineView = {
   name: string;
@@ -33,6 +33,12 @@ function safeUrl(raw: string | undefined): string | null {
   return /^https?:\/\//i.test(u) && !/[\s<>"']/.test(u) ? u : null;
 }
 
+function mediaMargin(align: TextAlign): string {
+  if (align === "center") return "0 auto";
+  if (align === "right") return "0 0 0 auto";
+  return "0";
+}
+
 function thumb(src: string | null, alt: string, size: number): string {
   const url = src ? safeUrl(src) : null;
   if (url) {
@@ -41,15 +47,19 @@ function thumb(src: string | null, alt: string, size: number): string {
   return `<div style="width:${size}px;height:${size}px;background:#eee;border-radius:8px;line-height:${size}px;font-size:1px">&nbsp;</div>`;
 }
 
-function cartButton(label: string, url: string, brand: EmailBrand): string {
+function cartButton(label: string, url: string, brand: EmailBrand, align: TextAlign): string {
   const bg = brand.buttonColor || DEFAULT_BUTTON;
   const fg = brand.buttonTextColor || DEFAULT_BUTTON_TEXT;
-  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center" style="margin:16px auto 0"><tr><td align="center" bgcolor="${escapeHtml(bg)}" style="border-radius:999px;background:${escapeHtml(bg)}"><a href="${escapeHtml(url)}" target="_blank" style="display:inline-block;padding:12px 24px;font-family:${FONT};font-size:16px;font-weight:600;line-height:20px;color:${escapeHtml(fg)};text-decoration:none">${escapeHtml(label)}</a></td></tr></table>`;
+  const a = align === "right" ? "right" : align === "center" ? "center" : "left";
+  const margin =
+    align === "center" ? "16px auto 0" : align === "right" ? "16px 0 0 auto" : "16px 0 0";
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" align="${a}" style="margin:${margin}"><tr><td align="center" bgcolor="${escapeHtml(bg)}" style="border-radius:999px;background:${escapeHtml(bg)}"><a href="${escapeHtml(url)}" target="_blank" style="display:inline-block;padding:12px 24px;font-family:${FONT};font-size:16px;font-weight:600;line-height:20px;color:${escapeHtml(fg)};text-decoration:none">${escapeHtml(label)}</a></td></tr></table>`;
 }
 
 export type CartBlockOpts = {
   limit?: number;
   imageSize?: ImageSize;
+  align?: TextAlign;
   showButton?: boolean;
   buttonLabel?: string;
   showTotal?: boolean;
@@ -64,12 +74,14 @@ export function compileCartHtml(
 ): string {
   const limit = block.limit ?? 12;
   const size = CART_THUMB_SIZE_PX[block.imageSize ?? "md"];
+  const align = block.align ?? "left";
   const lines = (cart?.lines ?? []).slice(0, limit);
 
   if (lines.length === 0) {
-    return `<p style="margin:0;padding:16px;font-family:${FONT};font-size:14px;line-height:20px;color:#888;text-align:center;border:1px dashed #ddd;border-radius:8px">Items from the abandoned checkout appear here when this email sends.</p>`;
+    return `<p style="margin:0;padding:16px;font-family:${FONT};font-size:14px;line-height:20px;color:#888;text-align:${align};border:1px dashed #ddd;border-radius:8px">Items from the abandoned checkout appear here when this email sends.</p>`;
   }
 
+  const thumbPad = align === "right" ? "0 0 14px 12px" : "0 12px 14px 0";
   const rows = lines
     .map((line) => {
       const opts = line.optionsLabel?.trim()
@@ -82,19 +94,25 @@ export function compileCartHtml(
       const text = href
         ? `<a href="${escapeHtml(href)}" style="color:inherit;text-decoration:none">${body}</a>`
         : body;
-      return `<tr><td width="${size}" valign="top" style="padding:0 12px 14px 0">${thumb(line.imageUrl, line.name, size)}</td><td valign="top" style="padding:0 0 14px;font-family:${FONT}">${text}</td></tr>`;
+      const textTd = `<td valign="top" align="${align}" style="padding:0 0 14px;font-family:${FONT};text-align:${align}">${text}</td>`;
+      const thumbTd = `<td width="${size}" valign="top" align="${align}" style="padding:${thumbPad}">${thumb(line.imageUrl, line.name, size)}</td>`;
+      return align === "right" ? `<tr>${textTd}${thumbTd}</tr>` : `<tr>${thumbTd}${textTd}</tr>`;
     })
     .join("");
 
   const showTotal = block.showTotal !== false && cart?.totalLabel;
+  const totalAlign = align === "left" ? "right" : align;
   const total = showTotal
-    ? `<tr><td colspan="2" style="padding:8px 0 0;border-top:1px solid #e5e5e5;font-family:${FONT};font-size:16px;font-weight:700;line-height:22px;color:#1a1a1a;text-align:right">Total ${escapeHtml(cart!.totalLabel!)}</td></tr>`
+    ? `<tr><td colspan="2" align="${totalAlign}" style="padding:8px 0 0;border-top:1px solid #e5e5e5;font-family:${FONT};font-size:16px;font-weight:700;line-height:22px;color:#1a1a1a;text-align:${totalAlign}">Total ${escapeHtml(cart!.totalLabel!)}</td></tr>`
     : "";
 
   const href = safeUrl(cart?.checkoutHref) ?? safeUrl(shopHref);
   const showBtn = block.showButton !== false && href;
   const label = (block.buttonLabel ?? "Complete order").trim() || "Complete order";
-  const btn = showBtn ? cartButton(label, href!, brand) : "";
+  const btn = showBtn ? cartButton(label, href!, brand, align) : "";
 
-  return `<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">${rows}${total}</table>${btn}`;
+  const inner = `<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">${rows}${total}</table>${btn}`;
+  if (align === "left") return inner;
+
+  return `<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width:480px;margin:${mediaMargin(align)}" align="${align}"><tr><td align="${align}">${inner}</td></tr></table>`;
 }

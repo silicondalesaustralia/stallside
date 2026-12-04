@@ -254,8 +254,10 @@ export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
       );
       return grid ? row(grid, "12px 18px") : "";
     }
-    case "cart":
-      return row(compileCartHtml(block, ctx.cartView, ctx.brand, ctx.shopHref), "12px 24px");
+    case "cart": {
+      const align = block.align ?? "left";
+      return row(compileCartHtml(block, ctx.cartView, ctx.brand, ctx.shopHref), "12px 24px", align);
+    }
     case "category": {
       const href = safeUrl(block.href) ?? safeUrl(ctx.shopHref);
       const src = safeUrl(block.imageUrl, false);
