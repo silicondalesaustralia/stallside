@@ -8,6 +8,8 @@ function statusLabel(status: SmsCampaignStatus): string {
       return "Draft";
     case "SCHEDULED":
       return "Scheduled";
+    case "PREPARING":
+      return "Preparing";
     case "PROCESSING":
       return "Processing";
     case "COMPLETED":
@@ -25,6 +27,7 @@ function statusClass(status: SmsCampaignStatus): string {
       return "bg-[var(--wash)] text-[var(--muted)]";
     case "SCHEDULED":
       return "bg-sky-50 text-sky-900";
+    case "PREPARING":
     case "PROCESSING":
       return "bg-amber-50 text-amber-900";
     case "COMPLETED":
@@ -65,7 +68,7 @@ export default function SmsCampaignsPanel({
           </div>
           <Link
             href="/dashboard/communication?tab=sms&sms=campaigns&compose=1"
-            className="rounded-lg bg-[var(--ink)] px-3 py-2 text-sm font-medium text-[var(--paper)]"
+            className="inline-flex items-center justify-center rounded-lg bg-[var(--ink)] px-3 py-2 text-sm font-medium text-white"
           >
             Create campaign
           </Link>

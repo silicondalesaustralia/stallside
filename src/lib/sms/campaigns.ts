@@ -108,9 +108,19 @@ export type UpsertSmsCampaignDraftInput = {
   audienceCustomerIds?: string[] | null;
   templateId?: string | null;
   scheduledAt?: Date | null;
+  scheduledTimezone?: string | null;
   estimatedCredits?: number;
   recipientCount?: number;
 };
+
+export async function getOwnerBusinessTimezone(ownerId: string): Promise<string> {
+  const stand = await prisma.stand.findFirst({
+    where: { ownerId },
+    orderBy: { createdAt: "asc" },
+    select: { timezone: true },
+  });
+  return stand?.timezone || "Australia/Adelaide";
+}
 
 export async function upsertSmsCampaignDraft(input: UpsertSmsCampaignDraftInput) {
   const data = {
@@ -123,12 +133,18 @@ export async function upsertSmsCampaignDraft(input: UpsertSmsCampaignDraftInput)
       : undefined,
     templateId: input.templateId ?? null,
     scheduledAt: input.scheduledAt ?? null,
+    scheduledTimezone: input.scheduledAt
+      ? (input.scheduledTimezone ?? null)
+      : null,
     estimatedCredits: input.estimatedCredits ?? 0,
     recipientCount: input.recipientCount ?? 0,
-    // Clear prior approval when draft content/audience changes
+    // Clear prior approval when draft content/audience changes — no silent reapproval.
     approvedAt: null as Date | null,
     approvedCreditEstimate: null as number | null,
     bodyTemplateSnapshot: null as string | null,
+    businessNameSnapshot: null as string | null,
+    snapshotReadyAt: null as Date | null,
+    reconfirmRequired: false,
   };
 
   if (input.campaignId) {
@@ -197,11 +213,16 @@ export async function cancelSmsCampaign(ownerId: string, campaignId: string) {
     if (campaign.status === "COMPLETED" || campaign.status === "CANCELLED") {
       return { ok: false as const, error: "This campaign can’t be cancelled." };
     }
+    // DRAFT | SCHEDULED | PREPARING | PROCESSING may cancel.
 
     const now = new Date();
     await tx.smsCampaignRecipient.updateMany({
-      where: { campaignId, status: "PENDING" },
-      data: { status: "CANCELLED", skipReason: "campaign_cancelled" },
+      where: { campaignId, status: { in: ["PENDING", "SENDING"] } },
+      data: {
+        status: "CANCELLED",
+        skipReason: "campaign_cancelled",
+        claimToken: null,
+      },
     });
     const updated = await tx.smsCampaign.update({
       where: { id: campaignId },
@@ -209,6 +230,7 @@ export async function cancelSmsCampaign(ownerId: string, campaignId: string) {
         status: "CANCELLED",
         cancelledAt: now,
         updatedAt: now,
+        dispatchToken: null,
       },
     });
     return { ok: true as const, campaign: updated };

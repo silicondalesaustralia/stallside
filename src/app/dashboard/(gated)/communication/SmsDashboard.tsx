@@ -27,6 +27,7 @@ export default function SmsDashboard({
   showCampaignComposer,
   campaignComposeOptions,
   campaignEdit,
+  timezone,
 }: {
   section: SmsSection;
   customers: SmsAudienceCustomer[];
@@ -36,6 +37,7 @@ export default function SmsDashboard({
   practiceCreditsUsed: number;
   stats: SmsOverviewStats;
   businessName: string;
+  timezone: string;
   eligibleCount: number;
   audience: {
     total: number;
@@ -108,6 +110,7 @@ export default function SmsDashboard({
             products={campaignComposeOptions.products}
             templates={campaignComposeOptions.templates}
             customers={composeCustomers}
+            timezone={timezone}
             initial={campaignEdit ?? undefined}
           />
         ) : (

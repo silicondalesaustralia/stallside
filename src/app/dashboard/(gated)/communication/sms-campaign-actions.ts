@@ -8,6 +8,7 @@ import {
   cancelSmsCampaign,
   deleteSmsMarketingTemplate,
   duplicateSmsCampaign,
+  getOwnerBusinessTimezone,
   hideSmsCampaign,
   upsertSmsCampaignDraft,
   upsertSmsMarketingTemplate,
@@ -18,6 +19,7 @@ import {
 } from "@/lib/sms/campaign-audience";
 import { kickoffSmsCampaignPractice } from "@/lib/sms/campaign-kickoff";
 import { processSmsCampaignSendBatch } from "@/lib/sms/campaign-send";
+import { wallClockToUtc } from "@/lib/sms/timezone";
 
 async function assertSmsUiOwner() {
   const { owner, user } = await requireOwner();
@@ -33,14 +35,6 @@ async function assertSmsUiOwner() {
     return { ok: false as const, error: "SMS isn’t available for this business yet." };
   }
   return { ok: true as const, owner, user };
-}
-
-function parseScheduledAt(raw: string): Date | null {
-  const t = raw.trim();
-  if (!t) return null;
-  const d = new Date(t);
-  if (Number.isNaN(d.getTime())) return null;
-  return d;
 }
 
 function parseManualIds(formData: FormData): string[] {
@@ -67,7 +61,11 @@ export async function saveSmsCampaignDraftAction(
   const audienceTypeRaw = String(formData.get("audienceType") ?? "all_marketing").trim();
   const audienceRefId = String(formData.get("audienceRefId") ?? "").trim() || null;
   const templateId = String(formData.get("templateId") ?? "").trim() || null;
-  const scheduledAt = parseScheduledAt(String(formData.get("scheduledAt") ?? ""));
+  const timezone =
+    String(formData.get("timezone") ?? "").trim() ||
+    (await getOwnerBusinessTimezone(owner.id));
+  const scheduledRaw = String(formData.get("scheduledAt") ?? "").trim();
+  const scheduledAt = scheduledRaw ? wallClockToUtc(scheduledRaw, timezone) : null;
   const audienceCustomerIds = parseManualIds(formData);
 
   if (!name) return { ok: false, error: "Give this campaign a name." };
@@ -84,6 +82,9 @@ export async function saveSmsCampaignDraftAction(
   }
   if (audienceTypeRaw === "manual" && audienceCustomerIds.length === 0) {
     return { ok: false, error: "Select at least one customer." };
+  }
+  if (scheduledRaw && !scheduledAt) {
+    return { ok: false, error: "That schedule time isn’t valid." };
   }
   if (scheduledAt && scheduledAt.getTime() < Date.now() - 60_000) {
     return { ok: false, error: "Schedule time must be in the future." };
@@ -108,6 +109,7 @@ export async function saveSmsCampaignDraftAction(
     audienceCustomerIds: audienceTypeRaw === "manual" ? audienceCustomerIds : null,
     templateId,
     scheduledAt,
+    scheduledTimezone: scheduledAt ? timezone : null,
     estimatedCredits: estimate.estimatedCredits,
     recipientCount: estimate.recipientCount,
   });
@@ -161,11 +163,16 @@ export async function approveAndRunSmsCampaignAction(
   const campaignId = String(formData.get("campaignId") ?? "").trim();
   const confirmedCredits = Number(formData.get("confirmedCredits") ?? 0);
   const confirmPractice = String(formData.get("confirmPractice") ?? "") === "1";
+  const confirmReview = String(formData.get("confirmReview") ?? "") === "1";
   const sendNow = String(formData.get("sendNow") ?? "1") === "1";
+  const reconfirm = String(formData.get("reconfirm") ?? "") === "1";
 
   if (!campaignId) return { ok: false, error: "Missing campaign." };
   if (!confirmPractice) {
     return { ok: false, error: "Confirm that this is a practice campaign (not a real text)." };
+  }
+  if (!confirmReview) {
+    return { ok: false, error: "Review the final preview, recipients and credits before continuing." };
   }
   if (!Number.isFinite(confirmedCredits) || confirmedCredits < 0) {
     return { ok: false, error: "Confirm the practice credit estimate." };
@@ -177,6 +184,7 @@ export async function approveAndRunSmsCampaignAction(
     businessName: gate.owner.businessName,
     confirmedCredits,
     sendNow,
+    reconfirm,
   });
   if (!result.ok) {
     return {
@@ -187,7 +195,6 @@ export async function approveAndRunSmsCampaignAction(
     };
   }
 
-  // Continue a few more batches if still processing
   if (result.status === "PROCESSING") {
     for (let i = 0; i < 5; i += 1) {
       const batch = await processSmsCampaignSendBatch({

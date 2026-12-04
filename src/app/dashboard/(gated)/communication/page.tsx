@@ -41,6 +41,8 @@ import {
   listOwnerSmsCampaigns,
   loadSmsCampaignComposeOptions,
 } from "@/lib/sms/campaigns";
+import { formatWallClockInZone } from "@/lib/sms/timezone";
+import { prisma } from "@/lib/prisma";
 
 function audienceFilterFrom(raw: string | undefined): SmsAudienceFilter {
   const allowed: SmsAudienceFilter[] = [
@@ -101,6 +103,7 @@ export default async function CommunicationPage({
     if (
       raw === "DRAFT" ||
       raw === "SCHEDULED" ||
+      raw === "PREPARING" ||
       raw === "PROCESSING" ||
       raw === "COMPLETED" ||
       raw === "CANCELLED"
@@ -111,12 +114,18 @@ export default async function CommunicationPage({
   })();
   const messages = messageFilterFrom(sp.messages);
   const kind = emailKindFrom(sp.kind);
-  const [campaigns, standingLists, abandonedSequences, isPro] = await Promise.all([
+  const [campaigns, standingLists, abandonedSequences, isPro, ownerStand] = await Promise.all([
     listOwnerCampaigns(owner.id),
     listOwnerStandingLists(owner.id),
     listOwnerAbandonedCartSequences(owner.id),
     ownerIdHasProAccess(owner.id),
+    prisma.stand.findFirst({
+      where: { ownerId: owner.id },
+      orderBy: { createdAt: "asc" },
+      select: { timezone: true },
+    }),
   ]);
+  const businessTimezone = ownerStand?.timezone || "Australia/Adelaide";
   const smsTabActive = tab === "sms" && smsVisible;
 
   const aFilter = audienceFilterFrom(sp.afilter);
@@ -242,9 +251,10 @@ export default async function CommunicationPage({
             ? (campaignEditRow.audienceCustomerIds as string[])
             : [],
           scheduledAt: campaignEditRow.scheduledAt
-            ? new Date(campaignEditRow.scheduledAt.getTime() - campaignEditRow.scheduledAt.getTimezoneOffset() * 60000)
-                .toISOString()
-                .slice(0, 16)
+            ? formatWallClockInZone(
+                campaignEditRow.scheduledAt,
+                campaignEditRow.scheduledTimezone || businessTimezone,
+              )
             : null,
           estimatedCredits: campaignEditRow.estimatedCredits,
           recipientCount: campaignEditRow.recipientCount,
@@ -311,6 +321,7 @@ export default async function CommunicationPage({
         <SmsDashboard
           section={smsSection}
           businessName={owner.businessName}
+          timezone={businessTimezone}
           customers={audiencePage.customers}
           composeCustomers={composeCustomers}
           practiceCreditsRemaining={practiceCredits.available}
