@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { smsSegmentCount, ucs2CodeUnitLength } from "./segments";
+import { analyzeSmsBody, smsSegmentCount, ucs2CodeUnitLength } from "./segments";
 
 test("gsm single segment under 160", () => {
   assert.equal(smsSegmentCount("Hello world"), 1);
@@ -45,4 +45,15 @@ test("multipart unicode 67 units per segment", () => {
   assert.equal(smsSegmentCount("你".repeat(71)), 2);
   assert.equal(smsSegmentCount("你".repeat(134)), 2);
   assert.equal(smsSegmentCount("你".repeat(135)), 3);
+});
+
+test("analyzeSmsBody reports GSM vs Unicode and remaining capacity", () => {
+  const gsm = analyzeSmsBody("Hello");
+  assert.equal(gsm.encoding, "GSM-7");
+  assert.equal(gsm.segmentCount, 1);
+  assert.equal(gsm.remainingInSegment, 160 - gsm.unitCount);
+
+  const uni = analyzeSmsBody("你好");
+  assert.equal(uni.encoding, "Unicode");
+  assert.equal(uni.segmentCount, 1);
 });

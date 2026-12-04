@@ -1,0 +1,168 @@
+import Link from "next/link";
+import type { SmsCreditSummary } from "@/lib/sms/ledger";
+import type { SmsOverviewStats } from "@/lib/sms/stats";
+import SmsStatusChip from "./SmsStatusLabel";
+
+type RecentRow = {
+  id: string;
+  toE164: string;
+  body: string;
+  purpose: string;
+  provider: string;
+  status: string;
+  segmentCount: number;
+  createdAt: string;
+  customerName: string | null;
+};
+
+export default function SmsOverviewPanel({
+  practiceCredits,
+  liveCredits,
+  stats,
+  recent,
+  eligibleCount,
+}: {
+  practiceCredits: SmsCreditSummary;
+  liveCredits: SmsCreditSummary;
+  stats: SmsOverviewStats;
+  recent: RecentRow[];
+  eligibleCount: number;
+}) {
+  const empty = stats.totalMessages === 0;
+
+  return (
+    <div className="flex flex-col gap-6">
+      <section className="dash-card flex flex-col gap-4 px-5 py-6">
+        <div className="flex flex-wrap items-start justify-between gap-3">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold uppercase tracking-wide text-amber-800">
+              Practice mode · not sent to phones
+            </p>
+            <h2 className="mt-1 text-xl font-semibold">Text your customers</h2>
+            <p className="mt-2 text-sm text-[var(--muted)]">
+              Write a short text, see how many message parts it uses, and save a practice send.
+              Nothing goes out over the phone network while practice mode is on. Real SMS credits
+              stay untouched.
+            </p>
+          </div>
+          <Link
+            href="/dashboard/communication?tab=sms&sms=compose"
+            className="rounded-full bg-[var(--field)] px-4 py-2 text-sm font-semibold text-[var(--ink-on-dark)]"
+          >
+            Create SMS
+          </Link>
+        </div>
+
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <Stat
+            label="Practice credits left"
+            value={practiceCredits.available.toLocaleString("en-AU")}
+            hint={`of ${practiceCredits.allowance} practice this month`}
+          />
+          <Stat
+            label="Ready for marketing texts"
+            value={eligibleCount.toLocaleString("en-AU")}
+            hint="Customers with phone + opt-in"
+          />
+          <Stat
+            label="Practice messages"
+            value={stats.practiceMessages.toLocaleString("en-AU")}
+            hint={`${stats.segmentsUsedPractice} practice segments used`}
+          />
+          <Stat
+            label="Delivered (live)"
+            value={stats.delivered.toLocaleString("en-AU")}
+            hint={
+              stats.liveOrTestMessages === 0
+                ? "No live texts yet"
+                : `${stats.failed} failed · ${stats.liveOrTestMessages} non-practice`
+            }
+          />
+        </div>
+
+        <div className="rounded-lg bg-[var(--wash)] px-4 py-3 text-sm text-[var(--muted)]">
+          <p>
+            <span className="font-medium text-[var(--ink)]">Practice credits</span> are a
+            simulated balance for trying the feature.{" "}
+            <span className="font-medium text-[var(--ink)]">Live credits</span> (
+            {liveCredits.available.toLocaleString("en-AU")} available of {liveCredits.allowance}{" "}
+            placeholder allowance
+            {liveCredits.purchased > 0 ? ` + ${liveCredits.purchased} bought` : ""}) are not used
+            in practice mode. Final plan amounts are not set yet.
+          </p>
+        </div>
+      </section>
+
+      <section className="dash-card flex flex-col gap-3 px-5 py-6">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-base font-semibold">Recent activity</h3>
+          <Link
+            href="/dashboard/communication?tab=sms&sms=history"
+            className="text-sm font-medium text-[var(--muted)] underline-offset-2 hover:underline"
+          >
+            View history
+          </Link>
+        </div>
+        {empty ? (
+          <div className="rounded-lg border border-dashed border-[var(--line)] px-4 py-10 text-center">
+            <p className="text-sm font-medium">No texts yet</p>
+            <p className="mt-1 text-sm text-[var(--muted)]">
+              Create a practice SMS to see how it will look on a customer’s phone.
+            </p>
+            <Link
+              href="/dashboard/communication?tab=sms&sms=compose"
+              className="mt-4 inline-block text-sm font-semibold underline"
+            >
+              Create your first SMS
+            </Link>
+          </div>
+        ) : (
+          <ul className="divide-y divide-[var(--line)]">
+            {recent.map((m) => (
+              <li key={m.id} className="flex flex-col gap-1 py-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <SmsStatusChip provider={m.provider} status={m.status} />
+                    <span className="text-xs text-[var(--muted)]">
+                      {m.purpose === "MARKETING" ? "Marketing" : "Order update"}
+                    </span>
+                  </div>
+                  <p className="mt-1 font-medium">
+                    {m.customerName?.trim() || "Customer"}{" "}
+                    <span className="font-normal text-[var(--muted)]">· {m.toE164}</span>
+                  </p>
+                  <p className="mt-0.5 line-clamp-2 text-sm text-[var(--muted)]">{m.body}</p>
+                </div>
+                <p className="shrink-0 text-xs text-[var(--muted)]">
+                  {m.segmentCount} part{m.segmentCount === 1 ? "" : "s"} ·{" "}
+                  {new Date(m.createdAt).toLocaleString("en-AU", {
+                    dateStyle: "medium",
+                    timeStyle: "short",
+                  })}
+                </p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    </div>
+  );
+}
+
+function Stat({
+  label,
+  value,
+  hint,
+}: {
+  label: string;
+  value: string;
+  hint: string;
+}) {
+  return (
+    <div className="rounded-lg border border-[var(--line)] bg-white px-4 py-3">
+      <p className="text-xs font-medium text-[var(--muted)]">{label}</p>
+      <p className="mt-1 text-2xl font-semibold tracking-tight">{value}</p>
+      <p className="mt-1 text-xs text-[var(--muted)]">{hint}</p>
+    </div>
+  );
+}

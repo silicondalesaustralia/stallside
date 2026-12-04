@@ -15,7 +15,7 @@ import DashPrimaryCta from "@/components/DashPrimaryCta";
 import CampaignsTable from "./CampaignsTable";
 import StandingListsTable from "./StandingListsTable";
 import CommunicationTabs, { communicationTabFrom } from "./CommunicationTabs";
-import SmsFoundationsPanel from "./SmsFoundationsPanel";
+import SmsDashboard from "./SmsDashboard";
 import SmsComingSoon from "./SmsComingSoon";
 import CampaignStatusTabs, { messageFilterFrom } from "./CampaignStatusTabs";
 import EmailCreditsPanel from "./EmailCreditsPanel";
@@ -26,11 +26,13 @@ import { listOwnerSmsMessages } from "@/lib/sms/send";
 import { loadSmsCreditSummary } from "@/lib/sms/ledger";
 import { isSmsFeatureVisibleForOwner } from "@/lib/sms/flags";
 import { listOwnerSmsCustomers, listOwnerStandSlugs } from "@/lib/sms/consent-db";
+import { loadOwnerSmsOverviewStats } from "@/lib/sms/stats";
+import { smsSectionFrom } from "./SmsSectionTabs";
 
 export default async function CommunicationPage({
   searchParams,
 }: {
-  searchParams: Promise<{ tab?: string; messages?: string; kind?: string }>;
+  searchParams: Promise<{ tab?: string; messages?: string; kind?: string; sms?: string }>;
 }) {
   const { owner, user } = await requireOwner();
   const sp = await searchParams;
@@ -42,6 +44,7 @@ export default async function CommunicationPage({
     standSlugs,
   });
   const tab = communicationTabFrom(sp.tab, smsVisible);
+  const smsSection = smsSectionFrom(sp.sms);
   const messages = messageFilterFrom(sp.messages);
   const kind = emailKindFrom(sp.kind);
   const [campaigns, standingLists, abandonedSequences, isPro] = await Promise.all([
@@ -51,14 +54,18 @@ export default async function CommunicationPage({
     ownerIdHasProAccess(owner.id),
   ]);
   const smsTabActive = tab === "sms" && smsVisible;
-  const [summary, sentToday, smsCustomers, smsMessages, smsCredits] = await Promise.all([
-    loadEmailCreditSummary(owner.id, isPro),
-    countSentToday(owner.id),
-    smsTabActive ? listOwnerSmsCustomers(owner.id, 100) : Promise.resolve([]),
-    smsTabActive ? listOwnerSmsMessages(owner.id, 30) : Promise.resolve([]),
-    // Dry-run UI shows simulated balances only — never live customer credits.
-    smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "dry_run") : Promise.resolve(null),
-  ]);
+  const [summary, sentToday, smsCustomers, smsMessages, practiceCredits, liveCredits, smsStats] =
+    await Promise.all([
+      loadEmailCreditSummary(owner.id, isPro),
+      countSentToday(owner.id),
+      smsTabActive ? listOwnerSmsCustomers(owner.id, 500) : Promise.resolve([]),
+      smsTabActive ? listOwnerSmsMessages(owner.id, { take: 100 }) : Promise.resolve([]),
+      // Practice UI uses simulated balances only for practice send metering.
+      smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "dry_run") : Promise.resolve(null),
+      // Genuine live ledger shown separately and never consumed by practice sends.
+      smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "live") : Promise.resolve(null),
+      smsTabActive ? loadOwnerSmsOverviewStats(owner.id) : Promise.resolve(null),
+    ]);
 
   const filtered = campaigns.filter((c) => {
     if (messages === "drafts") return c.status === "DRAFT";
@@ -69,13 +76,15 @@ export default async function CommunicationPage({
   });
 
   const headerAction =
-    tab !== "email"
-      ? undefined
-      : kind === "broadcast"
-        ? { href: "/dashboard/communication/new", label: "+ New message" }
-        : kind === "abandoned-cart"
-          ? { href: "/dashboard/communication/abandoned-cart", label: "+ New sequence" }
-          : undefined;
+    tab === "sms" && smsVisible
+      ? { href: "/dashboard/communication?tab=sms&sms=compose", label: "Create SMS" }
+      : tab !== "email"
+        ? undefined
+        : kind === "broadcast"
+          ? { href: "/dashboard/communication/new", label: "+ New message" }
+          : kind === "abandoned-cart"
+            ? { href: "/dashboard/communication/abandoned-cart", label: "+ New sequence" }
+            : undefined;
 
   return (
     <main className="flex flex-col gap-6">
@@ -91,15 +100,26 @@ export default async function CommunicationPage({
 
       <CommunicationTabs active={tab} smsVisible={smsVisible} />
 
-      {tab === "sms" && smsVisible ? (
-        <SmsFoundationsPanel
+      {tab === "sms" && smsVisible && practiceCredits && liveCredits && smsStats ? (
+        <SmsDashboard
+          section={smsSection}
+          businessName={owner.businessName}
           customers={smsCustomers}
+          practiceCredits={practiceCredits}
+          liveCredits={liveCredits}
+          stats={smsStats}
           messages={smsMessages.map((m) => ({
-            ...m,
+            id: m.id,
+            toE164: m.toE164,
+            body: m.body,
+            purpose: m.purpose,
+            provider: m.provider,
+            status: m.status,
+            segmentCount: m.segmentCount,
             createdAt: m.createdAt.toISOString(),
+            customerName: m.customer?.name ?? null,
+            customerEmail: m.customer?.email ?? null,
           }))}
-          creditAvailable={smsCredits?.available ?? 0}
-          creditAllowance={smsCredits?.allowance ?? 0}
         />
       ) : null}
 

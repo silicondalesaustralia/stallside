@@ -43,3 +43,55 @@ export function smsSegmentCount(body: string): number {
   if (len <= 70) return 1;
   return Math.ceil(len / 67);
 }
+
+export type SmsEncoding = "GSM-7" | "Unicode";
+
+export type SmsBodyAnalysis = {
+  encoding: SmsEncoding;
+  /** Encoding units used (GSM-7 septets or UCS-2 code units). */
+  unitCount: number;
+  segmentCount: number;
+  /** Max units in the current single/multi-part segment size. */
+  unitsPerSegment: number;
+  /** Units left in the last segment before another segment starts. */
+  remainingInSegment: number;
+};
+
+/** Live editor helper: encoding, segments, and remaining capacity. */
+export function analyzeSmsBody(body: string): SmsBodyAnalysis {
+  if (!body) {
+    return {
+      encoding: "GSM-7",
+      unitCount: 0,
+      segmentCount: 0,
+      unitsPerSegment: 160,
+      remainingInSegment: 160,
+    };
+  }
+  if (isGsm7(body)) {
+    const unitCount = gsm7Length(body);
+    const segmentCount = smsSegmentCount(body);
+    const unitsPerSegment = segmentCount <= 1 ? 160 : 153;
+    const usedInLast =
+      segmentCount <= 1 ? unitCount : unitCount - (segmentCount - 1) * 153;
+    return {
+      encoding: "GSM-7",
+      unitCount,
+      segmentCount,
+      unitsPerSegment,
+      remainingInSegment: Math.max(0, unitsPerSegment - usedInLast),
+    };
+  }
+  const unitCount = ucs2CodeUnitLength(body);
+  const segmentCount = smsSegmentCount(body);
+  const unitsPerSegment = segmentCount <= 1 ? 70 : 67;
+  const usedInLast =
+    segmentCount <= 1 ? unitCount : unitCount - (segmentCount - 1) * 67;
+  return {
+    encoding: "Unicode",
+    unitCount,
+    segmentCount,
+    unitsPerSegment,
+    remainingInSegment: Math.max(0, unitsPerSegment - usedInLast),
+  };
+}

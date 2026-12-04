@@ -19,8 +19,8 @@ export async function getOwnerCustomer(
   });
 }
 
-/** Owner-scoped customer list for SMS dry-run UI. */
-export async function listOwnerSmsCustomers(ownerId: string, take = 100) {
+/** Owner-scoped customer list for SMS audience / compose UI. */
+export async function listOwnerSmsCustomers(ownerId: string, take = 500) {
   return prisma.customer.findMany({
     where: { ownerId },
     orderBy: { updatedAt: "desc" },
@@ -28,6 +28,7 @@ export async function listOwnerSmsCustomers(ownerId: string, take = 100) {
     select: {
       id: true,
       name: true,
+      email: true,
       phone: true,
       smsMarketingOptIn: true,
       smsOptedOut: true,

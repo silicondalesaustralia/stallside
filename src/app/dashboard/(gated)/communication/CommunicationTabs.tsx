@@ -22,7 +22,7 @@ export default function CommunicationTabs({
     { id: "email", label: "Email" },
   ];
   if (smsVisible) {
-    tabs.push({ id: "sms", label: "SMS", badge: "Dry-run" });
+    tabs.push({ id: "sms", label: "SMS", badge: "Practice" });
   }
 
   return (
