@@ -47,16 +47,23 @@ async function runSmsCampaignCron(): Promise<{
   let smsProcessed = 0;
   let smsRecovered = 0;
 
-  smsRecovered += await recoverSmsCampaignPreparing(3);
+  // Allowlist on EVERY background SMS path — removing an owner stops further practice dispatch.
+  smsRecovered += await recoverSmsCampaignPreparing(3, {
+    ownerAllowed: ownerAllowedForSmsCron,
+  });
   smsScheduled = await processScheduledSmsCampaigns(SMS_SCHEDULE_LIMIT, {
     ownerAllowed: ownerAllowedForSmsCron,
   });
-  smsRecovered += await recoverSmsCampaignProcessing(3);
+  smsRecovered += await recoverSmsCampaignProcessing(3, {
+    ownerAllowed: ownerAllowedForSmsCron,
+  });
 
   for (let i = 0; i < SMS_BATCH_LOOPS; i += 1) {
     if (Date.now() - started > SMS_CRON_BUDGET_MS) break;
     const { processSmsCampaignSendBatch } = await import("@/lib/sms/campaign-send");
-    const result = await processSmsCampaignSendBatch();
+    const result = await processSmsCampaignSendBatch({
+      ownerAllowed: ownerAllowedForSmsCron,
+    });
     smsProcessed += result.processed;
     if (!result.processed || result.finished) break;
   }

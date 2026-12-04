@@ -25,7 +25,16 @@ const STALE_CLAIM_MS = 10 * 60_000;
 async function claimPendingRecipients(
   campaignId: string,
   batchSize: number,
-): Promise<Array<{ id: string; customerId: string; toE164: string; firstName: string | null; estimatedSegments: number; claimToken: string }>> {
+): Promise<
+  Array<{
+    id: string;
+    customerId: string;
+    toE164: string;
+    firstName: string | null;
+    estimatedSegments: number;
+    claimToken: string;
+  }>
+> {
   const claimToken = randomUUID();
   const claimed: Array<{
     id: string;
@@ -115,6 +124,48 @@ export async function reconcileSmsCampaignCounters(campaignId: string): Promise<
 }
 
 /**
+ * Atomically reserve practice credits against the approved ceiling.
+ * Safe under concurrent batches — losers skip with credit_ceiling.
+ */
+async function tryReserveApprovedCredits(
+  campaignId: string,
+  segments: number,
+  ceiling: number | null,
+): Promise<boolean> {
+  if (ceiling == null) {
+    await prisma.smsCampaign.update({
+      where: { id: campaignId },
+      data: { actualCredits: { increment: segments } },
+    });
+    return true;
+  }
+  const updated = await prisma.$executeRaw`
+    UPDATE "SmsCampaign"
+    SET "actualCredits" = "actualCredits" + ${segments}
+    WHERE id = ${campaignId}
+      AND status = 'PROCESSING'
+      AND "cancelledAt" IS NULL
+      AND "actualCredits" + ${segments} <= ${ceiling}
+  `;
+  return Number(updated) === 1;
+}
+
+async function releaseReservedCredits(campaignId: string, segments: number): Promise<void> {
+  await prisma.$executeRaw`
+    UPDATE "SmsCampaign"
+    SET "actualCredits" = GREATEST(0, "actualCredits" - ${segments})
+    WHERE id = ${campaignId}
+  `;
+}
+
+async function findExistingPracticeMessage(ownerId: string, idempotencyKey: string) {
+  return prisma.smsMessage.findFirst({
+    where: { ownerId, idempotencyKey },
+    select: { id: true, segmentCount: true },
+  });
+}
+
+/**
  * Process one bounded batch of PENDING practice recipients with exclusive claims.
  * Uses snapshotted firstName + businessNameSnapshot. Rechecks consent/suppression.
  */
@@ -123,21 +174,31 @@ export async function processSmsCampaignSendBatch(opts?: {
   ownerId?: string;
   businessName?: string;
   batchSize?: number;
+  ownerAllowed?: (ownerId: string) => Promise<boolean>;
 }): Promise<SmsCampaignBatchResult> {
   void isSmsSendingEnabled();
 
   const batchSize = Math.min(Math.max(opts?.batchSize ?? SMS_CAMPAIGN_BATCH, 1), 100);
 
-  const campaign = await prisma.smsCampaign.findFirst({
+  const candidates = await prisma.smsCampaign.findMany({
     where: {
       status: "PROCESSING",
       practiceMode: true,
       snapshotReadyAt: { not: null },
+      cancelledAt: null,
       ...(opts?.campaignId ? { id: opts.campaignId } : {}),
       ...(opts?.ownerId ? { ownerId: opts.ownerId } : {}),
     },
     orderBy: { dispatchStartedAt: "asc" },
+    take: 25,
   });
+
+  let campaign = null as (typeof candidates)[number] | null;
+  for (const row of candidates) {
+    if (opts?.ownerAllowed && !(await opts.ownerAllowed(row.ownerId))) continue;
+    campaign = row;
+    break;
+  }
   if (!campaign) {
     return { processed: 0, finished: true, sent: 0, failed: 0, skipped: 0 };
   }
@@ -160,7 +221,7 @@ export async function processSmsCampaignSendBatch(opts?: {
   const creditCeiling = campaign.approvedCreditEstimate;
   const isPro = await ownerIdHasProAccess(campaign.ownerId);
 
-  // Recover stale SENDING claims before taking new ones.
+  // Recover stale SENDING claims that never produced a message.
   await prisma.smsCampaignRecipient.updateMany({
     where: {
       campaignId: campaign.id,
@@ -183,6 +244,24 @@ export async function processSmsCampaignSendBatch(opts?: {
   let skipped = 0;
 
   for (const row of claimed) {
+    const idempotencyKey = `dryrun:campaign:${campaign.id}:${row.customerId}`;
+
+    // P1: recover existing idempotent practice message BEFORE consent/cancel decisions.
+    const existing = await findExistingPracticeMessage(campaign.ownerId, idempotencyKey);
+    if (existing) {
+      if (
+        await completeClaimed(row.id, row.claimToken, {
+          status: "SENT",
+          messageId: existing.id,
+          actualSegments: existing.segmentCount,
+          sentAt: new Date(),
+        })
+      ) {
+        sent += 1;
+      }
+      continue;
+    }
+
     const fresh = await prisma.smsCampaign.findFirst({
       where: { id: campaign.id },
       select: { status: true, cancelledAt: true, actualCredits: true, approvedCreditEstimate: true },
@@ -241,9 +320,9 @@ export async function processSmsCampaignSendBatch(opts?: {
     });
     const segmentCount = Math.max(1, analyzeSmsBody(finalBody).segmentCount);
 
-    // Enforce approved credit ceiling without silent overrun.
-    const spent = fresh.actualCredits ?? 0;
-    if (creditCeiling != null && spent + segmentCount > creditCeiling) {
+    // Enforce approved credit ceiling under concurrency via atomic reservation.
+    const reserved = await tryReserveApprovedCredits(campaign.id, segmentCount, creditCeiling);
+    if (!reserved) {
       if (
         await completeClaimed(row.id, row.claimToken, {
           status: "SKIPPED",
@@ -256,7 +335,6 @@ export async function processSmsCampaignSendBatch(opts?: {
       continue;
     }
 
-    const idempotencyKey = `dryrun:campaign:${campaign.id}:${row.customerId}`;
     const result = await sendOwnerSmsDryRun({
       ownerId: campaign.ownerId,
       customerId: row.customerId,
@@ -269,6 +347,7 @@ export async function processSmsCampaignSendBatch(opts?: {
     });
 
     if (!result.ok) {
+      await releaseReservedCredits(campaign.id, segmentCount);
       const skip =
         result.reason === "opted_out" ||
         result.reason === "no_marketing_consent" ||
@@ -293,6 +372,11 @@ export async function processSmsCampaignSendBatch(opts?: {
       sentAt: new Date(),
     });
     if (ok) sent += 1;
+    else {
+      // Claim stolen/cancelled after message creation — keep message; release provisional reserve;
+      // reconcile will set actualCredits from SENT rows only.
+      await releaseReservedCredits(campaign.id, segmentCount);
+    }
   }
 
   await reconcileSmsCampaignCounters(campaign.id);
@@ -332,8 +416,11 @@ async function finalizeIfDone(campaignId: string) {
   });
 }
 
-export async function recoverSmsCampaignProcessing(limit = 5): Promise<number> {
-  // Reset stale claims then process.
+export async function recoverSmsCampaignProcessing(
+  limit = 5,
+  opts?: { ownerAllowed?: (ownerId: string) => Promise<boolean> },
+): Promise<number> {
+  // Reset stale claims that never linked a message, then process.
   await prisma.smsCampaignRecipient.updateMany({
     where: {
       status: "SENDING",
@@ -344,7 +431,6 @@ export async function recoverSmsCampaignProcessing(limit = 5): Promise<number> {
     data: { status: "PENDING", claimToken: null, claimedAt: null },
   });
 
-  // Orphan messages: if DRY_RUN message exists for claim key but recipient still SENDING/PENDING
   const stuck = await prisma.smsCampaign.findMany({
     where: {
       status: "PROCESSING",
@@ -354,14 +440,17 @@ export async function recoverSmsCampaignProcessing(limit = 5): Promise<number> {
       recipients: { some: { status: { in: ["PENDING", "SENDING"] } } },
     },
     orderBy: { dispatchStartedAt: "asc" },
-    take: limit,
+    take: Math.max(limit * 3, limit),
     select: { id: true, ownerId: true },
   });
   let n = 0;
   for (const row of stuck) {
+    if (n >= limit) break;
+    if (opts?.ownerAllowed && !(await opts.ownerAllowed(row.ownerId))) continue;
     const result = await processSmsCampaignSendBatch({
       campaignId: row.id,
       ownerId: row.ownerId,
+      ownerAllowed: opts?.ownerAllowed,
     });
     if (result.processed) n += 1;
   }
