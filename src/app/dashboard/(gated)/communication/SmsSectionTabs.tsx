@@ -6,7 +6,8 @@ export type SmsSection =
   | "campaigns"
   | "automations"
   | "audience"
-  | "history";
+  | "history"
+  | "credits";
 
 export function smsSectionFrom(raw: string | undefined): SmsSection {
   if (
@@ -14,7 +15,8 @@ export function smsSectionFrom(raw: string | undefined): SmsSection {
     raw === "campaigns" ||
     raw === "automations" ||
     raw === "audience" ||
-    raw === "history"
+    raw === "history" ||
+    raw === "credits"
   ) {
     return raw;
   }
@@ -28,6 +30,7 @@ const SECTIONS: { id: SmsSection; label: string }[] = [
   { id: "automations", label: "Automations" },
   { id: "audience", label: "Audience" },
   { id: "history", label: "History" },
+  { id: "credits", label: "Credits" },
 ];
 
 export default function SmsSectionTabs({ active }: { active: SmsSection }) {

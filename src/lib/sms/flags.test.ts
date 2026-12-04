@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   canAttemptLiveTwilioSend,
   isSmsCreditEnforcementEnabled,
+  isSmsCreditPurchaseEnabled,
   isSmsFeatureVisible,
   isSmsFeatureVisibleForOwner,
   isSmsLiveOwnerAllowlisted,
@@ -18,6 +19,7 @@ const FLAG_KEYS = [
   "SMS_SENDING_ENABLED",
   "SMS_TEST_MODE_ENABLED",
   "SMS_CREDIT_ENFORCEMENT",
+  "SMS_CREDIT_PURCHASE_ENABLED",
   "SMS_FEATURE_VISIBLE",
   "SMS_FEATURE_OWNER_ALLOWLIST",
   "SMS_TEST_RECIPIENT_ALLOWLIST",
@@ -53,6 +55,7 @@ test("SMS flags default off when unset", () => {
       SMS_SENDING_ENABLED: undefined,
       SMS_TEST_MODE_ENABLED: undefined,
       SMS_CREDIT_ENFORCEMENT: undefined,
+      SMS_CREDIT_PURCHASE_ENABLED: undefined,
       SMS_FEATURE_VISIBLE: undefined,
       SMS_FEATURE_OWNER_ALLOWLIST: undefined,
       SMS_TEST_RECIPIENT_ALLOWLIST: undefined,
@@ -61,6 +64,7 @@ test("SMS flags default off when unset", () => {
       assert.equal(isSmsSendingEnabled(), false);
       assert.equal(isSmsTestModeEnabled(), false);
       assert.equal(isSmsCreditEnforcementEnabled(), false);
+      assert.equal(isSmsCreditPurchaseEnabled(), false);
       assert.equal(isSmsFeatureVisible(), false);
       assert.equal(canAttemptLiveTwilioSend({ toE164: phone, owner }).ok, false);
       assert.equal(canAttemptLiveTwilioSend({ toE164: phone, owner }).reason, "sending_disabled");
