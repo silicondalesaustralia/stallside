@@ -1,10 +1,14 @@
 import type { SmsAudienceCustomer, SmsAudienceFilter } from "@/lib/sms/audience";
 import type { SmsOverviewStats } from "@/lib/sms/stats";
+import type { SmsCampaignListItem } from "@/lib/sms/campaigns";
+import type { SmsCampaignStatus } from "@/generated/prisma/client";
 import SmsSectionTabs, { type SmsSection } from "./SmsSectionTabs";
 import SmsOverviewPanel from "./SmsOverviewPanel";
 import SmsComposePanel from "./SmsComposePanel";
 import SmsAudiencePanel from "./SmsAudiencePanel";
 import SmsHistoryPanel, { type SmsHistoryRow } from "./SmsHistoryPanel";
+import SmsCampaignsPanel from "./SmsCampaignsPanel";
+import SmsCampaignComposer from "./SmsCampaignComposer";
 
 export default function SmsDashboard({
   section,
@@ -18,6 +22,11 @@ export default function SmsDashboard({
   eligibleCount,
   audience,
   history,
+  campaigns,
+  campaignFilter,
+  showCampaignComposer,
+  campaignComposeOptions,
+  campaignEdit,
 }: {
   section: SmsSection;
   customers: SmsAudienceCustomer[];
@@ -51,6 +60,25 @@ export default function SmsDashboard({
     purpose: "all" | "MARKETING" | "TRANSACTIONAL";
     mode: "all" | "practice" | "test" | "live";
   };
+  campaigns: SmsCampaignListItem[];
+  campaignFilter: SmsCampaignStatus | "all";
+  showCampaignComposer: boolean;
+  campaignComposeOptions: {
+    lists: { id: string; name: string }[];
+    products: { id: string; name: string }[];
+    templates: { id: string; name: string; body: string }[];
+  };
+  campaignEdit?: {
+    id: string;
+    name: string;
+    body: string;
+    audienceType: string;
+    audienceRefId: string | null;
+    audienceCustomerIds: string[];
+    scheduledAt: string | null;
+    estimatedCredits: number;
+    recipientCount: number;
+  } | null;
 }) {
   return (
     <div className="flex flex-col gap-5">
@@ -70,6 +98,21 @@ export default function SmsDashboard({
           businessName={businessName}
           practiceCreditsRemaining={practiceCreditsRemaining}
         />
+      ) : null}
+      {section === "campaigns" ? (
+        showCampaignComposer ? (
+          <SmsCampaignComposer
+            businessName={businessName}
+            practiceCreditsRemaining={practiceCreditsRemaining}
+            lists={campaignComposeOptions.lists}
+            products={campaignComposeOptions.products}
+            templates={campaignComposeOptions.templates}
+            customers={composeCustomers}
+            initial={campaignEdit ?? undefined}
+          />
+        ) : (
+          <SmsCampaignsPanel campaigns={campaigns} filter={campaignFilter} />
+        )
       ) : null}
       {section === "audience" ? (
         <SmsAudiencePanel

@@ -172,8 +172,8 @@ export function displayCustomerName(customer: Pick<SmsAudienceCustomer, "name">)
   return n || "Customer";
 }
 
-/** Activity mode for History / Overview chips — no schema migration required. */
-export type SmsActivityMode = "practice" | "test" | "live";
+/** Activity mode for History / Overview chips. */
+export type SmsActivityMode = "practice" | "test" | "live" | "unknown";
 
 export function smsActivityMode(input: {
   provider: string;
@@ -192,5 +192,5 @@ export function smsActivityMode(input: {
     return "test";
   }
   if (input.provider === "TWILIO") return "live";
-  return "test";
+  return "unknown";
 }

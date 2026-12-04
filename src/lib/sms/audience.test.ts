@@ -98,7 +98,7 @@ test("search, filters, sort eligible first", () => {
   assert.equal(sorted[0]?.id, "1");
 });
 
-test("activity mode distinguishes practice / test / live", () => {
+test("activity mode distinguishes practice / test / live / unknown", () => {
   assert.equal(smsActivityMode({ provider: "DRY_RUN" }), "practice");
   assert.equal(
     smsActivityMode({ provider: "TWILIO", attribution: "owner_outbound_test" }),
@@ -109,4 +109,5 @@ test("activity mode distinguishes practice / test / live", () => {
     smsActivityMode({ provider: "TWILIO", attribution: "owner_outbound" }),
     "live",
   );
+  assert.equal(smsActivityMode({ provider: "OTHER", attribution: "legacy" }), "unknown");
 });

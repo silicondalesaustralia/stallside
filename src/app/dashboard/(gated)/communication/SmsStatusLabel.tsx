@@ -5,7 +5,8 @@ export function smsModeLabelFromActivity(
 ): { label: string; tone: SmsActivityMode } {
   if (mode === "practice") return { label: "Practice", tone: "practice" };
   if (mode === "test") return { label: "Controlled test", tone: "test" };
-  return { label: "Live", tone: "live" };
+  if (mode === "live") return { label: "Live", tone: "live" };
+  return { label: "Unknown", tone: "unknown" };
 }
 
 export function smsStatusLabel(status: string): string {
@@ -49,7 +50,9 @@ export default function SmsStatusChip({
             ? "bg-amber-50 text-amber-900 outline outline-amber-200"
             : mode.tone === "live"
               ? "bg-emerald-50 text-emerald-900 outline outline-emerald-200"
-              : "bg-sky-50 text-sky-900 outline outline-sky-200"
+              : mode.tone === "unknown"
+                ? "bg-[var(--wash)] text-[var(--muted)] outline outline-[var(--line)]"
+                : "bg-sky-50 text-sky-900 outline outline-sky-200"
         }`}
       >
         {mode.label}
