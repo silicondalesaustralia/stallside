@@ -65,6 +65,52 @@ test("products render from productViews", () => {
   assert.match(html, /text-align:center/);
 });
 
+test("single-column product cards default to medium thumb size", () => {
+  const html = compileEmailDocument(
+    {
+      version: 1,
+      blocks: [{ id: "p", type: "products", productIds: ["1"], columns: 1 }],
+    },
+    {
+      ...opts,
+      productViews: [
+        {
+          id: "1",
+          name: "Eggs",
+          priceLabel: "$8.00",
+          imageUrl: "https://i.test/e.jpg",
+          href: "https://shop.test/p/1",
+        },
+      ],
+    },
+  );
+  assert.match(html, /max-width:240px/);
+  assert.match(html, /height:240px/);
+});
+
+test("product card imageSize overrides the thumb cap", () => {
+  const html = compileEmailDocument(
+    {
+      version: 1,
+      blocks: [{ id: "p", type: "products", productIds: ["1"], columns: 1, imageSize: "sm" }],
+    },
+    {
+      ...opts,
+      productViews: [
+        {
+          id: "1",
+          name: "Eggs",
+          priceLabel: "$8.00",
+          imageUrl: "https://i.test/e.jpg",
+          href: "https://shop.test/p/1",
+        },
+      ],
+    },
+  );
+  assert.match(html, /max-width:160px/);
+  assert.match(html, /height:160px/);
+});
+
 test("on-sale product cards show strikethrough and percent-off badge", () => {
   const html = compileEmailDocument(
     {

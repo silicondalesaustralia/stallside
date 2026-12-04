@@ -35,7 +35,16 @@ function emptyBlock(type: EmailBlockType, opts: { shopUrl: string; logoUrl: stri
     case "button":
       return { id, type, label: "Shop now", url: "", align: "center" };
     case "products":
-      return { id, type, productIds: [], columns: 2, limit: 6, buttonLabel: "Shop", showButton: true };
+      return {
+        id,
+        type,
+        productIds: [],
+        columns: 2,
+        limit: 6,
+        imageSize: "md",
+        buttonLabel: "Shop",
+        showButton: true,
+      };
     case "category":
       return { id, type, categoryId: "", align: "left" };
     case "image":

@@ -43,6 +43,14 @@ export const LOGO_SIZE_PX: Record<ImageSize, number> = {
   full: 240,
 };
 
+/** Max square thumb for product cards (caps 1-column full-bleed). */
+export const PRODUCT_THUMB_SIZE_PX: Record<ImageSize, number> = {
+  sm: 160,
+  md: 240,
+  lg: 320,
+  full: 552,
+};
+
 function safeUrl(raw: string | undefined, allowMailto = true): string | null {
   const u = raw?.trim() ?? "";
   const re = allowMailto ? /^(https?:\/\/|mailto:)/i : /^https?:\/\//i;
@@ -133,6 +141,7 @@ function productsGrid(
   brand: EmailBrand,
   buttonLabel: string,
   showButton: boolean,
+  maxThumb: number,
 ): string {
   const byId = new Map(views.map((v) => [v.id, v]));
   const items = ids
@@ -140,7 +149,7 @@ function productsGrid(
     .filter((v): v is ProductView => Boolean(v))
     .slice(0, limit);
   if (items.length === 0) return "";
-  const cellW = Math.floor((552 - 12 * (cols - 1)) / cols);
+  const cellW = Math.min(maxThumb, Math.floor((552 - 12 * (cols - 1)) / cols));
   const rows: string[] = [];
   for (let i = 0; i < items.length; i += cols) {
     const slice = items.slice(i, i + cols);
@@ -225,14 +234,18 @@ export function compileBlock(block: EmailBlock, ctx: BlockContext): string {
     }
     case "products": {
       const limit = block.limit ?? Math.min(6, Math.max(1, block.productIds.length || 6));
+      const cols = block.columns ?? 2;
+      // 1-up cards default to medium so a single product is not full-bleed.
+      const imageSize = block.imageSize ?? (cols === 1 ? "md" : "full");
       const grid = productsGrid(
         block.productIds,
-        block.columns ?? 2,
+        cols,
         limit,
         ctx.productViews,
         ctx.brand,
         (block.buttonLabel ?? "Shop").trim() || "Shop",
         block.showButton !== false,
+        PRODUCT_THUMB_SIZE_PX[imageSize],
       );
       return grid ? row(grid, "12px 18px") : "";
     }

@@ -58,6 +58,8 @@ export const productsBlockSchema = z.object({
   columns: z.union([z.literal(1), z.literal(2), z.literal(3)]).optional(),
   /** Max products shown (from the curated list). */
   limit: z.number().int().min(1).max(12).optional(),
+  /** Cap for square product thumbs (especially useful with 1 card per row). */
+  imageSize: imageSizeSchema.optional(),
   buttonLabel: z.string().optional(),
   showButton: z.boolean().optional(),
 });

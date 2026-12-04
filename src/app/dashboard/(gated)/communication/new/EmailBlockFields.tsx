@@ -161,6 +161,11 @@ export default function EmailBlockFields({
               <option value={3}>3</option>
             </select>
           </label>
+          <EmailImageSizeField
+            label="Card image size"
+            value={block.imageSize ?? ((block.columns ?? 2) === 1 ? "md" : "full")}
+            onChange={(imageSize) => onChange({ ...block, imageSize })}
+          />
           <label className="flex items-center gap-2">
             <input
               type="checkbox"
