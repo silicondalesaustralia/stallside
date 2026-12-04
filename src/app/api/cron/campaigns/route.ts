@@ -86,11 +86,14 @@ async function runSmsTransactionalCron(): Promise<{
   const { processTransactionalSmsOutbox } = await import(
     "@/lib/sms/transactional-process"
   );
+  const { ownerAllowedForTransactionalSms } = await import(
+    "@/lib/sms/transactional-allowlist"
+  );
   for (let i = 0; i < SMS_TX_BATCH_LOOPS; i += 1) {
     if (Date.now() - started > SMS_CRON_BUDGET_MS) break;
     const batch = await processTransactionalSmsOutbox({
       limit: 15,
-      ownerAllowed: ownerAllowedForSmsCron,
+      ownerAllowed: ownerAllowedForTransactionalSms,
     });
     txProcessed += batch.processed;
     txSent += batch.sent;

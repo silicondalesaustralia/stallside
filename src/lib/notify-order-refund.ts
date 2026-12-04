@@ -43,12 +43,6 @@ export async function notifyOrderRefund(
      <p style="font-size:12px;color:#56684F">It can take a few business days to show on your statement. Questions? Reply to ${shop}.</p>`,
     { kind: "order_customer" },
   );
-  void import("@/lib/sms/transactional-hooks")
-    .then(({ hookOrderRefundTransactionalSms }) =>
-      hookOrderRefundTransactionalSms(orderId, refundedThisTimeCents),
-    )
-    .catch((error) => {
-      console.error("Transactional SMS refund enqueue failed", error);
-    });
+  // SMS refund confirmations are enqueued from issueOrderRefund independently of email.
   return true;
 }

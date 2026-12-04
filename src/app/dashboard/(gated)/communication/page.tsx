@@ -363,7 +363,9 @@ export default async function CommunicationPage({
             title: a.title,
             triggerDescription: a.triggerDescription,
             personalisationFields: a.personalisationFields,
+            personalisationLabels: a.personalisationLabels,
             templateBody: a.templateBody,
+            templatePreview: a.templatePreview,
             samplePreview: a.samplePreview,
             estimatedCredits: a.estimatedCredits,
             enabled: a.enabled,
@@ -371,13 +373,17 @@ export default async function CommunicationPage({
           automationActivity={automationActivityRows.map((a) => ({
             id: a.id,
             automationKey: a.automationKey,
+            eventName: a.eventName,
             status: a.status,
+            statusLabel: a.statusLabel,
             orderId: a.orderId,
+            orderRef: a.orderRef,
             skipReason: a.skipReason,
             errorMessage: a.errorMessage,
             scheduledFor: a.scheduledFor?.toISOString() ?? null,
             createdAt: a.createdAt.toISOString(),
             messageId: a.messageId,
+            isPracticeTest: a.isPracticeTest,
           }))}
         />
       ) : null}

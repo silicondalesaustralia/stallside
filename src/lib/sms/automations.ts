@@ -2,6 +2,8 @@ import type { SmsAutomationKey } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import {
   TRANSACTIONAL_SMS_TEMPLATES,
+  TRANSACTIONAL_SMS_FIELD_LABELS,
+  friendlyTemplatePreview,
   type TransactionalSmsTemplateId,
 } from "./templates";
 import { analyzeSmsBody } from "./segments";
@@ -14,48 +16,68 @@ export type AutomationCatalogItem = {
   title: string;
   triggerDescription: string;
   personalisationFields: string[];
+  personalisationLabels: string[];
   templateBody: string;
+  templatePreview: string;
   samplePreview: string;
   estimatedCredits: number;
+};
+
+export const AUTOMATION_TITLES: Record<SmsAutomationKey, string> = {
+  order_confirmed: "Order confirmation",
+  payment_received: "Payment confirmation",
+  order_ready: "Ready for collection",
+  pickup_reminder: "Scheduled pickup reminder",
+  order_shipped: "Shipping confirmation",
+  order_cancelled: "Order cancellation",
+  refund_confirmation: "Refund confirmation",
 };
 
 const CATALOG: AutomationCatalogItem[] = [
   {
     key: "order_confirmed",
     templateId: "order_confirmed",
-    title: "Order confirmation",
-    triggerDescription: "When an order is successfully paid or deposit-confirmed.",
+    title: AUTOMATION_TITLES.order_confirmed,
+    triggerDescription:
+      "When an order is successfully paid or deposit-confirmed. May also send with payment confirmation when the order is fully paid in the same step.",
     personalisationFields: ["firstName", "businessName", "orderRef"],
+    personalisationLabels: [],
     templateBody: TRANSACTIONAL_SMS_TEMPLATES.order_confirmed.body,
+    templatePreview: "",
     samplePreview: "",
     estimatedCredits: 1,
   },
   {
     key: "payment_received",
     templateId: "payment_received",
-    title: "Payment confirmation",
-    triggerDescription: "When an order reaches fully paid status.",
+    title: AUTOMATION_TITLES.payment_received,
+    triggerDescription:
+      "When an order reaches fully paid status (including balance capture). Can fire alongside order confirmation on a single full payment.",
     personalisationFields: ["firstName", "businessName", "orderRef", "paymentAmount"],
+    personalisationLabels: [],
     templateBody: TRANSACTIONAL_SMS_TEMPLATES.payment_received.body,
+    templatePreview: "",
     samplePreview: "",
     estimatedCredits: 1,
   },
   {
     key: "order_ready",
     templateId: "order_ready",
-    title: "Ready for collection",
-    triggerDescription: "When ops marks the order Ready for pickup/collection.",
+    title: AUTOMATION_TITLES.order_ready,
+    triggerDescription: "When Collections/ops marks the order Ready for pickup/collection.",
     personalisationFields: ["firstName", "businessName", "orderRef", "pickupLocation"],
+    personalisationLabels: [],
     templateBody: TRANSACTIONAL_SMS_TEMPLATES.order_ready.body,
+    templatePreview: "",
     samplePreview: "",
     estimatedCredits: 1,
   },
   {
     key: "pickup_reminder",
     templateId: "pickup_reminder",
-    title: "Scheduled pickup reminder",
+    title: AUTOMATION_TITLES.pickup_reminder,
     triggerDescription:
-      "Before a scheduled collection time (rechecks status; cancels if collected/cancelled).",
+      "Before a scheduled collection time (rechecks status and original collection time; cancels if collected/cancelled or the time changed).",
     personalisationFields: [
       "firstName",
       "businessName",
@@ -63,37 +85,45 @@ const CATALOG: AutomationCatalogItem[] = [
       "pickupWhen",
       "pickupLocation",
     ],
+    personalisationLabels: [],
     templateBody: TRANSACTIONAL_SMS_TEMPLATES.pickup_reminder.body,
+    templatePreview: "",
     samplePreview: "",
     estimatedCredits: 1,
   },
   {
     key: "order_shipped",
     templateId: "order_shipped",
-    title: "Shipping confirmation",
+    title: AUTOMATION_TITLES.order_shipped,
     triggerDescription: "When a delivery order is marked shipped with tracking.",
     personalisationFields: ["firstName", "businessName", "orderRef", "tracking"],
+    personalisationLabels: [],
     templateBody: TRANSACTIONAL_SMS_TEMPLATES.order_shipped.body,
+    templatePreview: "",
     samplePreview: "",
     estimatedCredits: 1,
   },
   {
     key: "order_cancelled",
     templateId: "order_cancelled",
-    title: "Order cancellation",
+    title: AUTOMATION_TITLES.order_cancelled,
     triggerDescription: "When ops marks the order Cancelled.",
     personalisationFields: ["firstName", "businessName", "orderRef"],
+    personalisationLabels: [],
     templateBody: TRANSACTIONAL_SMS_TEMPLATES.order_cancelled.body,
+    templatePreview: "",
     samplePreview: "",
     estimatedCredits: 1,
   },
   {
     key: "refund_confirmation",
     templateId: "refund_confirmation",
-    title: "Refund confirmation",
+    title: AUTOMATION_TITLES.refund_confirmation,
     triggerDescription: "When a customer refund is issued on an order.",
     personalisationFields: ["firstName", "businessName", "orderRef", "paymentAmount"],
+    personalisationLabels: [],
     templateBody: TRANSACTIONAL_SMS_TEMPLATES.refund_confirmation.body,
+    templatePreview: "",
     samplePreview: "",
     estimatedCredits: 1,
   },
@@ -121,6 +151,10 @@ export function listAutomationCatalog(businessName = "Your business"): Automatio
     const estimatedCredits = Math.max(1, analyzeSmsBody(finalBody).segmentCount);
     return {
       ...item,
+      personalisationLabels: item.personalisationFields.map(
+        (f) => TRANSACTIONAL_SMS_FIELD_LABELS[f] ?? f,
+      ),
+      templatePreview: friendlyTemplatePreview(item.templateBody),
       samplePreview: finalBody,
       estimatedCredits,
     };
@@ -183,8 +217,27 @@ export async function setAutomationEnabled(input: {
   });
 }
 
-export async function listRecentAutomationActivity(ownerId: string, take = 20) {
-  return prisma.smsAutomationOutbox.findMany({
+export type AutomationActivityView = {
+  id: string;
+  automationKey: SmsAutomationKey;
+  eventName: string;
+  status: string;
+  statusLabel: string;
+  orderId: string | null;
+  orderRef: string | null;
+  skipReason: string | null;
+  errorMessage: string | null;
+  scheduledFor: Date | null;
+  createdAt: Date;
+  messageId: string | null;
+  isPracticeTest: boolean;
+};
+
+export async function listRecentAutomationActivity(
+  ownerId: string,
+  take = 20,
+): Promise<AutomationActivityView[]> {
+  const rows = await prisma.smsAutomationOutbox.findMany({
     where: { ownerId },
     orderBy: { createdAt: "desc" },
     take: Math.min(Math.max(take, 1), 50),
@@ -198,6 +251,49 @@ export async function listRecentAutomationActivity(ownerId: string, take = 20) {
       scheduledFor: true,
       createdAt: true,
       messageId: true,
+      payload: true,
+      idempotencyKey: true,
     },
+  });
+
+  const orderIds = [
+    ...new Set(rows.map((r) => r.orderId).filter((id): id is string => Boolean(id))),
+  ];
+  const orders = orderIds.length
+    ? await prisma.order.findMany({
+        where: { ownerId, id: { in: orderIds } },
+        select: { id: true, orderNumber: true },
+      })
+    : [];
+  const orderRefById = new Map(orders.map((o) => [o.id, o.orderNumber]));
+
+  return rows.map((a) => {
+    const payload =
+      a.payload && typeof a.payload === "object"
+        ? (a.payload as Record<string, unknown>)
+        : {};
+    const isPracticeTest =
+      payload.source === "practice_test" || a.idempotencyKey.startsWith("tx:practice-test:");
+    const statusLabel =
+      a.status === "SENT" && isPracticeTest
+        ? "Practice completed"
+        : a.status === "SENT"
+          ? "Sent (practice)"
+          : a.status;
+    return {
+      id: a.id,
+      automationKey: a.automationKey,
+      eventName: AUTOMATION_TITLES[a.automationKey] ?? a.automationKey,
+      status: a.status,
+      statusLabel,
+      orderId: a.orderId,
+      orderRef: a.orderId ? orderRefById.get(a.orderId) ?? null : null,
+      skipReason: a.skipReason,
+      errorMessage: a.errorMessage,
+      scheduledFor: a.scheduledFor,
+      createdAt: a.createdAt,
+      messageId: a.messageId,
+      isPracticeTest,
+    };
   });
 }

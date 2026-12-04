@@ -21,4 +21,15 @@ test("renderTransactionalSmsTemplate fills tokens", () => {
   assert.match(body, /42/);
   assert.match(body, /Green Valley/);
   assert.match(body, /farm gate/);
+  assert.match(body, / - /);
+});
+
+test("unicode first names preserved in templates", () => {
+  const body = renderTransactionalSmsTemplate("order_confirmed", {
+    firstName: "日本語",
+    orderRef: "A1",
+    businessName: "Café",
+  });
+  assert.match(body, /日本語/);
+  assert.match(body, /Café/);
 });

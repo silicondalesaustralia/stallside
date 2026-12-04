@@ -1,85 +1,103 @@
+import { randomUUID } from "crypto";
 import { prisma } from "@/lib/prisma";
 import type { SmsAutomationKey } from "@/generated/prisma/client";
-import { setAutomationEnabled } from "./automations";
-import {
-  enqueueTransactionalSms,
-  schedulePickupReminderForOrder,
-} from "./transactional-enqueue";
-import { drainOwnerTransactionalPractice } from "./transactional-process";
+import { enqueueTransactionalSms } from "./transactional-enqueue";
+import { processSingleTransactionalOutbox } from "./transactional-process";
 
-/** Practice-test an automation against the owner's latest eligible order. No Twilio. */
+/**
+ * Isolated manual practice test. Never Twilio.
+ * - Does NOT enable automations
+ * - Does NOT drain unrelated pending outbox rows
+ * - Does NOT cancel/reschedule genuine reminders
+ * - Does NOT create/modify customers, order links, or order data
+ */
 export async function practiceTestAutomation(input: {
   ownerId: string;
   automationKey: SmsAutomationKey;
 }): Promise<{ ok: true; message: string } | { ok: false; error: string }> {
-  await setAutomationEnabled({
-    ownerId: input.ownerId,
-    automationKey: input.automationKey,
-    enabled: true,
-  });
+  const practiceTestId = randomUUID();
+  const key = input.automationKey;
 
+  // Read-only sample context from latest eligible order (no writes).
   const order = await prisma.order.findFirst({
     where: {
       ownerId: input.ownerId,
       paymentStatus: {
         in: ["PAID", "DEPOSIT_PAID", "BALANCE_DUE", "CUSTOMER_CONFIRMED"],
       },
+      customerId: { not: null },
     },
     orderBy: { createdAt: "desc" },
     select: {
       id: true,
       customerId: true,
-      collectionAt: true,
       totalCents: true,
+      orderNumber: true,
     },
   });
-  if (!order) {
+  if (!order?.customerId) {
     return {
       ok: false,
-      error: "No recent paid order to practice against. Place a test order first.",
+      error:
+        "No recent paid order with a linked customer to practice against. Place a test order first.",
     };
   }
 
-  const stamp = Date.now();
-  const key = input.automationKey;
-
-  if (key === "pickup_reminder") {
-    const collectionAt =
-      order.collectionAt && order.collectionAt.getTime() > Date.now() + 3_600_000
-        ? order.collectionAt
-        : new Date(Date.now() + 26 * 60 * 60_000);
-    await schedulePickupReminderForOrder({
-      ownerId: input.ownerId,
-      orderId: order.id,
-      collectionAt,
-      customerId: order.customerId,
-    });
-    await prisma.smsAutomationOutbox.updateMany({
-      where: {
-        ownerId: input.ownerId,
-        orderId: order.id,
-        automationKey: "pickup_reminder",
-        status: "PENDING",
-      },
-      data: { scheduledFor: new Date() },
-    });
-  } else {
-    await enqueueTransactionalSms({
-      ownerId: input.ownerId,
-      orderId: order.id,
-      automationKey: key,
-      idempotencyKey: `tx:practice:${key}:${order.id}:${stamp}`,
-      customerId: order.customerId,
-      payload:
-        key === "payment_received" || key === "refund_confirmation"
-          ? { paymentAmountCents: order.totalCents }
-          : null,
-    });
+  const customer = await prisma.customer.findFirst({
+    where: { id: order.customerId, ownerId: input.ownerId },
+    select: { id: true, phone: true },
+  });
+  if (!customer?.phone) {
+    return {
+      ok: false,
+      error: "That order’s customer has no phone number for a practice test.",
+    };
   }
 
-  const drained = await drainOwnerTransactionalPractice(input.ownerId, 8);
+  const idempotencyKey = `tx:practice-test:${key}:${practiceTestId}`;
+  const enqueued = await enqueueTransactionalSms({
+    ownerId: input.ownerId,
+    orderId: order.id,
+    automationKey: key,
+    idempotencyKey,
+    customerId: customer.id,
+    scheduledFor: new Date(),
+    practiceTest: true,
+    payload: {
+      source: "practice_test",
+      practiceTestId,
+      paymentAmountCents:
+        key === "payment_received" || key === "refund_confirmation"
+          ? order.totalCents
+          : undefined,
+      sampleOrderRef: order.orderNumber,
+    },
+  });
+
+  if (!enqueued.ok || !enqueued.id) {
+    return {
+      ok: false,
+      error: enqueued.ok
+        ? `Practice test not queued (${enqueued.skipped ?? "unknown"}).`
+        : enqueued.error,
+    };
+  }
+
+  const drained = await processSingleTransactionalOutbox(input.ownerId, enqueued.id);
+  if (drained.sent > 0) {
+    return {
+      ok: true,
+      message: `Practice completed for ${key.replaceAll("_", " ")} (sample order ${order.orderNumber}).`,
+    };
+  }
+  if (drained.skipped > 0) {
+    return {
+      ok: false,
+      error: "Practice test was skipped (phone, consent, or suppression). Automations were not changed.",
+    };
+  }
   return {
-    ok: true,
-    message: `Practice run finished · processed ${drained.processed} · sent ${drained.sent}`,
+    ok: false,
+    error: "Practice test did not complete. Automations were not changed.",
   };
 }
