@@ -5,6 +5,9 @@ import { monthlySmsAllowance, smsCreditPeriodKey } from "./packs";
 
 export const ALLOWANCE_REASON = "allowance";
 export const PURCHASED_REASON = "credits";
+/** Simulated dry-run balance — never counted toward live customer credits. */
+export const DRY_RUN_REASON = "dry_run_sim";
+export const DRY_RUN_SOURCE = "dry_run";
 
 export type SmsCreditSummary = {
   allowance: number;
@@ -24,20 +27,43 @@ export class SmsCreditsExhaustedError extends Error {
   }
 }
 
-export type LedgerDb = Prisma.TransactionClient;
+export type LedgerDb = Prisma.TransactionClient | typeof prisma;
+
+export type SmsCreditMode = "live" | "dry_run";
 
 export async function summaryWithDb(
   db: LedgerDb,
   ownerId: string,
   isPro: boolean,
+  mode: SmsCreditMode = "live",
 ): Promise<SmsCreditSummary> {
+  if (mode === "dry_run") {
+    const rows = await db.smsCreditLedger.aggregate({
+      where: { ownerId, reason: DRY_RUN_REASON, periodKey: smsCreditPeriodKey() },
+      _sum: { delta: true },
+    });
+    const allowance = monthlySmsAllowance(isPro);
+    const used = Math.max(0, -(rows._sum.delta ?? 0));
+    const allowanceLeft = Math.max(0, allowance - used);
+    return {
+      allowance,
+      allowanceUsed: used,
+      allowanceLeft,
+      purchased: 0,
+      available: allowanceLeft,
+    };
+  }
+
   const [allowanceRows, creditRows] = await Promise.all([
     db.smsCreditLedger.aggregate({
       where: { ownerId, reason: ALLOWANCE_REASON, periodKey: smsCreditPeriodKey() },
       _sum: { delta: true },
     }),
     db.smsCreditLedger.aggregate({
-      where: { ownerId, reason: { not: ALLOWANCE_REASON } },
+      where: {
+        ownerId,
+        reason: { notIn: [ALLOWANCE_REASON, DRY_RUN_REASON] },
+      },
       _sum: { delta: true },
     }),
   ]);
@@ -54,36 +80,69 @@ export async function summaryWithDb(
   };
 }
 
-export function loadSmsCreditSummary(ownerId: string, isPro: boolean) {
-  return summaryWithDb(prisma, ownerId, isPro);
+export function loadSmsCreditSummary(
+  ownerId: string,
+  isPro: boolean,
+  mode: SmsCreditMode = "live",
+) {
+  return summaryWithDb(prisma, ownerId, isPro, mode);
 }
 
-/**
- * Reserve/deduct segments for a send. Idempotent on actionId.
- * When enforcement is off, still writes ledger rows for history unless skipLedger.
- */
-export async function consumeSmsCredits(input: {
+type ConsumeInput = {
   ownerId: string;
   isPro: boolean;
   actionId: string;
   segments: number;
+  mode?: SmsCreditMode;
+  /** Optional existing transaction — consume is atomic with caller when provided. */
+  db?: LedgerDb;
   skipIfDisabled?: boolean;
-}): Promise<void> {
+};
+
+/**
+ * Reserve/deduct segments for a send. Idempotent on actionId.
+ * Dry-run mode writes only `dry_run_sim` rows and never touches live balances.
+ */
+export async function consumeSmsCredits(input: ConsumeInput): Promise<void> {
   const { ownerId, actionId, segments } = input;
+  const mode = input.mode ?? "live";
   if (!Number.isInteger(segments) || segments <= 0) return;
   if (input.skipIfDisabled && !isSmsCreditEnforcementEnabled()) return;
 
-  await prisma.$transaction(async (tx) => {
+  const run = async (tx: LedgerDb) => {
     await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${ownerId} FOR UPDATE`;
     const already = await tx.smsCreditLedger.findFirst({
-      where: { ownerId, source: "consume", actionId },
+      where: {
+        ownerId,
+        source: mode === "dry_run" ? DRY_RUN_SOURCE : "consume",
+        actionId,
+      },
       select: { id: true },
     });
     if (already) return;
 
-    const summary = await summaryWithDb(tx, ownerId, input.isPro);
-    if (isSmsCreditEnforcementEnabled() && summary.available < segments) {
+    const summary = await summaryWithDb(tx, ownerId, input.isPro, mode);
+    if (mode === "live" && isSmsCreditEnforcementEnabled() && summary.available < segments) {
       throw new SmsCreditsExhaustedError(segments, summary.available);
+    }
+    // Dry-run never enforces against live; simulated balance is informational only
+    // unless a future dry-run enforcement flag is added.
+
+    if (mode === "dry_run") {
+      await tx.smsCreditLedger.createMany({
+        data: [
+          {
+            ownerId,
+            actionId,
+            source: DRY_RUN_SOURCE,
+            reason: DRY_RUN_REASON,
+            delta: -segments,
+            periodKey: smsCreditPeriodKey(),
+            segments,
+          },
+        ],
+      });
+      return;
     }
 
     const fromAllowance = Math.min(summary.allowanceLeft, segments);
@@ -111,43 +170,61 @@ export async function consumeSmsCredits(input: {
       });
     }
     if (rows.length) await tx.smsCreditLedger.createMany({ data: rows });
-  });
+  };
+
+  if (input.db) {
+    await run(input.db);
+    return;
+  }
+  await prisma.$transaction(async (tx) => run(tx));
 }
 
-/** Refund segments after a failed send. Idempotent on actionId. */
+/** Refund segments after a failed send. Idempotent on actionId. Never refunds a sibling success. */
 export async function refundSmsCredits(input: {
   ownerId: string;
   actionId: string;
   segments: number;
+  mode?: SmsCreditMode;
+  db?: LedgerDb;
 }): Promise<void> {
   const { ownerId, actionId, segments } = input;
+  const mode = input.mode ?? "live";
   if (!Number.isInteger(segments) || segments <= 0) return;
-  await prisma.$transaction(async (tx) => {
+
+  const run = async (tx: LedgerDb) => {
     await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${ownerId} FOR UPDATE`;
+    const refundSource = mode === "dry_run" ? "dry_run_refund" : "refund";
+    const consumeSource = mode === "dry_run" ? DRY_RUN_SOURCE : "consume";
     const already = await tx.smsCreditLedger.findFirst({
-      where: { ownerId, source: "refund", actionId },
+      where: { ownerId, source: refundSource, actionId },
       select: { id: true },
     });
     if (already) return;
     const consumed = await tx.smsCreditLedger.findMany({
-      where: { ownerId, source: "consume", actionId },
+      where: { ownerId, source: consumeSource, actionId },
     });
     if (!consumed.length) return;
     await tx.smsCreditLedger.createMany({
       data: consumed.map((row) => ({
         ownerId,
         actionId,
-        source: "refund",
+        source: refundSource,
         reason: row.reason,
         delta: -row.delta,
         periodKey: row.periodKey,
         segments: row.segments ?? undefined,
       })),
     });
-  });
+  };
+
+  if (input.db) {
+    await run(input.db);
+    return;
+  }
+  await prisma.$transaction(async (tx) => run(tx));
 }
 
-/** Admin adjustment (positive or negative). */
+/** Admin adjustment (positive or negative). Live credits only. */
 export async function adminAdjustSmsCredits(input: {
   ownerId: string;
   actionId: string;

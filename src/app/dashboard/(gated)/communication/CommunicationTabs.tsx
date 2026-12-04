@@ -1,20 +1,26 @@
 import Link from "next/link";
+import { isSmsFeatureVisible } from "@/lib/sms/flags";
 
 export type CommunicationTab = "email" | "sms";
 
 export function communicationTabFrom(tab: string | undefined): CommunicationTab {
-  return tab === "sms" ? "sms" : "email";
+  // SMS tab only selectable when feature visibility is on; otherwise force email.
+  if (tab === "sms" && isSmsFeatureVisible()) return "sms";
+  return "email";
 }
 
-const TABS: { id: CommunicationTab; label: string; badge?: string }[] = [
-  { id: "email", label: "Email" },
-  { id: "sms", label: "SMS", badge: "Dry-run" },
-];
-
 export default function CommunicationTabs({ active }: { active: CommunicationTab }) {
+  const smsVisible = isSmsFeatureVisible();
+  const tabs: { id: CommunicationTab; label: string; badge?: string }[] = [
+    { id: "email", label: "Email" },
+  ];
+  if (smsVisible) {
+    tabs.push({ id: "sms", label: "SMS", badge: "Dry-run" });
+  }
+
   return (
     <nav className="flex flex-wrap gap-2" aria-label="Message channels">
-      {TABS.map((tab) => (
+      {tabs.map((tab) => (
         <Link
           key={tab.id}
           href={tab.id === "email" ? "/dashboard/communication" : `/dashboard/communication?tab=${tab.id}`}

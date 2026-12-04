@@ -14,28 +14,43 @@ export function normalizeToE164(
   const trimmed = raw.trim();
   if (!trimmed) return null;
 
+  // Reject emails / obvious non-phones early.
+  if (trimmed.includes("@")) return null;
+
   if (trimmed.startsWith("+")) {
     const digits = trimmed.slice(1).replace(DIGITS, "");
-    if (digits.length < 8 || digits.length > 15) return null;
+    if (!/^[1-9]\d{7,14}$/.test(digits)) return null;
     return `+${digits}`;
   }
 
   const digits = trimmed.replace(DIGITS, "");
   if (!digits) return null;
+  // Reject vanity / too-short / too-long local inputs.
+  if (digits.length < 8 || digits.length > 15) return null;
 
   if (defaultRegion === "AU") {
-    if (digits.startsWith("61") && digits.length >= 11) return `+${digits}`;
-    if (digits.startsWith("0") && digits.length === 10) return `+61${digits.slice(1)}`;
+    if (digits.startsWith("61") && digits.length === 11) return `+${digits}`;
+    if (digits.startsWith("0") && digits.length === 10) {
+      // AU mobiles 04xxxxxxxx; landlines also 10 digits — accept both as E.164.
+      return `+61${digits.slice(1)}`;
+    }
     if (digits.length === 9 && digits.startsWith("4")) return `+61${digits}`;
+    return null;
   }
   if (defaultRegion === "US" || defaultRegion === "GB" || defaultRegion === "NZ") {
     const cc = defaultRegion === "US" ? "1" : defaultRegion === "GB" ? "44" : "64";
-    if (digits.startsWith(cc) && digits.length >= 10) return `+${digits}`;
-    if (digits.startsWith("0")) return `+${cc}${digits.slice(1)}`;
+    if (digits.startsWith(cc) && digits.length >= 10 && digits.length <= 15) {
+      return `+${digits}`;
+    }
+    if (digits.startsWith("0") && digits.length >= 9) {
+      return `+${cc}${digits.slice(1)}`;
+    }
+    if (defaultRegion === "US" && digits.length === 10) return `+1${digits}`;
     if (digits.length >= 9 && digits.length <= 11) return `+${cc}${digits}`;
+    return null;
   }
 
-  if (digits.length >= 10 && digits.length <= 15) return `+${digits}`;
+  if (/^[1-9]\d{9,14}$/.test(digits)) return `+${digits}`;
   return null;
 }
 

@@ -22,6 +22,14 @@ function gsm7Length(text: string): number {
   return len;
 }
 
+/**
+ * UCS-2 / UTF-16 code-unit length (SMS encoding uses UTF-16, not Unicode code points).
+ * Surrogate pairs (emoji) count as 2 units — JS `string.length` already does this.
+ */
+export function ucs2CodeUnitLength(text: string): number {
+  return text.length;
+}
+
 /** Number of SMS segments required for `body`. */
 export function smsSegmentCount(body: string): number {
   if (!body) return 0;
@@ -30,7 +38,8 @@ export function smsSegmentCount(body: string): number {
     if (len <= 160) return 1;
     return Math.ceil(len / 153);
   }
-  const len = [...body].length;
+  // Must use UTF-16 code units, not [...body] code-point count (emoji undercount bug).
+  const len = ucs2CodeUnitLength(body);
   if (len <= 70) return 1;
   return Math.ceil(len / 67);
 }

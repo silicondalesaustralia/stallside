@@ -3,7 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { assertCanSendSms } from "./consent";
 import { getOwnerCustomer } from "./consent-db";
 import { isSmsSendingEnabled } from "./flags";
-import { consumeSmsCredits, refundSmsCredits } from "./ledger";
+import { consumeSmsCredits } from "./ledger";
 import { smsSegmentCount } from "./segments";
 
 export type DryRunSendInput = {
@@ -11,20 +11,47 @@ export type DryRunSendInput = {
   customerId: string;
   body: string;
   purpose: SmsPurpose;
-  /** Duplicate-send protection key (unique per owner). */
+  /**
+   * Stable client/request id (no timestamps). Unique per owner via @@unique([ownerId, idempotencyKey]).
+   */
   idempotencyKey: string;
   isPro?: boolean;
   campaignId?: string;
 };
 
 export type DryRunSendResult =
-  | { ok: true; messageId: string; status: "DRY_RUN"; segmentCount: number; provider: "DRY_RUN" }
+  | {
+      ok: true;
+      messageId: string;
+      status: "DRY_RUN";
+      segmentCount: number;
+      provider: "DRY_RUN";
+      replayed?: boolean;
+    }
   | { ok: false; reason: string };
+
+function payloadMatches(
+  existing: {
+    customerId: string | null;
+    body: string;
+    purpose: SmsPurpose;
+    segmentCount: number;
+  },
+  expected: { customerId: string; body: string; purpose: SmsPurpose; segmentCount: number },
+): boolean {
+  return (
+    existing.customerId === expected.customerId &&
+    existing.body === expected.body &&
+    existing.purpose === expected.purpose &&
+    existing.segmentCount === expected.segmentCount
+  );
+}
 
 /**
  * Phase 1 sender: always dry-run (no Twilio HTTP).
- * Even if SMS_SENDING_ENABLED is true, live Twilio is not wired yet —
- * this function refuses live sends and records DRY_RUN audits only.
+ * Message create + simulated credit ledger are atomic under an owner row lock.
+ * Concurrent duplicates with the same idempotency key replay the existing row
+ * and never refund a successful charge.
  */
 export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRunSendResult> {
   const customer = await getOwnerCustomer(input.ownerId, input.customerId);
@@ -36,81 +63,123 @@ export async function sendOwnerSmsDryRun(input: DryRunSendInput): Promise<DryRun
 
   const segmentCount = Math.max(1, smsSegmentCount(input.body));
   const actionId = `sms:${input.idempotencyKey}`;
-
-  const existing = await prisma.smsMessage.findFirst({
-    where: { ownerId: input.ownerId, idempotencyKey: input.idempotencyKey },
-    select: { id: true, status: true, segmentCount: true },
-  });
-  if (existing) {
-    return {
-      ok: true,
-      messageId: existing.id,
-      status: "DRY_RUN",
-      segmentCount: existing.segmentCount,
-      provider: "DRY_RUN",
-    };
-  }
+  const expected = {
+    customerId: customer.id,
+    body: input.body,
+    purpose: input.purpose,
+    segmentCount,
+  };
 
   // Live path not implemented — kill-switch or not, never call Twilio here.
-  if (isSmsSendingEnabled()) {
-    // Still dry-run in Phase 1; log intent via audit row below.
-  }
-
-  await consumeSmsCredits({
-    ownerId: input.ownerId,
-    isPro: input.isPro ?? false,
-    actionId,
-    segments: segmentCount,
-  });
+  void isSmsSendingEnabled();
 
   try {
-    const thread = await prisma.smsThread.upsert({
-      where: {
-        ownerId_peerE164: { ownerId: input.ownerId, peerE164: gate.toE164 },
-      },
-      create: {
-        ownerId: input.ownerId,
-        customerId: customer.id,
-        peerE164: gate.toE164,
-      },
-      update: {
-        lastMessageAt: new Date(),
-        customerId: customer.id,
-      },
-    });
+    return await prisma.$transaction(async (tx) => {
+      await tx.$queryRaw`SELECT id FROM "Owner" WHERE id = ${input.ownerId} FOR UPDATE`;
 
-    const message = await prisma.smsMessage.create({
-      data: {
+      const existing = await tx.smsMessage.findFirst({
+        where: { ownerId: input.ownerId, idempotencyKey: input.idempotencyKey },
+        select: {
+          id: true,
+          status: true,
+          segmentCount: true,
+          customerId: true,
+          body: true,
+          purpose: true,
+        },
+      });
+      if (existing) {
+        if (!payloadMatches(existing, expected)) {
+          return { ok: false as const, reason: "idempotency_conflict" };
+        }
+        return {
+          ok: true as const,
+          messageId: existing.id,
+          status: "DRY_RUN" as const,
+          segmentCount: existing.segmentCount,
+          provider: "DRY_RUN" as const,
+          replayed: true,
+        };
+      }
+
+      const thread = await tx.smsThread.upsert({
+        where: {
+          ownerId_peerE164: { ownerId: input.ownerId, peerE164: gate.toE164 },
+        },
+        create: {
+          ownerId: input.ownerId,
+          customerId: customer.id,
+          peerE164: gate.toE164,
+        },
+        update: {
+          lastMessageAt: new Date(),
+          customerId: customer.id,
+        },
+      });
+
+      // Simulated dry-run credits only — never touches live allowance/purchased.
+      await consumeSmsCredits({
         ownerId: input.ownerId,
-        customerId: customer.id,
-        threadId: thread.id,
-        direction: "OUTBOUND",
-        toE164: gate.toE164,
-        fromE164: process.env.TWILIO_SMS_FROM || null,
-        body: input.body,
-        purpose: input.purpose,
-        provider: "DRY_RUN",
-        status: "DRY_RUN",
-        idempotencyKey: input.idempotencyKey,
-        campaignId: input.campaignId,
+        isPro: input.isPro ?? false,
+        actionId,
+        segments: segmentCount,
+        mode: "dry_run",
+        db: tx,
+      });
+
+      const message = await tx.smsMessage.create({
+        data: {
+          ownerId: input.ownerId,
+          customerId: customer.id,
+          threadId: thread.id,
+          direction: "OUTBOUND",
+          toE164: gate.toE164,
+          fromE164: process.env.TWILIO_SMS_FROM || null,
+          body: input.body,
+          purpose: input.purpose,
+          provider: "DRY_RUN",
+          status: "DRY_RUN",
+          idempotencyKey: input.idempotencyKey,
+          campaignId: input.campaignId,
+          segmentCount,
+          attribution: "owner_outbound",
+        },
+      });
+
+      return {
+        ok: true as const,
+        messageId: message.id,
+        status: "DRY_RUN" as const,
         segmentCount,
-        attribution: "owner_outbound",
+        provider: "DRY_RUN" as const,
+      };
+    });
+  } catch (err) {
+    // Unique race: another concurrent request committed the same idempotency key.
+    // Do NOT refund — the winner's charge must stand. Replay the existing row.
+    const existing = await prisma.smsMessage.findFirst({
+      where: { ownerId: input.ownerId, idempotencyKey: input.idempotencyKey },
+      select: {
+        id: true,
+        segmentCount: true,
+        customerId: true,
+        body: true,
+        purpose: true,
       },
     });
-
-    return {
-      ok: true,
-      messageId: message.id,
-      status: "DRY_RUN",
-      segmentCount,
-      provider: "DRY_RUN",
-    };
-  } catch (err) {
-    await refundSmsCredits({
-      ownerId: input.ownerId,
-      actionId,
-      segments: segmentCount,
-    });
+    if (existing) {
+      if (!payloadMatches(existing, expected)) {
+        return { ok: false, reason: "idempotency_conflict" };
+      }
+      return {
+        ok: true,
+        messageId: existing.id,
+        status: "DRY_RUN",
+        segmentCount: existing.segmentCount,
+        provider: "DRY_RUN",
+        replayed: true,
+      };
+    }
     throw err;
   }
 }

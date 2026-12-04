@@ -16,14 +16,16 @@ import CampaignsTable from "./CampaignsTable";
 import StandingListsTable from "./StandingListsTable";
 import CommunicationTabs, { communicationTabFrom } from "./CommunicationTabs";
 import SmsFoundationsPanel from "./SmsFoundationsPanel";
+import SmsComingSoon from "./SmsComingSoon";
 import CampaignStatusTabs, { messageFilterFrom } from "./CampaignStatusTabs";
 import EmailCreditsPanel from "./EmailCreditsPanel";
 import EmailKindTabs, { emailKindFrom } from "./EmailKindTabs";
 import AbandonedCartPanel from "./AbandonedCartPanel";
 import FlowComingSoon from "./FlowComingSoon";
-import { prisma } from "@/lib/prisma";
 import { listOwnerSmsMessages } from "@/lib/sms/send";
 import { loadSmsCreditSummary } from "@/lib/sms/ledger";
+import { isSmsFeatureVisible } from "@/lib/sms/flags";
+import { listOwnerSmsCustomers } from "@/lib/sms/consent-db";
 
 export default async function CommunicationPage({
   searchParams,
@@ -41,25 +43,15 @@ export default async function CommunicationPage({
     listOwnerAbandonedCartSequences(owner.id),
     ownerIdHasProAccess(owner.id),
   ]);
+  const smsVisible = isSmsFeatureVisible();
+  const smsTabActive = tab === "sms" && smsVisible;
   const [summary, sentToday, smsCustomers, smsMessages, smsCredits] = await Promise.all([
     loadEmailCreditSummary(owner.id, isPro),
     countSentToday(owner.id),
-    tab === "sms"
-      ? prisma.customer.findMany({
-          where: { ownerId: owner.id },
-          orderBy: { updatedAt: "desc" },
-          take: 100,
-          select: {
-            id: true,
-            name: true,
-            phone: true,
-            smsMarketingOptIn: true,
-            smsOptedOut: true,
-          },
-        })
-      : Promise.resolve([]),
-    tab === "sms" ? listOwnerSmsMessages(owner.id, 30) : Promise.resolve([]),
-    tab === "sms" ? loadSmsCreditSummary(owner.id, isPro) : Promise.resolve(null),
+    smsTabActive ? listOwnerSmsCustomers(owner.id, 100) : Promise.resolve([]),
+    smsTabActive ? listOwnerSmsMessages(owner.id, 30) : Promise.resolve([]),
+    // Dry-run UI shows simulated balances only — never live customer credits.
+    smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "dry_run") : Promise.resolve(null),
   ]);
 
   const filtered = campaigns.filter((c) => {
@@ -93,7 +85,7 @@ export default async function CommunicationPage({
 
       <CommunicationTabs active={tab} />
 
-      {tab === "sms" ? (
+      {tab === "sms" && smsVisible ? (
         <SmsFoundationsPanel
           customers={smsCustomers}
           messages={smsMessages.map((m) => ({
@@ -104,6 +96,10 @@ export default async function CommunicationPage({
           creditAllowance={smsCredits?.allowance ?? 0}
         />
       ) : null}
+
+      {/* When feature flag is off, ?tab=sms is coerced to email by communicationTabFrom.
+          Keep Coming soon reachable only if a stale client still lands here somehow. */}
+      {tab === "sms" && !smsVisible ? <SmsComingSoon /> : null}
 
       {tab === "email" ? (
         <>

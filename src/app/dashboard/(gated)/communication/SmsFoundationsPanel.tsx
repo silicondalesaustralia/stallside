@@ -1,9 +1,15 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useId, useState } from "react";
 import { dryRunSmsAction, type DryRunSmsFormState } from "./sms-actions";
 
-type CustomerOption = { id: string; name: string | null; phone: string | null; smsMarketingOptIn: boolean; smsOptedOut: boolean };
+type CustomerOption = {
+  id: string;
+  name: string | null;
+  phone: string | null;
+  smsMarketingOptIn: boolean;
+  smsOptedOut: boolean;
+};
 
 type MessageRow = {
   id: string;
@@ -16,6 +22,13 @@ type MessageRow = {
   createdAt: string;
 };
 
+function newRequestId(): string {
+  if (typeof crypto !== "undefined" && "randomUUID" in crypto) {
+    return crypto.randomUUID().replace(/-/g, "");
+  }
+  return `r${Date.now().toString(36)}${Math.random().toString(36).slice(2, 10)}`;
+}
+
 export default function SmsFoundationsPanel({
   customers,
   messages,
@@ -24,11 +37,19 @@ export default function SmsFoundationsPanel({
 }: {
   customers: CustomerOption[];
   messages: MessageRow[];
+  /** Simulated dry-run balance only — not live customer credits. */
   creditAvailable: number;
   creditAllowance: number;
 }) {
+  const reactId = useId().replace(/:/g, "");
+  const [requestId, setRequestId] = useState(() => `${reactId}${newRequestId()}`.slice(0, 128));
   const [state, action, pending] = useActionState<DryRunSmsFormState | null, FormData>(
-    dryRunSmsAction,
+    async (prev, formData) => {
+      const result = await dryRunSmsAction(prev, formData);
+      // After a successful send, mint a fresh request id so the next submit is a new idempotency key.
+      if (result.ok) setRequestId(`${reactId}${newRequestId()}`.slice(0, 128));
+      return result;
+    },
     null,
   );
 
@@ -41,19 +62,22 @@ export default function SmsFoundationsPanel({
           </p>
           <h2 className="mt-1 text-lg font-semibold">SMS</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            Live sending is off. Dry-run records an audit row and credit ledger entry without calling
-            Twilio. Marketing requires opt-in; opted-out customers are blocked.
+            Live sending is off. Dry-run records an audit row and a <strong>simulated</strong> credit
+            ledger entry without calling Twilio or consuming real customer SMS credits. Marketing
+            requires opt-in; opted-out customers are blocked. Allowance figures are{" "}
+            <strong>dev placeholders only</strong>, not final entitlements.
           </p>
         </div>
         <p className="text-sm text-[var(--muted)]">
-          Credits (foundations): {creditAvailable} available · {creditAllowance} monthly allowance
-          (enforcement off by default).
+          Simulated dry-run credits: {creditAvailable} available · {creditAllowance} monthly
+          placeholder (live customer balances untouched).
         </p>
       </section>
 
       <section className="dash-card flex flex-col gap-4 px-5 py-6">
         <h3 className="text-base font-semibold">Dry-run send</h3>
         <form action={action} className="flex flex-col gap-3">
+          <input type="hidden" name="requestId" value={requestId} />
           <label className="flex flex-col gap-1 text-sm">
             Customer
             <select
@@ -106,7 +130,7 @@ export default function SmsFoundationsPanel({
           {state?.ok === true ? (
             <p className="text-sm text-emerald-800">
               Dry-run saved ({state.segmentCount} segment
-              {state.segmentCount === 1 ? "" : "s"}). No Twilio HTTP.
+              {state.segmentCount === 1 ? "" : "s"}). No Twilio HTTP. Live credits unchanged.
             </p>
           ) : null}
           {state?.ok === false ? (

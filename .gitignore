@@ -72,3 +72,5 @@ ios/DerivedData
 .DS_Store
 public/tinymce/
 .env*.local
+.neon
+.env.neon.dev-jonathan

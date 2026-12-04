@@ -3,24 +3,30 @@ import assert from "node:assert/strict";
 import "dotenv/config";
 import { prisma } from "@/lib/prisma";
 import { sendOwnerSmsDryRun } from "./send";
-import { loadSmsCreditSummary } from "./ledger";
+import { DRY_RUN_REASON, loadSmsCreditSummary } from "./ledger";
 
 const host = process.env.DATABASE_URL
   ? new URL(process.env.DATABASE_URL).hostname
   : "";
 
-test("dry-run send + tenant isolation on empty-cell only", async (t) => {
+test("dry-run send: isolation, concurrent idempotency, credit reconciliation", async (t) => {
   if (!host.startsWith("ep-empty-cell")) {
     t.skip("Refusing: not empty-cell DATABASE_URL");
     return;
   }
 
-  const owner = await prisma.owner.findFirst({
-    include: { user: true },
-  });
+  const stamp = Date.now();
+  const createdCustomerIds: string[] = [];
+  const createdMessageIds: string[] = [];
+  const createdThreadIds: string[] = [];
+  const createdLedgerIds: string[] = [];
+  let otherOwnerId: string | null = null;
+  let otherUserId: string | null = null;
+
+  const owner = await prisma.owner.findFirst({ include: { user: true } });
   assert.ok(owner, "synthetic owner required");
 
-  const probeEmail = `iso.probe.${Date.now()}@example.com`;
+  const probeEmail = `iso.probe.${stamp}@example.com`;
   const otherOwner = await prisma.owner.create({
     data: {
       businessName: "Isolation Probe Stand",
@@ -34,13 +40,15 @@ test("dry-run send + tenant isolation on empty-cell only", async (t) => {
       },
     },
   });
+  otherOwnerId = otherOwner.id;
+  otherUserId = otherOwner.userId;
 
   const optedIn = await prisma.customer.create({
     data: {
       ownerId: owner.id,
       name: "SMS Opt-In",
-      phone: "+61400000001",
-      email: `sms.optin.${Date.now()}@example.com`,
+      phone: `+61400${String(stamp).slice(-6)}01`,
+      email: `sms.optin.${stamp}@example.com`,
       smsMarketingOptIn: true,
       smsMarketingOptInAt: new Date(),
     },
@@ -49,8 +57,8 @@ test("dry-run send + tenant isolation on empty-cell only", async (t) => {
     data: {
       ownerId: owner.id,
       name: "SMS Opt-Out",
-      phone: "+61400000002",
-      email: `sms.optout.${Date.now()}@example.com`,
+      phone: `+61400${String(stamp).slice(-6)}02`,
+      email: `sms.optout.${stamp}@example.com`,
       smsMarketingOptIn: true,
       smsOptedOut: true,
       smsOptedOutAt: new Date(),
@@ -60,35 +68,58 @@ test("dry-run send + tenant isolation on empty-cell only", async (t) => {
     data: {
       ownerId: otherOwner.id,
       name: "Foreign",
-      phone: "+61400000003",
-      email: `sms.foreign.${Date.now()}@example.com`,
+      phone: `+61400${String(stamp).slice(-6)}03`,
+      email: `sms.foreign.${stamp}@example.com`,
       smsMarketingOptIn: true,
     },
   });
+  createdCustomerIds.push(optedIn.id, optedOut.id, foreign.id);
 
   t.after(async () => {
+    // Cleanup ONLY records created by this run (by collected ids / stamp-scoped keys).
+    if (createdMessageIds.length) {
+      await prisma.smsMessage.deleteMany({ where: { id: { in: createdMessageIds } } });
+    }
     await prisma.smsMessage.deleteMany({
-      where: { OR: [{ ownerId: owner.id }, { ownerId: otherOwner.id }] },
+      where: {
+        ownerId: { in: [owner.id, otherOwner.id].filter(Boolean) as string[] },
+        idempotencyKey: { startsWith: `test-${stamp}` },
+      },
     });
+    if (createdThreadIds.length) {
+      await prisma.smsThread.deleteMany({ where: { id: { in: createdThreadIds } } });
+    }
     await prisma.smsThread.deleteMany({
-      where: { OR: [{ ownerId: owner.id }, { ownerId: otherOwner.id }] },
+      where: {
+        ownerId: { in: [owner.id, otherOwner.id] },
+        peerE164: {
+          in: [optedIn.phone, optedOut.phone, foreign.phone].filter(Boolean) as string[],
+        },
+      },
     });
+    if (createdLedgerIds.length) {
+      await prisma.smsCreditLedger.deleteMany({ where: { id: { in: createdLedgerIds } } });
+    }
     await prisma.smsCreditLedger.deleteMany({
-      where: { OR: [{ ownerId: owner.id }, { ownerId: otherOwner.id }] },
+      where: {
+        ownerId: { in: [owner.id, otherOwner.id] },
+        actionId: { startsWith: `sms:test-${stamp}` },
+      },
     });
-    await prisma.customer.deleteMany({
-      where: { id: { in: [optedIn.id, optedOut.id, foreign.id] } },
-    });
-    await prisma.user.delete({ where: { id: otherOwner.userId } }).catch(() => undefined);
-    await prisma.owner.delete({ where: { id: otherOwner.id } }).catch(() => undefined);
+    await prisma.customer.deleteMany({ where: { id: { in: createdCustomerIds } } });
+    if (otherUserId) await prisma.user.delete({ where: { id: otherUserId } }).catch(() => undefined);
+    if (otherOwnerId) await prisma.owner.delete({ where: { id: otherOwnerId } }).catch(() => undefined);
   });
+
+  const liveBefore = await loadSmsCreditSummary(owner.id, false, "live");
+  const dryBefore = await loadSmsCreditSummary(owner.id, false, "dry_run");
 
   const blockedOut = await sendOwnerSmsDryRun({
     ownerId: owner.id,
     customerId: optedOut.id,
     body: "Should not send",
     purpose: "MARKETING",
-    idempotencyKey: `test-out-${Date.now()}`,
+    idempotencyKey: `test-${stamp}-out`,
   });
   assert.equal(blockedOut.ok, false);
   if (!blockedOut.ok) assert.equal(blockedOut.reason, "opted_out");
@@ -98,15 +129,16 @@ test("dry-run send + tenant isolation on empty-cell only", async (t) => {
     customerId: foreign.id,
     body: "Cross tenant",
     purpose: "MARKETING",
-    idempotencyKey: `test-x-${Date.now()}`,
+    idempotencyKey: `test-${stamp}-x`,
   });
   assert.equal(blockedTenant.ok, false);
 
-  const key = `test-ok-${Date.now()}`;
+  const key = `test-${stamp}-ok`;
+  const body = "Dry-run hello from Phase 1";
   const ok = await sendOwnerSmsDryRun({
     ownerId: owner.id,
     customerId: optedIn.id,
-    body: "Dry-run hello from Phase 1",
+    body,
     purpose: "MARKETING",
     idempotencyKey: key,
   });
@@ -114,29 +146,104 @@ test("dry-run send + tenant isolation on empty-cell only", async (t) => {
   if (!ok.ok) return;
   assert.equal(ok.provider, "DRY_RUN");
   assert.equal(ok.status, "DRY_RUN");
+  createdMessageIds.push(ok.messageId);
 
   const dup = await sendOwnerSmsDryRun({
     ownerId: owner.id,
     customerId: optedIn.id,
-    body: "Dry-run hello from Phase 1",
+    body,
     purpose: "MARKETING",
     idempotencyKey: key,
   });
   assert.equal(dup.ok, true);
-  if (dup.ok) assert.equal(dup.messageId, ok.messageId);
+  if (dup.ok) {
+    assert.equal(dup.messageId, ok.messageId);
+    assert.equal(dup.replayed, true);
+  }
+
+  // Same key, different payload → conflict
+  const conflict = await sendOwnerSmsDryRun({
+    ownerId: owner.id,
+    customerId: optedIn.id,
+    body: "Different body for same key",
+    purpose: "MARKETING",
+    idempotencyKey: key,
+  });
+  assert.equal(conflict.ok, false);
+  if (!conflict.ok) assert.equal(conflict.reason, "idempotency_conflict");
 
   const row = await prisma.smsMessage.findFirst({
     where: { id: ok.messageId, ownerId: owner.id },
   });
   assert.ok(row);
   assert.equal(row?.provider, "DRY_RUN");
-  assert.equal(row?.status, "DRY_RUN");
+
+  const msgCount = await prisma.smsMessage.count({
+    where: { ownerId: owner.id, idempotencyKey: key },
+  });
+  assert.equal(msgCount, 1);
+
+  const ledgerConsume = await prisma.smsCreditLedger.findMany({
+    where: { ownerId: owner.id, actionId: `sms:${key}` },
+  });
+  createdLedgerIds.push(...ledgerConsume.map((r) => r.id));
+  assert.equal(ledgerConsume.length, 1);
+  assert.equal(ledgerConsume[0]?.reason, DRY_RUN_REASON);
+  assert.equal(ledgerConsume[0]?.delta, -ok.segmentCount);
+
+  // Live customer credits must be unchanged by dry-run.
+  const liveAfter = await loadSmsCreditSummary(owner.id, false, "live");
+  assert.equal(liveAfter.available, liveBefore.available);
+  assert.equal(liveAfter.allowanceUsed, liveBefore.allowanceUsed);
+  assert.equal(liveAfter.purchased, liveBefore.purchased);
+
+  const dryAfter = await loadSmsCreditSummary(owner.id, false, "dry_run");
+  assert.equal(dryAfter.available, dryBefore.available - ok.segmentCount);
+  assert.equal(dryAfter.allowanceUsed, dryBefore.allowanceUsed + ok.segmentCount);
+
+  // Concurrent duplicates: one message, one debit, no refund rows.
+  const concurrentKey = `test-${stamp}-concurrent`;
+  const concurrentBody = "Concurrent dry-run body";
+  const results = await Promise.all(
+    Array.from({ length: 8 }, () =>
+      sendOwnerSmsDryRun({
+        ownerId: owner.id,
+        customerId: optedIn.id,
+        body: concurrentBody,
+        purpose: "MARKETING",
+        idempotencyKey: concurrentKey,
+      }),
+    ),
+  );
+  assert.ok(results.every((r) => r.ok));
+  const ids = new Set(results.map((r) => (r.ok ? r.messageId : "")));
+  assert.equal(ids.size, 1);
+  const concurrentId = [...ids][0]!;
+  createdMessageIds.push(concurrentId);
+
+  const concurrentMsgs = await prisma.smsMessage.count({
+    where: { ownerId: owner.id, idempotencyKey: concurrentKey },
+  });
+  assert.equal(concurrentMsgs, 1);
+
+  const concurrentLedger = await prisma.smsCreditLedger.findMany({
+    where: { ownerId: owner.id, actionId: `sms:${concurrentKey}` },
+  });
+  createdLedgerIds.push(...concurrentLedger.map((r) => r.id));
+  const debit = concurrentLedger.filter((r) => r.delta < 0);
+  const refund = concurrentLedger.filter((r) => r.source.includes("refund") || r.delta > 0);
+  assert.equal(debit.length, 1);
+  assert.equal(refund.length, 0);
+  assert.equal(
+    debit.reduce((s, r) => s + r.delta, 0),
+    -1 * (results[0]!.ok ? results[0].segmentCount : 1),
+  );
+
+  const liveFinal = await loadSmsCreditSummary(owner.id, false, "live");
+  assert.equal(liveFinal.available, liveBefore.available);
 
   const leaked = await prisma.smsMessage.findFirst({
     where: { ownerId: otherOwner.id, body: { contains: "Dry-run hello" } },
   });
   assert.equal(leaked, null);
-
-  const summary = await loadSmsCreditSummary(owner.id, false);
-  assert.ok(summary.allowanceUsed >= 1 || summary.purchased !== undefined);
 });
