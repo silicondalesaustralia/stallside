@@ -93,10 +93,27 @@ export async function chargeOrderBalance(orderId: string, squareSourceId?: strin
       where: { id: order.id },
       data: { paymentStatus: PaymentStatus.PAID },
     });
+    void import("@/lib/sms/transactional-hooks")
+      .then(({ hookOrderFullyPaidTransactionalSms }) =>
+        hookOrderFullyPaidTransactionalSms(order.id),
+      )
+      .catch((error) => {
+        console.error("Transactional SMS fully-paid enqueue failed", error);
+      });
     return { ok: true };
   }
   if (order.paymentMethod === PaymentMethod.SQUARE) {
-    return chargeSquareOrderBalance(order, squareSourceId);
+    const squareResult = await chargeSquareOrderBalance(order, squareSourceId);
+    if (squareResult.ok) {
+      void import("@/lib/sms/transactional-hooks")
+        .then(({ hookOrderFullyPaidTransactionalSms }) =>
+          hookOrderFullyPaidTransactionalSms(order.id),
+        )
+        .catch((error) => {
+          console.error("Transactional SMS fully-paid enqueue failed", error);
+        });
+    }
+    return squareResult;
   }
   if (!order.stripePaymentMethodId) {
     return { ok: false, error: "No saved card for balance.", needsAuth: true };
@@ -142,6 +159,13 @@ export async function chargeOrderBalance(orderId: string, squareSourceId?: strin
           platformFeeCents: order.platformFeeCents + applicationFeeCents,
         },
       });
+      void import("@/lib/sms/transactional-hooks")
+        .then(({ hookOrderFullyPaidTransactionalSms }) =>
+          hookOrderFullyPaidTransactionalSms(order.id),
+        )
+        .catch((error) => {
+          console.error("Transactional SMS fully-paid enqueue failed", error);
+        });
       return { ok: true };
     }
 

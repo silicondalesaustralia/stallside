@@ -169,6 +169,8 @@ export async function sendOwnerSmsLive(input: LiveSendInput): Promise<LiveSendRe
     if (!trusted.ok) return { ok: false, reason: trusted.reason };
     trustedVars = trusted.vars;
     rawBody = renderTransactionalSmsTemplate(tid as TransactionalSmsTemplateId, {
+      firstName: customer.name?.split(" ")[0] || "there",
+      businessName: ownerRow.businessName,
       name: customer.name?.split(" ")[0] || "there",
       business: ownerRow.businessName,
       ...trustedVars,

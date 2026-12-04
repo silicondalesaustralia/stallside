@@ -562,6 +562,8 @@ model Owner {
   smsThreads                    SmsThread[]
   smsCampaigns                  SmsCampaign[]
   smsMarketingTemplates         SmsMarketingTemplate[]
+  smsAutomationSettings         SmsAutomationSetting[]
+  smsAutomationOutboxes         SmsAutomationOutbox[]
   marketingSuppressions         MarketingSuppression[]
   loyaltyProgram                LoyaltyProgram?
   reviews                       Review[]
@@ -3462,6 +3464,74 @@ model SmsMarketingTemplate {
   updatedAt DateTime      @updatedAt
 
   @@index([ownerId, updatedAt])
+}
+
+/** Phase 5 transactional automation keys (approved templates only). */
+enum SmsAutomationKey {
+  order_confirmed
+  payment_received
+  order_ready
+  pickup_reminder
+  order_shipped
+  order_cancelled
+  refund_confirmation
+}
+
+enum SmsAutomationOutboxStatus {
+  PENDING
+  PROCESSING
+  SENT
+  SKIPPED
+  FAILED
+  CANCELLED
+}
+
+/** Per-owner enablement for transactional SMS automations. Default OFF (no row = disabled). */
+model SmsAutomationSetting {
+  id            String           @id @default(cuid())
+  ownerId       String
+  owner         Owner            @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  automationKey SmsAutomationKey
+  enabled       Boolean          @default(false)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  @@unique([ownerId, automationKey])
+  @@index([ownerId])
+}
+
+/**
+ * Durable transactional SMS outbox. Practice/dry-run only until live GO.
+ * Enabling a setting must not backfill historical orders — only new events enqueue.
+ */
+model SmsAutomationOutbox {
+  id             String                    @id @default(cuid())
+  ownerId        String
+  owner          Owner                     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  orderId        String?
+  customerId     String?
+  automationKey  SmsAutomationKey
+  idempotencyKey String
+  status         SmsAutomationOutboxStatus @default(PENDING)
+  /// When set, do not process before this instant (pickup reminders).
+  scheduledFor   DateTime?
+  attemptCount   Int                       @default(0)
+  claimToken     String?
+  claimedAt      DateTime?
+  skipReason     String?
+  errorMessage   String?
+  messageId      String?
+  /// Frozen template vars / context at enqueue time.
+  payload        Json?
+  practiceMode   Boolean                   @default(true)
+  createdAt      DateTime                  @default(now())
+  updatedAt      DateTime                  @updatedAt
+
+  @@unique([ownerId, idempotencyKey])
+  @@index([status, scheduledFor])
+  @@index([ownerId, automationKey, status])
+  @@index([orderId])
+  @@index([status, claimedAt])
 }
 
 model CampaignRecipient {

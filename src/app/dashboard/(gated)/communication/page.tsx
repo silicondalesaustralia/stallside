@@ -34,15 +34,19 @@ import {
 import { loadOwnerSmsOverviewStats } from "@/lib/sms/stats";
 import { smsSectionFrom } from "./SmsSectionTabs";
 import type { SmsAudienceFilter } from "@/lib/sms/audience";
-import type { SmsCampaignStatus, SmsPurpose } from "@/generated/prisma/client";
+import type { SmsCampaignStatus } from "@/generated/prisma/client";
 import { sortSmsAudienceForCompose } from "@/lib/sms/audience";
 import {
+  getOwnerBusinessTimezone,
   getOwnerSmsCampaign,
   listOwnerSmsCampaigns,
   loadSmsCampaignComposeOptions,
 } from "@/lib/sms/campaigns";
+import {
+  listOwnerAutomationSettings,
+  listRecentAutomationActivity,
+} from "@/lib/sms/automations";
 import { formatWallClockInZone } from "@/lib/sms/timezone";
-import { prisma } from "@/lib/prisma";
 
 function audienceFilterFrom(raw: string | undefined): SmsAudienceFilter {
   const allowed: SmsAudienceFilter[] = [
@@ -114,18 +118,14 @@ export default async function CommunicationPage({
   })();
   const messages = messageFilterFrom(sp.messages);
   const kind = emailKindFrom(sp.kind);
-  const [campaigns, standingLists, abandonedSequences, isPro, ownerStand] = await Promise.all([
-    listOwnerCampaigns(owner.id),
-    listOwnerStandingLists(owner.id),
-    listOwnerAbandonedCartSequences(owner.id),
-    ownerIdHasProAccess(owner.id),
-    prisma.stand.findFirst({
-      where: { ownerId: owner.id },
-      orderBy: { createdAt: "asc" },
-      select: { timezone: true },
-    }),
-  ]);
-  const businessTimezone = ownerStand?.timezone || "Australia/Adelaide";
+  const [campaigns, standingLists, abandonedSequences, isPro, businessTimezone] =
+    await Promise.all([
+      listOwnerCampaigns(owner.id),
+      listOwnerStandingLists(owner.id),
+      listOwnerAbandonedCartSequences(owner.id),
+      ownerIdHasProAccess(owner.id),
+      getOwnerBusinessTimezone(owner.id),
+    ]);
   const smsTabActive = tab === "sms" && smsVisible;
 
   const aFilter = audienceFilterFrom(sp.afilter);
@@ -152,6 +152,8 @@ export default async function CommunicationPage({
     smsCampaigns,
     campaignComposeOptions,
     campaignEditRow,
+    automationSettings,
+    automationActivityRows,
   ] = await Promise.all([
     loadEmailCreditSummary(owner.id, isPro),
     countSentToday(owner.id),
@@ -236,6 +238,12 @@ export default async function CommunicationPage({
     smsTabActive && smsSection === "campaigns" && sp.edit
       ? getOwnerSmsCampaign(owner.id, sp.edit)
       : Promise.resolve(null),
+    smsTabActive && smsSection === "automations"
+      ? listOwnerAutomationSettings(owner.id, owner.businessName)
+      : Promise.resolve([]),
+    smsTabActive && smsSection === "automations"
+      ? listRecentAutomationActivity(owner.id, 25)
+      : Promise.resolve([]),
   ]);
 
   const campaignEdit =
@@ -350,6 +358,27 @@ export default async function CommunicationPage({
           showCampaignComposer={showCampaignComposer}
           campaignComposeOptions={campaignComposeOptions}
           campaignEdit={campaignEdit}
+          automations={automationSettings.map((a) => ({
+            key: a.key,
+            title: a.title,
+            triggerDescription: a.triggerDescription,
+            personalisationFields: a.personalisationFields,
+            templateBody: a.templateBody,
+            samplePreview: a.samplePreview,
+            estimatedCredits: a.estimatedCredits,
+            enabled: a.enabled,
+          }))}
+          automationActivity={automationActivityRows.map((a) => ({
+            id: a.id,
+            automationKey: a.automationKey,
+            status: a.status,
+            orderId: a.orderId,
+            skipReason: a.skipReason,
+            errorMessage: a.errorMessage,
+            scheduledFor: a.scheduledFor?.toISOString() ?? null,
+            createdAt: a.createdAt.toISOString(),
+            messageId: a.messageId,
+          }))}
         />
       ) : null}
 

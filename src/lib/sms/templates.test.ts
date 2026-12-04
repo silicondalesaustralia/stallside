@@ -12,11 +12,13 @@ test("only approved transactional template ids", () => {
 
 test("renderTransactionalSmsTemplate fills tokens", () => {
   const body = renderTransactionalSmsTemplate("order_ready", {
-    name: "Sam",
+    firstName: "Sam",
     orderRef: "42",
-    business: "Green Valley",
+    businessName: "Green Valley",
+    pickupLocation: " at the farm gate",
   });
   assert.match(body, /Sam/);
   assert.match(body, /42/);
   assert.match(body, /Green Valley/);
+  assert.match(body, /farm gate/);
 });

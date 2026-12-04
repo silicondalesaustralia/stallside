@@ -130,6 +130,29 @@ export async function setOrdersOpsStatus(input: SetOpsStatusInput) {
       });
     });
     updated += 1;
+
+    // Transactional SMS after successful ops commit — never throws into ops.
+    if (input.status === FulfilmentStatus.READY && from !== FulfilmentStatus.READY) {
+      void import("@/lib/sms/transactional-hooks")
+        .then(({ hookOrderReadyTransactionalSms }) =>
+          hookOrderReadyTransactionalSms(input.ownerId, order.id),
+        )
+        .catch((error) => {
+          console.error("Transactional SMS ready enqueue failed", error);
+        });
+    }
+    if (
+      input.status === FulfilmentStatus.CANCELLED &&
+      from !== FulfilmentStatus.CANCELLED
+    ) {
+      void import("@/lib/sms/transactional-hooks")
+        .then(({ hookOrderCancelledTransactionalSms }) =>
+          hookOrderCancelledTransactionalSms(input.ownerId, order.id),
+        )
+        .catch((error) => {
+          console.error("Transactional SMS cancel enqueue failed", error);
+        });
+    }
   }
 
   return { updated, errors };

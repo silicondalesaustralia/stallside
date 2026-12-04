@@ -212,6 +212,13 @@ async function createMembershipCollectionOrder(
       notifyOrderCustomer(order.id).catch((error) => {
         console.error("Customer order email failed", error);
       }),
+      import("@/lib/sms/transactional-hooks")
+        .then(({ hookOrderPaidTransactionalSms }) =>
+          hookOrderPaidTransactionalSms(order.id),
+        )
+        .catch((error) => {
+          console.error("Transactional SMS enqueue failed", error);
+        }),
     ]),
   );
 

@@ -9,6 +9,10 @@ import SmsAudiencePanel from "./SmsAudiencePanel";
 import SmsHistoryPanel, { type SmsHistoryRow } from "./SmsHistoryPanel";
 import SmsCampaignsPanel from "./SmsCampaignsPanel";
 import SmsCampaignComposer from "./SmsCampaignComposer";
+import SmsAutomationsPanel, {
+  type AutomationActivityRow,
+  type AutomationRow,
+} from "./SmsAutomationsPanel";
 
 export default function SmsDashboard({
   section,
@@ -28,6 +32,8 @@ export default function SmsDashboard({
   campaignComposeOptions,
   campaignEdit,
   timezone,
+  automations,
+  automationActivity,
 }: {
   section: SmsSection;
   customers: SmsAudienceCustomer[];
@@ -81,6 +87,8 @@ export default function SmsDashboard({
     estimatedCredits: number;
     recipientCount: number;
   } | null;
+  automations: AutomationRow[];
+  automationActivity: AutomationActivityRow[];
 }) {
   return (
     <div className="flex flex-col gap-5">
@@ -116,6 +124,9 @@ export default function SmsDashboard({
         ) : (
           <SmsCampaignsPanel campaigns={campaigns} filter={campaignFilter} />
         )
+      ) : null}
+      {section === "automations" ? (
+        <SmsAutomationsPanel automations={automations} activity={automationActivity} />
       ) : null}
       {section === "audience" ? (
         <SmsAudiencePanel
