@@ -1,6 +1,75 @@
 import { NextResponse } from "next/server";
 import { processCampaignSendBatch } from "@/lib/grow/campaign-send";
 import { processScheduledCampaigns } from "@/lib/communication/kickoff";
+import {
+  processScheduledSmsCampaigns,
+  recoverSmsCampaignPreparing,
+} from "@/lib/sms/campaign-kickoff";
+import { recoverSmsCampaignProcessing } from "@/lib/sms/campaign-send";
+import {
+  isSmsCampaignCronEnabled,
+  isSmsCampaignCronOwnerAllowed,
+} from "@/lib/sms/flags";
+import { prisma } from "@/lib/prisma";
+import { listOwnerStandSlugs } from "@/lib/sms/consent-db";
+
+const SMS_CRON_BUDGET_MS = 20_000;
+const SMS_BATCH_LOOPS = 5;
+const SMS_SCHEDULE_LIMIT = 3;
+
+async function ownerAllowedForSmsCron(ownerId: string): Promise<boolean> {
+  const owner = await prisma.owner.findFirst({
+    where: { id: ownerId },
+    select: { id: true, contactEmail: true, user: { select: { email: true } } },
+  });
+  if (!owner) return false;
+  const standSlugs = await listOwnerStandSlugs(ownerId);
+  return isSmsCampaignCronOwnerAllowed({
+    ownerId: owner.id,
+    contactEmail: owner.contactEmail,
+    userEmail: owner.user?.email,
+    standSlugs,
+  });
+}
+
+async function runSmsCampaignCron(): Promise<{
+  smsScheduled: number;
+  smsProcessed: number;
+  smsRecovered: number;
+  smsError?: string;
+}> {
+  if (!isSmsCampaignCronEnabled()) {
+    return { smsScheduled: 0, smsProcessed: 0, smsRecovered: 0 };
+  }
+
+  const started = Date.now();
+  let smsScheduled = 0;
+  let smsProcessed = 0;
+  let smsRecovered = 0;
+
+  // Allowlist on EVERY background SMS path — removing an owner stops further practice dispatch.
+  smsRecovered += await recoverSmsCampaignPreparing(3, {
+    ownerAllowed: ownerAllowedForSmsCron,
+  });
+  smsScheduled = await processScheduledSmsCampaigns(SMS_SCHEDULE_LIMIT, {
+    ownerAllowed: ownerAllowedForSmsCron,
+  });
+  smsRecovered += await recoverSmsCampaignProcessing(3, {
+    ownerAllowed: ownerAllowedForSmsCron,
+  });
+
+  for (let i = 0; i < SMS_BATCH_LOOPS; i += 1) {
+    if (Date.now() - started > SMS_CRON_BUDGET_MS) break;
+    const { processSmsCampaignSendBatch } = await import("@/lib/sms/campaign-send");
+    const result = await processSmsCampaignSendBatch({
+      ownerAllowed: ownerAllowedForSmsCron,
+    });
+    smsProcessed += result.processed;
+    if (!result.processed || result.finished) break;
+  }
+
+  return { smsScheduled, smsProcessed, smsRecovered };
+}
 
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
@@ -13,6 +82,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ error: "CRON_SECRET missing" }, { status: 500 });
   }
 
+  // Email first — never gated by SMS.
   const scheduled = await processScheduledCampaigns(5);
 
   let total = 0;
@@ -22,5 +92,28 @@ export async function GET(request: Request) {
     if (!result.processed || result.finished) break;
   }
 
-  return NextResponse.json({ ok: true, processed: total, scheduled });
+  let smsScheduled = 0;
+  let smsProcessed = 0;
+  let smsRecovered = 0;
+  let smsError: string | undefined;
+  try {
+    const sms = await runSmsCampaignCron();
+    smsScheduled = sms.smsScheduled;
+    smsProcessed = sms.smsProcessed;
+    smsRecovered = sms.smsRecovered;
+  } catch (err) {
+    smsError = err instanceof Error ? err.message : "sms_cron_failed";
+    console.error("[cron/campaigns] SMS processing failed; Email unaffected", err);
+  }
+
+  return NextResponse.json({
+    ok: true,
+    processed: total,
+    scheduled,
+    smsScheduled,
+    smsProcessed,
+    smsRecovered,
+    smsCronEnabled: isSmsCampaignCronEnabled(),
+    ...(smsError ? { smsError } : {}),
+  });
 }

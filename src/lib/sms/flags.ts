@@ -128,6 +128,41 @@ export function smsTestSendDailyLimit(
 }
 
 /**
+ * Practice SMS campaign cron processing. Default OFF.
+ * Must be explicitly enabled; never blocks Email cron when unset/false.
+ */
+export function isSmsCampaignCronEnabled(): boolean {
+  return envOn("SMS_CAMPAIGN_CRON_ENABLED");
+}
+
+/**
+ * Optional tighter allowlist for cron practice processing.
+ * Falls back to `SMS_FEATURE_OWNER_ALLOWLIST` when unset.
+ */
+export function parseSmsCampaignCronOwnerAllowlist(
+  raw = process.env.SMS_CAMPAIGN_CRON_OWNER_ALLOWLIST ?? "",
+): string[] {
+  const parsed = raw
+    .split(/[,;\s]+/)
+    .map((s) => s.trim().toLowerCase())
+    .filter(Boolean);
+  return parsed.length ? parsed : parseSmsFeatureOwnerAllowlist();
+}
+
+export function isSmsCampaignCronOwnerAllowed(owner: SmsFeatureOwnerContext): boolean {
+  const allow = parseSmsCampaignCronOwnerAllowlist();
+  if (!allow.length) return false;
+  const candidates = new Set<string>();
+  candidates.add(owner.ownerId.trim().toLowerCase());
+  if (owner.contactEmail) candidates.add(owner.contactEmail.trim().toLowerCase());
+  if (owner.userEmail) candidates.add(owner.userEmail.trim().toLowerCase());
+  for (const slug of owner.standSlugs ?? []) {
+    if (slug) candidates.add(slug.trim().toLowerCase());
+  }
+  return allow.some((entry) => candidates.has(entry));
+}
+
+/**
  * Phase 2 gate for outbound Twilio HTTP.
  * Master kill-switch OFF → block everything (including test recipients).
  * Both sending + test mode required; non-empty recipient allowlist required;

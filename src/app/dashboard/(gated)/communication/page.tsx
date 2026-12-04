@@ -34,8 +34,15 @@ import {
 import { loadOwnerSmsOverviewStats } from "@/lib/sms/stats";
 import { smsSectionFrom } from "./SmsSectionTabs";
 import type { SmsAudienceFilter } from "@/lib/sms/audience";
-import type { SmsPurpose } from "@/generated/prisma/client";
+import type { SmsCampaignStatus, SmsPurpose } from "@/generated/prisma/client";
 import { sortSmsAudienceForCompose } from "@/lib/sms/audience";
+import {
+  getOwnerSmsCampaign,
+  listOwnerSmsCampaigns,
+  loadSmsCampaignComposeOptions,
+} from "@/lib/sms/campaigns";
+import { formatWallClockInZone } from "@/lib/sms/timezone";
+import { prisma } from "@/lib/prisma";
 
 function audienceFilterFrom(raw: string | undefined): SmsAudienceFilter {
   const allowed: SmsAudienceFilter[] = [
@@ -49,7 +56,7 @@ function audienceFilterFrom(raw: string | undefined): SmsAudienceFilter {
   return allowed.includes(raw as SmsAudienceFilter) ? (raw as SmsAudienceFilter) : "all";
 }
 
-function historyPurposeFrom(raw: string | undefined): "all" | SmsPurpose {
+function historyPurposeFrom(raw: string | undefined): "all" | "MARKETING" | "TRANSACTIONAL" {
   if (raw === "MARKETING" || raw === "TRANSACTIONAL") return raw;
   return "all";
 }
@@ -74,6 +81,9 @@ export default async function CommunicationPage({
     hpurpose?: string;
     hmode?: string;
     hpage?: string;
+    cstatus?: string;
+    compose?: string;
+    edit?: string;
   }>;
 }) {
   const { owner, user } = await requireOwner();
@@ -87,14 +97,35 @@ export default async function CommunicationPage({
   });
   const tab = communicationTabFrom(sp.tab, smsVisible);
   const smsSection = smsSectionFrom(sp.sms);
+  const showCampaignComposer = smsSection === "campaigns" && (sp.compose === "1" || Boolean(sp.edit));
+  const campaignStatusFilter = ((): SmsCampaignStatus | "all" => {
+    const raw = sp.cstatus;
+    if (
+      raw === "DRAFT" ||
+      raw === "SCHEDULED" ||
+      raw === "PREPARING" ||
+      raw === "PROCESSING" ||
+      raw === "COMPLETED" ||
+      raw === "CANCELLED"
+    ) {
+      return raw;
+    }
+    return "all";
+  })();
   const messages = messageFilterFrom(sp.messages);
   const kind = emailKindFrom(sp.kind);
-  const [campaigns, standingLists, abandonedSequences, isPro] = await Promise.all([
+  const [campaigns, standingLists, abandonedSequences, isPro, ownerStand] = await Promise.all([
     listOwnerCampaigns(owner.id),
     listOwnerStandingLists(owner.id),
     listOwnerAbandonedCartSequences(owner.id),
     ownerIdHasProAccess(owner.id),
+    prisma.stand.findFirst({
+      where: { ownerId: owner.id },
+      orderBy: { createdAt: "asc" },
+      select: { timezone: true },
+    }),
   ]);
+  const businessTimezone = ownerStand?.timezone || "Australia/Adelaide";
   const smsTabActive = tab === "sms" && smsVisible;
 
   const aFilter = audienceFilterFrom(sp.afilter);
@@ -118,13 +149,19 @@ export default async function CommunicationPage({
     historyRows,
     historyTotal,
     recentRows,
+    smsCampaigns,
+    campaignComposeOptions,
+    campaignEditRow,
   ] = await Promise.all([
     loadEmailCreditSummary(owner.id, isPro),
     countSentToday(owner.id),
     smsTabActive ? loadSmsCreditSummary(owner.id, isPro, "dry_run") : Promise.resolve(null),
     smsTabActive ? loadOwnerSmsOverviewStats(owner.id) : Promise.resolve(null),
     smsTabActive ? countOwnerEligibleMarketingSms(owner.id) : Promise.resolve(0),
-    smsTabActive && (smsSection === "compose" || smsSection === "overview")
+    smsTabActive &&
+      (smsSection === "compose" ||
+        smsSection === "overview" ||
+        (smsSection === "campaigns" && showCampaignComposer))
       ? listOwnerSmsCustomers(owner.id, 80).then((rows) =>
           sortSmsAudienceForCompose(rows, "MARKETING"),
         )
@@ -190,7 +227,39 @@ export default async function CommunicationPage({
     smsTabActive && smsSection === "overview"
       ? listOwnerSmsMessages(owner.id, { take: 8 })
       : Promise.resolve([]),
+    smsTabActive && smsSection === "campaigns" && !showCampaignComposer
+      ? listOwnerSmsCampaigns(owner.id, { status: campaignStatusFilter })
+      : Promise.resolve([]),
+    smsTabActive && smsSection === "campaigns" && showCampaignComposer
+      ? loadSmsCampaignComposeOptions(owner.id)
+      : Promise.resolve({ lists: [], products: [], templates: [] }),
+    smsTabActive && smsSection === "campaigns" && sp.edit
+      ? getOwnerSmsCampaign(owner.id, sp.edit)
+      : Promise.resolve(null),
   ]);
+
+  const campaignEdit =
+    campaignEditRow &&
+    (campaignEditRow.status === "DRAFT" || campaignEditRow.status === "CANCELLED")
+      ? {
+          id: campaignEditRow.id,
+          name: campaignEditRow.name,
+          body: campaignEditRow.body,
+          audienceType: campaignEditRow.audienceType,
+          audienceRefId: campaignEditRow.audienceRefId,
+          audienceCustomerIds: Array.isArray(campaignEditRow.audienceCustomerIds)
+            ? (campaignEditRow.audienceCustomerIds as string[])
+            : [],
+          scheduledAt: campaignEditRow.scheduledAt
+            ? formatWallClockInZone(
+                campaignEditRow.scheduledAt,
+                campaignEditRow.scheduledTimezone || businessTimezone,
+              )
+            : null,
+          estimatedCredits: campaignEditRow.estimatedCredits,
+          recipientCount: campaignEditRow.recipientCount,
+        }
+      : null;
 
   const historyPageCount = Math.max(1, Math.ceil(historyTotal / historyPageSize) || 1);
   const mapMsg = (
@@ -219,8 +288,13 @@ export default async function CommunicationPage({
   });
 
   const headerAction =
-    tab === "sms" && smsVisible
-      ? { href: "/dashboard/communication?tab=sms&sms=compose", label: "Create SMS" }
+    tab === "sms" && smsVisible && smsSection === "campaigns"
+      ? {
+          href: "/dashboard/communication?tab=sms&sms=campaigns&compose=1",
+          label: "Create campaign",
+        }
+      : tab === "sms" && smsVisible
+        ? { href: "/dashboard/communication?tab=sms&sms=compose", label: "Create SMS" }
       : tab !== "email"
         ? undefined
         : kind === "broadcast"
@@ -247,6 +321,7 @@ export default async function CommunicationPage({
         <SmsDashboard
           section={smsSection}
           businessName={owner.businessName}
+          timezone={businessTimezone}
           customers={audiencePage.customers}
           composeCustomers={composeCustomers}
           practiceCreditsRemaining={practiceCredits.available}
@@ -270,6 +345,11 @@ export default async function CommunicationPage({
             purpose: hPurpose,
             mode: hMode,
           }}
+          campaigns={smsCampaigns}
+          campaignFilter={campaignStatusFilter}
+          showCampaignComposer={showCampaignComposer}
+          campaignComposeOptions={campaignComposeOptions}
+          campaignEdit={campaignEdit}
         />
       ) : null}
 

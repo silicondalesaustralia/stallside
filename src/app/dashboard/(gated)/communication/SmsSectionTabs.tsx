@@ -1,15 +1,23 @@
 import Link from "next/link";
 
-export type SmsSection = "overview" | "compose" | "audience" | "history";
+export type SmsSection = "overview" | "compose" | "campaigns" | "audience" | "history";
 
 export function smsSectionFrom(raw: string | undefined): SmsSection {
-  if (raw === "compose" || raw === "audience" || raw === "history") return raw;
+  if (
+    raw === "compose" ||
+    raw === "campaigns" ||
+    raw === "audience" ||
+    raw === "history"
+  ) {
+    return raw;
+  }
   return "overview";
 }
 
 const SECTIONS: { id: SmsSection; label: string }[] = [
   { id: "overview", label: "Overview" },
   { id: "compose", label: "Create SMS" },
+  { id: "campaigns", label: "Campaigns" },
   { id: "audience", label: "Audience" },
   { id: "history", label: "History" },
 ];

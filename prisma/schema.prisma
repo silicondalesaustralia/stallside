@@ -560,6 +560,8 @@ model Owner {
   smsCreditLedgers              SmsCreditLedger[]
   smsMessages                   SmsMessage[]
   smsThreads                    SmsThread[]
+  smsCampaigns                  SmsCampaign[]
+  smsMarketingTemplates         SmsMarketingTemplate[]
   marketingSuppressions         MarketingSuppression[]
   loyaltyProgram                LoyaltyProgram?
   reviews                       Review[]
@@ -1107,6 +1109,7 @@ model Customer {
   campaignRecipients   CampaignRecipient[]
   giftCardsIssued      GiftCard[]
   smsMessages          SmsMessage[]
+  smsCampaignRecipients SmsCampaignRecipient[]
   smsThreads           SmsThread[]
   createdAt            DateTime              @default(now())
   updatedAt            DateTime              @updatedAt
@@ -3335,6 +3338,130 @@ model SmsSegmentReconcile {
 
   @@index([ownerId, status])
   @@index([status])
+}
+
+enum SmsCampaignStatus {
+  DRAFT
+  SCHEDULED
+  /// Snapshot in progress — never dispatch until snapshotReadyAt is set and status → PROCESSING/SCHEDULED.
+  PREPARING
+  PROCESSING
+  COMPLETED
+  CANCELLED
+}
+
+enum SmsCampaignRecipientStatus {
+  PENDING
+  /// Exclusive claim held by one worker batch.
+  SENDING
+  SENT
+  FAILED
+  SKIPPED
+  CANCELLED
+}
+
+/**
+ * SMS marketing campaign (Phase 4). Practice/dry-run dispatch only until live GO.
+ * Reuses CustomerSegment lists + product purchasers; eligibility is SMS-specific.
+ */
+model SmsCampaign {
+  id                      String            @id @default(cuid())
+  ownerId                 String
+  owner                   Owner             @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name                    String
+  status                  SmsCampaignStatus @default(DRAFT)
+  /// Draft body template — may include {{firstName}}.
+  body                    String
+  /// Frozen body template at approve/kickoff (personalisation uses snapshotted firstName).
+  bodyTemplateSnapshot    String?
+  /// Frozen business name used for FINAL composition at approval.
+  businessNameSnapshot    String?
+  /**
+   * all_marketing | list | product | manual
+   */
+  audienceType            String            @default("all_marketing")
+  /// list id, or comma-joined product ids
+  audienceRefId           String?
+  /// manual customer id list (Json string[])
+  audienceCustomerIds     Json?
+  templateId              String?
+  template                SmsMarketingTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  scheduledAt             DateTime?
+  /// IANA zone the seller used when picking scheduledAt wall-clock.
+  scheduledTimezone       String?
+  approvedAt              DateTime?
+  /// Practice credit estimate confirmed by seller before dispatch. Never raise without reconfirm.
+  approvedCreditEstimate  Int?
+  /// Set when recipient snapshot rows are fully written; required before PROCESSING dispatch.
+  snapshotReadyAt         DateTime?
+  /// Estimate rose or content/audience drifted — owner must reconfirm. Approval fields retained.
+  reconfirmRequired       Boolean           @default(false)
+  recipientCount          Int               @default(0)
+  estimatedCredits        Int               @default(0)
+  actualCredits           Int               @default(0)
+  sentCount               Int               @default(0)
+  failedCount             Int               @default(0)
+  skippedCount            Int               @default(0)
+  /// Phase 4 always true — never live Twilio from campaigns.
+  practiceMode            Boolean           @default(true)
+  /// Atomic single-dispatch / preparation guard.
+  dispatchToken           String?           @unique
+  dispatchStartedAt       DateTime?
+  cancelledAt             DateTime?
+  completedAt             DateTime?
+  hiddenAt                DateTime?
+  recipients              SmsCampaignRecipient[]
+  createdAt               DateTime          @default(now())
+  updatedAt               DateTime          @updatedAt
+
+  @@index([ownerId, status])
+  @@index([ownerId, hiddenAt])
+  @@index([status, scheduledAt])
+  @@index([status, snapshotReadyAt])
+}
+
+model SmsCampaignRecipient {
+  id                 String                     @id @default(cuid())
+  campaignId         String
+  campaign           SmsCampaign                @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  customerId         String
+  customer           Customer                   @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  toE164             String
+  /// Snapshotted at approval — used for personalisation (not live customer.name).
+  firstName          String?
+  status             SmsCampaignRecipientStatus @default(PENDING)
+  estimatedSegments  Int                        @default(1)
+  actualSegments     Int?
+  /// SmsMessage.id when practice-sent
+  messageId          String?
+  skipReason         String?
+  errorMessage       String?
+  /// Exclusive worker claim while status=SENDING.
+  claimToken         String?
+  claimedAt          DateTime?
+  sentAt             DateTime?
+  createdAt          DateTime                   @default(now())
+  updatedAt          DateTime                   @updatedAt
+
+  @@unique([campaignId, customerId])
+  @@unique([campaignId, toE164])
+  @@index([campaignId, status])
+  @@index([customerId])
+  @@index([status, claimedAt])
+}
+
+/** Owner-saved reusable marketing SMS templates ({{firstName}} supported). */
+model SmsMarketingTemplate {
+  id        String        @id @default(cuid())
+  ownerId   String
+  owner     Owner         @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name      String
+  body      String
+  campaigns SmsCampaign[]
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([ownerId, updatedAt])
 }
 
 model CampaignRecipient {
