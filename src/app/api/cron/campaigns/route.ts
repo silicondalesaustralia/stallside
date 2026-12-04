@@ -9,6 +9,7 @@ import { recoverSmsCampaignProcessing } from "@/lib/sms/campaign-send";
 import {
   isSmsCampaignCronEnabled,
   isSmsCampaignCronOwnerAllowed,
+  isSmsTransactionalCronEnabled,
 } from "@/lib/sms/flags";
 import { prisma } from "@/lib/prisma";
 import { listOwnerStandSlugs } from "@/lib/sms/consent-db";
@@ -16,6 +17,7 @@ import { listOwnerStandSlugs } from "@/lib/sms/consent-db";
 const SMS_CRON_BUDGET_MS = 20_000;
 const SMS_BATCH_LOOPS = 5;
 const SMS_SCHEDULE_LIMIT = 3;
+const SMS_TX_BATCH_LOOPS = 5;
 
 async function ownerAllowedForSmsCron(ownerId: string): Promise<boolean> {
   const owner = await prisma.owner.findFirst({
@@ -71,6 +73,35 @@ async function runSmsCampaignCron(): Promise<{
   return { smsScheduled, smsProcessed, smsRecovered };
 }
 
+async function runSmsTransactionalCron(): Promise<{
+  txProcessed: number;
+  txSent: number;
+}> {
+  if (!isSmsTransactionalCronEnabled()) {
+    return { txProcessed: 0, txSent: 0 };
+  }
+  const started = Date.now();
+  let txProcessed = 0;
+  let txSent = 0;
+  const { processTransactionalSmsOutbox } = await import(
+    "@/lib/sms/transactional-process"
+  );
+  const { ownerAllowedForTransactionalSms } = await import(
+    "@/lib/sms/transactional-allowlist"
+  );
+  for (let i = 0; i < SMS_TX_BATCH_LOOPS; i += 1) {
+    if (Date.now() - started > SMS_CRON_BUDGET_MS) break;
+    const batch = await processTransactionalSmsOutbox({
+      limit: 15,
+      ownerAllowed: ownerAllowedForTransactionalSms,
+    });
+    txProcessed += batch.processed;
+    txSent += batch.sent;
+    if (!batch.processed) break;
+  }
+  return { txProcessed, txSent };
+}
+
 export async function GET(request: Request) {
   const secret = process.env.CRON_SECRET;
   if (secret) {
@@ -106,6 +137,21 @@ export async function GET(request: Request) {
     console.error("[cron/campaigns] SMS processing failed; Email unaffected", err);
   }
 
+  let txProcessed = 0;
+  let txSent = 0;
+  let txError: string | undefined;
+  try {
+    const tx = await runSmsTransactionalCron();
+    txProcessed = tx.txProcessed;
+    txSent = tx.txSent;
+  } catch (err) {
+    txError = err instanceof Error ? err.message : "sms_tx_cron_failed";
+    console.error(
+      "[cron/campaigns] SMS transactional processing failed; Email unaffected",
+      err,
+    );
+  }
+
   return NextResponse.json({
     ok: true,
     processed: total,
@@ -114,6 +160,10 @@ export async function GET(request: Request) {
     smsProcessed,
     smsRecovered,
     smsCronEnabled: isSmsCampaignCronEnabled(),
+    txProcessed,
+    txSent,
+    smsTransactionalCronEnabled: isSmsTransactionalCronEnabled(),
     ...(smsError ? { smsError } : {}),
+    ...(txError ? { txError } : {}),
   });
 }

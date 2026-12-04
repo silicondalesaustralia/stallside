@@ -232,10 +232,31 @@ export async function issueOrderRefund(input: IssueRefundInput): Promise<IssueRe
   if (failure) return { ok: false, error: failure };
 
   const refundedThisTime = Math.max(0, totals.refundedCents - beforeRefunded);
+  // Trusted refund event id: unique per successful refund step (supports equal-value partials).
+  const refundEventId = createHash("sha256")
+    .update(`${ctx.order.id}:${beforeRefunded}:${totals.refundedCents}:${refundedThisTime}`)
+    .digest("hex")
+    .slice(0, 40);
+
   try {
     await notifyOrderRefund(ctx.order.id, refundedThisTime);
   } catch (error) {
     console.error("Refund email failed", { orderId: ctx.order.id, error });
+  }
+
+  // SMS is independent of email success / receipt email presence.
+  try {
+    const { hookOrderRefundTransactionalSms } = await import("@/lib/sms/transactional-hooks");
+    hookOrderRefundTransactionalSms({
+      orderId: ctx.order.id,
+      refundedThisTimeCents: refundedThisTime,
+      refundEventId,
+    });
+  } catch (error) {
+    console.error("Transactional SMS refund enqueue failed", {
+      orderId: ctx.order.id,
+      error,
+    });
   }
 
   return { ok: true, ...totals };

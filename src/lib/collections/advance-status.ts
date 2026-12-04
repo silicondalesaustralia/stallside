@@ -36,7 +36,41 @@ export async function advanceOwnerCollection(
       ...(paidOnCollect ? { paymentStatus: PaymentStatus.PAID } : {}),
     },
   });
-  if (paidOnCollect) revalidatePath("/dashboard/orders", "layout");
+
+  // Transactional SMS after successful collection advance — never throws into ops.
+  if (next === CollectionStatus.READY) {
+    void import("@/lib/sms/transactional-hooks")
+      .then(({ hookOrderReadyTransactionalSms }) =>
+        hookOrderReadyTransactionalSms(ownerId, order.id),
+      )
+      .catch((error) => {
+        console.error("Transactional SMS ready enqueue failed", error);
+      });
+  }
+  if (next === CollectionStatus.COLLECTED) {
+    void import("@/lib/sms/transactional-enqueue")
+      .then(({ cancelPendingTransactionalSms }) =>
+        cancelPendingTransactionalSms({
+          ownerId,
+          orderId: order.id,
+          automationKey: "pickup_reminder",
+          reason: "collected",
+        }),
+      )
+      .catch((error) => {
+        console.error("Transactional SMS pickup cancel failed", error);
+      });
+  }
+  if (paidOnCollect) {
+    void import("@/lib/sms/transactional-hooks")
+      .then(({ hookOrderFullyPaidTransactionalSms }) =>
+        hookOrderFullyPaidTransactionalSms(order.id),
+      )
+      .catch((error) => {
+        console.error("Transactional SMS fully-paid enqueue failed", error);
+      });
+    revalidatePath("/dashboard/orders", "layout");
+  }
   revalidatePath("/dashboard/collections", "layout");
   return { ok: true, status: next };
 }

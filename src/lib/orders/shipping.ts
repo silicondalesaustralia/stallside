@@ -36,6 +36,13 @@ export async function shipOwnerOrder(
     },
   });
   const emailed = await notifyOrderShipment(order.id, "shipped");
+  void import("@/lib/sms/transactional-hooks")
+    .then(({ hookOrderShippedTransactionalSms }) =>
+      hookOrderShippedTransactionalSms(order.id),
+    )
+    .catch((error) => {
+      console.error("Transactional SMS shipped enqueue failed", error);
+    });
   revalidateOrderViews();
   return { ok: emailed ? "Marked shipped and emailed the customer." : "Marked shipped (no customer email on file)." };
 }

@@ -164,6 +164,13 @@ async function fulfillPaidOnlineOrder(
     notifyOrderCustomer(orderId).catch((error) => {
       console.error("Customer order email failed", error);
     }),
+    import("@/lib/sms/transactional-hooks")
+      .then(({ hookOrderPaidTransactionalSms }) =>
+        hookOrderPaidTransactionalSms(orderId),
+      )
+      .catch((error) => {
+        console.error("Transactional SMS enqueue failed", error);
+      }),
     skipStock
       ? Promise.resolve()
       : syncSaleToSquare({ ownerId: order.ownerId, orderId, items }),

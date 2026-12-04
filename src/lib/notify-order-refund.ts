@@ -43,5 +43,6 @@ export async function notifyOrderRefund(
      <p style="font-size:12px;color:#56684F">It can take a few business days to show on your statement. Questions? Reply to ${shop}.</p>`,
     { kind: "order_customer" },
   );
+  // SMS refund confirmations are enqueued from issueOrderRefund independently of email.
   return true;
 }

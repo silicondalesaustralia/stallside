@@ -18,6 +18,13 @@ export async function markOwnerOrderPaid(
     data: { paymentStatus: PaymentStatus.PAID },
   });
   if (result.count === 0) return { error: "This order can't be marked paid." };
+  void import("@/lib/sms/transactional-hooks")
+    .then(({ hookOrderFullyPaidTransactionalSms }) =>
+      hookOrderFullyPaidTransactionalSms(id),
+    )
+    .catch((error) => {
+      console.error("Transactional SMS fully-paid enqueue failed", error);
+    });
   revalidatePath("/dashboard/orders");
   revalidatePath(`/dashboard/orders/${id}`);
   return { ok: true };

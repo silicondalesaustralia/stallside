@@ -136,6 +136,14 @@ export function isSmsCampaignCronEnabled(): boolean {
 }
 
 /**
+ * Practice transactional SMS automation cron processing. Default OFF.
+ * Separate from marketing campaign cron; never blocks Email when unset/false.
+ */
+export function isSmsTransactionalCronEnabled(): boolean {
+  return envOn("SMS_TRANSACTIONAL_CRON_ENABLED");
+}
+
+/**
  * Optional tighter allowlist for cron practice processing.
  * Falls back to `SMS_FEATURE_OWNER_ALLOWLIST` when unset.
  */
