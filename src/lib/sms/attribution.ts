@@ -9,6 +9,8 @@
  * - Receiving platform number (inbound To) must match outbound From exactly when provided.
  * - Unknown / null sending numbers never false-match.
  * - No arbitrary take/limit that can hide a matching owner.
+ * - When `asOf` is set (recovery replay), only outbound evidence with
+ *   createdAt <= asOf counts — subsequent messages must not change history.
  *
  * Phase 2 provider notes (not implemented here):
  * - Prefer Twilio Messaging Service Advanced Opt-Out / keyword webhooks over app-level STOP parsing alone.
@@ -31,6 +33,13 @@ export type AttributeInboundInput = {
   peerE164: string;
   /** Platform receiving number (inbound To). Required for safe shared-pool matching. */
   platformToE164?: string | null;
+  /**
+   * Attribute using evidence available at this instant (inclusive).
+   * Recovery replay must pass the original provider event time so later
+   * outbound messages cannot change attribution. Live webhooks omit this
+   * (defaults to now).
+   */
+  asOf?: Date;
 };
 
 /**
@@ -44,6 +53,7 @@ function liveOutboundWhere(
   peerE164: string,
   platformToE164: string | null | undefined,
   since: Date,
+  until: Date,
 ): Prisma.SmsMessageWhereInput {
   const fromFilter: Prisma.SmsMessageWhereInput["fromE164"] = platformToE164
     ? platformToE164
@@ -56,7 +66,7 @@ function liveOutboundWhere(
     provider: "TWILIO",
     providerMessageSid: { not: null },
     status: { notIn: ["DRY_RUN", "FAILED"] },
-    createdAt: { gte: since },
+    createdAt: { gte: since, lte: until },
     // Unknown sending numbers cannot false-match (null From excluded).
     fromE164: fromFilter,
   };
@@ -74,8 +84,9 @@ export async function attributeInboundSms(
       ? { peerE164: peerE164OrInput }
       : peerE164OrInput;
   const { peerE164, platformToE164 } = input;
-  const since = new Date(Date.now() - RECENT_OUTBOUND_MS);
-  const liveWhere = liveOutboundWhere(peerE164, platformToE164, since);
+  const asOf = input.asOf ?? new Date();
+  const since = new Date(asOf.getTime() - RECENT_OUTBOUND_MS);
+  const liveWhere = liveOutboundWhere(peerE164, platformToE164, since, asOf);
 
   // All distinct live owners (no take/limit — must not hide candidates).
   const ownerRows = await prisma.smsMessage.findMany({

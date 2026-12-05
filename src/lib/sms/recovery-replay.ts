@@ -73,10 +73,12 @@ export async function replayAbandonedOptOutEvent(
     const peerE164 = row.fromE164;
     const platformToE164 = row.toE164;
 
-    // Same verified fail-closed attribution as live inbound webhooks.
+    // Fail-closed attribution using evidence available at the original
+    // provider event time — later outbound must not change history.
     const attribution = await attributeInboundSms({
       peerE164,
       platformToE164,
+      asOf: held,
     });
 
     if (attribution.kind === "unattributed") {

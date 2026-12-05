@@ -133,7 +133,7 @@ test("recovery replay: sole live outbound attributes to that owner only", async 
     },
   });
 
-  // Live accepted outbound (required for attribution evidence).
+  // Live accepted outbound BEFORE the inbound event time (evidence at asOf).
   await prisma.smsMessage.create({
     data: {
       ownerId: owner.id,
@@ -147,6 +147,7 @@ test("recovery replay: sole live outbound attributes to that owner only", async 
       providerMessageSid: `SMout${stamp}`,
       status: "SENT",
       segmentCount: 1,
+      createdAt: new Date(eventAt.getTime() - 60_000),
     },
   });
 
@@ -219,6 +220,90 @@ test("recovery replay: sole live outbound attributes to that owner only", async 
     where: { ownerId: decoy.id, phone: peer },
   });
   assert.equal(decoyCust.smsOptedOut, false, "decoy must not receive STOP");
+});
+
+test("recovery replay: outbound after event time must not attribute", async (t) => {
+  if (!host.startsWith("ep-empty-cell")) {
+    t.skip("Refusing: not empty-cell DATABASE_URL");
+    return;
+  }
+
+  const stamp = Date.now();
+  const peer = `+61484${String(stamp).slice(-6)}`;
+  const platformTo = `+61485${String(stamp).slice(-6)}`;
+  const eventAt = new Date("2026-12-05T07:00:00.000Z");
+  const email = `p8b.asof.${stamp}@example.com`;
+
+  const owner = await prisma.owner.create({
+    data: {
+      businessName: `P8B AsOf ${stamp}`,
+      contactEmail: email,
+      user: { create: { email, name: "AsOf", role: "OWNER" } },
+    },
+  });
+  const customer = await prisma.customer.create({
+    data: {
+      ownerId: owner.id,
+      email,
+      phone: peer,
+      smsMarketingOptIn: true,
+    },
+  });
+
+  // Outbound ONLY after the original inbound event — must not count.
+  await prisma.smsMessage.create({
+    data: {
+      ownerId: owner.id,
+      customerId: customer.id,
+      direction: "OUTBOUND",
+      toE164: peer,
+      fromE164: platformTo,
+      body: "later ping",
+      purpose: "TRANSACTIONAL",
+      provider: "TWILIO",
+      providerMessageSid: `SMlater${stamp}`,
+      status: "SENT",
+      segmentCount: 1,
+      createdAt: new Date(eventAt.getTime() + 3_600_000),
+    },
+  });
+
+  const sid = `SMp8basof${stamp}`;
+  t.after(async () => {
+    await prisma.smsPlatformSuppression.deleteMany({ where: { peerE164: peer } });
+    await prisma.smsWebhookEvent.deleteMany({ where: { providerMessageSid: sid } });
+    await prisma.smsMessage.deleteMany({ where: { ownerId: owner.id } });
+    await prisma.customer.deleteMany({ where: { ownerId: owner.id } });
+    await prisma.owner.delete({ where: { id: owner.id } }).catch(() => undefined);
+    await prisma.user.delete({ where: { id: owner.userId } }).catch(() => undefined);
+  });
+
+  await prisma.smsWebhookEvent.create({
+    data: {
+      providerMessageSid: sid,
+      eventKind: "inbound",
+      toE164: platformTo,
+      fromE164: peer,
+      optOutType: "STOP",
+      processingStatus: "failed",
+      processed: false,
+      lastError: `${holdProviderEventAt(eventAt)}|abandoned_processing_reaped`,
+    },
+  });
+
+  const result = await replayAbandonedOptOutEvent(
+    await prisma.smsWebhookEvent.findFirstOrThrow({
+      where: { providerMessageSid: sid },
+    }),
+  );
+  assert.equal(result.kind, "replayed");
+  if (result.kind === "replayed") {
+    assert.match(result.attribution, /unattributed/);
+  }
+
+  const cust = await prisma.customer.findUniqueOrThrow({ where: { id: customer.id } });
+  assert.equal(cust.smsOptedOut, false, "later outbound must not create attribution");
+  assert.equal(await isPeerPlatformSuppressed(peer), true);
 });
 
 test("recovery reclaim + replay path stays safe with sending OFF", async (t) => {
