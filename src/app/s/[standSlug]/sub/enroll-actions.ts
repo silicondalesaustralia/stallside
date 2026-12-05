@@ -46,7 +46,7 @@ async function subscriptionCustomerId(
       name,
       phone,
       source: "subscription",
-      smsMarketingOptIn: Boolean(smsMarketingOptIn),
+      smsMarketingOptIn: smsMarketingOptIn === true ? true : undefined,
       smsConsentSource: "subscription",
     });
     return customer?.id ?? null;
@@ -75,7 +75,7 @@ export async function startShopperSubscriptionCheckout(input: {
     const customerEmail = input.customerEmail.trim().toLowerCase().slice(0, 200);
     const customerPhone =
       (input.customerPhone ?? "").trim().slice(0, 40) || null;
-    const smsMarketingOptIn = Boolean(input.smsMarketingOptIn);
+    const smsMarketingOptIn = input.smsMarketingOptIn === true;
 
     if (!customerName) return { error: "Enter your name." };
     if (!customerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {

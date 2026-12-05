@@ -37,12 +37,17 @@ export async function applyAttributedOptOut(input: {
   customerId: string | null;
   peerE164: string;
   optOutType: SmsOptOutType;
-  /** Provider event time when known; defaults to now. */
-  eventAt?: Date;
-}): Promise<"stop" | "start" | "help" | "none"> {
+  /**
+   * Genuine provider event time. Required for STOP/START — receipt wall-clock
+   * is never used. Missing → fail closed (no mutation).
+   */
+  eventAt?: Date | null;
+}): Promise<"stop" | "start" | "help" | "none" | "ordering_unavailable"> {
   if (!input.optOutType || input.optOutType === "HELP") {
     return input.optOutType === "HELP" ? "help" : "none";
   }
+
+  if (!input.eventAt) return "ordering_unavailable";
 
   let customerId = input.customerId;
   if (!customerId) {
@@ -54,7 +59,7 @@ export async function applyAttributedOptOut(input: {
   }
   if (!customerId) return "none";
 
-  const consentAt = input.eventAt ?? new Date();
+  const consentAt = input.eventAt;
 
   if (input.optOutType === "STOP") {
     await prisma.$executeRaw`
@@ -137,6 +142,17 @@ export async function handleTwilioInboundSmsWebhook(input: {
     optOutType: params.OptOutType,
     body,
   });
+  // Genuine provider timestamp only — never fall back to receipt wall-clock.
+  const providerEventAt = resolveSmsConsentEventAt(params);
+  if ((optOutType === "STOP" || optOutType === "START") && !providerEventAt) {
+    // Fail closed so Twilio retries; do not apply unordered STOP/START.
+    return {
+      status: 503,
+      body: "Temporary failure",
+      mutated: false,
+      detail: "provider_event_time_missing",
+    };
+  }
 
   let claim;
   try {
@@ -147,6 +163,7 @@ export async function handleTwilioInboundSmsWebhook(input: {
       toE164: platformTo,
       fromE164: peerE164,
       optOutType,
+      providerEventAt: providerEventAt ?? undefined,
     });
   } catch {
     // Non-unique DB failure — do not ack as success (Twilio should retry).
@@ -172,6 +189,7 @@ export async function handleTwilioInboundSmsWebhook(input: {
   }
 
   const eventId = claim.eventId;
+  const claimToken = claim.claimToken;
 
   // Attribution read outside txn (uses live accepted outbound only); mutations atomic below.
   const attribution = await attributeInboundSms({
@@ -196,6 +214,7 @@ export async function handleTwilioInboundSmsWebhook(input: {
               reason: "ambiguous_or_unattributed_stop",
               source: "inbound_webhook",
               optOutType: "STOP",
+              eventAt: providerEventAt,
             },
             tx,
           );
@@ -324,8 +343,8 @@ export async function handleTwilioInboundSmsWebhook(input: {
           });
           cid = match?.id ?? null;
         }
-        // VEN-14: order STOP/START by provider event time, not wall-clock process time.
-        const consentAt = resolveSmsConsentEventAt(params);
+        // VEN-14: genuine provider event time only (already gated above).
+        const consentAt = providerEventAt!;
         if (cid && optOutType === "STOP") {
           // Do not overwrite a newer consent update from a later webhook.
           await tx.$executeRaw`
@@ -343,6 +362,7 @@ export async function handleTwilioInboundSmsWebhook(input: {
               reason: "attributed_stop",
               source: "inbound_webhook",
               optOutType: "STOP",
+              eventAt: consentAt,
             },
             tx,
           );
@@ -356,7 +376,7 @@ export async function handleTwilioInboundSmsWebhook(input: {
             WHERE id = ${cid}
               AND "ownerId" = ${ownerId}
               AND ("smsConsentUpdatedAt" IS NULL OR "smsConsentUpdatedAt" <= ${consentAt})`;
-          await clearPlatformSuppression(peerE164, tx);
+          await clearPlatformSuppression(peerE164, tx, consentAt);
         } else if (optOutType === "STOP") {
           // Attributed owner but no customer row — still suppress at platform.
           await upsertPlatformSuppression(
@@ -365,6 +385,7 @@ export async function handleTwilioInboundSmsWebhook(input: {
               reason: "attributed_stop_no_customer",
               source: "inbound_webhook",
               optOutType: "STOP",
+              eventAt: consentAt,
             },
             tx,
           );
@@ -373,14 +394,17 @@ export async function handleTwilioInboundSmsWebhook(input: {
         // already upserted above for unattributed
       }
 
-      await completeSmsWebhookEvent(eventId, tx);
+      const completed = await completeSmsWebhookEvent(eventId, claimToken, tx);
+      if (!completed) {
+        throw new Error("claim_token_stale");
+      }
       return attributionNote;
     });
 
     return { status: 200, body: emptyTwilioSmsTwiml(), mutated: true, detail: result };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    await failSmsWebhookEvent(eventId, message).catch(() => {});
+    await failSmsWebhookEvent(eventId, claimToken, message).catch(() => {});
     // Never ack unsuccessful STOP processing as success — Twilio retries.
     if (optOutType === "STOP") {
       return {

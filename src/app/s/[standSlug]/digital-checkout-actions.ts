@@ -72,7 +72,7 @@ export async function startCardCheckout(input: {
       .toLowerCase()
       .slice(0, 200);
     const customerPhone = (input.customerPhone ?? "").trim().slice(0, 40) || null;
-    const smsMarketingOptIn = Boolean(input.smsMarketingOptIn);
+    const smsMarketingOptIn = input.smsMarketingOptIn === true;
     const deliveryAddressLine1 = (input.deliveryAddressLine1 ?? "")
       .trim()
       .slice(0, 200);

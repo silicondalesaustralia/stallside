@@ -267,6 +267,7 @@ export default function CheckoutPayStep({
           customerName={customerName}
           customerEmail={customerEmail}
           customerPhone={customerPhone}
+          smsMarketingOptIn={smsMarketingOptIn}
           deliveryAddressLine1={deliver ? deliveryAddressLine1 : undefined}
           deliverySuburb={deliver ? deliverySuburb : undefined}
           deliveryPostcode={deliver ? deliveryPostcode : undefined}
@@ -340,6 +341,7 @@ export default function CheckoutPayStep({
           customerName={customerName}
           customerEmail={customerEmail}
           customerPhone={customerPhone}
+          smsMarketingOptIn={smsMarketingOptIn}
           deliveryAddressLine1={deliver ? deliveryAddressLine1 : undefined}
           deliverySuburb={deliver ? deliverySuburb : undefined}
           deliveryPostcode={deliver ? deliveryPostcode : undefined}

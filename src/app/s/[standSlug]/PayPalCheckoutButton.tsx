@@ -62,6 +62,7 @@ export default function PayPalCheckoutButton({
   customerName = "",
   customerEmail = "",
   customerPhone = "",
+  smsMarketingOptIn = false,
   deliveryAddressLine1,
   deliverySuburb,
   deliveryPostcode,
@@ -81,6 +82,7 @@ export default function PayPalCheckoutButton({
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
+  smsMarketingOptIn?: boolean;
   deliveryAddressLine1?: string;
   deliverySuburb?: string;
   deliveryPostcode?: string;
@@ -104,6 +106,7 @@ export default function PayPalCheckoutButton({
     customerName,
     customerEmail,
     customerPhone,
+    smsMarketingOptIn,
     deliveryAddressLine1,
     deliverySuburb,
     deliveryPostcode,
@@ -114,6 +117,7 @@ export default function PayPalCheckoutButton({
     customerName,
     customerEmail,
     customerPhone,
+    smsMarketingOptIn,
     deliveryAddressLine1,
     deliverySuburb,
     deliveryPostcode,

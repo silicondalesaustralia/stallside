@@ -35,6 +35,8 @@ export async function startPayPalCheckout(input: {
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
+  /** Optional SMS marketing — boolean true only; never required for purchase. */
+  smsMarketingOptIn?: boolean;
   deliveryAddressLine1?: string;
   deliverySuburb?: string;
   deliveryPostcode?: string;
@@ -50,6 +52,7 @@ export async function startPayPalCheckout(input: {
     const customerName = (input.customerName ?? "").trim();
     const email = (input.customerEmail ?? "").trim().toLowerCase();
     const customerPhone = (input.customerPhone ?? "").trim() || null;
+    const smsMarketingOptIn = input.smsMarketingOptIn === true;
     const deliveryAddressLine1 = (input.deliveryAddressLine1 ?? "").trim();
     const deliverySuburb = (input.deliverySuburb ?? "").trim();
     const deliveryPostcode = (input.deliveryPostcode ?? "").trim();
@@ -132,12 +135,31 @@ export async function startPayPalCheckout(input: {
 
     const orderNumber = `FS-${Date.now().toString(36).toUpperCase()}`;
     const trackingAttribution = await captureTrackingAttribution(stand.ownerId);
+    let linkedCustomerId: string | null = null;
+    if (email) {
+      try {
+        const { ensureCustomer } = await import("@/lib/catalogue/customers");
+        const customer = await ensureCustomer({
+          ownerId: stand.ownerId,
+          email,
+          name: customerName || null,
+          phone: customerPhone,
+          source: "order",
+          smsMarketingOptIn: smsMarketingOptIn ? true : undefined,
+          smsConsentSource: "checkout",
+        });
+        linkedCustomerId = customer?.id ?? null;
+      } catch (error) {
+        console.error("Ensure customer at PayPal checkout failed", error);
+      }
+    }
     const order = await prisma.order.create({
       data: {
         standId: stand.id,
         ownerId: stand.ownerId,
         orderNumber,
         trackingAttribution,
+        customerId: linkedCustomerId,
         paymentMethod: PaymentMethod.PAYPAL,
         paymentStatus: PaymentStatus.PENDING,
         subtotalCents,

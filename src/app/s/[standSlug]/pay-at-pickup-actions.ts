@@ -34,7 +34,7 @@ export async function placePayAtPickupOrder(input: {
     const customerName = (input.customerName ?? "").trim().slice(0, 120);
     const customerEmail = (input.customerEmail ?? "").trim().toLowerCase().slice(0, 200);
     const customerPhone = (input.customerPhone ?? "").trim().slice(0, 40) || null;
-    const smsMarketingOptIn = Boolean(input.smsMarketingOptIn);
+    const smsMarketingOptIn = input.smsMarketingOptIn === true;
 
     const loaded = await loadStandCart(input.standSlug, input.items, {
       receiptEmail: customerEmail || null,

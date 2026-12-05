@@ -128,22 +128,29 @@ export async function updateOwnerCustomerSmsMarketingConsent(
   optedIn: boolean,
 ): Promise<boolean> {
   const now = new Date();
-  const result = await prisma.customer.updateMany({
-    where: { id: customerId, ownerId },
-    data: optedIn
-      ? {
-          smsMarketingOptIn: true,
-          smsMarketingOptInAt: now,
-          smsConsentSource: "dashboard",
-          smsConsentUpdatedAt: now,
-        }
-      : {
-          smsMarketingOptIn: false,
-          smsConsentSource: "dashboard",
-          smsConsentUpdatedAt: now,
-        },
-  });
-  if (result.count === 0) return false;
+  // Never clear or override provider STOP from the dashboard.
+  if (optedIn) {
+    const result = await prisma.customer.updateMany({
+      where: { id: customerId, ownerId, smsOptedOut: false },
+      data: {
+        smsMarketingOptIn: true,
+        smsMarketingOptInAt: now,
+        smsConsentSource: "dashboard",
+        smsConsentUpdatedAt: now,
+      },
+    });
+    if (result.count === 0) return false;
+  } else {
+    const result = await prisma.customer.updateMany({
+      where: { id: customerId, ownerId },
+      data: {
+        smsMarketingOptIn: false,
+        smsConsentSource: "dashboard",
+        smsConsentUpdatedAt: now,
+      },
+    });
+    if (result.count === 0) return false;
+  }
   revalidatePath(`/dashboard/customers/${customerId}`);
   revalidatePath("/dashboard/customers");
   return true;

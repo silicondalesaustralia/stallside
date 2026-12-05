@@ -29,6 +29,7 @@ export async function runSquareWalletPay(
         customerName: props.customerName,
         customerEmail: props.customerEmail,
         customerPhone: props.customerPhone,
+        smsMarketingOptIn: props.smsMarketingOptIn,
         deliveryAddressLine1: props.deliveryAddressLine1,
         deliverySuburb: props.deliverySuburb,
         deliveryPostcode: props.deliveryPostcode,

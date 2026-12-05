@@ -7,11 +7,37 @@ import {
   type SmsCreditMode,
 } from "./ledger";
 import { smsCreditPeriodKey } from "./packs";
+import { isPracticeSmsAttribution } from "./conversations";
 
 function excessReleaseMeta(mode: SmsCreditMode): { source: string; reason: string } {
   if (mode === "test") return { source: "test_refund", reason: TEST_REASON };
   if (mode === "dry_run") return { source: "dry_run_refund", reason: DRY_RUN_REASON };
   return { source: "refund", reason: "allowance" };
+}
+
+/**
+ * Derive credit accounting mode from the original SMS message so genuine and
+ * practice/dry-run ledgers never cross-contaminate on reconcile.
+ */
+export function creditModeFromSmsMessage(message: {
+  provider: string;
+  status: string;
+  attribution: string | null;
+}): SmsCreditMode {
+  if (
+    message.provider === "DRY_RUN" ||
+    message.status === "DRY_RUN" ||
+    isPracticeSmsAttribution(message.attribution)
+  ) {
+    return "dry_run";
+  }
+  if (
+    message.attribution === "test_send" ||
+    message.attribution?.startsWith("test_")
+  ) {
+    return "test";
+  }
+  return "live";
 }
 
 /**
@@ -21,6 +47,8 @@ function excessReleaseMeta(mode: SmsCreditMode): { source: string; reason: strin
  * - providerSegments missing → leave pending (never mark applied)
  * - unresolved/failed stay pending|failed
  * Idempotent retries after applied are no-ops.
+ * Accounting mode is always derived from the original SmsMessage (never caller override
+ * that could mix practice vs genuine credits).
  */
 export async function reconcileProviderSegments(input: {
   messageId: string;
@@ -29,17 +57,41 @@ export async function reconcileProviderSegments(input: {
   expectedSegments: number;
   providerSegments: number | null | undefined;
   isPro: boolean;
-  mode: SmsCreditMode;
+  /** Ignored for ledger writes — mode is derived from the SMS record. Kept for call-site compat. */
+  mode?: SmsCreditMode;
   db?: LedgerDb;
-}): Promise<{ ok: boolean; status: string }> {
+}): Promise<{ ok: boolean; status: string; mode?: SmsCreditMode }> {
   const run = async (db: LedgerDb) => {
+    const message = await db.smsMessage.findUnique({
+      where: { id: input.messageId },
+      select: {
+        id: true,
+        ownerId: true,
+        provider: true,
+        status: true,
+        attribution: true,
+        idempotencyKey: true,
+        segmentCount: true,
+      },
+    });
+    if (!message) return { ok: false, status: "message_not_found" };
+    if (message.ownerId && message.ownerId !== input.ownerId) {
+      return { ok: false, status: "owner_mismatch" };
+    }
+
+    const mode = creditModeFromSmsMessage(message);
+
     const existing = await db.smsSegmentReconcile.findUnique({
       where: { messageId: input.messageId },
     });
 
     if (existing?.status === "applied") {
-      return { ok: true, status: "applied" };
+      return { ok: true, status: "applied", mode };
     }
+
+    // Immutable actionId / expectedSegments from first durable row (VEN-16).
+    const actionId = existing?.actionId ?? input.actionId;
+    const expected = existing?.expectedSegments ?? input.expectedSegments;
 
     if (
       input.providerSegments == null ||
@@ -51,25 +103,24 @@ export async function reconcileProviderSegments(input: {
         create: {
           messageId: input.messageId,
           ownerId: input.ownerId,
-          actionId: input.actionId,
-          expectedSegments: input.expectedSegments,
+          actionId,
+          expectedSegments: expected,
           providerSegments: null,
           delta: null,
           status: "pending",
           lastError: "provider_segments_missing",
         },
         update: {
+          // Never rewrite actionId / expectedSegments.
           providerSegments: null,
           delta: null,
           status: "pending",
           lastError: "provider_segments_missing",
         },
       });
-      return { ok: false, status: "pending" };
+      return { ok: false, status: "pending", mode };
     }
 
-    // expectedSegments is immutable after first create.
-    const expected = existing?.expectedSegments ?? input.expectedSegments;
     const provider = input.providerSegments;
     const delta = provider - expected;
 
@@ -78,7 +129,7 @@ export async function reconcileProviderSegments(input: {
       create: {
         messageId: input.messageId,
         ownerId: input.ownerId,
-        actionId: input.actionId,
+        actionId,
         expectedSegments: expected,
         providerSegments: provider,
         delta,
@@ -87,7 +138,7 @@ export async function reconcileProviderSegments(input: {
       update: {
         providerSegments: provider,
         delta,
-        status: existing?.status === "failed" ? "pending" : "pending",
+        status: "pending",
         lastError: null,
       },
     });
@@ -97,19 +148,19 @@ export async function reconcileProviderSegments(input: {
         await consumeSmsCredits({
           ownerId: input.ownerId,
           isPro: input.isPro,
-          actionId: `${input.actionId}:seg-delta`,
+          actionId: `${actionId}:seg-delta`,
           segments: delta,
-          mode: input.mode,
+          mode,
           db,
         });
       } else if (delta < 0) {
         const excess = -delta;
-        const meta = excessReleaseMeta(input.mode);
+        const meta = excessReleaseMeta(mode);
         await db.smsCreditLedger.createMany({
           data: [
             {
               ownerId: input.ownerId,
-              actionId: `${input.actionId}:seg-excess`,
+              actionId: `${actionId}:seg-excess`,
               source: meta.source,
               reason: meta.reason,
               delta: excess,
@@ -131,14 +182,14 @@ export async function reconcileProviderSegments(input: {
         data: { segmentCount: provider },
       });
 
-      return { ok: true, status: "applied" };
+      return { ok: true, status: "applied", mode };
     } catch (err) {
-      const message = err instanceof Error ? err.message : String(err);
+      const messageText = err instanceof Error ? err.message : String(err);
       await db.smsSegmentReconcile.update({
         where: { id: row.id },
-        data: { status: "failed", lastError: message.slice(0, 500) },
+        data: { status: "failed", lastError: messageText.slice(0, 500) },
       });
-      return { ok: false, status: "failed" };
+      return { ok: false, status: "failed", mode };
     }
   };
 
@@ -147,17 +198,20 @@ export async function reconcileProviderSegments(input: {
 }
 
 /**
- * Retry pending/failed segment reconciles when provider segments are now known (VEN-15).
- * expectedSegments and actionId remain immutable from the original row (VEN-16).
- * Does not invent provider segments — only retries rows that already have providerSegments
- * or when a caller supplies a fresh providerSegments map keyed by messageId.
+ * How missing provider segment counts are retrieved in controlled live integration:
+ * 1. Prefer Twilio status callback `NumSegments` / send response `num_segments` at send time.
+ * 2. If still pending, recovery cron may accept a caller-supplied map (ops / status replay).
+ * 3. After live GO: GET Twilio Message resource by `providerMessageSid` (`num_segments`) —
+ *    never invent counts; leave pending until a provider value exists.
+ *
+ * expectedSegments and actionId remain immutable from the original request (VEN-16).
+ * Credit mode is always re-derived from the SmsMessage record.
  */
 export async function recoverPendingSegmentReconciles(input: {
   limit?: number;
   /** Optional fresh provider segment counts keyed by messageId. */
   providerSegmentsByMessageId?: Record<string, number>;
-  isPro?: boolean;
-  mode?: SmsCreditMode;
+  isProByOwnerId?: Record<string, boolean>;
 }): Promise<{ attempted: number; applied: number; stillPending: number; failed: number }> {
   const limit = Math.min(Math.max(input.limit ?? 50, 1), 200);
   const rows = await prisma.smsSegmentReconcile.findMany({
@@ -188,13 +242,10 @@ export async function recoverPendingSegmentReconciles(input: {
     const result = await reconcileProviderSegments({
       messageId: row.messageId,
       ownerId: row.ownerId,
-      // Immutable actionId from original request (VEN-16).
       actionId: row.actionId,
-      // Immutable expectedSegments from original request (VEN-16).
       expectedSegments: row.expectedSegments,
       providerSegments: provider,
-      isPro: input.isPro ?? false,
-      mode: input.mode ?? "dry_run",
+      isPro: input.isProByOwnerId?.[row.ownerId] ?? false,
     });
 
     if (result.status === "applied") applied += 1;

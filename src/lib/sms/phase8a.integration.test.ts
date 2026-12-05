@@ -70,15 +70,43 @@ test("Phase 8A: consent never auto-opts historical; independent of email", async
   });
   assert.equal(again!.smsMarketingOptIn, false);
 
+  // Truthy-but-not-true must not opt in
+  const truthy = await ensureCustomer({
+    ownerId: owner.id,
+    email,
+    // @ts-expect-error intentional non-boolean
+    smsMarketingOptIn: "true",
+    phone: `+61470${String(stamp).slice(-6)}`,
+  });
+  assert.equal(truthy!.smsMarketingOptIn, false);
+
+  const phone = `+61470${String(stamp).slice(-6)}`;
   const opted = await ensureCustomer({
     ownerId: owner.id,
     email,
+    phone,
     smsMarketingOptIn: true,
     smsConsentSource: "checkout",
   });
   assert.equal(opted!.smsMarketingOptIn, true);
   assert.equal(opted!.smsConsentSource, "checkout");
+  assert.equal(opted!.phone, phone);
   assert.ok(opted!.smsMarketingOptInAt);
+
+  // STOP protection — checkout cannot override
+  await prisma.customer.update({
+    where: { id: opted!.id },
+    data: { smsOptedOut: true, smsMarketingOptIn: false },
+  });
+  const afterStop = await ensureCustomer({
+    ownerId: owner.id,
+    email,
+    phone,
+    smsMarketingOptIn: true,
+    smsConsentSource: "checkout",
+  });
+  assert.equal(afterStop!.smsMarketingOptIn, false);
+  assert.equal(afterStop!.smsOptedOut, true);
 });
 
 test("Phase 8A VEN-13: abandoned processing claims reaped then reclaimable", async (t) => {
@@ -192,6 +220,17 @@ test("Phase 8A VEN-14: delayed STOP does not overwrite newer START", async (t) =
   assert.equal(row.smsOptedOut, false, "older STOP must not overwrite newer START");
   assert.equal(row.smsConsentSource, "inbound_start");
 
+  // Missing event time fails closed
+  const unavailable = await applyAttributedOptOut({
+    ownerId: owner.id,
+    customerId: customer.id,
+    peerE164: peer,
+    optOutType: "STOP",
+  });
+  assert.equal(unavailable, "ordering_unavailable");
+  row = await prisma.customer.findUniqueOrThrow({ where: { id: customer.id } });
+  assert.equal(row.smsOptedOut, false);
+
   // A later STOP does apply
   await applyAttributedOptOut({
     ownerId: owner.id,
@@ -283,7 +322,6 @@ test("Phase 8A VEN-15/16: pending reconcile recovery; expectedSegments + actionI
 
   const recovered = await recoverPendingSegmentReconciles({
     providerSegmentsByMessageId: { [message.id]: 2 },
-    mode: "dry_run",
   });
   assert.ok(recovered.applied >= 1);
 
@@ -296,7 +334,7 @@ test("Phase 8A VEN-15/16: pending reconcile recovery; expectedSegments + actionI
   assert.equal(row.providerSegments, 2);
   assert.equal(row.delta, 1);
 
-  // Idempotent re-apply
+  // Idempotent re-apply — mode derived from DRY_RUN message (not caller)
   const again = await reconcileProviderSegments({
     messageId: message.id,
     ownerId: owner.id,
@@ -304,9 +342,10 @@ test("Phase 8A VEN-15/16: pending reconcile recovery; expectedSegments + actionI
     expectedSegments: 1,
     providerSegments: 2,
     isPro: false,
-    mode: "dry_run",
+    mode: "live", // must be ignored — message is DRY_RUN
   });
   assert.equal(again.status, "applied");
+  assert.equal(again.mode, "dry_run");
 });
 
 test("Phase 8A journey: consent → reply Option A → campaign gate → STOP blocks marketing", async (t) => {
@@ -426,7 +465,7 @@ test("Phase 8A journey: consent → reply Option A → campaign gate → STOP bl
     customerId: customer!.id,
     peerE164: peer,
     optOutType: "STOP",
-    eventAt: new Date(),
+    eventAt: new Date("2026-12-05T12:00:00.000Z"),
   });
   const afterStop = await prisma.customer.findUniqueOrThrow({
     where: { id: customer!.id },

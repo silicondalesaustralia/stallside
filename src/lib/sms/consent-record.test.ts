@@ -1,55 +1,60 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {
+  isExplicitSmsMarketingOptIn,
   resolveSmsConsentEventAt,
   smsMarketingOptInPatch,
   smsMarketingOptInUpdateForExisting,
 } from "./consent-record";
 
-test("smsMarketingOptInPatch: unchecked default yields empty patch", () => {
-  assert.deepEqual(smsMarketingOptInPatch(undefined, "checkout"), {});
-  assert.deepEqual(smsMarketingOptInPatch(false, "checkout"), {});
+test("isExplicitSmsMarketingOptIn: only boolean true", () => {
+  assert.equal(isExplicitSmsMarketingOptIn(true), true);
+  assert.equal(isExplicitSmsMarketingOptIn(false), false);
+  assert.equal(isExplicitSmsMarketingOptIn(1), false);
+  assert.equal(isExplicitSmsMarketingOptIn("true"), false);
+  assert.equal(isExplicitSmsMarketingOptIn("on"), false);
+  assert.equal(isExplicitSmsMarketingOptIn(undefined), false);
 });
 
-test("smsMarketingOptInPatch: explicit opt-in records source + timestamps", () => {
+test("smsMarketingOptInPatch: requires explicit true + normalised phone", () => {
+  assert.deepEqual(smsMarketingOptInPatch(undefined, "checkout", "+61400000000"), {});
+  assert.deepEqual(smsMarketingOptInPatch(false, "checkout", "+61400000000"), {});
+  assert.deepEqual(smsMarketingOptInPatch(true, "checkout", "not-a-phone"), {});
   const at = new Date("2026-12-05T01:00:00.000Z");
-  const patch = smsMarketingOptInPatch(true, "checkout", at);
+  const patch = smsMarketingOptInPatch(true, "checkout", "+61 400 000 000", at);
   assert.equal(patch.smsMarketingOptIn, true);
-  assert.equal(patch.smsMarketingOptInAt, at);
+  assert.equal(patch.phone, "+61400000000");
   assert.equal(patch.smsConsentSource, "checkout");
-  assert.equal(patch.smsConsentUpdatedAt, at);
 });
 
-test("smsMarketingOptInUpdateForExisting: never demotes; never auto-opts", () => {
+test("smsMarketingOptInUpdateForExisting: STOP blocks; phone association", () => {
   assert.deepEqual(
-    smsMarketingOptInUpdateForExisting(false, undefined, "checkout"),
+    smsMarketingOptInUpdateForExisting(
+      { smsMarketingOptIn: false, smsOptedOut: true, phone: "+61400000001" },
+      true,
+      "checkout",
+      "+61400000001",
+    ),
     {},
   );
-  assert.deepEqual(
-    smsMarketingOptInUpdateForExisting(false, false, "checkout"),
-    {},
-  );
+
   const at = new Date("2026-12-05T02:00:00.000Z");
-  const promote = smsMarketingOptInUpdateForExisting(false, true, "dashboard", at);
-  assert.equal(promote.smsMarketingOptIn, true);
-  assert.equal(promote.smsConsentSource, "dashboard");
-
-  const already = smsMarketingOptInUpdateForExisting(true, true, "checkout", at);
-  assert.equal(already.smsMarketingOptIn, undefined);
-  assert.equal(already.smsConsentSource, "checkout");
+  const switched = smsMarketingOptInUpdateForExisting(
+    { smsMarketingOptIn: false, smsOptedOut: false, phone: "+61400000001" },
+    true,
+    "checkout",
+    "+61400000002",
+    at,
+  );
+  assert.equal(switched.smsMarketingOptIn, true);
+  assert.equal(switched.phone, "+61400000002");
 });
 
-test("resolveSmsConsentEventAt: prefers Twilio DateSent for VEN-14 ordering", () => {
-  const fallback = new Date("2026-12-05T12:00:00.000Z");
-  const fromDateSent = resolveSmsConsentEventAt(
-    { DateSent: "Thu, 04 Dec 2026 10:00:00 +0000" },
-    fallback,
-  );
-  assert.equal(fromDateSent.toISOString(), "2026-12-04T10:00:00.000Z");
-
-  const missing = resolveSmsConsentEventAt({}, fallback);
-  assert.equal(missing.toISOString(), fallback.toISOString());
-
-  const bad = resolveSmsConsentEventAt({ DateSent: "not-a-date" }, fallback);
-  assert.equal(bad.toISOString(), fallback.toISOString());
+test("resolveSmsConsentEventAt: no receipt-time fallback", () => {
+  const fromDateSent = resolveSmsConsentEventAt({
+    DateSent: "Thu, 04 Dec 2026 10:00:00 +0000",
+  });
+  assert.equal(fromDateSent?.toISOString(), "2026-12-04T10:00:00.000Z");
+  assert.equal(resolveSmsConsentEventAt({}), null);
+  assert.equal(resolveSmsConsentEventAt({ DateSent: "not-a-date" }), null);
 });
