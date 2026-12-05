@@ -17,6 +17,7 @@ import {
   completeSmsWebhookEvent,
   failSmsWebhookEvent,
 } from "./webhook-claim";
+import { resolveSmsConsentEventAt } from "./consent-record";
 import { smsPreview } from "./conversations";
 
 export type InboundWebhookResult = {
@@ -29,12 +30,15 @@ export type InboundWebhookResult = {
 /**
  * Apply tenant-scoped STOP/START after attribution.
  * START clears smsOptedOut only for that owner; never unrelated tenants / marketing auto-consent.
+ * Uses eventAt for delayed/out-of-order safety (VEN-14): older events do not overwrite newer consent.
  */
 export async function applyAttributedOptOut(input: {
   ownerId: string;
   customerId: string | null;
   peerE164: string;
   optOutType: SmsOptOutType;
+  /** Provider event time when known; defaults to now. */
+  eventAt?: Date;
 }): Promise<"stop" | "start" | "help" | "none"> {
   if (!input.optOutType || input.optOutType === "HELP") {
     return input.optOutType === "HELP" ? "help" : "none";
@@ -50,28 +54,30 @@ export async function applyAttributedOptOut(input: {
   }
   if (!customerId) return "none";
 
+  const consentAt = input.eventAt ?? new Date();
+
   if (input.optOutType === "STOP") {
-    await prisma.customer.updateMany({
-      where: { id: customerId, ownerId: input.ownerId },
-      data: {
-        smsOptedOut: true,
-        smsOptedOutAt: new Date(),
-        smsConsentSource: "inbound_stop",
-        smsConsentUpdatedAt: new Date(),
-      },
-    });
+    await prisma.$executeRaw`
+      UPDATE "Customer"
+      SET "smsOptedOut" = true,
+          "smsOptedOutAt" = ${consentAt},
+          "smsConsentSource" = 'inbound_stop',
+          "smsConsentUpdatedAt" = ${consentAt}
+      WHERE id = ${customerId}
+        AND "ownerId" = ${input.ownerId}
+        AND ("smsConsentUpdatedAt" IS NULL OR "smsConsentUpdatedAt" <= ${consentAt})`;
     return "stop";
   }
 
-  await prisma.customer.updateMany({
-    where: { id: customerId, ownerId: input.ownerId },
-    data: {
-      smsOptedOut: false,
-      smsOptedOutAt: null,
-      smsConsentSource: "inbound_start",
-      smsConsentUpdatedAt: new Date(),
-    },
-  });
+  await prisma.$executeRaw`
+    UPDATE "Customer"
+    SET "smsOptedOut" = false,
+        "smsOptedOutAt" = NULL,
+        "smsConsentSource" = 'inbound_start',
+        "smsConsentUpdatedAt" = ${consentAt}
+    WHERE id = ${customerId}
+      AND "ownerId" = ${input.ownerId}
+      AND ("smsConsentUpdatedAt" IS NULL OR "smsConsentUpdatedAt" <= ${consentAt})`;
   return "start";
 }
 
@@ -318,7 +324,8 @@ export async function handleTwilioInboundSmsWebhook(input: {
           });
           cid = match?.id ?? null;
         }
-        const consentAt = new Date();
+        // VEN-14: order STOP/START by provider event time, not wall-clock process time.
+        const consentAt = resolveSmsConsentEventAt(params);
         if (cid && optOutType === "STOP") {
           // Do not overwrite a newer consent update from a later webhook.
           await tx.$executeRaw`

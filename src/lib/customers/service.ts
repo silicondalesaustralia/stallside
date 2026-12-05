@@ -66,6 +66,12 @@ export async function getOwnerCustomer(ownerId: string, customerId: string) {
       phone: true,
       notes: true,
       marketingConsent: true,
+      smsMarketingOptIn: true,
+      smsMarketingOptInAt: true,
+      smsOptedOut: true,
+      smsOptedOutAt: true,
+      smsConsentSource: true,
+      smsConsentUpdatedAt: true,
       source: true,
       orders: {
         orderBy: { createdAt: "desc" },
@@ -105,6 +111,37 @@ export async function updateOwnerCustomerNotes(
   const result = await prisma.customer.updateMany({
     where: { id: customerId, ownerId },
     data: { notes },
+  });
+  if (result.count === 0) return false;
+  revalidatePath(`/dashboard/customers/${customerId}`);
+  revalidatePath("/dashboard/customers");
+  return true;
+}
+
+/**
+ * Owner-managed SMS marketing consent (independent of email marketing).
+ * Does not clear smsOptedOut (STOP) — customer must text START first.
+ */
+export async function updateOwnerCustomerSmsMarketingConsent(
+  ownerId: string,
+  customerId: string,
+  optedIn: boolean,
+): Promise<boolean> {
+  const now = new Date();
+  const result = await prisma.customer.updateMany({
+    where: { id: customerId, ownerId },
+    data: optedIn
+      ? {
+          smsMarketingOptIn: true,
+          smsMarketingOptInAt: now,
+          smsConsentSource: "dashboard",
+          smsConsentUpdatedAt: now,
+        }
+      : {
+          smsMarketingOptIn: false,
+          smsConsentSource: "dashboard",
+          smsConsentUpdatedAt: now,
+        },
   });
   if (result.count === 0) return false;
   revalidatePath(`/dashboard/customers/${customerId}`);

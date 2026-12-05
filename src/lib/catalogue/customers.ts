@@ -1,5 +1,10 @@
 import { prisma } from "@/lib/prisma";
 import { normalizeReceiptEmail } from "@/lib/first-order-discount";
+import {
+  smsMarketingOptInPatch,
+  smsMarketingOptInUpdateForExisting,
+  type SmsConsentSource,
+} from "@/lib/sms/consent-record";
 
 export type EnsureCustomerInput = {
   ownerId: string;
@@ -9,6 +14,13 @@ export type EnsureCustomerInput = {
   source?: string;
   /** Only set true when shopper explicitly opted in (e.g. restock). */
   marketingConsent?: boolean;
+  /**
+   * SMS marketing opt-in — optional, unchecked by default, independent of email.
+   * Only true when shopper explicitly checked the box. Never auto-opts historical.
+   */
+  smsMarketingOptIn?: boolean;
+  /** Consent source for SMS marketing (checkout / registration / subscription / dashboard). */
+  smsConsentSource?: SmsConsentSource;
 };
 
 /**
@@ -19,6 +31,14 @@ export async function ensureCustomer(input: EnsureCustomerInput) {
   const email = normalizeReceiptEmail(input.email ?? "");
   if (!email) return null;
 
+  const smsSource: SmsConsentSource =
+    input.smsConsentSource ??
+    (input.source === "subscription"
+      ? "subscription"
+      : input.source === "registration"
+        ? "registration"
+        : "checkout");
+
   const existing = await prisma.customer.findUnique({
     where: { ownerId_email: { ownerId: input.ownerId, email } },
   });
@@ -28,6 +48,10 @@ export async function ensureCustomer(input: EnsureCustomerInput) {
       phone?: string;
       marketingConsent?: boolean;
       marketingConsentAt?: Date;
+      smsMarketingOptIn?: boolean;
+      smsMarketingOptInAt?: Date;
+      smsConsentSource?: string;
+      smsConsentUpdatedAt?: Date;
     } = {};
     if (input.name && !existing.name) data.name = input.name;
     if (input.phone && !existing.phone) data.phone = input.phone;
@@ -35,9 +59,19 @@ export async function ensureCustomer(input: EnsureCustomerInput) {
       data.marketingConsent = true;
       data.marketingConsentAt = new Date();
     }
+    Object.assign(
+      data,
+      smsMarketingOptInUpdateForExisting(
+        existing.smsMarketingOptIn,
+        input.smsMarketingOptIn,
+        smsSource,
+      ),
+    );
     if (Object.keys(data).length === 0) return existing;
     return prisma.customer.update({ where: { id: existing.id }, data });
   }
+
+  const smsPatch = smsMarketingOptInPatch(input.smsMarketingOptIn, smsSource);
 
   return prisma.customer.create({
     data: {
@@ -48,6 +82,10 @@ export async function ensureCustomer(input: EnsureCustomerInput) {
       source: input.source ?? null,
       marketingConsent: Boolean(input.marketingConsent),
       marketingConsentAt: input.marketingConsent ? new Date() : null,
+      smsMarketingOptIn: Boolean(smsPatch.smsMarketingOptIn),
+      smsMarketingOptInAt: smsPatch.smsMarketingOptInAt ?? null,
+      smsConsentSource: smsPatch.smsConsentSource ?? null,
+      smsConsentUpdatedAt: smsPatch.smsConsentUpdatedAt ?? null,
     },
   });
 }
@@ -59,6 +97,7 @@ export async function linkOrderToCustomer(input: {
   email?: string | null;
   name?: string | null;
   phone?: string | null;
+  smsMarketingOptIn?: boolean;
 }) {
   const customer = await ensureCustomer({
     ownerId: input.ownerId,
@@ -66,6 +105,8 @@ export async function linkOrderToCustomer(input: {
     name: input.name,
     phone: input.phone,
     source: "order",
+    smsMarketingOptIn: input.smsMarketingOptIn,
+    smsConsentSource: "checkout",
   });
   if (!customer) return null;
   await prisma.order.update({

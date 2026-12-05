@@ -193,6 +193,8 @@ export default function StandCartCheckout({
   const [customerName, setCustomerName] = useState("");
   const [customerEmail, setCustomerEmail] = useState("");
   const [customerPhone, setCustomerPhone] = useState("");
+  /** SMS marketing — optional, unchecked by default; independent of email. */
+  const [smsMarketingOptIn, setSmsMarketingOptIn] = useState(false);
   const [deliveryAddressLine1, setDeliveryAddressLine1] = useState("");
   const [deliverySuburb, setDeliverySuburb] = useState("");
   const [deliveryPostcode, setDeliveryPostcode] = useState("");
@@ -509,6 +511,7 @@ export default function StandCartCheckout({
         customerName: customerName.trim(),
         customerEmail: customerEmail.trim(),
         customerPhone: customerPhone.trim(),
+        smsMarketingOptIn,
         couponCode: discount.couponCode,
       });
       if ("error" in result) {
@@ -550,6 +553,7 @@ export default function StandCartCheckout({
         customerName: needsContact ? customerName.trim() : undefined,
         customerEmail: customerEmail.trim() || undefined,
         customerPhone: needsContact ? customerPhone.trim() : undefined,
+        smsMarketingOptIn: needsContact ? smsMarketingOptIn : undefined,
         deliveryAddressLine1: deliver
           ? deliveryAddressLine1.trim()
           : undefined,
@@ -793,6 +797,7 @@ export default function StandCartCheckout({
           customerName={customerName}
           customerEmail={customerEmail}
           customerPhone={customerPhone}
+          smsMarketingOptIn={smsMarketingOptIn}
           deliveryAddressLine1={deliveryAddressLine1}
           deliverySuburb={deliverySuburb}
           deliveryPostcode={deliveryPostcode}
@@ -800,6 +805,7 @@ export default function StandCartCheckout({
           onCustomerName={setCustomerName}
           onCustomerEmail={setCustomerEmail}
           onCustomerPhone={setCustomerPhone}
+          onSmsMarketingOptIn={setSmsMarketingOptIn}
           onDeliveryAddressLine1={setDeliveryAddressLine1}
           onDeliverySuburb={setDeliverySuburb}
           onDeliveryPostcode={setDeliveryPostcode}

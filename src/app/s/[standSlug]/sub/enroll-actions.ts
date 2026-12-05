@@ -36,10 +36,19 @@ async function subscriptionCustomerId(
   name: string,
   email: string,
   phone: string | null,
+  smsMarketingOptIn?: boolean,
 ): Promise<string | null> {
   try {
     const { ensureCustomer } = await import("@/lib/catalogue/customers");
-    const customer = await ensureCustomer({ ownerId, email, name, phone, source: "subscription" });
+    const customer = await ensureCustomer({
+      ownerId,
+      email,
+      name,
+      phone,
+      source: "subscription",
+      smsMarketingOptIn: Boolean(smsMarketingOptIn),
+      smsConsentSource: "subscription",
+    });
     return customer?.id ?? null;
   } catch (error) {
     console.error("Ensure customer for subscription failed", error);
@@ -54,6 +63,8 @@ export async function startShopperSubscriptionCheckout(input: {
   customerName: string;
   customerEmail: string;
   customerPhone?: string;
+  /** Optional SMS marketing — unchecked by default; never required for enroll. */
+  smsMarketingOptIn?: boolean;
   deliveryAddressLine1?: string;
   deliverySuburb?: string;
   deliveryPostcode?: string;
@@ -64,6 +75,7 @@ export async function startShopperSubscriptionCheckout(input: {
     const customerEmail = input.customerEmail.trim().toLowerCase().slice(0, 200);
     const customerPhone =
       (input.customerPhone ?? "").trim().slice(0, 40) || null;
+    const smsMarketingOptIn = Boolean(input.smsMarketingOptIn);
 
     if (!customerName) return { error: "Enter your name." };
     if (!customerEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(customerEmail)) {
@@ -128,7 +140,13 @@ export async function startShopperSubscriptionCheckout(input: {
           name: customerName,
           email: customerEmail,
           phone: customerPhone,
-          id: await subscriptionCustomerId(owner.id, customerName, customerEmail, customerPhone),
+          id: await subscriptionCustomerId(
+            owner.id,
+            customerName,
+            customerEmail,
+            customerPhone,
+            smsMarketingOptIn,
+          ),
         },
         delivery: {
           line1: (input.deliveryAddressLine1 ?? "").trim().slice(0, 200) || null,
@@ -196,6 +214,7 @@ export async function startShopperSubscriptionCheckout(input: {
       customerName,
       customerEmail,
       customerPhone,
+      smsMarketingOptIn,
     );
     const shopperSub = await prisma.shopperSubscription.create({
       data: {

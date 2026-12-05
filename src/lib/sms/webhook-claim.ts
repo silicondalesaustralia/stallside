@@ -122,3 +122,45 @@ export async function failSmsWebhookEvent(
     WHERE id = ${eventId}
       AND "processingStatus" = 'processing'`;
 }
+
+/** Default stale window for abandoned `processing` claims (VEN-13). */
+export const SMS_WEBHOOK_ABANDONED_MS = 5 * 60 * 1000;
+
+/**
+ * Reclaim abandoned webhook claims stuck in `processing` (handler died mid-flight).
+ * Marks them `failed` so Twilio retries / claimSmsWebhookEvent can take exclusive ownership.
+ * Completed rows are never touched. Returns count reaped.
+ */
+export async function recoverAbandonedSmsWebhookClaims(
+  input: { olderThanMs?: number; limit?: number } = {},
+  db: LedgerDb = prisma,
+): Promise<{ reaped: number }> {
+  const olderThanMs = input.olderThanMs ?? SMS_WEBHOOK_ABANDONED_MS;
+  const limit = Math.min(Math.max(input.limit ?? 50, 1), 200);
+  const cutoff = new Date(Date.now() - olderThanMs);
+
+  const stale = await db.smsWebhookEvent.findMany({
+    where: {
+      processingStatus: "processing",
+      updatedAt: { lt: cutoff },
+    },
+    orderBy: { updatedAt: "asc" },
+    take: limit,
+    select: { id: true },
+  });
+  if (!stale.length) return { reaped: 0 };
+
+  let reaped = 0;
+  for (const row of stale) {
+    const result = await db.smsWebhookEvent.updateMany({
+      where: { id: row.id, processingStatus: "processing" },
+      data: {
+        processingStatus: "failed",
+        processed: false,
+        lastError: "abandoned_processing_reaped",
+      },
+    });
+    reaped += result.count;
+  }
+  return { reaped };
+}

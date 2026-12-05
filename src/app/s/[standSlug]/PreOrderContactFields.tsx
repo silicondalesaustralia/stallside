@@ -10,6 +10,8 @@ export default function PreOrderContactFields({
   onCustomerName,
   onCustomerEmail,
   onCustomerPhone,
+  smsMarketingOptIn = false,
+  onSmsMarketingOptIn,
   deliver = false,
   deliveryAddressLine1 = "",
   deliverySuburb = "",
@@ -26,6 +28,9 @@ export default function PreOrderContactFields({
   onCustomerName: (v: string) => void;
   onCustomerEmail: (v: string) => void;
   onCustomerPhone: (v: string) => void;
+  /** SMS marketing — optional, unchecked by default, independent of email. */
+  smsMarketingOptIn?: boolean;
+  onSmsMarketingOptIn?: (v: boolean) => void;
   deliver?: boolean;
   deliveryAddressLine1?: string;
   deliverySuburb?: string;
@@ -69,6 +74,20 @@ export default function PreOrderContactFields({
           className="rounded-lg border border-[var(--line)] bg-white px-3 py-2.5 text-base"
         />
       </label>
+      {onSmsMarketingOptIn ? (
+        <label className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
+          <input
+            type="checkbox"
+            checked={smsMarketingOptIn}
+            onChange={(e) => onSmsMarketingOptIn(e.target.checked)}
+            className="mt-1 size-4 shrink-0 rounded border-[var(--line)]"
+          />
+          <SectionCopy
+            k="smsMarketingOptInLabel"
+            fallback={CHECKOUT_COPY.smsMarketingOptInLabel}
+          />
+        </label>
+      ) : null}
       {deliver ? (
         <>
           <SectionCopy k="deliveryHeading" fallback={CHECKOUT_COPY.deliveryHeading} as="p" className="block pt-1 text-sm font-medium" />

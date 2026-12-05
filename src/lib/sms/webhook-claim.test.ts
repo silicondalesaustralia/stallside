@@ -6,6 +6,7 @@ import {
   claimSmsWebhookEvent,
   completeSmsWebhookEvent,
   failSmsWebhookEvent,
+  recoverAbandonedSmsWebhookClaims,
 } from "./webhook-claim";
 
 const host = process.env.DATABASE_URL
@@ -85,4 +86,39 @@ test("webhook claim: exclusive ownership; completed never fails; failed recovera
   );
   assert.equal(raced.filter((r) => r.kind === "claimed").length, 1);
   assert.ok(raced.every((r) => r.kind === "claimed" || r.kind === "busy"));
+});
+
+test("webhook claim VEN-13: recoverAbandoned reaps stale processing", async (t) => {
+  if (!host.startsWith("ep-empty-cell")) {
+    t.skip("Refusing: not empty-cell DATABASE_URL");
+    return;
+  }
+  const stamp = Date.now();
+  const sid = `SMabandon${stamp}`;
+  t.after(async () => {
+    await prisma.smsWebhookEvent.deleteMany({
+      where: { providerMessageSid: sid },
+    });
+  });
+
+  const first = await claimSmsWebhookEvent({
+    providerMessageSid: sid,
+    eventKind: "inbound",
+  });
+  assert.equal(first.kind, "claimed");
+  if (first.kind !== "claimed") return;
+
+  await prisma.smsWebhookEvent.update({
+    where: { id: first.eventId },
+    data: { updatedAt: new Date(Date.now() - 15 * 60 * 1000) },
+  });
+
+  const { reaped } = await recoverAbandonedSmsWebhookClaims({ olderThanMs: 60_000 });
+  assert.ok(reaped >= 1);
+
+  const retry = await claimSmsWebhookEvent({
+    providerMessageSid: sid,
+    eventKind: "inbound",
+  });
+  assert.equal(retry.kind, "claimed");
 });

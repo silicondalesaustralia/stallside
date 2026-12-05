@@ -145,3 +145,67 @@ export async function reconcileProviderSegments(input: {
   if (input.db) return run(input.db);
   return prisma.$transaction(async (tx) => run(tx));
 }
+
+/**
+ * Retry pending/failed segment reconciles when provider segments are now known (VEN-15).
+ * expectedSegments and actionId remain immutable from the original row (VEN-16).
+ * Does not invent provider segments — only retries rows that already have providerSegments
+ * or when a caller supplies a fresh providerSegments map keyed by messageId.
+ */
+export async function recoverPendingSegmentReconciles(input: {
+  limit?: number;
+  /** Optional fresh provider segment counts keyed by messageId. */
+  providerSegmentsByMessageId?: Record<string, number>;
+  isPro?: boolean;
+  mode?: SmsCreditMode;
+}): Promise<{ attempted: number; applied: number; stillPending: number; failed: number }> {
+  const limit = Math.min(Math.max(input.limit ?? 50, 1), 200);
+  const rows = await prisma.smsSegmentReconcile.findMany({
+    where: { status: { in: ["pending", "failed"] } },
+    orderBy: { updatedAt: "asc" },
+    take: limit,
+    select: {
+      messageId: true,
+      ownerId: true,
+      actionId: true,
+      expectedSegments: true,
+      providerSegments: true,
+      status: true,
+    },
+  });
+
+  let applied = 0;
+  let stillPending = 0;
+  let failed = 0;
+
+  for (const row of rows) {
+    const fresh = input.providerSegmentsByMessageId?.[row.messageId];
+    const provider =
+      fresh != null && Number.isFinite(fresh) && fresh > 0
+        ? fresh
+        : row.providerSegments;
+
+    const result = await reconcileProviderSegments({
+      messageId: row.messageId,
+      ownerId: row.ownerId,
+      // Immutable actionId from original request (VEN-16).
+      actionId: row.actionId,
+      // Immutable expectedSegments from original request (VEN-16).
+      expectedSegments: row.expectedSegments,
+      providerSegments: provider,
+      isPro: input.isPro ?? false,
+      mode: input.mode ?? "dry_run",
+    });
+
+    if (result.status === "applied") applied += 1;
+    else if (result.status === "pending") stillPending += 1;
+    else failed += 1;
+  }
+
+  return {
+    attempted: rows.length,
+    applied,
+    stillPending,
+    failed,
+  };
+}

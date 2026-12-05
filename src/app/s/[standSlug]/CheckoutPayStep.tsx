@@ -71,6 +71,7 @@ type CheckoutPayStepProps = {
   customerName: string;
   customerEmail: string;
   customerPhone: string;
+  smsMarketingOptIn?: boolean;
   deliveryAddressLine1?: string;
   deliverySuburb?: string;
   deliveryPostcode?: string;
@@ -78,6 +79,7 @@ type CheckoutPayStepProps = {
   onCustomerName: (v: string) => void;
   onCustomerEmail: (v: string) => void;
   onCustomerPhone: (v: string) => void;
+  onSmsMarketingOptIn?: (v: boolean) => void;
   onDeliveryAddressLine1?: (v: string) => void;
   onDeliverySuburb?: (v: string) => void;
   onDeliveryPostcode?: (v: string) => void;
@@ -124,6 +126,7 @@ export default function CheckoutPayStep({
   customerName,
   customerEmail,
   customerPhone,
+  smsMarketingOptIn = false,
   deliveryAddressLine1 = "",
   deliverySuburb = "",
   deliveryPostcode = "",
@@ -131,6 +134,7 @@ export default function CheckoutPayStep({
   onCustomerName,
   onCustomerEmail,
   onCustomerPhone,
+  onSmsMarketingOptIn,
   onDeliveryAddressLine1,
   onDeliverySuburb,
   onDeliveryPostcode,
@@ -189,6 +193,8 @@ export default function CheckoutPayStep({
           onCustomerName={onCustomerName}
           onCustomerEmail={onCustomerEmail}
           onCustomerPhone={onCustomerPhone}
+          smsMarketingOptIn={smsMarketingOptIn}
+          onSmsMarketingOptIn={onSmsMarketingOptIn}
           deliver={deliver}
           deliveryAddressLine1={deliveryAddressLine1}
           deliverySuburb={deliverySuburb}
