@@ -191,10 +191,13 @@ export async function handleTwilioInboundSmsWebhook(input: {
   const eventId = claim.eventId;
   const claimToken = claim.claimToken;
 
-  // Attribution read outside txn (uses live accepted outbound only); mutations atomic below.
+  // Attribution read outside txn (live accepted outbound only).
+  // When provider event time is known, bound evidence to that instant so
+  // delayed processing / recovery cannot see later outbound.
   const attribution = await attributeInboundSms({
     peerE164,
     platformToE164: platformTo,
+    asOf: providerEventAt ?? undefined,
   });
 
   try {
