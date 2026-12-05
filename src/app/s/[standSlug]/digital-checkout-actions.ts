@@ -49,6 +49,8 @@ export async function startCardCheckout(input: {
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
+  /** Optional SMS marketing — unchecked by default; never required for purchase. */
+  smsMarketingOptIn?: boolean;
   deliveryAddressLine1?: string;
   deliverySuburb?: string;
   deliveryPostcode?: string;
@@ -70,6 +72,7 @@ export async function startCardCheckout(input: {
       .toLowerCase()
       .slice(0, 200);
     const customerPhone = (input.customerPhone ?? "").trim().slice(0, 40) || null;
+    const smsMarketingOptIn = input.smsMarketingOptIn === true;
     const deliveryAddressLine1 = (input.deliveryAddressLine1 ?? "")
       .trim()
       .slice(0, 200);
@@ -184,6 +187,27 @@ export async function startCardCheckout(input: {
 
     const orderNumber = `FS-${Date.now().toString(36).toUpperCase()}`;
 
+    // Record optional SMS marketing consent at checkout submit (never required).
+    // Independent of payment success so purchase is not conditioned on the checkbox.
+    let linkedCustomerId: string | null = null;
+    if (customerEmail) {
+      try {
+        const { ensureCustomer } = await import("@/lib/catalogue/customers");
+        const customer = await ensureCustomer({
+          ownerId: stand.ownerId,
+          email: customerEmail,
+          name: customerName || null,
+          phone: customerPhone,
+          source: "order",
+          smsMarketingOptIn,
+          smsConsentSource: "checkout",
+        });
+        linkedCustomerId = customer?.id ?? null;
+      } catch (error) {
+        console.error("Ensure customer at card checkout failed", error);
+      }
+    }
+
     const trackingAttribution = await captureTrackingAttribution(stand.ownerId);
     const order = await prisma.order.create({
       data: {
@@ -191,6 +215,7 @@ export async function startCardCheckout(input: {
         ownerId: stand.ownerId,
         orderNumber,
         trackingAttribution,
+        customerId: linkedCustomerId,
         paymentMethod: PaymentMethod.CARD,
         paymentStatus: PaymentStatus.PENDING,
         subtotalCents,

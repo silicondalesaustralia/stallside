@@ -184,11 +184,13 @@ test("Phase 7 conversations: isolation, practice inbound, unread, archive, reply
   );
 
   // Platform suppression blocks reply
+  const suppressAt = new Date();
   await upsertPlatformSuppression({
     peerE164: peerA,
     reason: "test",
     source: "phase7_test",
     optOutType: "STOP",
+    eventAt: suppressAt,
   });
   const suppressed = await replyOwnerSmsConversationDryRun({
     ownerId: a.id,
@@ -200,7 +202,7 @@ test("Phase 7 conversations: isolation, practice inbound, unread, archive, reply
   });
   assert.equal(suppressed.ok, false);
   if (!suppressed.ok) assert.equal(suppressed.reason, "platform_suppressed");
-  await clearPlatformSuppression(peerA);
+  await clearPlatformSuppression(peerA, prisma, new Date(suppressAt.getTime() + 1000));
 
   // Opted-out blocks reply
   await prisma.customer.update({

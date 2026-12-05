@@ -38,6 +38,8 @@ export type SquareCheckoutCartInput = {
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
+  /** Optional SMS marketing — boolean true only; never required for purchase. */
+  smsMarketingOptIn?: boolean;
   deliveryAddressLine1?: string;
   deliverySuburb?: string;
   deliveryPostcode?: string;
@@ -139,6 +141,25 @@ export async function createPendingSquareOrder(input: SquareCheckoutCartInput) {
       standId: stand.id,
       ownerId: stand.ownerId,
       trackingAttribution,
+      customerId: await (async () => {
+        if (!shopper.customerEmail) return null;
+        try {
+          const { ensureCustomer } = await import("@/lib/catalogue/customers");
+          const customer = await ensureCustomer({
+            ownerId: stand.ownerId,
+            email: shopper.customerEmail,
+            name: shopper.customerName || null,
+            phone: shopper.customerPhone,
+            source: "order",
+            smsMarketingOptIn: input.smsMarketingOptIn === true ? true : undefined,
+            smsConsentSource: "checkout",
+          });
+          return customer?.id ?? null;
+        } catch (error) {
+          console.error("Ensure customer at Square checkout failed", error);
+          return null;
+        }
+      })(),
       orderNumber: `FS-${Date.now().toString(36).toUpperCase()}`,
       paymentMethod: PaymentMethod.SQUARE,
       paymentStatus: PaymentStatus.PENDING,

@@ -99,6 +99,7 @@ export async function handleTwilioSmsStatusWebhook(input: {
   }
 
   const eventId = claim.eventId;
+  const claimToken = claim.claimToken;
 
   try {
     const detail = await prisma.$transaction(async (tx) => {
@@ -133,7 +134,7 @@ export async function handleTwilioSmsStatusWebhook(input: {
         });
         if (byMid) {
           if (byMid.providerMessageSid && byMid.providerMessageSid !== messageSid) {
-            await completeSmsWebhookEvent(eventId, tx);
+            await completeSmsWebhookEvent(eventId, claimToken, tx);
             return "mid_sid_conflict";
           }
           message = byMid;
@@ -141,19 +142,19 @@ export async function handleTwilioSmsStatusWebhook(input: {
       }
 
       if (!message) {
-        await completeSmsWebhookEvent(eventId, tx);
+        await completeSmsWebhookEvent(eventId, claimToken, tx);
         return "unknown_sid";
       }
 
       // When both mid and sid present, they must resolve to the same row.
       if (mid && message.id !== mid) {
-        await completeSmsWebhookEvent(eventId, tx);
+        await completeSmsWebhookEvent(eventId, claimToken, tx);
         return "mid_sid_conflict";
       }
 
       // SID / mid / recipient must agree.
       if (callbackTo && callbackTo !== message.toE164) {
-        await completeSmsWebhookEvent(eventId, tx);
+        await completeSmsWebhookEvent(eventId, claimToken, tx);
         return "to_mismatch";
       }
       if (callbackFrom) {
@@ -164,7 +165,7 @@ export async function handleTwilioSmsStatusWebhook(input: {
         const fromOk =
           callbackFrom === message.fromE164 || platformNumbers.includes(callbackFrom);
         if (!fromOk) {
-          await completeSmsWebhookEvent(eventId, tx);
+          await completeSmsWebhookEvent(eventId, claimToken, tx);
           return "from_mismatch";
         }
       }
@@ -187,7 +188,8 @@ export async function handleTwilioSmsStatusWebhook(input: {
         tx,
       );
 
-      await completeSmsWebhookEvent(eventId, tx);
+      const completed = await completeSmsWebhookEvent(eventId, claimToken, tx);
+      if (!completed) throw new Error("claim_token_stale");
       if (!applied.ok) return applied.reason;
       return applied.changed ? mapped : "no_regression";
     });
@@ -200,7 +202,7 @@ export async function handleTwilioSmsStatusWebhook(input: {
     };
   } catch (err) {
     const message = err instanceof Error ? err.message : String(err);
-    await failSmsWebhookEvent(eventId, message).catch(() => {});
+    await failSmsWebhookEvent(eventId, claimToken, message).catch(() => {});
     return {
       status: 503,
       body: "Temporary failure",

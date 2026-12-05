@@ -49,6 +49,7 @@ export default function SubscriptionEnrollForm({
         customerName: String(formData.get("customerName") ?? ""),
         customerEmail: String(formData.get("customerEmail") ?? ""),
         customerPhone: String(formData.get("customerPhone") ?? ""),
+        smsMarketingOptIn: formData.get("smsMarketingOptIn") === "on",
         deliveryAddressLine1: String(
           formData.get("deliveryAddressLine1") ?? "",
         ),
@@ -112,6 +113,14 @@ export default function SubscriptionEnrollForm({
           name="customerPhone"
           className="rounded-lg border border-[var(--line)] bg-white px-3 py-2.5"
         />
+      </label>
+      <label className="flex items-start gap-2.5 text-sm text-[var(--muted)]">
+        <input
+          type="checkbox"
+          name="smsMarketingOptIn"
+          className="mt-1 size-4 shrink-0 rounded border-[var(--line)]"
+        />
+        <span>Text me offers and updates (optional). Reply STOP anytime.</span>
       </label>
       {handoverDeliver ? (
         <>

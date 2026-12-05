@@ -13,6 +13,8 @@ export const CHECKOUT_COPY = {
   nameLabel: "Your name",
   emailLabel: "Email",
   phoneLabel: "Phone (optional)",
+  smsMarketingOptInLabel:
+    "Text me offers and updates (optional). Reply STOP anytime.",
   deliveryHeading: "Delivery address",
   streetLabel: "Street address",
   suburbLabel: "Suburb",

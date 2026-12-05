@@ -2,7 +2,10 @@ import Link from "next/link";
 import { formatMoney } from "@/lib/money";
 import CustomerStat from "./CustomerStat";
 import CustomerOrdersList from "./CustomerOrdersList";
-import { updateCustomerNotes } from "../actions";
+import {
+  updateCustomerNotes,
+  updateCustomerSmsMarketingConsent,
+} from "../actions";
 
 type OrderRow = Parameters<typeof CustomerOrdersList>[0]["orders"][number];
 
@@ -28,6 +31,11 @@ export default function CustomerDetailBody({
     phone: string | null;
     notes: string | null;
     marketingConsent: boolean;
+    smsMarketingOptIn: boolean;
+    smsMarketingOptInAt: Date | null;
+    smsOptedOut: boolean;
+    smsConsentSource: string | null;
+    smsConsentUpdatedAt: Date | null;
     source: string | null;
   };
   orders: OrderRow[];
@@ -59,7 +67,14 @@ export default function CustomerDetailBody({
             {customer.phone ? ` · ${customer.phone}` : ""}
           </p>
           <p className="mt-1 text-sm text-[var(--muted)]">
-            {customer.marketingConsent ? "Marketing ok" : "No marketing opt-in"}
+            Email marketing: {customer.marketingConsent ? "ok" : "no opt-in"}
+            {" · "}
+            SMS marketing:{" "}
+            {customer.smsOptedOut
+              ? "opted out (STOP)"
+              : customer.smsMarketingOptIn
+                ? "ok"
+                : "no opt-in"}
             {customer.source ? ` · via ${customer.source}` : ""}
           </p>
         </div>
@@ -99,7 +114,47 @@ export default function CustomerDetailBody({
         </p>
       ) : null}
 
-      {saved ? <p className="text-sm text-[var(--ok)]">Notes saved.</p> : null}
+      {saved ? <p className="text-sm text-[var(--ok)]">Saved.</p> : null}
+
+      <section className="dash-card max-w-lg p-4">
+        <h2 className="font-semibold">SMS marketing consent</h2>
+        <p className="mt-1 text-sm text-[var(--muted)]">
+          Independent of email marketing. Never required for a purchase.
+          {customer.smsConsentSource
+            ? ` Last change: ${customer.smsConsentSource}`
+            : ""}
+          {customer.smsConsentUpdatedAt
+            ? ` · ${customer.smsConsentUpdatedAt.toLocaleString()}`
+            : ""}
+        </p>
+        {customer.smsOptedOut ? (
+          <p className="mt-3 text-sm text-[var(--warn)]">
+            Customer texted STOP. They must text START before marketing can resume;
+            dashboard opt-in alone does not clear STOP.
+          </p>
+        ) : (
+          <form
+            action={updateCustomerSmsMarketingConsent.bind(null, customer.id)}
+            className="mt-3 flex flex-col gap-3"
+          >
+            <label className="flex items-start gap-2.5 text-sm">
+              <input
+                type="checkbox"
+                name="smsMarketingOptIn"
+                defaultChecked={customer.smsMarketingOptIn}
+                className="mt-1 size-4 shrink-0 rounded border-[var(--line)]"
+              />
+              <span>Customer opted in to SMS offers and updates</span>
+            </label>
+            <button
+              type="submit"
+              className="self-start text-sm font-semibold text-[var(--leaf-dark)] underline"
+            >
+              Save SMS consent
+            </button>
+          </form>
+        )}
+      </section>
 
       <section className="dash-card max-w-lg p-4">
         <h2 className="font-semibold">Notes</h2>

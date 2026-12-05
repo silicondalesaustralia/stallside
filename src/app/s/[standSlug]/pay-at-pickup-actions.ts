@@ -26,12 +26,15 @@ export async function placePayAtPickupOrder(input: {
   customerName?: string;
   customerEmail?: string;
   customerPhone?: string;
+  /** Optional SMS marketing — unchecked by default; never required for purchase. */
+  smsMarketingOptIn?: boolean;
   couponCode?: string | null;
 }): Promise<{ orderNumber: string } | { error: string }> {
   try {
     const customerName = (input.customerName ?? "").trim().slice(0, 120);
     const customerEmail = (input.customerEmail ?? "").trim().toLowerCase().slice(0, 200);
     const customerPhone = (input.customerPhone ?? "").trim().slice(0, 40) || null;
+    const smsMarketingOptIn = input.smsMarketingOptIn === true;
 
     const loaded = await loadStandCart(input.standSlug, input.items, {
       receiptEmail: customerEmail || null,
@@ -119,6 +122,7 @@ export async function placePayAtPickupOrder(input: {
           email: customerEmail,
           name: customerName,
           phone: customerPhone,
+          smsMarketingOptIn,
         }).catch((error) => console.error("Link order to customer failed", error)),
       ]),
     );

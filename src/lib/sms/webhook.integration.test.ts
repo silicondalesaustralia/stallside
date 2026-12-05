@@ -193,6 +193,7 @@ test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolati
         Body: "STOP",
         MessageSid: ambSid,
         OptOutType: "STOP",
+        DateSent: "Fri, 05 Dec 2026 01:00:00 +0000",
       };
       const amb = await handleTwilioInboundSmsWebhook({
         rawBody: formBody(ambParams),
@@ -222,7 +223,7 @@ test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolati
       });
       assert.equal(failClaim.kind, "claimed");
       if (failClaim.kind === "claimed") {
-        await failSmsWebhookEvent(failClaim.eventId, "injected");
+        await failSmsWebhookEvent(failClaim.eventId, failClaim.claimToken, "injected");
       }
       const retryClaim = await claimSmsWebhookEvent({
         providerMessageSid: failSid,
@@ -231,7 +232,7 @@ test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolati
       });
       assert.equal(retryClaim.kind, "claimed");
       if (retryClaim.kind === "claimed") {
-        await completeSmsWebhookEvent(retryClaim.eventId);
+        await completeSmsWebhookEvent(retryClaim.eventId, retryClaim.claimToken);
       }
       await prisma.smsWebhookEvent.deleteMany({ where: { providerMessageSid: failSid } });
 
@@ -246,6 +247,7 @@ test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolati
         Body: "STOP",
         MessageSid: stopSid,
         OptOutType: "STOP",
+        DateSent: "Fri, 05 Dec 2026 02:00:00 +0000",
       };
       const stop = await handleTwilioInboundSmsWebhook({
         rawBody: formBody(stopParams),
@@ -270,6 +272,7 @@ test("webhooks hardening: STOP fail ack, suppression, concurrent status, isolati
         Body: "START",
         MessageSid: startSid,
         OptOutType: "START",
+        DateSent: "Fri, 05 Dec 2026 03:00:00 +0000",
       };
       await handleTwilioInboundSmsWebhook({
         rawBody: formBody(startParams),

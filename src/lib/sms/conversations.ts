@@ -6,12 +6,12 @@
  * and must not mutate genuine unread / archive / consent state.
  */
 
-import type { Prisma } from "@/generated/prisma/client";
+import type { Prisma, SmsPurpose } from "@/generated/prisma/client";
 import { prisma } from "@/lib/prisma";
 import { composeFinalSmsBody } from "./body";
 import { assertCanSendSms } from "./consent";
 import { getOwnerCustomer } from "./consent-db";
-import { isSmsFeatureVisibleForOwner } from "./flags";
+import { isSmsFeatureVisibleForOwner, isSmsSendingEnabled } from "./flags";
 import { consumeSmsCredits } from "./ledger";
 import { analyzeSmsBody } from "./segments";
 import { SMS_STATUS } from "./status";
@@ -20,6 +20,13 @@ import { isPeerPlatformSuppressed } from "./suppression";
 const PREVIEW_MAX = 140;
 const MESSAGE_PAGE_DEFAULT = 40;
 const LIST_PAGE_DEFAULT = 25;
+
+/**
+ * Phase 8A Option A — live conversation replies use MARKETING purpose so
+ * free-text cannot bypass marketing consent via TRANSACTIONAL classification.
+ * Practice replies already use the same purpose.
+ */
+export const LIVE_CONVERSATION_REPLY_PURPOSE: SmsPurpose = "MARKETING";
 
 export function smsPreview(body: string): string {
   const t = body.replace(/\s+/g, " ").trim();
@@ -355,8 +362,7 @@ export type ConversationReplyResult =
 
 /**
  * Practice reply on a conversation thread (dry-run only).
- * Uses MARKETING purpose so free-text cannot bypass marketing consent.
- * Live reply classification remains a Phase 8 checklist item.
+ * Uses MARKETING purpose so free-text cannot bypass marketing consent (Option A).
  */
 export async function replyOwnerSmsConversationDryRun(input: {
   ownerId: string;
@@ -502,6 +508,63 @@ export async function replyOwnerSmsConversationDryRun(input: {
     }
     return { ok: false, reason: "send_failed" };
   }
+}
+
+/**
+ * Live conversation reply path (Phase 8A Option A).
+ * Classifies as MARKETING so consent cannot be bypassed.
+ * Hard-blocked while SMS_SENDING_ENABLED is OFF (default) — no Twilio HTTP.
+ */
+export async function replyOwnerSmsConversationLive(input: {
+  ownerId: string;
+  threadId: string;
+  body: string;
+  businessName: string;
+  idempotencyKey: string;
+  isPro?: boolean;
+}): Promise<ConversationReplyResult> {
+  if (!isSmsSendingEnabled()) {
+    return { ok: false, reason: "sending_disabled" };
+  }
+
+  // Same consent + purpose gates as practice; live Twilio path stays behind
+  // send-live / allowlists once an explicit live GO flips the kill-switch.
+  const thread = await prisma.smsThread.findFirst({
+    where: { id: input.threadId, ownerId: input.ownerId },
+    select: { id: true, customerId: true, peerE164: true },
+  });
+  if (!thread) return { ok: false, reason: "thread_not_found" };
+  if (!thread.customerId) return { ok: false, reason: "customer_required" };
+
+  const customer = await getOwnerCustomer(input.ownerId, thread.customerId);
+  if (!customer) return { ok: false, reason: "customer_not_found" };
+  if (customer.ownerId !== input.ownerId) return { ok: false, reason: "tenant_mismatch" };
+
+  if (await isPeerPlatformSuppressed(thread.peerE164)) {
+    return { ok: false, reason: "platform_suppressed" };
+  }
+
+  const gate = assertCanSendSms(customer, LIVE_CONVERSATION_REPLY_PURPOSE);
+  if (!gate.ok) return { ok: false, reason: gate.reason };
+  if (gate.toE164 !== thread.peerE164) {
+    return { ok: false, reason: "phone_mismatch" };
+  }
+
+  const draft = input.body.trim();
+  if (!draft) return { ok: false, reason: "empty_body" };
+  if (draft.length > 1000) return { ok: false, reason: "body_too_long" };
+
+  // Compose with MARKETING footer rules; actual provider send is a later live GO.
+  void composeFinalSmsBody({
+    purpose: LIVE_CONVERSATION_REPLY_PURPOSE,
+    body: draft,
+    businessName: input.businessName,
+  });
+  void input.idempotencyKey;
+  void input.isPro;
+
+  // Kill-switch already checked above; refuse to invent a live send path here.
+  return { ok: false, reason: "live_reply_not_enabled" };
 }
 
 export async function countOwnerUnreadSmsConversations(ownerId: string): Promise<number> {
