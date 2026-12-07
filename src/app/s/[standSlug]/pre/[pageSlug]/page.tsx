@@ -7,6 +7,9 @@ import { publicStandBranding } from "@/lib/public-stand-branding";
 import { standAccentStyle } from "@/lib/stand-brand";
 import { standPreOrdersPath } from "@/lib/stand-seo";
 import { productLiveWhere } from "@/lib/product-visibility";
+import { productWithPageSchedule } from "@/lib/pre-order-page-schedule";
+import type { PreOrderPaymentTiming } from "@/lib/pre-order";
+import { payOptionsOf } from "@/lib/pre-order-pay-options";
 import StandStoreHeader from "../../StandStoreHeader";
 import StandGoToCartBar from "../../StandGoToCartBar";
 import PreOrderPageContent from "./PreOrderPageContent";
@@ -64,14 +67,34 @@ export default async function PublicPreOrderPage({
   if (!page) notFound();
 
   const branded = publicStandBranding(stand, stand.owner);
+  const paymentOptions = payOptionsOf({
+    paymentTiming: page.paymentTiming as PreOrderPaymentTiming,
+    paymentOptions: page.paymentOptions as PreOrderPaymentTiming[],
+  });
+  const schedule = {
+    id: page.id,
+    orderByAt: page.orderByAt,
+    collectionAt: page.collectionAt,
+    collectionNote: page.collectionNote,
+    handoverMode: page.handoverMode as "COLLECT" | "DELIVER",
+    paymentTiming: paymentOptions[0] ?? ("PAY_UPFRONT" as const),
+    paymentOptions,
+    depositPercent: page.depositPercent,
+    showExactStock: page.showExactStock,
+  };
+  const pageProductIds = new Set(page.items.map((i) => i.productId));
+  const mapOpts = {
+    showExactStock: stand.showExactStock || page.showExactStock,
+    showPublicScarcity: stand.showPublicScarcity,
+    timeZone: stand.timezone,
+  };
   const byId = new Map(
     stand.products.map((p) => [
       p.id,
-      mapPublicProduct(p, {
-        showExactStock: stand.showExactStock || page.showExactStock,
-        showPublicScarcity: stand.showPublicScarcity,
-        timeZone: stand.timezone,
-      }),
+      mapPublicProduct(
+        pageProductIds.has(p.id) ? productWithPageSchedule(p, schedule) : p,
+        mapOpts,
+      ),
     ]),
   );
   const pageProducts = page.items
@@ -107,6 +130,7 @@ export default async function PublicPreOrderPage({
           timezone={stand.timezone}
           currency={stand.currency}
           accentColor={branded.accentColor}
+          pageId={page.id}
           page={{
             slug: page.slug,
             title: page.title,

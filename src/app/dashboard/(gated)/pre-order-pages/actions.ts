@@ -18,6 +18,7 @@ import { parsePreOrderAddonForm } from "@/lib/preorder-addon-form";
 import { resolveAddonPricing } from "@/lib/preorder-upsell-pricing";
 import { upsertPreOrderAddonProduct } from "@/lib/preorder-upsell-addon";
 import { uploadPreOrderPageImage } from "@/lib/preorder-page-image-upload";
+import { syncPageScheduleToProducts } from "@/lib/pre-order-pages/sync-products";
 
 type Tx = Prisma.TransactionClient;
 
@@ -306,9 +307,11 @@ export async function createPreOrderPage(formData: FormData) {
       },
     });
 
-    await tx.product.updateMany({
-      where: { id: { in: productIds }, standId: stand.id },
-      data: schedule,
+    await syncPageScheduleToProducts(tx, {
+      standId: stand.id,
+      pageId: created.id,
+      productIds,
+      schedule,
     });
 
     return created;
@@ -461,9 +464,11 @@ export async function updatePreOrderPage(pageId: string, formData: FormData) {
         },
       },
     });
-    await tx.product.updateMany({
-      where: { id: { in: productIds }, standId: existing.standId },
-      data: schedule,
+    await syncPageScheduleToProducts(tx, {
+      standId: existing.standId,
+      pageId: existing.id,
+      productIds,
+      schedule,
     });
     await clearOrphanedPreOrderFlags(tx, removedIds);
   });

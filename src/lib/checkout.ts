@@ -10,7 +10,7 @@ import {
   CART_MIX_TAKE_NOW_PREORDER,
   type PreOrderPaymentTiming,
 } from "@/lib/pre-order";
-import { payOptionsKey, payOptionsOf } from "@/lib/pre-order-pay-options";
+import { payOptionsKey } from "@/lib/pre-order-pay-options";
 import {
   formatOptionsSnapshot,
   unitPriceWithOptions,
@@ -33,6 +33,10 @@ import {
   PaymentStatus,
   PaymentTiming,
 } from "@/generated/prisma/client";
+import {
+  resolveCheckoutPreOrderSchedule,
+  type CheckoutPreOrderPage,
+} from "@/lib/checkout-preorder-schedule";
 
 export type CartItemInput = {
   productId: string;
@@ -40,12 +44,15 @@ export type CartItemInput = {
   choiceIds?: string[];
   /** Use stand upsell price (ignore tiers) for this line. */
   asUpsell?: boolean;
+  /** Pre-order page this line was added from. */
+  preOrderPageId?: string | null;
 };
 
 type Tx = Prisma.TransactionClient;
 
 export type PreOrderCartMeta = {
   isPreOrder: true;
+  preOrderPageId: string | null;
   collectionAt: Date;
   collectionNote: string | null;
   /** The shopper's chosen option (else the default). */
@@ -186,6 +193,9 @@ export async function loadStandCart(
       ? item.choiceIds.map(String)
       : [],
     asUpsell: Boolean(item.asUpsell),
+    preOrderPageId: item.preOrderPageId
+      ? String(item.preOrderPageId)
+      : null,
   }));
 
   const stand = await prisma.stand.findUnique({
@@ -223,6 +233,13 @@ export async function loadStandCart(
   const nonUpsellIds = normalized
     .filter((n) => !n.asUpsell)
     .map((n) => n.productId);
+  const stampedPageIds = [
+    ...new Set(
+      normalized
+        .map((n) => n.preOrderPageId)
+        .filter((id): id is string => Boolean(id)),
+    ),
+  ];
   const activePages = await prisma.preOrderPage.findMany({
     where: {
       standId: stand.id,
@@ -230,9 +247,18 @@ export async function loadStandCart(
       OR: [
         { preOrderUpsellProductId: { in: productIds } },
         { items: { some: { productId: { in: nonUpsellIds } } } },
+        ...(stampedPageIds.length ? [{ id: { in: stampedPageIds } }] : []),
       ],
     },
     select: {
+      id: true,
+      orderByAt: true,
+      collectionAt: true,
+      collectionNote: true,
+      handoverMode: true,
+      paymentTiming: true,
+      paymentOptions: true,
+      depositPercent: true,
       preOrderUpsellProductId: true,
       preOrderUpsellName: true,
       preOrderUpsellPriceCents: true,
@@ -246,6 +272,26 @@ export async function loadStandCart(
       .filter((p) => p.preOrderUpsellProductId && p.preOrderUpsellName)
       .map((p) => [p.preOrderUpsellProductId!, p]),
   );
+  const checkoutPages: CheckoutPreOrderPage[] = activePages.map((p) => ({
+    id: p.id,
+    orderByAt: p.orderByAt,
+    collectionAt: p.collectionAt,
+    collectionNote: p.collectionNote,
+    handoverMode: p.handoverMode,
+    paymentTiming: p.paymentTiming,
+    paymentOptions: p.paymentOptions,
+    depositPercent: p.depositPercent,
+    productIds: new Set(p.items.map((i) => i.productId)),
+  }));
+  const pagesById = new Map(checkoutPages.map((p) => [p.id, p]));
+  const pagesByProduct = new Map<string, CheckoutPreOrderPage[]>();
+  for (const page of checkoutPages) {
+    for (const productId of page.productIds) {
+      const list = pagesByProduct.get(productId) ?? [];
+      list.push(page);
+      pagesByProduct.set(productId, list);
+    }
+  }
 
   const qtyByProduct = new Map<string, number>();
   for (const item of normalized) {
@@ -307,39 +353,51 @@ export async function loadStandCart(
     if (item.asUpsell) continue;
     const product = byId.get(item.productId)!;
     if (product.isPreOrder) {
-      if (!product.orderByAt || !product.collectionAt) {
-        return { error: "A pre-order product is misconfigured." as const };
-      }
-      if (product.orderByAt.getTime() <= now) {
+      const resolved = resolveCheckoutPreOrderSchedule({
+        productId: product.id,
+        preOrderPageId: item.preOrderPageId,
+        product,
+        pagesById,
+        pagesForProduct: pagesByProduct.get(product.id) ?? [],
+      });
+      if (!resolved.ok) return { error: resolved.error };
+      const { schedule } = resolved;
+      if (schedule.orderByAt.getTime() <= now) {
         return { error: "Pre-orders for one of your items have closed." as const };
       }
       if (sawTakeNow) {
         return { error: CART_MIX_TAKE_NOW_PREORDER } as const;
       }
-      const payOptions = payOptionsOf(product);
-      const depositPercent = payOptions.includes("DEPOSIT_THEN_BALANCE")
-        ? (product.depositPercent ?? 30)
-        : null;
+      const payOptions = schedule.paymentOptions;
+      const depositPercent = schedule.depositPercent;
       if (preOrderCart) {
-        if (preOrderCart.collectionAt.getTime() !== product.collectionAt.getTime()) {
+        if (preOrderCart.collectionAt.getTime() !== schedule.collectionAt.getTime()) {
           return { error: CART_MIX_COLLECTION_DAYS } as const;
         }
         if (
           payOptionsKey(preOrderCart.paymentOptions) !== payOptionsKey(payOptions) ||
-          preOrderCart.handoverMode !== product.handoverMode ||
+          preOrderCart.handoverMode !== schedule.handoverMode ||
           preOrderCart.depositPercent !== depositPercent
         ) {
           return { error: CART_MIX_PREORDER_SETTINGS } as const;
         }
+        if (
+          preOrderCart.preOrderPageId &&
+          schedule.preOrderPageId &&
+          preOrderCart.preOrderPageId !== schedule.preOrderPageId
+        ) {
+          return { error: CART_MIX_COLLECTION_DAYS } as const;
+        }
       } else {
         preOrderCart = {
           isPreOrder: true,
-          collectionAt: product.collectionAt,
-          collectionNote: product.collectionNote,
+          preOrderPageId: schedule.preOrderPageId,
+          collectionAt: schedule.collectionAt,
+          collectionNote: schedule.collectionNote,
           paymentTiming: PaymentTiming[payOptions[0]],
           paymentOptions: payOptions,
           depositPercent,
-          handoverMode: product.handoverMode,
+          handoverMode: schedule.handoverMode,
         };
       }
     } else {

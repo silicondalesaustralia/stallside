@@ -187,6 +187,7 @@ export async function startCardCheckout(input: {
         ...(preOrderCart
           ? {
               isPreOrder: true,
+              preOrderPageId: preOrderCart.preOrderPageId,
               collectionAt: preOrderCart.collectionAt,
               collectionNote: preOrderCart.collectionNote,
               customerName,
