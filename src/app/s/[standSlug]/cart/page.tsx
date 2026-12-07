@@ -24,6 +24,7 @@ import {
 import StandCartCheckout from "../StandCartCheckout";
 import StandStoreHeader from "../StandStoreHeader";
 import { resolveAddonPricing } from "@/lib/preorder-upsell-pricing";
+import { standCartPreOrderPages } from "@/lib/cart-preorder-pages";
 
 export async function generateMetadata({
   params,
@@ -146,7 +147,8 @@ export default async function StandCartPage({
         })()
       : null;
 
-  const preOrderPages = await prisma.preOrderPage.findMany({
+  const cartPreOrderPages = await standCartPreOrderPages(stand.id);
+  const upsellPages = await prisma.preOrderPage.findMany({
     where: {
       standId: stand.id,
       isActive: true,
@@ -162,7 +164,7 @@ export default async function StandCartPage({
       items: { select: { productId: true } },
     },
   });
-  const pagePreOrderUpsells = preOrderPages
+  const pagePreOrderUpsells = upsellPages
     .map((page) => {
       const offerProduct = stand.products.find(
         (p) => p.id === page.preOrderUpsellProductId,
@@ -243,6 +245,8 @@ export default async function StandCartPage({
         upsell={upsell}
         preOrderUpsell={preOrderUpsell}
         pagePreOrderUpsells={pagePreOrderUpsells}
+        preOrderPages={cartPreOrderPages}
+        timeZone={stand.timezone}
         firstOrder={
           stand.firstOrderDiscountEnabled
             ? {

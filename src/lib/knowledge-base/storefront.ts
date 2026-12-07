@@ -44,7 +44,7 @@ export const storefrontArticles: KnowledgeArticle[] = [
     ],
     steps: [
       "To take payment or a deposit when customers order, connect Stripe or Square first (Payments in the sidebar). Without them, the page uses Pay at pickup. If you connected Square before deposits were available, you'll be asked to reconnect Square once so it can save shoppers' cards.",
-      "On each product you want on the sheet, open the product editor and turn on Available for pre-order pages. Collection day and add-ons are set on the page, not on the product.",
+      "On each product you want on the sheet, open the product editor and turn on Available for pre-order pages. Collection day and add-ons are set on the page, not on the product. The same product can sit on more than one page (for example Friday business and Saturday delivery) — each page keeps its own collection day, and shoppers check out with the page they opened.",
       "Go to Pre-order pages → create a page. Name it (e.g. Friday bake 20 Mar). Optionally set the URL slug or leave it to auto-generate.",
       "Set Orders close and Collection (or delivery) time. Add a short note if buyers need directions or delivery timing.",
       "Choose Handover: Collect at a place, or Deliver to an address. Under How can customers pay?, tick any of Pay in full now, Deposit (percent now, balance on handover), and Pay at pickup (Collect only). Tick more than one to let shoppers choose.",

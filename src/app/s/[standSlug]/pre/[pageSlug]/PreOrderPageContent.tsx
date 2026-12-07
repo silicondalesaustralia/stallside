@@ -21,6 +21,7 @@ export default function PreOrderPageContent({
   timezone,
   currency,
   accentColor,
+  pageId,
   page,
   pageProducts,
   catalogProducts,
@@ -30,6 +31,8 @@ export default function PreOrderPageContent({
   timezone: string;
   currency: string;
   accentColor: string | null;
+  /** Stamped on cart lines so checkout uses this page's schedule. */
+  pageId: string;
   page: {
     slug: string;
     title: string;
@@ -85,6 +88,7 @@ export default function PreOrderPageContent({
       />
       <PreOrderPageOrder
         standSlug={standSlug}
+        pageId={pageId}
         currency={currency}
         products={pageProducts}
         catalogProducts={catalogProducts}

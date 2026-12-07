@@ -11,6 +11,10 @@ export type CartLine = {
   choiceIds: string[];
   /** Priced via stand upsell override (ignore tiers). */
   asUpsell?: boolean;
+  /** Pre-order page this line was added from; checkout uses that page's schedule. */
+  preOrderPageId?: string;
+  /** Collection instant from that page (client conflict checks). */
+  collectionAtMs?: number;
 };
 
 /** @deprecated Prefer CartLine[]; kept for gradual migration. */
@@ -69,11 +73,15 @@ function normalizeLines(raw: unknown): CartLine[] {
         ? (line as CartLine).choiceIds.map(String)
         : [];
       if (!productId || !Number.isInteger(quantity) || quantity <= 0) continue;
+      const preOrderPageId = String((line as CartLine).preOrderPageId ?? "");
+      const collectionAtMs = Number((line as CartLine).collectionAtMs);
       out.push({
         productId,
         quantity,
         choiceIds,
         asUpsell: Boolean((line as CartLine).asUpsell),
+        ...(preOrderPageId ? { preOrderPageId } : {}),
+        ...(Number.isFinite(collectionAtMs) ? { collectionAtMs } : {}),
       });
     }
     return out;
@@ -157,6 +165,7 @@ export function addToStandCart(
   delta: number,
   maxStock: number,
   choiceIds: string[] = [],
+  opts?: { preOrderPageId?: string; collectionAtMs?: number; asUpsell?: boolean },
 ): CartLine[] {
   const lines = readStandCartLines(standSlug);
   const k = cartLineKey(productId, choiceIds);
@@ -169,13 +178,29 @@ export function addToStandCart(
     0,
     Math.min(maxStock - otherQty, currentLineQty + delta),
   );
+  const stamp = {
+    ...(opts?.preOrderPageId ? { preOrderPageId: opts.preOrderPageId } : {}),
+    ...(opts?.collectionAtMs != null ? { collectionAtMs: opts.collectionAtMs } : {}),
+    ...(opts?.asUpsell ? { asUpsell: true } : {}),
+  };
   const next = [...lines];
   if (nextLineQty <= 0) {
     if (idx >= 0) next.splice(idx, 1);
   } else if (idx >= 0) {
-    next[idx] = { ...next[idx], quantity: nextLineQty };
+    next[idx] = {
+      ...next[idx],
+      quantity: nextLineQty,
+      ...stamp,
+      preOrderPageId: opts?.preOrderPageId ?? next[idx].preOrderPageId,
+      collectionAtMs: opts?.collectionAtMs ?? next[idx].collectionAtMs,
+    };
   } else {
-    next.push({ productId, quantity: nextLineQty, choiceIds: [...choiceIds] });
+    next.push({
+      productId,
+      quantity: nextLineQty,
+      choiceIds: [...choiceIds],
+      ...stamp,
+    });
   }
   writeStandCartLines(standSlug, next);
   return next;

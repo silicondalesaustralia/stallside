@@ -9,6 +9,8 @@ import PreOrderDetails from "./PreOrderDetails";
 export type StandCartLineView = {
   key: string;
   product: PublicProductCard;
+  /** Pre-order page this line was added from (when known). */
+  preOrderPageId: string | undefined;
   quantity: number;
   choiceIds: string[];
   asUpsell: boolean;

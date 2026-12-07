@@ -15,6 +15,7 @@ import PreOrderPageProductRow from "./PreOrderPageProductRow";
 
 export default function PreOrderPageOrder({
   standSlug,
+  pageId,
   currency,
   products,
   catalogProducts,
@@ -23,6 +24,7 @@ export default function PreOrderPageOrder({
   ordersOpen,
 }: {
   standSlug: string;
+  pageId: string;
   currency: string;
   products: PublicProductCard[];
   catalogProducts: PublicProductCard[];
@@ -72,6 +74,7 @@ export default function PreOrderPageOrder({
         picks,
         qtys,
         catalogProducts,
+        preOrderPageId: pageId,
       });
       if (!result.ok) {
         setError(result.error);

@@ -1353,6 +1353,7 @@ model PreOrderPage {
   preOrderUpsellProductId String?
   items            PreOrderPageProduct[]
   fulfilmentOption FulfilmentOption?
+  orders           Order[]
   createdAt        DateTime             @default(now())
   updatedAt        DateTime             @updatedAt
 
@@ -1494,6 +1495,9 @@ model Order {
   customerId              String?
   customer                Customer?         @relation(fields: [customerId], references: [id], onDelete: SetNull)
   isPreOrder              Boolean           @default(false)
+  /** Pre-order page this order was placed from (when known). */
+  preOrderPageId          String?
+  preOrderPage            PreOrderPage?     @relation(fields: [preOrderPageId], references: [id], onDelete: SetNull)
   collectionAt            DateTime?
   collectionNote          String?
   customerName            String?
@@ -1543,6 +1547,7 @@ model Order {
   @@index([ownerId, createdAt])
   @@index([standId, createdAt])
   @@index([standId, collectionAt, collectionStatus])
+  @@index([preOrderPageId])
   @@index([paymentStatus, balanceDueAt])
   @@index([paymentStatus, processorFeesSyncedAt])
   @@index([shopperSubscriptionId])
