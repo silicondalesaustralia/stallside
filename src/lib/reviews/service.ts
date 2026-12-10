@@ -37,10 +37,17 @@ export async function countOwnerReviews(ownerId: string): Promise<Partial<Record
 async function withProductNames<T extends { productId: string | null }>(ownerId: string, reviews: T[]) {
   const ids = [...new Set(reviews.map((r) => r.productId).filter((id): id is string => Boolean(id)))];
   const products = ids.length
-    ? await prisma.product.findMany({ where: { id: { in: ids }, ownerId }, select: { id: true, name: true } })
+    ? await prisma.product.findMany({ where: { id: { in: ids }, ownerId }, select: { id: true, name: true, slug: true } })
     : [];
-  const names = new Map(products.map((p) => [p.id, p.name]));
-  return reviews.map((r) => ({ ...r, productName: r.productId ? (names.get(r.productId) ?? "A product") : null }));
+  const byId = new Map(products.map((p) => [p.id, p]));
+  return reviews.map((r) => {
+    const product = r.productId ? byId.get(r.productId) : null;
+    return {
+      ...r,
+      productName: r.productId ? (product?.name ?? "A product") : null,
+      productSlug: product?.slug ?? null,
+    };
+  });
 }
 
 /** Newest first, 100 at most; status null = all. Same list as the web Reviews tabs. */

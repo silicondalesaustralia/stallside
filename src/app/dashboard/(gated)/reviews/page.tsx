@@ -1,6 +1,9 @@
 import Link from "next/link";
 import { requireOwner } from "@/lib/session";
 import { countOwnerReviews, listOwnerReviews } from "@/lib/reviews/service";
+import { ensureStorefront } from "@/lib/catalogue/storefront";
+import { loadPrimaryCustomHostname } from "@/lib/domains/resolve";
+import { storefrontPublicUrl } from "@/lib/tenancy/public-url";
 import PageHeader from "@/components/dashboard/ui/PageHeader";
 import ReviewItem from "./ReviewItem";
 
@@ -33,7 +36,11 @@ export default async function ReviewsPage({
   const { tab: rawTab, done } = await searchParams;
   const counts = await countOwnerReviews(owner.id);
   const tab = TABS.find((t) => t.id === rawTab) ?? (counts.PENDING ? TABS[0] : TABS[3]);
-  const reviews = await listOwnerReviews(owner.id, tab.status);
+  const [reviews, storefront] = await Promise.all([
+    listOwnerReviews(owner.id, tab.status),
+    ensureStorefront(owner.id, owner.businessName),
+  ]);
+  const primaryCustomHostname = await loadPrimaryCustomHostname(storefront.id);
 
   return (
     <main className="flex flex-col gap-5">
@@ -69,9 +76,19 @@ export default async function ReviewsPage({
       ) : (
         <>
           <ul className="flex flex-col gap-3">
-            {reviews.map((r) => (
-              <ReviewItem key={r.id} review={r} productName={r.productName} tab={tab.id} />
-            ))}
+            {reviews.map((r) => {
+              const targetUrl = r.productId
+                ? r.productSlug
+                  ? storefrontPublicUrl(storefront.slug, {
+                      primaryCustomHostname,
+                      path: `/products/${encodeURIComponent(r.productSlug)}`,
+                    })
+                  : null
+                : storefrontPublicUrl(storefront.slug, { primaryCustomHostname });
+              return (
+                <ReviewItem key={r.id} review={r} productName={r.productName} targetUrl={targetUrl} tab={tab.id} />
+              );
+            })}
           </ul>
           <p className="text-xs text-[var(--muted)]">
             {reviews.length} review{reviews.length === 1 ? "" : "s"}

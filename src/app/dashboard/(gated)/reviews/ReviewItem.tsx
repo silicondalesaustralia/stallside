@@ -27,7 +27,17 @@ const STATUS: Record<Review["status"], PillSpec> = {
 };
 
 /** One review in the dashboard: approve/hide, public reply, email the reviewer, delete. */
-export default function ReviewItem({ review: r, productName, tab }: { review: Review; productName: string | null; tab: string }) {
+export default function ReviewItem({
+  review: r,
+  productName,
+  targetUrl,
+  tab,
+}: {
+  review: Review;
+  productName: string | null;
+  targetUrl: string | null;
+  tab: string;
+}) {
   const name = r.authorName || r.customer?.name || "Customer";
   const email = r.authorEmail || r.customer?.email;
   return (
@@ -38,7 +48,29 @@ export default function ReviewItem({ review: r, productName, tab }: { review: Re
           <span className="text-gray-300">{"★".repeat(5 - r.rating)}</span>
         </span>
         <StatusPill {...STATUS[r.status]} />
-        <span className="text-[var(--muted)]">{productName ? `on ${productName}` : "about your business"}</span>
+        <span className="text-[var(--muted)]">
+          {productName ? (
+            targetUrl ? (
+              <>
+                on{" "}
+                <a href={targetUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--ink)] underline hover:text-[var(--leaf)]">
+                  {productName} ↗
+                </a>
+              </>
+            ) : (
+              `on ${productName}`
+            )
+          ) : targetUrl ? (
+            <>
+              about{" "}
+              <a href={targetUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--ink)] underline hover:text-[var(--leaf)]">
+                your website ↗
+              </a>
+            </>
+          ) : (
+            "about your business"
+          )}
+        </span>
         <span className="ml-auto text-xs text-[var(--muted)]">{r.createdAt.toLocaleDateString()}</span>
       </div>
       {r.title ? <p className="font-semibold">{r.title}</p> : null}
