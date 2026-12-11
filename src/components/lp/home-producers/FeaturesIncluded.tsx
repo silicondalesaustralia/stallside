@@ -42,7 +42,7 @@ export default function FeaturesIncluded() {
             <span aria-hidden className="size-2 rounded-full bg-[var(--marigold)]" />
             New features rolled out weekly
           </p>
-          <h2 className="mt-4 font-[family-name:var(--font-display)] text-[1.75rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
+          <h2 className="mt-4 font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
             Everything included on the Free plan.
           </h2>
           <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">
@@ -56,7 +56,7 @@ export default function FeaturesIncluded() {
               key={f.title}
               className="rounded-[20px] border border-[var(--line)] bg-[var(--panel)] p-5 shadow-sm"
             >
-              <h3 className="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+              <h3 className="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
                 <span aria-hidden className="text-[var(--leaf)]">
                   ✓
                 </span>

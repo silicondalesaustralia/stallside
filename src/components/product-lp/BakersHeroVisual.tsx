@@ -65,7 +65,7 @@ export default function BakersHeroVisual({
                 key={s.label}
                 className="rounded-[var(--radius-sm)] bg-[var(--wash)] px-2 py-2"
               >
-                <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+                <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
                   {s.value}
                 </p>
                 <p className="text-[10px] font-medium text-[var(--muted)]">

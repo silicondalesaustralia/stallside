@@ -13,21 +13,21 @@ export default function MarketingPageShell({
 }) {
   return (
     <div className="relative flex min-h-full flex-1 flex-col bg-[var(--wash)]">
-      <header className="border-b border-[var(--line)] bg-[var(--panel)]/80 backdrop-blur-sm">
+      <header className="border-b border-[var(--line)] bg-[var(--panel)]">
         <div className="mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
           <div className="flex min-w-0 flex-1 items-center gap-6">
             <BrandLockup size="sm" />
             <MarketingNavLinks />
           </div>
-          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-            <StartFreeNavLink variant="marketing" />
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href="/demo"
-              className="hidden rounded-[var(--radius-pill)] border border-[var(--line)] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[var(--field)] transition hover:border-[var(--leaf)] hover:text-[var(--leaf-dark)] sm:inline-flex sm:px-4 sm:py-2 sm:text-sm"
+              className="hidden px-2 py-1.5 text-xs font-medium whitespace-nowrap text-[var(--muted)] transition-colors duration-150 hover:text-[var(--field)] sm:inline-flex sm:text-sm"
             >
-              Try Demo
+              Try demo
             </Link>
             <OwnerAuthLink variant="marketing" />
+            <StartFreeNavLink variant="marketing" />
           </div>
         </div>
       </header>

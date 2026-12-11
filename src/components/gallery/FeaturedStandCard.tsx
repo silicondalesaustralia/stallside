@@ -19,11 +19,11 @@ export default function FeaturedStandCard({
       />
       <div>
         {stand.eyebrow ? (
-          <p className="inline-flex rounded-[var(--radius-pill)] bg-[var(--marigold)]/20 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--warn)]">
+          <p className="inline-flex rounded-[var(--radius-pill)] bg-[var(--marigold)]/20 px-3 py-1 text-xs font-semibold text-[var(--warn)]">
             {stand.eyebrow}
           </p>
         ) : null}
-        <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl">
+        <h2 className="mt-3 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl">
           {stand.name}
         </h2>
         <p className="mt-1 text-sm text-[var(--muted)]">{stand.location}</p>

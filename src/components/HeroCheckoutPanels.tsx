@@ -4,7 +4,7 @@ import PaymentIconRow from "@/components/PaymentIconRow";
 export function HeroPickPanel() {
   return (
     <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2.5 sm:p-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-[10px] font-semibold text-[var(--muted)]">
         1. Pick
       </p>
       <div className="mt-2 flex items-center gap-2 sm:gap-2.5">
@@ -39,7 +39,7 @@ export function HeroPickPanel() {
 export function HeroCashPayPanel() {
   return (
     <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2.5 sm:p-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-[10px] font-semibold text-[var(--muted)]">
         2. Pay cash
       </p>
       <p className="mt-1.5 text-center text-[11px] leading-snug text-[var(--muted)] sm:mt-2">
@@ -71,7 +71,7 @@ export function HeroCashPayPanel() {
 export function HeroCardPayPanel() {
   return (
     <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2.5 sm:p-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-[10px] font-semibold text-[var(--muted)]">
         2. Pay card
       </p>
       <p className="mt-1.5 text-center text-[11px] leading-snug text-[var(--muted)] sm:mt-2">

@@ -7,9 +7,9 @@ type OwnerAuthLinkProps = {
 };
 
 const STYLES = {
-  hero: "rounded-[var(--radius-pill)] border border-[var(--ink-on-dark)]/30 bg-white/5 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap backdrop-blur-sm transition duration-150 hover:bg-white/10 sm:px-4 sm:py-2 sm:text-sm",
+  hero: "px-2 py-1.5 text-xs font-medium whitespace-nowrap text-[var(--ink-on-dark)]/80 transition-colors duration-150 hover:text-[var(--ink-on-dark)] sm:px-2.5 sm:text-sm",
   marketing:
-    "rounded-[var(--radius-pill)] border border-[var(--line)] px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap text-[var(--field)] transition hover:border-[var(--leaf)] hover:text-[var(--leaf-dark)] sm:px-4 sm:py-2 sm:text-sm",
+    "px-2 py-1.5 text-xs font-medium whitespace-nowrap text-[var(--muted)] transition-colors duration-150 hover:text-[var(--field)] sm:px-2.5 sm:text-sm",
   footer: "hover:text-[var(--ink-on-dark)]",
 } as const;
 

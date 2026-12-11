@@ -50,10 +50,10 @@ function MakeListPanel({ variant }: { variant: "makeList" | "delivery" }) {
   return (
     <div className="relative mx-auto w-full max-w-md lg:max-w-lg">
       <div className="overflow-hidden rounded-[var(--radius)] border border-[var(--line)] bg-white p-5 shadow-[0_18px_40px_-12px_rgb(23_54_31_/_0.45)] sm:p-6">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           Make list
         </p>
-        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+        <p className="mt-1 font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
           {title}
         </p>
         <ul className="mt-5 space-y-3">

@@ -35,7 +35,7 @@ export default function ArticleShareButtons({ url, title }: { url: string; title
 
   return (
     <div className="mt-5 flex flex-wrap items-center gap-2" aria-label="Share this article">
-      <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Share</span>
+      <span className="mr-1 text-xs font-semibold text-[var(--muted)]">Share</span>
       <a
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
         target="_blank"

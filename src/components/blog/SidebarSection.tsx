@@ -12,7 +12,7 @@ export default function SidebarSection({
 }) {
   return (
     <section className={`rounded-[var(--radius-md)] bg-[var(--panel)] p-5 ring-1 ring-[var(--line)] ${className}`}>
-      <h2 className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{title}</h2>
+      <h2 className="text-xs font-semibold text-[var(--muted)]">{title}</h2>
       <div className="mt-3">{children}</div>
     </section>
   );

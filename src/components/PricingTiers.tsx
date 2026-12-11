@@ -48,7 +48,7 @@ export default function PricingTiers() {
           className="absolute left-0 top-0 size-8 border-l-2 border-t-2 border-[var(--field)]/35"
           style={{ borderTopLeftRadius: 8 }}
         />
-        <h2 className="pl-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">
+        <h2 className="pl-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--field)] sm:text-4xl">
           Pricing for stall owners
         </h2>
       </div>
@@ -74,7 +74,7 @@ export default function PricingTiers() {
             key={code}
             type="button"
             onClick={() => selectRegion(code)}
-            className={`rounded-[var(--radius-pill)] border px-3 py-1.5 text-sm font-semibold transition ${
+            className={`rounded-[10px] border px-3 py-1.5 text-sm font-medium transition-colors duration-150 ${
               currency === code
                 ? "border-[var(--leaf)] bg-[var(--leaf)] text-white"
                 : "border-[var(--line)] bg-white text-[var(--field)] hover:border-[var(--leaf)]"

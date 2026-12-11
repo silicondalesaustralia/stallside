@@ -32,7 +32,7 @@ export function FlowStepBox({ title, subtitle, tone }: FlowBox) {
 
 export function FlowRoleLabel({ children }: { children: ReactNode }) {
   return (
-    <p className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)] sm:text-base">
+    <p className="text-sm font-semibold text-[var(--muted)] sm:text-base">
       {children}
     </p>
   );

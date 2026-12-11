@@ -30,7 +30,7 @@ export default function LpUpsellOfferBadge({
           </svg>
         </span>
         <div className="min-w-0">
-          <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--leaf)]">
+          <p className="text-[10px] font-semibold text-[var(--leaf)]">
             Upsell
           </p>
           <p className="truncate text-[11px] font-semibold text-[var(--field)]">

@@ -15,7 +15,7 @@ type Props = {
 
 function headingClass(level: number, text: string) {
   const base =
-    "font-[family-name:var(--font-display)] font-bold text-[var(--field)]";
+    "font-[family-name:var(--font-display)] font-semibold text-[var(--field)]";
   const size =
     level === 2 ? "mt-12 text-2xl sm:text-3xl" : "mt-8 text-xl sm:text-2xl";
   const special = text === "High-Level Verdict" ? " post-verdict" : "";

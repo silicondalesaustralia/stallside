@@ -20,7 +20,7 @@ export default function ProducerProof() {
             Made for real home producers
           </p>
           <blockquote className="mt-3">
-            <p className="font-[family-name:var(--font-display)] text-2xl font-bold leading-snug text-[var(--field)] sm:text-[2rem]">
+            <p className="font-[family-name:var(--font-display)] text-2xl font-semibold leading-snug text-[var(--field)] sm:text-[2rem]">
               &ldquo;{fletchers.quote[0]}&rdquo;
             </p>
           </blockquote>

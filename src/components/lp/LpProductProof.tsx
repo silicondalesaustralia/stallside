@@ -44,10 +44,10 @@ export default function LpProductProof({
     <section className="px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="order-first rounded-[var(--radius)] border border-[var(--line)] bg-white p-4 shadow-md sm:p-5 lg:order-none">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <p className="text-xs font-semibold text-[var(--muted)]">
             {panelTitle}
           </p>
-          <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+          <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
             {panelSubtitle}
           </p>
           <div className="mt-4 grid grid-cols-2 gap-3">
@@ -58,7 +58,7 @@ export default function LpProductProof({
               >
                 <p className="text-[11px] text-[var(--muted)]">{s.label}</p>
                 <p
-                  className={`mt-1 text-lg font-bold ${
+                  className={`mt-1 text-lg font-semibold ${
                     s.warn ? "text-[var(--warn)]" : "text-[var(--field)]"
                   }`}
                 >
@@ -73,10 +73,10 @@ export default function LpProductProof({
           </div>
         </div>
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--leaf)]">
+          <p className="text-sm font-semibold text-[var(--leaf)]">
             {eyebrow}
           </p>
-          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,3rem)]">
+          <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,3rem)]">
             {headline}
           </h2>
           <p className="mt-4 text-base leading-relaxed text-[var(--muted)] sm:text-lg">

@@ -17,7 +17,7 @@ export default function MarketingDashboardSidebar({
     <aside className="relative z-10 hidden w-52 shrink-0 flex-col self-stretch overflow-hidden rounded-2xl bg-[var(--field)] shadow-2xl [color-scheme:dark] sm:flex lg:w-60">
       <div className="flex items-center justify-between border-b border-white/10 px-3 py-3">
         <BrandLockup href="/dashboard" variant="dark" size="sm" />
-        <span className="rounded-lg p-2 text-xs font-bold text-[var(--ink-on-dark)]/70">
+        <span className="rounded-lg p-2 text-xs font-semibold text-[var(--ink-on-dark)]/70">
           «
         </span>
       </div>
@@ -60,7 +60,7 @@ export default function MarketingDashboardSidebar({
               <span className="flex flex-1 items-center justify-between gap-2">
                 <span className="truncate text-sm">{link.label}</span>
                 {badge > 0 ? (
-                  <span className="flex size-5 items-center justify-center rounded-full bg-[var(--gone)] text-[10px] font-bold text-white">
+                  <span className="flex size-5 items-center justify-center rounded-full bg-[var(--gone)] text-[10px] font-semibold text-white">
                     {badge > 9 ? "9+" : badge}
                   </span>
                 ) : null}

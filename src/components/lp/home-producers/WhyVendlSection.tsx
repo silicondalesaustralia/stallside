@@ -38,7 +38,7 @@ export default function WhyVendlSection() {
     <section className="bg-[var(--wash)] px-5 py-14 sm:px-8 lg:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
+          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
             Your home business needs more than a website.
           </h2>
           <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">
@@ -58,7 +58,7 @@ export default function WhyVendlSection() {
               key={r.title}
               className="rounded-[20px] border border-[var(--line)] bg-[var(--panel)] p-5 shadow-sm"
             >
-              <h3 className="flex items-start gap-2 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+              <h3 className="flex items-start gap-2 font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
                 <span aria-hidden className="text-[var(--leaf)]">
                   ✓
                 </span>

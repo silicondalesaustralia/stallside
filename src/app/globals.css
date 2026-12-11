@@ -35,10 +35,7 @@
 }
 
 body {
-  background:
-    radial-gradient(ellipse 80% 50% at 8% -8%, rgb(46 125 63 / 0.06) 0%, transparent 55%),
-    radial-gradient(ellipse 55% 40% at 100% 0%, rgb(46 125 63 / 0.04) 0%, transparent 50%),
-    var(--wash);
+  background: var(--wash);
   color: var(--ink);
   font-family: var(--font-body), system-ui, sans-serif;
 }
@@ -107,15 +104,12 @@ html.nav-busy * {
 
 .dash-card-click {
   transition:
-    transform 0.2s ease,
-    box-shadow 0.2s ease;
+    background-color 0.15s ease,
+    outline-color 0.15s ease;
 }
 
 .dash-card-click:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 0 40px -20px rgb(23 54 31 / 0.34),
-    0 16px 48px -30px rgb(23 54 31 / 0.34);
+  outline-color: color-mix(in srgb, var(--leaf) 45%, transparent);
 }
 
 @keyframes hero-rise {
@@ -181,9 +175,7 @@ html.nav-busy * {
   padding-inline: 0.85rem;
   font-family: var(--font-display), system-ui, sans-serif;
   font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-weight: 500;
   white-space: nowrap;
 }
 

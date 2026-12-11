@@ -114,7 +114,7 @@ export default function MarketingDashboardShot({
 
           <div className="flex flex-col gap-3 lg:flex-row lg:items-stretch">
             <div className="dash-card flex min-h-[180px] flex-1 flex-col p-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                 Pre-orders
               </p>
               <p className="mt-3 font-receipt text-3xl font-semibold tabular-nums">
@@ -131,7 +131,7 @@ export default function MarketingDashboardShot({
               </span>
             </div>
             <div className="dash-card flex min-h-[180px] flex-1 flex-col p-5">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                 Subscriptions
               </p>
               <p className="mt-3 font-receipt text-3xl font-semibold tabular-nums">
@@ -152,7 +152,7 @@ export default function MarketingDashboardShot({
 
           <div className="dash-card overflow-hidden">
             <div className="border-b border-[var(--line)] px-4 py-3">
-              <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
                 Recent orders
               </p>
             </div>

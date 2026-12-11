@@ -39,40 +39,20 @@ const PAYMENT_POINTS: { label: string; icon: LandingHeroIconName }[] = [
 export default function LandingHero() {
   return (
     <section className="relative overflow-hidden bg-[var(--field)] text-[var(--ink-on-dark)]">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background: `
-            radial-gradient(ellipse 70% 55% at 15% 20%, rgb(46 125 63 / 0.45) 0%, transparent 55%),
-            radial-gradient(ellipse 50% 45% at 88% 75%, rgb(46 125 63 / 0.22) 0%, transparent 50%),
-            linear-gradient(165deg, #1f4a2a 0%, var(--field) 48%, #0f2416 100%)
-          `,
-        }}
-      />
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.07]"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64'%3E%3Cpath d='M0 0h8v8H0zm28 28h8v8h-8z' fill='%23EAF2E6'/%3E%3C/svg%3E")`,
-          backgroundSize: "64px 64px",
-        }}
-      />
-
       <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between gap-2 px-4 py-3 sm:gap-3 sm:px-6 sm:py-4">
         <div className="flex min-w-0 flex-1 items-center gap-6">
           <BrandLockup variant="dark" size="sm" />
           <MarketingNavLinks variant="dark" />
         </div>
-        <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
-          <StartFreeNavLink variant="hero" />
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           <Link
             href="/demo"
-            className="hidden rounded-[var(--radius-pill)] border border-[var(--ink-on-dark)]/30 bg-white/5 px-2.5 py-1.5 text-xs font-semibold whitespace-nowrap backdrop-blur-sm transition duration-150 hover:bg-white/10 sm:inline-flex sm:px-4 sm:py-2 sm:text-sm"
+            className="hidden px-2 py-1.5 text-xs font-medium whitespace-nowrap text-[var(--ink-on-dark)]/80 transition-colors duration-150 hover:text-[var(--ink-on-dark)] sm:inline-flex sm:text-sm"
           >
-            Try Demo
+            Try demo
           </Link>
           <OwnerAuthLink variant="hero" />
+          <StartFreeNavLink variant="hero" />
         </div>
       </header>
 
@@ -85,7 +65,7 @@ export default function LandingHero() {
 
         <div className="relative min-w-0">
           <h1
-            className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,11vw,5.25rem)] font-bold leading-[0.9] tracking-[-0.035em] lowercase xl:text-[clamp(2.75rem,4.2vw,3.85rem)]"
+            className="font-[family-name:var(--font-display)] text-[clamp(2.5rem,11vw,5.25rem)] font-semibold leading-[0.9] tracking-[-0.035em] lowercase xl:text-[clamp(2.75rem,4.2vw,3.85rem)]"
             aria-label={WORDMARK}
           >
             {WORDMARK.split("").map((letter, i) => (
@@ -138,13 +118,13 @@ export default function LandingHero() {
           <div className="mt-5 flex flex-wrap gap-3 xl:mt-4">
             <Link
               href="/signup"
-              className="inline-flex rounded-[var(--radius-pill)] bg-[var(--leaf)] px-6 py-3 text-sm font-semibold text-white transition duration-150 hover:bg-[var(--leaf-dark)]"
+              className="inline-flex rounded-[10px] bg-[var(--leaf)] px-6 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-[var(--leaf-dark)]"
             >
-              Get Free Account
+              Get free account
             </Link>
             <Link
               href="#pricing"
-              className="inline-flex rounded-[var(--radius-pill)] border border-[var(--ink-on-dark)]/35 px-6 py-3 text-sm font-semibold text-[var(--ink-on-dark)] transition hover:bg-white/5"
+              className="inline-flex rounded-[10px] border border-[var(--ink-on-dark)]/30 px-6 py-3 text-sm font-medium text-[var(--ink-on-dark)] transition-colors duration-150 hover:bg-white/5"
             >
               See pricing
             </Link>

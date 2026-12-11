@@ -14,7 +14,7 @@ export default function HeroExampleCard() {
       <figcaption className="text-xs font-medium text-[var(--muted)]">
         Example collection
       </figcaption>
-      <p className="mt-0.5 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+      <p className="mt-0.5 font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
         Saturday pickup
       </p>
       <ul className="mt-3 space-y-2.5">

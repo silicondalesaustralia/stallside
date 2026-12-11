@@ -45,10 +45,10 @@ export default function LpPricing({
   return (
     <section className="px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-3xl rounded-[var(--radius)] bg-[var(--field)] px-6 py-8 text-[var(--ink-on-dark)] shadow-lg sm:px-10 sm:py-10">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[var(--marigold)]">
+        <p className="text-sm font-semibold text-[var(--marigold)]">
           {eyebrow}
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight sm:text-3xl">
           {headline}
         </h2>
         {bodyLines.map((p) => (

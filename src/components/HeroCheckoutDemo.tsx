@@ -41,7 +41,7 @@ export default function HeroCheckoutDemo() {
                   Green Valley Eggs
                 </p>
               </div>
-              <p className="shrink-0 text-[10px] font-medium uppercase tracking-wide text-[var(--muted)]">
+              <p className="shrink-0 text-[10px] font-medium text-[var(--muted)]">
                 Customer
               </p>
             </div>

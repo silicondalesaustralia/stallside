@@ -122,7 +122,7 @@ export default function CouncilsDirectoryList({
         if (!rows.length) return null;
         return (
           <section key={region}>
-            <h2 className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+            <h2 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
               {REGION_LABEL[region]}
             </h2>
             <ul className="mt-3">
@@ -139,7 +139,7 @@ export default function CouncilsDirectoryList({
       })}
 
       <section className="border border-[var(--border)] p-4">
-        <h2 className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+        <h2 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
           {directory.unincorporated.label}
         </h2>
         <p className="mt-2 text-sm text-[var(--field)] leading-relaxed">

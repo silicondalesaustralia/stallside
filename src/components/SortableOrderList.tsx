@@ -16,7 +16,7 @@ function move<T>(list: T[], from: number, to: number): T[] {
 }
 
 const arrowClass =
-  "flex size-8 items-center justify-center rounded-lg border border-[var(--line)] bg-white text-sm font-bold disabled:opacity-30";
+  "flex size-8 items-center justify-center rounded-lg border border-[var(--line)] bg-white text-sm font-semibold disabled:opacity-30";
 
 export default function SortableOrderList({
   items: initial,

@@ -6,7 +6,7 @@ export default function ArticleKeepReading({ items }: { items: RelatedArticle[] 
   if (items.length === 0) return null;
   return (
     <section className="mt-14 border-t border-[var(--line)] pt-10" aria-labelledby="keep-reading-heading">
-      <h2 id="keep-reading-heading" className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+      <h2 id="keep-reading-heading" className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
         Keep reading
       </h2>
       <ul className="mt-6 grid gap-6 sm:grid-cols-3">
@@ -19,7 +19,7 @@ export default function ArticleKeepReading({ items }: { items: RelatedArticle[] 
                 </div>
               ) : null}
               <div className="p-4">
-                <p className="font-[family-name:var(--font-display)] text-base font-bold leading-snug text-[var(--field)] group-hover:text-[var(--leaf-dark)]">
+                <p className="font-[family-name:var(--font-display)] text-base font-semibold leading-snug text-[var(--field)] group-hover:text-[var(--leaf-dark)]">
                   {item.title}
                 </p>
                 <p className="mt-2 line-clamp-3 text-sm text-[var(--muted)]">{item.excerpt}</p>

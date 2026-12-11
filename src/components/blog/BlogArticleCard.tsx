@@ -22,7 +22,7 @@ export default function BlogArticleCard({ item }: { item: BlogListItem }) {
           alt=""
           fill
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 360px"
-          className="object-cover transition duration-300 hover:scale-[1.02]"
+          className="object-cover"
         />
       </Link>
       <div className="flex flex-1 flex-col p-5">
@@ -31,7 +31,7 @@ export default function BlogArticleCard({ item }: { item: BlogListItem }) {
             <time dateTime={item.publishedAt}>{formatListDate(item.publishedAt)}</time>
           </p>
         ) : null}
-        <h2 className="mt-1 font-[family-name:var(--font-display)] text-lg font-bold leading-snug text-[var(--field)]">
+        <h2 className="mt-1 font-[family-name:var(--font-display)] text-lg font-semibold leading-snug text-[var(--field)]">
           <Link href={href} className="transition hover:text-[var(--leaf-dark)]">
             {item.title}
           </Link>

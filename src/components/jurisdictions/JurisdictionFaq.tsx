@@ -11,14 +11,14 @@ export default function JurisdictionFaq({ faqs }: { faqs: FaqItem[] }) {
     >
       <h2
         id="jurisdiction-faq-heading"
-        className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]"
+        className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]"
       >
         Frequently asked questions
       </h2>
       <dl className="mt-6 space-y-6">
         {faqs.map((faq) => (
           <div key={faq.question}>
-            <dt className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+            <dt className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
               {faq.question}
             </dt>
             <dd className="mt-2 text-base leading-relaxed text-[var(--field)]">

@@ -10,10 +10,10 @@ export default function CardDemandProof() {
           className="absolute left-0 top-0 size-8 border-l-2 border-t-2 border-[var(--field)]/35"
           style={{ borderTopLeftRadius: 8 }}
         />
-        <p className="pl-3 text-sm font-semibold uppercase tracking-wide text-[var(--leaf)]">
+        <p className="pl-3 text-sm font-semibold text-[var(--leaf)]">
           Free · card-demand counter
         </p>
-        <h2 className="mt-2 max-w-2xl pl-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">
+        <h2 className="mt-2 max-w-2xl pl-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--field)] sm:text-4xl">
           See the sales you&apos;re leaving on the table
         </h2>
         <p className="mt-4 max-w-2xl pl-3 text-base leading-relaxed text-[var(--muted)] sm:text-lg">
@@ -24,10 +24,10 @@ export default function CardDemandProof() {
         </p>
 
         <div className="mt-8 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--wash)] px-5 py-6 pl-3 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <p className="text-xs font-semibold text-[var(--muted)]">
             Example · this month
           </p>
-          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl">
+          <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl">
             23 people wanted to pay by card
           </p>
           <p className="mt-1 text-lg font-semibold text-[var(--marigold)] sm:text-xl">

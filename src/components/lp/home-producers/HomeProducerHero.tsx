@@ -21,9 +21,9 @@ export default function HomeProducerHero() {
           <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--ink-on-dark)]/85 sm:text-sm">
             For home bakers, growers &amp; makers
           </p>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.25rem] font-bold leading-[1.06] tracking-tight text-white lg:text-[3.5rem]">
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.25rem] font-semibold leading-[1.06] tracking-tight text-white lg:text-[3.5rem]">
             Make <span className="text-[var(--marigold)]">more money</span> from what you
-            bake, grow or make.
+            bake, grow or make
           </h1>
           <p className="mt-4 text-base leading-relaxed text-[var(--ink-on-dark)]/90 sm:text-lg">
             Take pre-orders, offer extras and turn regular customers into regular orders.

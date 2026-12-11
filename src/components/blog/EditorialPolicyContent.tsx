@@ -2,7 +2,7 @@ import Link from "next/link";
 import { LEGAL_EMAIL } from "@/lib/legal";
 import { authorsIndexPath } from "@/lib/blog/paths";
 
-const h2 = "mt-10 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]";
+const h2 = "mt-10 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]";
 const link = "font-semibold text-[var(--leaf-dark)] underline";
 
 export default function EditorialPolicyContent() {

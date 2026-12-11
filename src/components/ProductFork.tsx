@@ -8,7 +8,7 @@ export default function ProductFork() {
           href="/stall"
           className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6 transition hover:border-[var(--leaf)]"
         >
-          <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
             Unattended stall
           </h2>
           <p className="text-[var(--muted)]">
@@ -26,7 +26,7 @@ export default function ProductFork() {
           href="/pre-orders"
           className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6 transition hover:border-[var(--leaf)]"
         >
-          <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
             Pre-orders
           </h2>
           <p className="text-[var(--muted)]">
@@ -40,7 +40,7 @@ export default function ProductFork() {
           </span>
         </Link>
         <div className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6">
-          <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
+          <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
             Subscriptions
           </h2>
           <p className="text-[var(--muted)]">

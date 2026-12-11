@@ -2,7 +2,7 @@ export default function SquareStripeCallout() {
   return (
     <div className="mt-8 grid gap-6 rounded-[20px] border border-[var(--line)] bg-[var(--panel)] p-5 shadow-sm sm:p-6 md:grid-cols-2 md:gap-10">
       <div>
-        <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+        <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
           Keep your Square setup. Bring your inventory with you.
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">
@@ -16,7 +16,7 @@ export default function SquareStripeCallout() {
         </p>
       </div>
       <div>
-        <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+        <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
           Choose Stripe or Square.
         </h3>
         <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">

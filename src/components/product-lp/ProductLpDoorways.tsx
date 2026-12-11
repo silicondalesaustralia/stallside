@@ -12,7 +12,7 @@ export default function ProductLpDoorways({
   return (
     <section className="px-5 pb-12 sm:px-6 sm:pb-16">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl">
           {heading ?? "Built for"}
         </h2>
         <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

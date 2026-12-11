@@ -37,7 +37,7 @@ export default function DemoSaleBanner({
 
   return (
     <div
-      className={`absolute inset-x-2 top-9 z-30 transition-all duration-500 ease-out ${
+      className={`absolute inset-x-2 top-9 z-30 transition-[transform,opacity] duration-300 ease-out ${
         visible
           ? "translate-y-0 opacity-100"
           : "-translate-y-[120%] opacity-0"

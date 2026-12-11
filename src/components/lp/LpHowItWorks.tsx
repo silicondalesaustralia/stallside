@@ -38,7 +38,7 @@ export default function LpHowItWorks({
   return (
     <section id="how-it-works" className="scroll-mt-24 bg-[var(--wash)] px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,3rem)]">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,3rem)]">
           {heading}
         </h2>
         <p className="mt-3 max-w-2xl text-base text-[var(--muted)] sm:text-lg">
@@ -54,7 +54,7 @@ export default function LpHowItWorks({
               <span className="font-[family-name:var(--font-mono)] text-sm font-semibold text-[var(--leaf)]">
                 {step.n}
               </span>
-              <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+              <h3 className="mt-3 font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
                 {step.title}
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-[var(--muted)] sm:text-base">

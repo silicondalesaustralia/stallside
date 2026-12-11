@@ -15,7 +15,7 @@ export default function BusinessToolsSection({
           className="absolute left-0 top-0 size-8 border-l-2 border-t-2 border-[var(--field)]/35"
           style={{ borderTopLeftRadius: 8 }}
         />
-        <h2 className="pl-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">
+        <h2 className="pl-3 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--field)] sm:text-4xl">
           {heading}
         </h2>
         <p className="mt-3 max-w-2xl pl-3 text-base text-[var(--muted)] sm:text-lg">
@@ -28,7 +28,7 @@ export default function BusinessToolsSection({
             key={group.title}
             className="flex flex-col rounded-[var(--radius)] border border-[var(--line)] bg-white p-5 shadow-sm"
           >
-            <h3 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-[var(--field)]">
+            <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[var(--field)]">
               {group.title}
             </h3>
             <p className="mt-1 text-sm text-[var(--muted)]">{group.blurb}</p>

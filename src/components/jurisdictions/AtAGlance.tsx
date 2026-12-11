@@ -25,7 +25,7 @@ export default function AtAGlance({ record }: { record: JurisdictionRecord }) {
 
   return (
     <section className="mt-8">
-      <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+      <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
         At a glance
       </h2>
       <div className="mt-4 overflow-x-auto">

@@ -21,7 +21,7 @@ export default function BlogEmailSignup({ slug }: { slug: string }) {
 
   return (
     <section className="mt-14 rounded-[var(--radius-md)] bg-[var(--wash)] p-6 ring-1 ring-[var(--line)] sm:p-8" aria-labelledby="blog-email-heading">
-      <h2 id="blog-email-heading" className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+      <h2 id="blog-email-heading" className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
         Get new guides by email
       </h2>
       <p className="mt-1 text-sm text-[var(--muted)]">

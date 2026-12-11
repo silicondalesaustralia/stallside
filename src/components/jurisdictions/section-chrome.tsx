@@ -1,6 +1,6 @@
 export function SectionH2({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+    <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
       {children}
     </h2>
   );
@@ -8,7 +8,7 @@ export function SectionH2({ children }: { children: React.ReactNode }) {
 
 export function SectionH3({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mt-8 font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+    <h3 className="mt-8 font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
       {children}
     </h3>
   );

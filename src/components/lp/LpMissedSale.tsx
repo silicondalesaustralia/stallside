@@ -28,10 +28,10 @@ export default function LpMissedSale({
   return (
     <section className="px-5 py-10 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl rounded-[var(--radius)] border border-[var(--line)] bg-[var(--wash)] p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--marigold)]">
+        <p className="text-xs font-semibold text-[var(--marigold)]">
           {eyebrow}
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,2.75rem)]">
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,2.75rem)]">
           {headline}
         </h2>
         <p className="mt-4 max-w-3xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">

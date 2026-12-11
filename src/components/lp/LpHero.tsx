@@ -47,16 +47,12 @@ export default function LpHero({
 
   return (
     <section className="relative overflow-hidden bg-[var(--panel)] px-5 pb-10 pt-6 sm:px-6 sm:pb-14 sm:pt-8">
-      <div
-        aria-hidden
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_85%_20%,rgb(46_125_63_/_0.08),transparent_55%)]"
-      />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[48%_52%] lg:gap-10">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--leaf)]">
+          <p className="text-sm font-semibold text-[var(--leaf)]">
             {eyebrow}
           </p>
-          <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.4rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-5xl lg:text-[clamp(3rem,5vw,4.5rem)]">
+          <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.4rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-5xl lg:text-[clamp(3rem,5vw,4.5rem)]">
             {highlightBrandInHeadline(headline)}
           </h1>
           <LpHeroFeaturePoints points={points} />
