@@ -5,6 +5,7 @@ import ImpersonationBanner from "@/components/ImpersonationBanner";
 import OwnerPushRegister from "@/components/OwnerPushRegisterLazy";
 import StripeSetupBanner from "@/components/StripeSetupBanner";
 import TrialDaysBadge from "@/components/TrialDaysBadge";
+import V2AnnouncementBanner from "@/components/V2AnnouncementBanner";
 import { redirectBetaOwnerToBetaApp } from "@/lib/beta-handoff";
 import { loadStripeSetupBanner } from "@/lib/load-stripe-setup-banner";
 import { requireOwner } from "@/lib/session";
@@ -70,6 +71,7 @@ export default async function DashboardLayout({
             adminEmail={impersonator.email}
           />
         ) : null}
+        <V2AnnouncementBanner />
         <div className="mx-auto w-full max-w-[86rem] flex-1 px-4 py-6 print:max-w-none print:px-0 print:py-0 md:px-6 md:py-8">
           {stripeSetupBanner ? (
             <StripeSetupBanner banner={stripeSetupBanner} />

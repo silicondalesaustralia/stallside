@@ -12,6 +12,7 @@ import RedditPixel from "@/components/RedditPixel";
 import StitchStackIdentity from "@/components/StitchStackIdentity";
 import NativeShellBootstrap from "@/components/NativeShellBootstrap";
 import NavigationBusy from "@/components/NavigationBusy";
+import V2AnnouncementBanner from "@/components/V2AnnouncementBanner";
 import "./globals.css";
 
 const display = Bricolage_Grotesque({
@@ -85,6 +86,8 @@ export default async function RootLayout({
   const pathname = (await headers()).get("x-stallside-pathname") ?? "";
   const loadTracking =
     !pathname.startsWith("/dashboard") && !pathname.startsWith("/admin");
+  const showMainV2Banner =
+    loadTracking && !pathname.startsWith("/s/");
 
   return (
     <html
@@ -107,6 +110,7 @@ export default async function RootLayout({
         <Suspense fallback={null}>
           <NavigationBusy />
         </Suspense>
+        {showMainV2Banner ? <V2AnnouncementBanner /> : null}
         {children}
       </body>
     </html>
