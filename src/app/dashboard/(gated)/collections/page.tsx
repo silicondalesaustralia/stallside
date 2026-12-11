@@ -39,7 +39,7 @@ export default async function CollectionsPage({
   return (
     <main className="flex flex-col gap-5">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           Pick Ups &amp; Delivery
         </h1>
         <p className="mt-1 text-[var(--muted)]">

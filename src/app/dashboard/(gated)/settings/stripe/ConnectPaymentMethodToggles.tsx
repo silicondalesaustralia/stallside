@@ -72,7 +72,7 @@ export default function ConnectPaymentMethodToggles({
                 {method.brand ? (
                   <PaymentBrandIcon brand={method.brand} className="size-5" />
                 ) : (
-                  <span className="text-[0.65rem] font-bold uppercase tracking-tight text-[var(--muted)]">
+                  <span className="text-[0.65rem] font-semibold text-[var(--muted)]">
                     {method.label.slice(0, 3)}
                   </span>
                 )}

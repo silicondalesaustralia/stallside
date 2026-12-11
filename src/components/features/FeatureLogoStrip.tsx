@@ -10,7 +10,7 @@ export default function FeatureLogoStrip({ kind }: { kind: StripKind }) {
   if (kind === "platforms") {
     return (
       <section className={`${HOME_WRAP} border-t border-[var(--line)] py-12 md:py-16`}>
-        <p className={HOME_EYEBROW}>IMPORT FROM</p>
+        <p className={HOME_EYEBROW}>Import from</p>
         <ul className="mt-4 flex flex-wrap items-center gap-4 sm:gap-6">
           {HOME_IMPORT_SOURCES.map((source) => (
             <li key={source.name} className="flex items-center gap-2 rounded-lg border border-[var(--line)] bg-white px-3 py-2">
@@ -27,7 +27,7 @@ export default function FeatureLogoStrip({ kind }: { kind: StripKind }) {
 
   return (
     <section className={`${HOME_WRAP} border-t border-[var(--line)] py-12 md:py-16`}>
-      <p className={HOME_EYEBROW}>GET PAID WITH</p>
+      <p className={HOME_EYEBROW}>Get paid with</p>
       <ul className="mt-4 flex flex-wrap gap-3">
         {HOME_PAYMENT_PROVIDERS.map((mark) => (
           <HomePaymentTile key={mark.label} mark={mark} large />

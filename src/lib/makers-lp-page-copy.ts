@@ -15,7 +15,7 @@ export const HOME_TABS: MakersLpTab[] = [
   {
     id: "website",
     label: "Your website",
-    plan: "PRO",
+    plan: "Pro",
     title: "A proper home for what you make.",
     copy: "Build your website, use your own domain and let customers shop your products, pre-orders and memberships.",
     caption: "Illustrative preview · the website editor, styled on the Fletcherbrook Small Farm site",
@@ -23,7 +23,7 @@ export const HOME_TABS: MakersLpTab[] = [
   {
     id: "orders",
     label: "Orders & stock",
-    plan: "FREE & PRO",
+    plan: "Free & Pro",
     title: "A clear view of your business.",
     copy: "Keep products, stock and orders together. See sales across your selling channels and stay on top of low stock.",
     caption: "Illustrative preview · business dashboard with sales, orders and low stock (sample data)",
@@ -31,7 +31,7 @@ export const HOME_TABS: MakersLpTab[] = [
   {
     id: "calendar",
     label: "Your calendar",
-    plan: "PRO",
+    plan: "Pro",
     title: "See what’s coming up.",
     copy: "Bring pick-ups, pre-orders and production into one calendar, with two-way Google Calendar sync.",
     caption: "Illustrative preview · calendar with pick-ups and production days (sample data)",
@@ -48,17 +48,17 @@ export const HOME_IMPORT_SOURCES = [
 
 export const HOME_COMMUNITY_POINTS = [
   {
-    label: "01 / LEARN",
+    label: "01 / Learn",
     title: "Practical business lessons.",
     body: "Store setup, social media, email, SEO, paid ads, pricing and everyday operations.",
   },
   {
-    label: "02 / SHARE",
+    label: "02 / Share",
     title: "A place to ask and contribute.",
     body: "Bring your questions, share what’s working and meet other producers.",
   },
   {
-    label: "03 / PRO ONLY",
+    label: "03 / Pro only",
     title: "Extra resources on Pro.",
     body: "Pro unlocks gated sections with advanced tutorials, templates and guides, private discussions, and live workshops, coaching and Q&A where available.",
   },

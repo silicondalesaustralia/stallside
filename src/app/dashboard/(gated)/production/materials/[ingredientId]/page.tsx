@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -50,7 +51,7 @@ export default async function MaterialPage({ params }: { params: Promise<{ ingre
       }
     >
       <Link href="/dashboard/production/materials" className="text-sm text-[var(--leaf-dark)] underline">
-        ← All materials
+        <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> All materials
       </Link>
       {isLowMaterial(material) ? (
         <p className="rounded-xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-800">

@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { requireOwner } from "@/lib/session";
 import { ensureStorefront } from "@/lib/catalogue/storefront";
@@ -132,7 +133,7 @@ export default async function WebsiteDomainsPage({
   return (
     <main className="flex flex-col gap-8">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           Domains
         </h1>
         <p className="mt-1 text-[var(--muted)]">
@@ -172,7 +173,7 @@ export default async function WebsiteDomainsPage({
 
       {!canCustom ? (
         <section className="dash-card flex flex-col gap-3 p-5">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <p className="text-xs font-semibold text-[var(--muted)]">
             Use your own domain
           </p>
           <p className="text-sm text-[var(--muted)]">
@@ -223,7 +224,7 @@ export default async function WebsiteDomainsPage({
                 href="/dashboard/website/domains"
                 className="text-sm text-[var(--muted)] underline"
               >
-                ← Back
+                <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Back
               </Link>
               <BuyDomainSearch
                 purchaseEnabled={purchaseOn}
@@ -238,7 +239,7 @@ export default async function WebsiteDomainsPage({
                 href="/dashboard/website/domains"
                 className="text-sm text-[var(--muted)] underline"
               >
-                ← Back
+                <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Back
               </Link>
               <ConnectDomainForm />
             </div>

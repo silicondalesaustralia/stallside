@@ -20,7 +20,7 @@ function Row({
   strong?: boolean;
 }) {
   return (
-    <div className={`grid grid-cols-[8rem_1fr_auto] gap-3 py-1 ${strong ? "font-bold" : ""}`}>
+    <div className={`grid grid-cols-[8rem_1fr_auto] gap-3 py-1 ${strong ? "font-semibold" : ""}`}>
       <span>{label}</span>
       <span className="truncate text-[var(--muted)]">{note}</span>
       <span className="font-receipt text-right">{value}</span>

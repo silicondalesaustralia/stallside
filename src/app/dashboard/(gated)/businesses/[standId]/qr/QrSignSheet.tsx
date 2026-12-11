@@ -118,7 +118,7 @@ export default function QrSignSheet({
           )}
         </div>
         <h1
-          className={`font-[family-name:var(--font-display)] font-bold tracking-tight text-[var(--field)] ${
+          className={`font-[family-name:var(--font-display)] font-semibold tracking-tight text-[var(--field)] ${
             compact ? "mt-1.5 text-xl" : "mt-8 text-3xl"
           }`}
         >
@@ -126,7 +126,7 @@ export default function QrSignSheet({
         </h1>
         {showPosterCta && posterCtaText ? (
           <p
-            className={`font-[family-name:var(--font-display)] font-bold tracking-tight text-[var(--field)] ${
+            className={`font-[family-name:var(--font-display)] font-semibold tracking-tight text-[var(--field)] ${
               compact ? "mt-1.5 text-base" : "mt-6 text-2xl"
             }`}
           >
@@ -135,7 +135,7 @@ export default function QrSignSheet({
         ) : null}
         {destinationTitle ? (
           <p
-            className={`font-[family-name:var(--font-display)] font-bold tracking-tight text-[var(--field)] ${
+            className={`font-[family-name:var(--font-display)] font-semibold tracking-tight text-[var(--field)] ${
               compact ? "mt-1.5 text-lg" : "mt-4 text-2xl"
             }`}
           >
@@ -155,7 +155,7 @@ export default function QrSignSheet({
           <SafeSignHtml
             html={qrCallout}
             allowStyles
-            className={`safe-sign-html qr-sign-callout text-center font-[family-name:var(--font-display)] font-bold leading-tight tracking-tight ${
+            className={`safe-sign-html qr-sign-callout text-center font-[family-name:var(--font-display)] font-semibold leading-tight tracking-tight ${
               compact ? "mt-1.5 text-lg" : "mt-8 text-3xl"
             }`}
           />

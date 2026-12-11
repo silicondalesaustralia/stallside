@@ -15,11 +15,11 @@ export default function StagingConnectedPreview({
 
   return (
     <section className="dash-card flex flex-col gap-4 border-[var(--leaf)]/40 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--leaf-dark)]">
+      <p className="text-xs font-semibold text-[var(--leaf-dark)]">
         Staging preview · connected look
       </p>
       <div>
-        <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+        <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
           {www}
         </p>
         <p className="mt-1 text-sm text-[var(--muted)]">

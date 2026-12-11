@@ -16,7 +16,7 @@ export default function DetailCard({
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2">
             {badge}
-            {title ? <h2 className="text-sm font-bold">{title}</h2> : null}
+            {title ? <h2 className="text-sm font-semibold">{title}</h2> : null}
           </div>
           {action}
         </div>

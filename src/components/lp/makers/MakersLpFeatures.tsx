@@ -56,7 +56,7 @@ export default function MakersLpFeatures() {
     <section id="features" className={`${HOME_WRAP} scroll-mt-6 py-14 md:py-20`}>
       <div className="mb-8 grid gap-4 md:grid-cols-2 md:items-end md:gap-20">
         <div>
-          <p className={HOME_EYEBROW}>FEATURES</p>
+          <p className={HOME_EYEBROW}>Features</p>
           <h2 className={HOME_H2}>What you can do with Vendl.</h2>
         </div>
         <p className="text-base text-[var(--muted)]">
@@ -66,7 +66,7 @@ export default function MakersLpFeatures() {
       <div className="grid gap-x-5 gap-y-8 lg:grid-cols-5">
         {MAKERS_LP_FEATURE_GROUPS.map(({ id, label }) => (
           <div key={id} className={`flex flex-col ${SPAN[id]}`}>
-            <h3 className="mb-3 border-b border-[var(--line)] pb-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--field)]">
+            <h3 className="mb-3 border-b border-[var(--line)] pb-2 text-sm font-semibold text-[var(--field)]">
               {label}
             </h3>
             <ul className={`grid flex-1 gap-4 ${GRID[id]}`}>{groupCards(id)}</ul>

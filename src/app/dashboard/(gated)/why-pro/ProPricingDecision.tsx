@@ -23,8 +23,8 @@ export default function ProPricingDecision({ currency, monthlyCents, annualCents
 
   return (
     <section aria-labelledby="pro-decision-heading" className="rounded-2xl bg-[var(--field)] p-6 text-[var(--ink-on-dark)] md:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--marigold)]">Upgrade when you&apos;re ready</p>
-      <h2 id="pro-decision-heading" className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold md:text-3xl">
+      <p className="text-xs font-semibold text-[var(--marigold)]">Upgrade when you&apos;re ready</p>
+      <h2 id="pro-decision-heading" className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold md:text-3xl">
         More Tools for Your Making Business
       </h2>
       <p className="mt-2 max-w-2xl text-sm opacity-90">
@@ -47,7 +47,7 @@ export default function ProPricingDecision({ currency, monthlyCents, annualCents
           ))}
         </div>
       )}
-      <p className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold">
+      <p className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold">
         {formatProMoney(yearly && annualCents !== null ? annualCents : monthlyCents, currency)}
         <span className="text-base font-semibold opacity-80"> / {yearly ? "year" : "month"}</span>
       </p>

@@ -52,10 +52,10 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
   }
 
   return (
-    <section id="pricing" className={`${HOME_WRAP} scroll-mt-6 py-16 md:pb-[90px] md:pt-[100px]`}>
-      <div className="mb-7 items-end justify-between gap-9 md:mb-10 md:flex">
+    <section id="pricing" className={`${HOME_WRAP} scroll-mt-6 py-16 md:py-24`}>
+      <div className="mb-8 items-end justify-between gap-8 md:mb-10 md:flex">
         <div>
-          <p className={HOME_EYEBROW}>ROOM TO START. ROOM TO GROW.</p>
+          <p className={HOME_EYEBROW}>Room to start, room to grow</p>
           <h2 className={HOME_H2}>
             Start free.
             <br />
@@ -79,7 +79,7 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <HomePriceCard
-          plan="FREE"
+          plan="Free"
           title="Your first step."
           price={planPrice(0, currency)}
           summary="Your shop link and the tools to start selling."
@@ -89,7 +89,7 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
           onSeeAll={() => setFeaturesPlan("free")}
         />
         <HomePriceCard
-          plan="VENDL PRO"
+          plan="Vendl Pro"
           title="Your business, together."
           price={planPrice(cardPlanCents(currency), currency)}
           summary="Everything in Free, plus tools for what’s next."
@@ -103,7 +103,7 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
       <HomePlanFeaturesModal
         open={featuresPlan === "free"}
         onClose={() => setFeaturesPlan(null)}
-        plan="FREE"
+        plan="Free"
         title="Everything in Free"
         intro={`${planPrice(0, currency)} a month, for as long as you like.`}
         groups={freePlanFeatures(showSocial)}
@@ -111,7 +111,7 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
       <HomePlanFeaturesModal
         open={featuresPlan === "pro"}
         onClose={() => setFeaturesPlan(null)}
-        plan="VENDL PRO"
+        plan="Vendl Pro"
         title="Everything in Pro"
         intro={`Every Free feature, plus all of this for ${planPrice(cardPlanCents(currency), currency)} a month.`}
         groups={proPlanFeatures(showSocial)}

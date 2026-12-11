@@ -11,7 +11,7 @@ export default function DashFormSection({
 }) {
   return (
     <section className={`dash-card p-5 ${span ? "lg:col-span-2" : ""}`}>
-      <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+      <h2 className="text-xs font-semibold text-[var(--muted)]">
         {title}
       </h2>
       {hint ? (

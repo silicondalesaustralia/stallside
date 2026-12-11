@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight, Calculator, Store, TrendingUp } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import SellHeader from "@/components/sell/SellHeader";
 import SellFooter from "@/components/sell/SellFooter";
@@ -85,10 +86,19 @@ export default function SellMarketPage({ market }: { market: SellMarket }) {
 
         <div className="trust">
           <div className="wrap">
-            <i>Made by you. Backed by Vendl.</i>
-            <span>▧ · Sell your products</span>
-            <span>▱ · Know your costs</span>
-            <span>▥ · Grow your business</span>
+            <span className="font-serif text-lg not-italic text-[var(--field)]">Made by you. Backed by Vendl.</span>
+            <span className="inline-flex items-center gap-2">
+              <Store aria-hidden className="size-4 shrink-0 text-[var(--leaf)]" />
+              Sell your products
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Calculator aria-hidden className="size-4 shrink-0 text-[var(--leaf)]" />
+              Know your costs
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <TrendingUp aria-hidden className="size-4 shrink-0 text-[var(--leaf)]" />
+              Grow your business
+            </span>
           </div>
         </div>
 
@@ -114,8 +124,8 @@ export default function SellMarketPage({ market }: { market: SellMarket }) {
               <strong>You make the products. Let’s build the business.</strong>
               <p>
                 Practical lessons, other makers and help along the way.{" "}
-                <Link href="/#community">
-                  <u>Explore the community →</u>
+                <Link href="/#community" className="inline-flex items-center gap-1 underline underline-offset-4">
+                  Explore the community <ArrowRight aria-hidden className="size-3.5 shrink-0" />
                 </Link>
               </p>
             </div>

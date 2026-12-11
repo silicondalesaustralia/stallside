@@ -2,7 +2,7 @@ import MakersLpPaymentTile from "@/components/lp/makers/MakersLpPaymentTile";
 import { HOME_EYEBROW, HOME_H2, HOME_PLAN_TAG, HOME_WRAP } from "@/components/lp/makers/makers-lp-styles";
 import { HOME_PAYMENT_METHODS, HOME_PAYMENT_PROVIDERS } from "@/lib/makers-lp-payments";
 
-const SUBHEAD = "mb-4 text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--muted)]";
+const SUBHEAD = "mb-4 text-xs font-medium text-[var(--muted)]";
 
 export default function MakersLpPayments() {
   return (
@@ -10,8 +10,8 @@ export default function MakersLpPayments() {
       <div className={HOME_WRAP}>
         <div className="mb-10 grid gap-6 md:grid-cols-2 md:items-end md:gap-20">
           <div>
-            <p className={HOME_EYEBROW}>GET PAID YOUR WAY</p>
-            <span className={HOME_PLAN_TAG}>FREE &amp; PRO</span>
+            <p className={HOME_EYEBROW}>Get paid your way</p>
+            <span className={HOME_PLAN_TAG}>Free &amp; Pro</span>
             <h2 className={`${HOME_H2} mt-4`}>
               Every way your
               <br />

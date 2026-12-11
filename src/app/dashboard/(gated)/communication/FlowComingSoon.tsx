@@ -17,7 +17,7 @@ export default function FlowComingSoon() {
   return (
     <section className="dash-card flex flex-col gap-4 px-5 py-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Coming soon</p>
+        <p className="text-xs font-semibold text-[var(--muted)]">Coming soon</p>
         <h2 className="mt-1 text-lg font-semibold">Flow sequences</h2>
         <p className="mt-1 text-sm text-[var(--muted)]">
           Custom multi-step email journeys beyond a one-off broadcast or abandoned cart reminder.

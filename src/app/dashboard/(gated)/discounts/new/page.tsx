@@ -26,7 +26,7 @@ export default async function NewDiscountPage() {
             Discounts
           </Link>
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">New discount</h1>
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">New discount</h1>
       </div>
       <DiscountForm
         discountId={null}

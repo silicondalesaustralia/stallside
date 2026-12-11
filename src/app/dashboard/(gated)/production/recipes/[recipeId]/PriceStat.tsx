@@ -23,7 +23,7 @@ export default function PriceStat({
   const loss = breakdown != null && breakdown.profitCents < 0;
   return (
     <div className={`rounded-lg px-3 py-2 ${highlight ? "bg-[var(--leaf)]/10 outline outline-[var(--leaf)]" : "bg-[var(--wash)]"}`}>
-      <p className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">{label}</p>
+      <p className="text-xs font-semibold text-[var(--muted)]">{label}</p>
       <p className="text-lg font-semibold tabular-nums">{priceCents == null ? "—" : formatCents(priceCents, currency)}</p>
       {breakdown ? (
         <p className={`text-xs tabular-nums ${loss ? "font-semibold text-red-700" : "text-[var(--muted)]"}`}>

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { Check } from "lucide-react";
 import DashNavIcon from "@/components/DashNavIcon";
 
 type Anchor = { top: number; left: number };
@@ -46,7 +47,7 @@ export default function SidebarSoonItem({
       {collapsed ? null : (
         <span className="flex flex-1 items-center justify-between gap-2">
           <span className="truncate text-sm opacity-50">{label}</span>
-          <span className="rounded-full bg-[var(--marigold)] px-1.5 text-[10px] font-bold uppercase text-[var(--field)]">
+          <span className="rounded-full bg-[var(--marigold)] px-1.5 text-[11px] font-semibold text-[var(--field)]">
             Soon
           </span>
         </span>
@@ -56,15 +57,15 @@ export default function SidebarSoonItem({
           id={`${label}-soon`}
           role="tooltip"
           style={{ top: anchor.top, left: anchor.left }}
-          className="fixed z-50 w-72 rounded-xl bg-[var(--panel)] p-4 text-[var(--ink)] shadow-2xl ring-1 ring-black/10 [color-scheme:light]"
+          className="fixed z-50 w-72 rounded-xl bg-[var(--panel)] p-4 text-[var(--ink)] shadow-lg ring-1 ring-black/10 [color-scheme:light]"
         >
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+          <p className="text-xs font-semibold text-[var(--muted)]">
             {label} · Coming soon
           </p>
           <ul className="mt-2 space-y-1.5 text-sm">
             {features.map((feature) => (
               <li key={feature} className="flex gap-2">
-                <span aria-hidden className="text-[var(--leaf)]">✓</span>
+                <Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-[var(--leaf)]" />
                 <span>{feature}</span>
               </li>
             ))}

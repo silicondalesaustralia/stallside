@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   GREEN_VALLEY_DEMO_COOKIE,
   isGreenValleyDemoTemplate,
@@ -73,9 +74,9 @@ export default async function DemoWebsiteTemplatePage({
         <div className="mx-auto max-w-[var(--studio-content-max)] px-4 pb-16 pt-4 text-center sf-sm:px-8">
           <Link
             href={`/shop/${slug}/shop`}
-            className="text-sm font-semibold underline opacity-80"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold underline opacity-80"
           >
-            Continue into the full shop →
+            Continue into the full shop <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>
       </StudioPublicShell>

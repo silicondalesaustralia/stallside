@@ -27,7 +27,7 @@ export default async function GetStartedPage() {
   return (
     <main className="flex flex-col gap-6">
       <div>
-        <p className="text-sm font-semibold uppercase tracking-[0.12em] text-[var(--leaf-dark)]">
+        <p className="text-sm font-semibold text-[var(--leaf-dark)]">
           {selected.name}
         </p>
         <h1 className="mt-1 text-3xl font-semibold tracking-tight">What would you like to do next?</h1>

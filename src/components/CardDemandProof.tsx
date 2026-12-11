@@ -10,7 +10,7 @@ export default function CardDemandProof() {
           className="absolute left-0 top-0 size-8 border-l-2 border-t-2 border-[var(--field)]/35"
           style={{ borderTopLeftRadius: 8 }}
         />
-        <p className="pl-3 text-sm font-semibold uppercase tracking-wide text-[var(--leaf)]">
+        <p className="pl-3 text-sm font-medium text-[var(--leaf)]">
           Free · card-demand counter
         </p>
         <h2 className="mt-2 max-w-2xl pl-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">
@@ -24,7 +24,7 @@ export default function CardDemandProof() {
         </p>
 
         <div className="mt-8 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--wash)] px-5 py-6 pl-3 sm:px-8">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <p className="text-xs font-medium text-[var(--muted)]">
             Example · this month
           </p>
           <p className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl">

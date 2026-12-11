@@ -1,3 +1,4 @@
+import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import Sparkline from "./Sparkline";
 
 export type StripStat = {
@@ -10,9 +11,9 @@ export type StripStat = {
 
 function changeLabel(current: number, previous: number | undefined) {
   if (previous == null) return null;
-  if (previous === 0) return current === 0 ? null : { text: "New", up: true };
+  if (previous === 0) return current === 0 ? null : { text: "New", up: true, arrow: false };
   const pct = Math.round(((current - previous) / previous) * 100);
-  return { text: `${pct >= 0 ? "↗" : "↘"} ${Math.abs(pct)}%`, up: pct >= 0 };
+  return { text: `${Math.abs(pct)}%`, up: pct >= 0, arrow: true };
 }
 
 /** Slim row of headline numbers with sparklines (Shopify-style), above a list. */
@@ -34,11 +35,12 @@ export default function StatsStrip({ stats, period }: { stats: StripStat[]; peri
             <div className="min-w-0">
               <p className="truncate text-xs font-semibold text-[var(--muted)]">{stat.label}</p>
               <p className="mt-0.5 flex items-baseline gap-1.5">
-                <span className="font-receipt text-base font-bold">{stat.value}</span>
+                <span className="font-receipt text-base font-semibold">{stat.value}</span>
                 {change ? (
                   <span
-                    className={`text-xs font-semibold ${change.up ? "text-[var(--ok)]" : "text-[var(--gone)]"}`}
+                    className={`inline-flex items-center gap-0.5 text-xs font-semibold ${change.up ? "text-[var(--ok)]" : "text-[var(--gone)]"}`}
                   >
+                    {change.arrow ? (change.up ? <ArrowUpRight aria-hidden className="size-3.5" /> : <ArrowDownRight aria-hidden className="size-3.5" />) : null}
                     {change.text}
                   </span>
                 ) : null}

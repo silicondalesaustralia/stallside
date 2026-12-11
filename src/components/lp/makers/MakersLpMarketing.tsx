@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import MakersLpSignupLink from "@/components/lp/makers/MakersLpSignupLink";
 import MakersLpEmailShot from "@/components/lp/makers/MakersLpEmailShot";
 import MakersLpMarketingTools from "@/components/lp/makers/MakersLpMarketingTools";
@@ -11,8 +12,8 @@ export default function MakersLpMarketing({ showSocial }: { showSocial: boolean 
     <section id="marketing" className="scroll-mt-6 border-y border-[#b0bc9f] bg-[#edf0e6] py-16 md:py-[100px]">
       <div className={`${HOME_WRAP} grid items-center gap-14 md:grid-cols-2 md:gap-20`}>
         <div>
-          <p className={HOME_EYEBROW}>MARKETING &amp; SOCIAL</p>
-          <span className={HOME_PLAN_TAG}>PRO</span>
+          <p className={HOME_EYEBROW}>Marketing &amp; social</p>
+          <span className={HOME_PLAN_TAG}>Pro</span>
           <h2 className={`${HOME_H2} mb-6 mt-4`}>
             {showSocial ? "One product." : "Bring them back."}
             <br />
@@ -36,7 +37,7 @@ export default function MakersLpMarketing({ showSocial }: { showSocial: boolean 
             {showSocial ? " Social uses credits: Pro includes 5 designs and 5 video clips a month, and anyone can buy packs." : null}
           </p>
           <MakersLpSignupLink placement="marketing" className={HOME_BUTTON}>
-            Start free <span aria-hidden>↗</span>
+            Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </MakersLpSignupLink>
         </div>
         <div className="relative min-w-0 sm:pb-10">

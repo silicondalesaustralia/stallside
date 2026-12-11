@@ -44,7 +44,7 @@ export default function DashboardBusinessSelect({
     <div className="flex flex-col gap-2 text-sm">
       <label className="flex flex-col gap-1">
         <span
-          className={`text-[11px] font-bold uppercase tracking-[0.12em] ${
+          className={`text-xs font-semibold ${
             dark ? "text-[var(--ink-on-dark)]/55" : "text-[var(--ink)]"
           }`}
         >

@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, Search } from "lucide-react";
 import SellCategoryCards from "@/components/sell/SellCategoryCards";
 import SellDirectory from "@/components/sell/SellDirectory";
 import { SELL_CATEGORIES, searchMarkets } from "@/lib/sell";
@@ -46,7 +47,7 @@ export default function SellHubBrowse() {
                 }}
               >
                 <span className="search-icon" aria-hidden="true">
-                  ⌕
+                  <Search className="size-5" strokeWidth={1.75} />
                 </span>
                 <div>
                   <label htmlFor="search-input">What do you make?</label>
@@ -107,7 +108,7 @@ export default function SellHubBrowse() {
           <SellCategoryCards />
           <div className="center space-top">
             <a className="btn outline" href="#directory">
-              Browse all 120 businesses A–Z →
+              Browse all 120 businesses A–Z <ArrowRight aria-hidden className="size-4 shrink-0" />
             </a>
           </div>
           <SellDirectory />

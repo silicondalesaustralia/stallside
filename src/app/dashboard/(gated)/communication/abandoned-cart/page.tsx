@@ -17,7 +17,7 @@ export default async function AbandonedCartPage() {
             Abandoned cart
           </Link>
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           Abandoned cart sequence
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import QRCode from "qrcode";
-import { BellRing, Boxes, Printer, QrCode, Smartphone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BellRing, Boxes, Printer, QrCode, Smartphone, type LucideIcon } from "lucide-react";
 import HomeStandPoster from "@/components/home/HomeStandPoster";
 import { HOME_BUTTON, HOME_EYEBROW, HOME_H2, HOME_PLAN_TAG, HOME_WRAP } from "@/components/home/home-styles";
 import { websiteDemoStandSlug } from "@/lib/demo/green-valley/constants";
@@ -30,7 +30,7 @@ export default async function HomeStands() {
   const qrSrc = await demoQrSrc(standUrl);
 
   return (
-    <section id="stands" className={`${HOME_WRAP} scroll-mt-6 grid items-center gap-14 py-16 md:grid-cols-2 md:gap-20 md:py-[100px]`}>
+    <section id="stands" className={`${HOME_WRAP} scroll-mt-6 grid items-center gap-12 py-16 md:grid-cols-2 md:gap-20 md:py-24`}>
       <div className="relative mr-6 sm:mr-10">
         <Image
           src="/lp/green-valley-eggs-stallside-stand.jpg"
@@ -38,13 +38,13 @@ export default async function HomeStands() {
           width={819}
           height={1024}
           sizes="(max-width: 768px) 100vw, 520px"
-          className="h-[420px] w-full rounded-[6px_70px_6px_6px] object-cover md:h-[520px] md:rounded-[7px_100px_7px_7px]"
+          className="h-[420px] w-full rounded-[8px_72px_8px_8px] object-cover md:h-[520px] md:rounded-[8px_96px_8px_8px]"
         />
         <HomeStandPoster qrSrc={qrSrc} />
       </div>
       <div>
-        <p className={HOME_EYEBROW}>FARM STANDS, MARKETS &amp; STALLS</p>
-        <span className={HOME_PLAN_TAG}>FREE &amp; PRO</span>
+        <p className={HOME_EYEBROW}>Farm stands, markets &amp; stalls</p>
+        <span className={HOME_PLAN_TAG}>Free &amp; Pro</span>
         <h2 className={`${HOME_H2} mb-6 mt-4`}>
           Sell at the gate.
           <br />
@@ -54,7 +54,7 @@ export default async function HomeStands() {
           Built for the farm gate as much as the web. Put a QR code on your stand or market table and let customers buy
           without you standing there.
         </p>
-        <ul className="mb-8 space-y-3.5 text-sm text-[var(--field)]">
+        <ul className="mb-8 space-y-4 text-sm text-[var(--field)]">
           {POINTS.map(({ icon: Icon, text }) => (
             <li key={text} className="flex items-start gap-3">
               <Icon aria-hidden className="mt-0.5 size-[18px] shrink-0 text-[var(--leaf)]" />
@@ -63,7 +63,7 @@ export default async function HomeStands() {
           ))}
         </ul>
         <Link href="/signup" className={HOME_BUTTON}>
-          Start free <span aria-hidden>↗</span>
+          Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
         </Link>
       </div>
     </section>

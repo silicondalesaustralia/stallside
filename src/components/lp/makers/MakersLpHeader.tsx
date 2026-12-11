@@ -1,4 +1,5 @@
 import MakersLpSignupLink from "@/components/lp/makers/MakersLpSignupLink";
+import { ArrowUpRight } from "lucide-react";
 import BrandLockup from "@/components/BrandLockup";
 import OwnerAuthLink from "@/components/OwnerAuthLink";
 import { HOME_BUTTON_SMALL } from "@/components/lp/makers/makers-lp-styles";
@@ -27,7 +28,7 @@ export default function MakersLpHeader() {
           <OwnerAuthLink variant="marketing" />
         </span>
         <MakersLpSignupLink placement="header" className={HOME_BUTTON_SMALL}>
-          Start free <span aria-hidden>↗</span>
+          Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
         </MakersLpSignupLink>
       </div>
     </header>

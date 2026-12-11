@@ -2,6 +2,7 @@
 
 import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { HOME_H3, HOME_PLAN_TAG, HOME_SCREEN_CAPTION, HOME_TEXT_LINK } from "@/components/home/home-styles";
 import { HOME_TABS } from "@/lib/home-page-copy";
 
@@ -63,7 +64,7 @@ export default function HomePlatformTabs({ previews }: { previews: ReactNode[] }
           <h3 className={`${HOME_H3} mb-4 mt-3.5 text-[28px] lg:text-[34px]`}>{tab.title}</h3>
           <p className="mb-6 text-sm text-[var(--muted)] md:max-w-[280px]">{tab.copy}</p>
           <Link href="/signup" className={HOME_TEXT_LINK}>
-            Make yourself at home →
+            Make yourself at home <ArrowRight aria-hidden className="size-4 shrink-0" />
           </Link>
         </div>
         <div className="min-w-0 self-center md:pr-9">

@@ -31,7 +31,7 @@ export default function BuyDomainSearch({
   return (
     <section className="dash-card flex flex-col gap-4 p-5">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           Buy a domain
         </p>
         <p className="mt-1 text-sm text-[var(--muted)]">

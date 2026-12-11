@@ -23,7 +23,7 @@ export default function HomeCostingMaterials({ lines, ctx, wasteFactor, onQuanti
   return (
     <div className="rounded-xl border border-[var(--line)] bg-white">
       <table className="w-full text-sm">
-        <thead className="hidden border-b border-[var(--line)] text-left text-[11px] uppercase tracking-[0.08em] text-[var(--muted)] sm:table-header-group">
+        <thead className="hidden border-b border-[var(--line)] text-left text-xs font-medium text-[var(--muted)] sm:table-header-group">
           <tr>
             <th className="px-3 py-2 font-semibold">Ingredient</th>
             <th className="px-3 py-2 font-semibold">Per batch</th>
@@ -40,7 +40,7 @@ export default function HomeCostingMaterials({ lines, ctx, wasteFactor, onQuanti
               <tr key={line.id} className="grid grid-cols-2 gap-x-3 gap-y-1.5 px-3 py-2.5 sm:table-row sm:p-0">
                 <td className="font-semibold text-[var(--field)] sm:px-3 sm:py-1.5">{ingredient.name}</td>
                 <td className="order-1 sm:order-none sm:px-3 sm:py-1.5">
-                  <span className="mb-0.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)] sm:hidden">
+                  <span className="mb-0.5 block text-xs font-medium text-[var(--muted)] sm:hidden">
                     Per batch
                   </span>
                   <span className="flex items-center gap-1.5">
@@ -57,7 +57,7 @@ export default function HomeCostingMaterials({ lines, ctx, wasteFactor, onQuanti
                   </span>
                 </td>
                 <td className="order-1 sm:order-none sm:px-3 sm:py-1.5">
-                  <span className="mb-0.5 block text-[10px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)] sm:hidden">
+                  <span className="mb-0.5 block text-xs font-medium text-[var(--muted)] sm:hidden">
                     Pack price
                   </span>
                   <span className="flex items-center gap-1.5">

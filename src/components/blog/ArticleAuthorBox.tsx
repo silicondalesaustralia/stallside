@@ -14,7 +14,7 @@ export default function ArticleAuthorBox({ author }: { author: NewsAuthor }) {
     >
       <AuthorAvatar name={author.name} imageUrl={author.imageUrl} size={72} />
       <div className="flex min-w-0 flex-col gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">About the author</p>
+        <p className="text-sm font-medium text-[var(--muted)]">About the author</p>
         <h2 id="article-author-heading" className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
           <Link href={author.profilePath} className="underline-offset-2 hover:underline">
             {author.name}

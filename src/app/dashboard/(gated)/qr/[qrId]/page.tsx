@@ -56,7 +56,7 @@ export default async function WebsiteQrDetailPage({ params }: { params: Promise<
         {" · "}
         {qr.name}
       </p>
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight print:hidden">
+      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight print:hidden">
         {qr.name}
       </h1>
 

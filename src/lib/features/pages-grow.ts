@@ -5,8 +5,8 @@ export const GROW_FEATURES: FeaturePage[] = [
     slug: "customers",
     title: "Customers & lists",
     menuBlurb: "Lifetime spend, notes and smart lists.",
-    eyebrow: "KNOW YOUR BUYERS",
-    plan: "FREE & PRO",
+    eyebrow: "Know your buyers",
+    plan: "Free & Pro",
     metaTitle: "Customers & lists · Vendl",
     metaDescription:
       "Customer list with orders, lifetime spend and notes. Smart lists from what people bought, plus spreadsheet upload.",
@@ -37,8 +37,8 @@ export const GROW_FEATURES: FeaturePage[] = [
     slug: "email-marketing",
     title: "Email marketing",
     menuBlurb: "Branded campaigns to saved lists.",
-    eyebrow: "STAY IN TOUCH",
-    plan: "FREE & PRO",
+    eyebrow: "Stay in touch",
+    plan: "Free & Pro",
     metaTitle: "Email marketing · Vendl",
     metaDescription:
       "Send branded email campaigns to saved lists or one customer. Free includes 25 emails/month; Pro includes 1,000. Buy extra packs anytime.",
@@ -73,8 +73,8 @@ export const GROW_FEATURES: FeaturePage[] = [
     slug: "social",
     title: "Social posts & video",
     menuBlurb: "Posts, clips and a week of content from one place.",
-    eyebrow: "SHOW UP ONLINE",
-    plan: "FREE & PRO",
+    eyebrow: "Show up online",
+    plan: "Free & Pro",
     metaTitle: "Social posts & video · Vendl",
     metaDescription:
       "Turn a product photo into branded posts, plan a week of content, and cut short vertical clips with captions.",
@@ -113,8 +113,8 @@ export const GROW_FEATURES: FeaturePage[] = [
     slug: "restock-alerts",
     title: "Restock alerts",
     menuBlurb: "Tell waiting customers when it is back.",
-    eyebrow: "BACK IN STOCK",
-    plan: "FREE & PRO",
+    eyebrow: "Back in stock",
+    plan: "Free & Pro",
     metaTitle: "Restock alerts · Vendl",
     metaDescription:
       "Customers opt in when something is sold out. Restock alerts go out automatically when it is available again.",

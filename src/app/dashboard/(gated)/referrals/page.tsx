@@ -13,7 +13,7 @@ export default async function ReferralsPage() {
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
           Referrals
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

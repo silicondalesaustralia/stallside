@@ -36,7 +36,7 @@ export default function ProFeatureAccordions({ groups }: { groups: ProBenefitGro
                 <li key={b.title} className="rounded-xl border border-[var(--line)] p-4">
                   <div className="flex items-start justify-between gap-3">
                     <h3 className="font-semibold text-[var(--field)]">{b.title}</h3>
-                    <span className="whitespace-nowrap rounded-full border border-[var(--line)] px-2 py-0.5 text-xs font-bold text-[var(--muted)]">
+                    <span className="whitespace-nowrap rounded-full border border-[var(--line)] px-2 py-0.5 text-xs font-semibold text-[var(--muted)]">
                       {soon ? "SOON" : "PRO"}
                     </span>
                   </div>

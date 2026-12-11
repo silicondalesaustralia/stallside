@@ -22,7 +22,7 @@ export default async function NewWebsitePage({
   return (
     <main className="mx-auto flex max-w-4xl flex-col gap-8 pb-12">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--field)]">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold text-[var(--field)]">
           Add a page
         </h1>
         <p className="mt-2 text-[var(--muted)]">Choose a starting template, then customise with sections.</p>

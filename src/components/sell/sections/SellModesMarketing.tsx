@@ -1,4 +1,17 @@
 import Image from "next/image";
+import {
+  Bookmark,
+  Boxes,
+  CalendarClock,
+  Gift,
+  Heart,
+  Package,
+  Play,
+  QrCode,
+  Repeat,
+  Send,
+  type LucideIcon,
+} from "lucide-react";
 import type { SellMarket } from "@/lib/sell";
 import {
   marketingHeading,
@@ -15,13 +28,13 @@ const MODE_LABELS: Record<string, string> = {
   collections: "Collection releases",
 };
 
-const MODE_ICONS: Record<string, string> = {
-  "pre-orders": "▣",
-  subscriptions: "↻",
-  bundles: "◇",
-  "qr-checkout": "▧",
-  "stock-sales": "▦",
-  collections: "◇",
+const MODE_ICONS: Record<string, LucideIcon> = {
+  "pre-orders": CalendarClock,
+  subscriptions: Repeat,
+  bundles: Package,
+  "qr-checkout": QrCode,
+  "stock-sales": Boxes,
+  collections: Gift,
 };
 
 export default function SellModesMarketing({ market }: { market: SellMarket }) {
@@ -39,15 +52,18 @@ export default function SellModesMarketing({ market }: { market: SellMarket }) {
         <div className="wrap">
           <h2>{sellingModesHeading(src)}.</h2>
           <div className="four">
-            {market.sellingModes.map((mode) => (
-              <article key={mode.featureId} className="sell-mode">
-                <div className="icon" aria-hidden="true">
-                  {MODE_ICONS[mode.featureId] ?? "▣"}
-                </div>
-                <h3>{MODE_LABELS[mode.featureId] ?? mode.featureId}</h3>
-                <p>{mode.example}</p>
-              </article>
-            ))}
+            {market.sellingModes.map((mode) => {
+              const Icon = MODE_ICONS[mode.featureId] ?? Package;
+              return (
+                <article key={mode.featureId} className="sell-mode">
+                  <div className="icon" aria-hidden="true">
+                    <Icon className="size-7" strokeWidth={1.75} />
+                  </div>
+                  <h3>{MODE_LABELS[mode.featureId] ?? mode.featureId}</h3>
+                  <p>{mode.example}</p>
+                </article>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -66,12 +82,14 @@ export default function SellModesMarketing({ market }: { market: SellMarket }) {
                 <div className="social-photo">
                   <Image src={img} alt="Illustrative social post" width={400} height={360} />
                   <div>
-                    <small>NEW</small>
+                    <small>New</small>
                     <h3>{market.marketing.productName}</h3>
                   </div>
                 </div>
-                <div className="social-bottom" aria-hidden="true">
-                  ♡ ↗ ▢
+                <div className="social-bottom flex items-center gap-4" aria-hidden="true">
+                  <Heart className="size-5" strokeWidth={1.75} />
+                  <Send className="size-5" strokeWidth={1.75} />
+                  <Bookmark className="size-5" strokeWidth={1.75} />
                 </div>
               </div>
               <h3 className="caption">
@@ -89,7 +107,7 @@ export default function SellModesMarketing({ market }: { market: SellMarket }) {
                   height={360}
                 />
                 <span className="play" aria-hidden="true">
-                  ▷
+                  <Play className="size-5" strokeWidth={1.75} />
                 </span>
                 <span
                   className="demo-label"

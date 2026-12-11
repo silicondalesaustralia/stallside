@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 export default function ProductFork() {
   return (
@@ -6,7 +7,7 @@ export default function ProductFork() {
       <div className="grid gap-6 md:grid-cols-3">
         <Link
           href="/stall"
-          className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6 transition hover:border-[var(--leaf)]"
+          className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6 transition-colors hover:border-[var(--leaf)]"
         >
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
             Unattended stall
@@ -18,13 +19,13 @@ export default function ProductFork() {
           <p className="text-sm text-[var(--muted)]">
             Cash, card, and local payment methods. Instant sale alerts.
           </p>
-          <span className="mt-auto text-sm font-semibold text-[var(--leaf-dark)]">
-            See how stalls work →
+          <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--leaf-dark)]">
+            See how stalls work <ArrowRight aria-hidden className="size-4" />
           </span>
         </Link>
         <Link
           href="/pre-orders"
-          className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6 transition hover:border-[var(--leaf)]"
+          className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6 transition-colors hover:border-[var(--leaf)]"
         >
           <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
             Pre-orders
@@ -35,8 +36,8 @@ export default function ProductFork() {
           <p className="text-sm text-[var(--muted)]">
             Deposits, order windows, one make list.
           </p>
-          <span className="mt-auto text-sm font-semibold text-[var(--leaf-dark)]">
-            See how pre-orders work →
+          <span className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--leaf-dark)]">
+            See how pre-orders work <ArrowRight aria-hidden className="size-4" />
           </span>
         </Link>
         <div className="flex flex-col gap-3 rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] p-6">
@@ -51,9 +52,9 @@ export default function ProductFork() {
           </p>
           <Link
             href="/#pricing"
-            className="mt-auto text-sm font-semibold text-[var(--leaf-dark)]"
+            className="mt-auto inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--leaf-dark)]"
           >
-            Included on Free and Pro →
+            Included on Free and Pro <ArrowRight aria-hidden className="size-4" />
           </Link>
         </div>
       </div>

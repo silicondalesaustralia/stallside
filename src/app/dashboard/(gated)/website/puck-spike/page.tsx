@@ -59,7 +59,7 @@ export default async function PuckSpikePage({
   return (
     <main className="flex flex-col gap-6 pb-8">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+        <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
           Website
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

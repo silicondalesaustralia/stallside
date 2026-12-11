@@ -4,10 +4,10 @@ import { formatTotals, totalsAreEmpty } from "@/lib/affiliate/currency-totals";
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
     <div className="dash-card p-4">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-xs font-semibold text-[var(--muted)]">
         {label}
       </p>
-      <p className="mt-1 text-xl font-bold text-[var(--field)]">{value}</p>
+      <p className="mt-1 text-xl font-semibold text-[var(--field)]">{value}</p>
       {hint ? <p className="mt-0.5 text-xs text-[var(--muted)]">{hint}</p> : null}
     </div>
   );

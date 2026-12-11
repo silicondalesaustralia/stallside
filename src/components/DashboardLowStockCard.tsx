@@ -15,7 +15,7 @@ export default function DashboardLowStockCard({
 
   return (
     <div className="dash-card flex min-h-[205px] flex-1 flex-col justify-center px-6 py-5">
-      <p className="text-center text-[12px] font-bold uppercase tracking-[0.18em] text-[var(--field)]">
+      <p className="text-center text-[12px] font-semibold text-[var(--field)]">
         Low stock
       </p>
       <p className="mt-2 text-center font-receipt text-4xl font-semibold tabular-nums">
@@ -46,7 +46,7 @@ export default function DashboardLowStockCard({
       <div className="mt-4 flex justify-center">
         <Link
           href="/dashboard/products"
-          className="rounded-full bg-white px-4 py-2 text-[13px] font-bold text-[var(--ink)] outline outline-[var(--line)]"
+          className="rounded-full bg-white px-4 py-2 text-[13px] font-semibold text-[var(--ink)] outline outline-[var(--line)]"
         >
           Details
         </Link>

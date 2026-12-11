@@ -25,10 +25,10 @@ export default function VendlAddressCard({
 
   return (
     <section className="dash-card flex flex-col gap-3 p-5">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-xs font-semibold text-[var(--muted)]">
         Your public address
       </p>
-      <p className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+      <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
         {primaryHost}
       </p>
       <p className="text-sm text-[var(--muted)]">

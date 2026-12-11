@@ -41,7 +41,7 @@ export default function SidebarNavItem({
           <span className="truncate text-sm">{label}</span>
           {proLocked ? <ProNavChip /> : null}
           {badge && badge > 0 ? (
-            <span className="flex size-5 items-center justify-center rounded-full bg-[var(--gone)] text-[10px] font-bold text-white">
+            <span className="flex size-5 items-center justify-center rounded-full bg-[var(--gone)] text-[10px] font-semibold text-white">
               {badge > 9 ? "9+" : badge}
             </span>
           ) : null}

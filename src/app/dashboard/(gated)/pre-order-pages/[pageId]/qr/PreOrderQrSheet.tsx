@@ -68,7 +68,7 @@ export default function PreOrderQrSheet({
         </div>
       )}
       <p
-        className={`mt-4 font-[family-name:var(--font-display)] font-bold tracking-tight ${
+        className={`mt-4 font-[family-name:var(--font-display)] font-semibold tracking-tight ${
           compact ? "text-xl" : "text-3xl"
         }`}
       >
@@ -82,7 +82,7 @@ export default function PreOrderQrSheet({
         {pageTitle}
       </p>
       <p
-        className={`mt-2 font-semibold uppercase tracking-wide text-[var(--leaf)] ${
+        className={`mt-2 font-semibold text-[var(--leaf)] ${
           compact ? "text-xs" : "text-sm"
         }`}
       >

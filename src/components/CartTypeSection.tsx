@@ -11,7 +11,7 @@ export default function CartTypeSection() {
           className="absolute left-0 top-0 size-8 border-l-2 border-t-2 border-[var(--field)]/35"
           style={{ borderTopLeftRadius: 8 }}
         />
-        <p className="pl-3 text-sm font-semibold uppercase tracking-wide text-[var(--leaf)]">
+        <p className="pl-3 text-sm font-medium text-[var(--leaf)]">
           For stands · All plans
         </p>
         <h2 className="mt-2 max-w-2xl pl-3 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">

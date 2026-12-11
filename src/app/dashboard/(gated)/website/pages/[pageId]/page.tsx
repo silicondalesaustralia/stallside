@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireOwner } from "@/lib/session";
@@ -61,9 +62,9 @@ export default async function EditWebsitePage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <Link href="/dashboard/website/pages" className="text-sm font-semibold text-[var(--leaf-dark)] underline">
-            ← Pages
+            <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Pages
           </Link>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
             Edit: {page.title}
           </h1>
         </div>

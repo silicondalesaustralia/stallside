@@ -22,7 +22,7 @@ export default function ProComparisonTable({ groups }: { groups: ProBenefitGroup
           {groups.map((group) => (
             <Fragment key={group.id}>
               <tr className="border-b border-[var(--line)] bg-[var(--wash)]/30">
-                <th scope="colgroup" colSpan={3} className="px-4 py-2 text-left text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                <th scope="colgroup" colSpan={3} className="px-4 py-2 text-left text-xs font-semibold text-[var(--muted)]">
                   {group.heading}
                 </th>
               </tr>

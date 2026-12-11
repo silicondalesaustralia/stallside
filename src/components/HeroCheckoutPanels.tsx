@@ -1,10 +1,11 @@
+import { Check } from "lucide-react";
 import PaymentBrandIcon from "@/components/PaymentBrandIcon";
 import PaymentIconRow from "@/components/PaymentIconRow";
 
 export function HeroPickPanel() {
   return (
     <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2.5 sm:p-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-[10px] font-medium text-[var(--muted)]">
         1. Pick
       </p>
       <div className="mt-2 flex items-center gap-2 sm:gap-2.5">
@@ -39,7 +40,7 @@ export function HeroPickPanel() {
 export function HeroCashPayPanel() {
   return (
     <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2.5 sm:p-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-[10px] font-medium text-[var(--muted)]">
         2. Pay cash
       </p>
       <p className="mt-1.5 text-center text-[11px] leading-snug text-[var(--muted)] sm:mt-2">
@@ -58,8 +59,8 @@ export function HeroCashPayPanel() {
       <p className="mt-1.5 text-center font-receipt text-xl font-semibold text-[var(--field)] sm:text-2xl">
         $12.00
       </p>
-      <p className="mt-2 rounded-[var(--radius-pill)] bg-[var(--leaf)] py-2 text-center text-[11px] font-semibold text-white sm:py-2.5">
-        I have paid cash ✓
+      <p className="mt-2 flex items-center justify-center gap-1 rounded-[var(--radius-pill)] bg-[var(--leaf)] py-2 text-center text-[11px] font-semibold text-white sm:py-2.5">
+        I have paid cash <Check aria-hidden className="size-3" strokeWidth={3} />
       </p>
       <p className="mt-1.5 text-center text-[10px] font-medium text-[var(--field)]">
         Confirmed - owner alerted
@@ -71,7 +72,7 @@ export function HeroCashPayPanel() {
 export function HeroCardPayPanel() {
   return (
     <div className="rounded-2xl border border-[var(--line)] bg-[var(--panel)] p-2.5 sm:p-3.5">
-      <p className="text-[10px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-[10px] font-medium text-[var(--muted)]">
         2. Pay card
       </p>
       <p className="mt-1.5 text-center text-[11px] leading-snug text-[var(--muted)] sm:mt-2">
@@ -86,8 +87,8 @@ export function HeroCardPayPanel() {
       <p className="mt-1.5 text-center font-receipt text-xl font-semibold text-[var(--field)] sm:text-2xl">
         $12.00
       </p>
-      <p className="mt-2 rounded-[var(--radius-pill)] bg-[var(--field)] py-2 text-center text-[11px] font-semibold text-white sm:py-2.5">
-        Pay $12.00 ✓
+      <p className="mt-2 flex items-center justify-center gap-1 rounded-[var(--radius-pill)] bg-[var(--field)] py-2 text-center text-[11px] font-semibold text-white sm:py-2.5">
+        Pay $12.00 <Check aria-hidden className="size-3" strokeWidth={3} />
       </p>
       <p className="mt-1.5 text-center text-[10px] font-medium text-[var(--field)]">
         Paid - owner alerted

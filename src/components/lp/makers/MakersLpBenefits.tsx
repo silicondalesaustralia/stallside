@@ -5,7 +5,7 @@ export default function MakersLpBenefits() {
   return (
     <section id="benefits" className="scroll-mt-6 border-y border-[var(--line)] bg-[#f3f1ea] py-10 md:py-14">
       <div className={HOME_WRAP}>
-        <p className={`${HOME_EYEBROW} mb-3`}>WHY MAKERS CHOOSE VENDL</p>
+        <p className={`${HOME_EYEBROW} mb-3`}>Why makers choose Vendl</p>
         <h2 className={`${HOME_HEADING_FONT} mb-7 text-[28px] leading-[1.1] text-[var(--field)] md:text-[36px]`}>
           Built for makers, not just online stores.
         </h2>
@@ -18,7 +18,7 @@ export default function MakersLpBenefits() {
               <div>
                 <h3 className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base font-semibold text-[var(--field)]">
                   {title}
-                  {tag === "PRO" ? <span className={HOME_PLAN_TAG}>PRO</span> : null}
+                  {tag === "PRO" ? <span className={HOME_PLAN_TAG}>Pro</span> : null}
                 </h3>
                 <p className="mt-0.5 text-[15px] leading-snug text-[var(--muted)]">{body}</p>
               </div>

@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import LpStartFreeLink from "@/components/lp/LpStartFreeLink";
 import { sharedPlanFeatures } from "@/lib/shared-plan-features";
 
@@ -45,7 +46,7 @@ export default function LpPricing({
   return (
     <section className="px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-3xl rounded-[var(--radius)] bg-[var(--field)] px-6 py-8 text-[var(--ink-on-dark)] shadow-lg sm:px-10 sm:py-10">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[var(--marigold)]">
+        <p className="text-sm font-medium text-[var(--marigold)]">
           {eyebrow}
         </p>
         <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight sm:text-3xl">
@@ -63,9 +64,7 @@ export default function LpPricing({
         <ul className="mt-6 grid gap-2 sm:grid-cols-2">
           {features.map((item) => (
             <li key={item} className="flex gap-2 text-sm">
-              <span aria-hidden className="text-[var(--marigold)]">
-                ✓
-              </span>
+              <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[var(--marigold)]" strokeWidth={2.25} />
               <span>{item}</span>
             </li>
           ))}

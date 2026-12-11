@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import MakersLpChooseProLink from "@/components/lp/makers/MakersLpChooseProLink";
 import MakersLpIntervalToggle from "@/components/lp/makers/MakersLpIntervalToggle";
 import MakersLpPlanFeaturesModal from "@/components/lp/makers/MakersLpPlanFeaturesModal";
@@ -47,7 +48,7 @@ export default function MakersLpPricing({ showSocial, annualCurrencies }: Props)
     <section id="pricing" className={`${HOME_WRAP} scroll-mt-6 pb-16 pt-14 md:pb-[90px] md:pt-16`}>
       <div className="mb-7 items-end justify-between gap-9 md:mb-10 md:flex">
         <div>
-          <p className={HOME_EYEBROW}>PRICING</p>
+          <p className={HOME_EYEBROW}>Pricing</p>
           <h2 className={HOME_H2}>Start Free. Grow with Vendl Pro.</h2>
         </div>
         {showAnnual ? (
@@ -58,7 +59,7 @@ export default function MakersLpPricing({ showSocial, annualCurrencies }: Props)
       </div>
       <div className="grid gap-6 md:grid-cols-2">
         <MakersLpPriceCard
-          plan="VENDL FREE"
+          plan="Vendl Free"
           title="Start selling"
           price={freePrice}
           perks={MAKERS_LP_FREE_PERKS}
@@ -67,12 +68,12 @@ export default function MakersLpPricing({ showSocial, annualCurrencies }: Props)
           onSeeAll={() => openFeatures("free")}
           action={
             <MakersLpSignupLink placement="pricing-free" className={HOME_BUTTON_OUTLINE}>
-              Start free <span aria-hidden>↗</span>
+              Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
             </MakersLpSignupLink>
           }
         />
         <MakersLpPriceCard
-          plan="VENDL PRO"
+          plan="Vendl Pro"
           title="Run more of your business"
           price={proPrice}
           period={proPeriod}
@@ -84,7 +85,7 @@ export default function MakersLpPricing({ showSocial, annualCurrencies }: Props)
           onSeeAll={() => openFeatures("pro")}
           action={
             <MakersLpChooseProLink placement="pricing-pro" yearly={yearly} className={HOME_BUTTON_GOLD}>
-              Choose Pro <span aria-hidden>↗</span>
+              Choose Pro <ArrowUpRight aria-hidden className="size-4 shrink-0" />
             </MakersLpChooseProLink>
           }
         />
@@ -96,7 +97,7 @@ export default function MakersLpPricing({ showSocial, annualCurrencies }: Props)
       <MakersLpPlanFeaturesModal
         open={featuresPlan === "free"}
         onClose={() => setFeaturesPlan(null)}
-        plan="VENDL FREE"
+        plan="Vendl Free"
         title="Everything in Free"
         intro={`${freePrice} a month, for as long as you like.`}
         groups={freePlanFeatures(showSocial)}
@@ -104,7 +105,7 @@ export default function MakersLpPricing({ showSocial, annualCurrencies }: Props)
       <MakersLpPlanFeaturesModal
         open={featuresPlan === "pro"}
         onClose={() => setFeaturesPlan(null)}
-        plan="VENDL PRO"
+        plan="Vendl Pro"
         title="Everything in Pro"
         intro={`Every Free feature, plus all of this for ${proPrice} a ${proPeriod}.`}
         groups={proPlanFeatures(showSocial)}

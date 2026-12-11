@@ -10,7 +10,7 @@ export default function MakersLpPlatform({ showSocial }: { showSocial: boolean }
     <section id="platform" className={`${HOME_WRAP} scroll-mt-6 py-16 md:py-[100px]`}>
       <div className="mb-7 items-end gap-16 md:mb-10 md:flex lg:gap-28">
         <div>
-          <p className={HOME_EYEBROW}>YOUR BUSINESS, ALL TOGETHER</p>
+          <p className={HOME_EYEBROW}>Your business, all together</p>
           <h2 className={HOME_H2}>See Vendl in Action</h2>
         </div>
         <p className="mt-5 border-l-2 border-[var(--leaf)] pl-5 text-[15px] leading-relaxed text-[var(--muted)] md:mt-0 md:text-[17px]">

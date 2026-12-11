@@ -20,7 +20,7 @@ export default function ProductLpDoorways({
             <li key={d.href}>
               <Link
                 href={d.href}
-                className="flex h-full flex-col gap-2 rounded-[var(--radius)] border border-[var(--line)] bg-white p-5 shadow-sm transition hover:border-[var(--leaf)]"
+                className="flex h-full flex-col gap-2 rounded-[var(--radius)] border border-[var(--line)] bg-white p-5 shadow-sm transition-colors hover:border-[var(--leaf)]"
               >
                 <span className="font-semibold text-[var(--field)]">{d.label}</span>
                 <span className="text-sm text-[var(--muted)]">{d.blurb}</span>

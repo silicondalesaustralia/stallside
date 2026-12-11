@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
 import MakersLpSignupLink from "@/components/lp/makers/MakersLpSignupLink";
 import MakersLpHeroBullet from "@/components/lp/makers/MakersLpHeroBullet";
 import MakersLpHeroCostNote from "@/components/lp/makers/MakersLpHeroCostNote";
@@ -14,7 +15,7 @@ export default function MakersLpHero() {
   return (
     <section className={`${HOME_WRAP} grid gap-x-12 gap-y-8 pb-12 md:gap-y-3 pt-8 md:grid-cols-2 md:pb-[90px] md:pt-11`}>
       <div className="md:col-start-1 md:row-start-1">
-        <p className={HOME_EYEBROW}>FOR PEOPLE WHO MAKE THINGS.</p>
+        <p className={HOME_EYEBROW}>For people who make things</p>
         <h1 className={`${HOME_HEADING_FONT} mb-5 text-[38px] leading-[1.05] text-[var(--field)] sm:text-[clamp(40px,4.4vw,60px)]`}>
           New Selling Software That Finally Understands How Makers Work
         </h1>
@@ -24,7 +25,7 @@ export default function MakersLpHero() {
         </p>
         <div className="mb-3 mt-7">
           <MakersLpSignupLink placement="hero" className={HOME_BUTTON}>
-            Start free <span aria-hidden>↗</span>
+            Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </MakersLpSignupLink>
         </div>
         <p className="text-sm text-[var(--muted)]">Free plan available · No website needed</p>
@@ -36,7 +37,7 @@ export default function MakersLpHero() {
         </ul>
       </div>
       <div className="relative ml-5 pb-14 md:col-start-2 md:row-span-2 md:row-start-1 md:ml-0 md:self-center md:pb-[70px] md:pl-8">
-        <p className="mb-3 text-[11px] tracking-[0.14em] text-[var(--field)]">MADE BY THE FLETCHERS · WESTERN AUSTRALIA</p>
+        <p className="mb-3 text-xs text-[var(--field)] md:text-[13px]">Made by The Fletchers · Western Australia</p>
         <Image
           src="/gallery/fletchers-artisan-soaps.jpg"
           alt="Fletcherbrook handmade goat’s milk soaps and farm shop display"

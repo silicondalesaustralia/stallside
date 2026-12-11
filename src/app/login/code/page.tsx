@@ -19,9 +19,9 @@ export default async function LoginCodePage({
 
   return (
     <div className="flex min-h-full flex-1 flex-col bg-[#faf9f5] text-[var(--field)]">
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-[22px] py-16">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-16">
         <BrandLockup size="md" />
-        <p className={`${HOME_EYEBROW} mb-3 mt-10`}>CHECK YOUR EMAIL</p>
+        <p className={`${HOME_EYEBROW} mb-3 mt-10`}>Check your email</p>
         <h1 className={`${HOME_HEADING_FONT} text-[40px] leading-[1.05] text-[var(--field)] sm:text-[48px]`}>
           Enter your code
         </h1>

@@ -27,7 +27,7 @@ export default function ProductPublicCard({
   return (
     <div className="flex flex-col gap-3 text-sm">
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Shop</p>
+        <p className="text-xs font-semibold text-[var(--muted)]">Shop</p>
         <p className="mt-1 break-all text-[var(--muted)]">{publicUrl}</p>
         <div className="mt-2 flex flex-wrap gap-3">
           <button
@@ -47,7 +47,7 @@ export default function ProductPublicCard({
         </div>
       </div>
       <div>
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           Farmstand
         </p>
         <p className="mt-1 break-all text-[var(--muted)]">{farmstandUrl}</p>

@@ -61,7 +61,7 @@ export default function CustomDomainCard({
   return (
     <section className="dash-card flex flex-col gap-4 p-5">
       <div>
-        <p className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+        <p className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
           {domain.hostname}
         </p>
         <p className="mt-1 text-sm text-[var(--muted)]">

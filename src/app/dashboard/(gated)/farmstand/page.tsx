@@ -41,7 +41,7 @@ export default async function FarmstandPage() {
     <main className="flex flex-col gap-6">
       {header}
       <section className="flex flex-col gap-3 rounded-xl border border-[var(--line)] bg-[var(--panel)] p-5">
-        <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+        <h2 className="text-xs font-semibold text-[var(--muted)]">
           {selected.name} farmstand
         </h2>
         <a href={farmstandUrl} target="_blank" rel="noreferrer" className="break-all font-receipt text-lg text-[var(--field)] hover:underline">
@@ -61,7 +61,7 @@ export default async function FarmstandPage() {
         </div>
       </section>
       <section className="flex flex-col gap-2 text-sm">
-        <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Set up</h2>
+        <h2 className="text-xs font-semibold text-[var(--muted)]">Set up</h2>
         <Link href={`${businessHref}?tab=details`} className={linkClass}>
           Name, location and social links
         </Link>

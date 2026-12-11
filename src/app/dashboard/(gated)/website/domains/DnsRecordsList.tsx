@@ -11,7 +11,7 @@ export type DnsRecord = {
 function RecordRow({ record }: { record: DnsRecord }) {
   return (
     <div className="rounded-lg border border-[var(--line)] bg-white p-3">
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-xs font-semibold text-[var(--muted)]">
         {record.label}
       </p>
       {record.hint ? (

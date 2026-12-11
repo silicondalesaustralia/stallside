@@ -4,9 +4,9 @@
 */
 
 .sell-shell {
-  --cream: #faf7ef;
+  --cream: #faf9f5;
   --green: var(--leaf);
-  --pale: #e9eedc;
+  --pale: #f1efe8;
   --white: #fffdf8;
   --ink: var(--field);
   color: var(--field);
@@ -16,6 +16,41 @@
 .sell-shell .sell-site-header {
   border-bottom: 1px solid var(--line);
   background: var(--cream);
+}
+
+.sell-shell .section {
+  padding: 64px 0;
+}
+
+.sell-shell .pale {
+  background: var(--pale);
+}
+
+.sell-shell .hero .fine {
+  font-style: normal;
+}
+
+.sell-shell .eyebrow,
+.sell-shell .badge {
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--field);
+  text-transform: none;
+  letter-spacing: normal;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 2px 8px;
+}
+
+.sell-shell .price,
+.sell-shell .calc-results strong,
+.sell-shell table td {
+  font-variant-numeric: tabular-nums;
+}
+
+.sell-shell .community strong {
+  font-style: normal;
 }
 
 /* Match HOME_BUTTON / home outline CTAs */
@@ -31,16 +66,18 @@
   background: var(--leaf);
   color: #fff;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   line-height: 1.2;
-  transition:
-    transform 0.15s ease,
-    background 0.15s ease;
+  transition: background 0.15s ease;
 }
 
 .sell-shell .btn:hover {
   background: var(--leaf-dark);
-  transform: translateY(-2px);
+  transform: none;
+}
+
+.sell-shell .btn:active {
+  transform: scale(0.99);
 }
 
 .sell-shell .btn.outline {
@@ -51,7 +88,7 @@
 
 .sell-shell .btn.outline:hover {
   background: #fff;
-  transform: translateY(-2px);
+  transform: none;
 }
 
 .sell-shell .btn.light {
@@ -62,16 +99,7 @@
 
 .sell-shell .btn.light:hover {
   filter: brightness(1.05);
-  transform: translateY(-2px);
-}
-
-.sell-shell .badge {
-  border-radius: 3px;
-  background: transparent;
-  border: 1px solid #a1af9a;
-  color: var(--field);
-  letter-spacing: 0.12em;
-  padding: 2px 8px;
+  transform: none;
 }
 
 .sell-shell .final {

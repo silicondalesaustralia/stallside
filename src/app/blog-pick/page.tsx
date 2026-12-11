@@ -38,7 +38,7 @@ export default async function BlogPickPage({
 
   return (
     <main className={shell}>
-      <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+      <p className="text-xs font-medium text-[var(--muted)]">
         {topic.targetPostSlug ? `Update to /${topic.targetPostSlug}` : "New post"}
       </p>
       <h1 className="text-2xl font-bold text-[var(--field)]">{topic.title}</h1>

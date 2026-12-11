@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import AdAttributionFields from "@/components/AdAttributionFields";
 import BrandLockup from "@/components/BrandLockup";
 import { HOME_BUTTON, HOME_EYEBROW, HOME_HEADING_FONT } from "@/components/home/home-styles";
@@ -20,9 +21,9 @@ export default async function SignupPage({
 
   return (
     <div className="flex min-h-full flex-1 flex-col bg-[#faf9f5] text-[var(--field)]">
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-[22px] py-16">
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center px-6 py-16">
         <BrandLockup size="md" />
-        <p className={`${HOME_EYEBROW} mb-3 mt-10`}>{wantsPro ? "VENDL PRO" : "START FREE"}</p>
+        <p className={`${HOME_EYEBROW} mb-3 mt-10`}>{wantsPro ? "Vendl Pro" : "Start free"}</p>
         <h1 className={`${HOME_HEADING_FONT} text-[40px] leading-[1.05] text-[var(--field)] sm:text-[48px]`}>
           {wantsPro ? "Pro" : "Free"}
         </h1>
@@ -38,7 +39,7 @@ export default async function SignupPage({
           {wantsPro && currency ? <input type="hidden" name="currency" value={currency} /> : null}
           {wantsPro && params.interval === "year" ? <input type="hidden" name="interval" value="year" /> : null}
           <label className="flex flex-col gap-2 text-sm">
-            <span className="font-semibold text-[var(--field)]">Name</span>
+            <span className="font-medium text-[var(--field)]">Name</span>
             <input
               type="text"
               name="name"
@@ -50,7 +51,7 @@ export default async function SignupPage({
             />
           </label>
           <label className="flex flex-col gap-2 text-sm">
-            <span className="font-semibold text-[var(--field)]">Email</span>
+            <span className="font-medium text-[var(--field)]">Email</span>
             <input
               type="email"
               name="email"
@@ -61,12 +62,12 @@ export default async function SignupPage({
             />
           </label>
           <button type="submit" className={`${HOME_BUTTON} mt-2 w-full`}>
-            {wantsPro ? "Create account" : "Get Free Account"} <span aria-hidden>↗</span>
+            {wantsPro ? "Create account" : "Get Free Account"} <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </button>
         </form>
         <p className="mt-6 text-sm text-[var(--muted)]">
           Already have an account?{" "}
-          <Link href="/login" className="border-b border-current pb-0.5 font-semibold text-[var(--field)] hover:text-[var(--leaf)]">
+          <Link href="/login" className="border-b border-current pb-0.5 font-medium text-[var(--field)] transition-colors hover:text-[var(--leaf)]">
             Sign in
           </Link>
         </p>

@@ -35,13 +35,13 @@ function Frame({ children, caption }: { children: React.ReactNode; caption: stri
 function PaymentsPanel() {
   return (
     <FeatureChrome path="/dashboard/payments" caption="Providers and pay methods">
-      <p className="mb-3 text-[11px] font-bold tracking-[0.12em] text-[var(--field)]">CONNECTED</p>
+      <p className="mb-3 text-xs font-medium text-[var(--field)]">Connected</p>
       <ul className="flex flex-wrap gap-2">
         {HOME_PAYMENT_PROVIDERS.map((mark) => (
           <HomePaymentTile key={mark.label} mark={mark} />
         ))}
       </ul>
-      <p className="mb-3 mt-5 text-[11px] font-bold tracking-[0.12em] text-[var(--field)]">CUSTOMER METHODS</p>
+      <p className="mb-3 mt-5 text-xs font-medium text-[var(--field)]">Customer methods</p>
       <ul className="flex flex-wrap gap-2">
         {HOME_PAYMENT_METHODS.slice(0, 8).map((mark) => (
           <HomePaymentTile key={mark.label} mark={mark} />

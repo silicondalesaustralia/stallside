@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import PageHeader from "@/components/dashboard/ui/PageHeader";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { requireOwner } from "@/lib/session";
@@ -61,13 +62,13 @@ export default async function DoneForYouWebsitePage({
       <section className="dash-card flex flex-col gap-3 p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-lg font-semibold text-[var(--field)]">What&apos;s included</h2>
-          <p className="text-lg font-bold text-[var(--field)]">
+          <p className="text-lg font-semibold text-[var(--field)]">
             {price} <span className="text-sm font-normal text-[var(--muted)]">one-off</span>
           </p>
         </div>
         <ul className="flex flex-col gap-1.5 text-sm text-[var(--muted)]">
           {DFY_BUILD_INCLUDES.map((item) => (
-            <li key={item}>✓ {item}</li>
+            <li key={item} className="flex gap-2"><Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-[var(--leaf)]" /><span>{item}</span></li>
           ))}
         </ul>
         <p className="text-xs text-[var(--muted)]">

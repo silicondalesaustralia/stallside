@@ -26,7 +26,7 @@ export default async function DuplicateBusinessQrPage({ params }: { params: Prom
             {stand.name} (main QR)
           </Link>
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           Duplicate QR code
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

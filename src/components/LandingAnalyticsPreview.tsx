@@ -42,7 +42,7 @@ export default function LandingAnalyticsPreview() {
           className="absolute left-4 top-4 size-7 border-l-2 border-t-2 border-[var(--field)]/30 sm:left-7 sm:top-7"
           style={{ borderTopLeftRadius: 8 }}
         />
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--leaf)]">
+        <p className="text-xs font-medium text-[var(--leaf)]">
           Owner analytics · example · Free
         </p>
         <h2 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">

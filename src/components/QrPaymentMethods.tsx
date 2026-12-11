@@ -22,7 +22,7 @@ export default function QrPaymentMethods({
       }`}
     >
       <p
-        className={`font-semibold uppercase tracking-wide text-[var(--muted)] ${
+        className={`font-medium text-[var(--muted)] ${
           compact ? "text-[9px]" : "text-xs"
         }`}
       >

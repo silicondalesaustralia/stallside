@@ -1,4 +1,4 @@
-export type FeaturePlan = "FREE" | "PRO" | "FREE & PRO";
+export type FeaturePlan = "Free" | "Pro" | "Free & Pro";
 
 export type FeatureVisual =
   | "website"

@@ -1,6 +1,6 @@
 import type { ImportLine } from "@/lib/inventory/stock-import";
 
-const th = "px-3 py-2 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--muted)]";
+const th = "px-3 py-2 text-left text-xs font-semibold text-[var(--muted)]";
 
 export default function InventoryImportPreview({ lines }: { lines: ImportLine[] }) {
   return (

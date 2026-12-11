@@ -32,7 +32,7 @@ export default async function EditDiscountPage({ params }: { params: Promise<{ d
             Discounts
           </Link>
         </p>
-        <h1 className="mt-1 font-mono text-3xl font-bold tracking-tight">{promo.code}</h1>
+        <h1 className="mt-1 font-mono text-3xl font-semibold tracking-tight">{promo.code}</h1>
       </div>
       <DiscountForm
         discountId={promo.id}

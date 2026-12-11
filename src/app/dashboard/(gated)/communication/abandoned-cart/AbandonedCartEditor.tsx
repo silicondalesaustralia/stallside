@@ -129,7 +129,7 @@ export default function AbandonedCartEditor({
         }
         preview={
           <div className="rounded-xl border border-[var(--line)] bg-[var(--panel)] p-4">
-            <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+            <p className="mb-2 text-xs font-semibold text-[var(--muted)]">
               Preview · email {active + 1}
             </p>
             <CommunicationEmailPreview

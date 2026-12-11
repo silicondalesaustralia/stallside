@@ -15,7 +15,7 @@ export type ProCard = { title: string; body: string; icon: LucideIcon; social?: 
 export const BILLING_PATH = "/dashboard/settings/billing";
 
 export const PRO_GOLD_CTA =
-  "inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--marigold)] px-6 py-2.5 text-sm font-bold text-[var(--field)] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--field)]";
+  "inline-flex min-h-11 items-center justify-center rounded-full bg-[var(--marigold)] px-6 py-2.5 text-sm font-semibold text-[var(--field)] hover:brightness-105 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--field)]";
 
 /** Fixed locale so server and browser render the same string (A$19.99, $14.99, £11.99, €14.99). */
 export function formatProMoney(cents: number, currency: string): string {

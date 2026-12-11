@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useState, useTransition } from "react";
 import {
   deleteNotification,
@@ -80,7 +81,7 @@ function NotificationCard({
             ) : null}
             <h3 className="font-semibold">{notification.title}</h3>
             <span
-              className={`rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide ${
+              className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
                 isOpen
                   ? "bg-[var(--marigold)]/20 text-[var(--field)]"
                   : "bg-[var(--wash)] text-[var(--muted)]"
@@ -111,7 +112,7 @@ function NotificationCard({
                 href={setupPath}
                 className="text-sm font-semibold text-[var(--leaf-dark)] underline"
               >
-                Open setup →
+                Open setup <ArrowRight aria-hidden className="inline size-3.5 align-middle" />
               </Link>
             </p>
           ) : null}

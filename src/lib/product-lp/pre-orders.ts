@@ -14,7 +14,7 @@ export const PRE_ORDERS_HUB: ProductLpContent = {
   chips: ["Shop included", "Make list included", "Deposits when you need them"],
   ctaLabel: "Get Free Account",
   signupHref: PRE_SIGNUP,
-  secondaryLabel: "See how it works ↓",
+  secondaryLabel: "See how it works",
   stripHeading: "Everything a batch producer needs - nothing else",
   stripItems: [
     "Pre-order pages",
@@ -203,7 +203,7 @@ function preDoorway(
     doorwayLinks: undefined,
     doorwaySectionHeading: undefined,
     ctaLabel: "Get Free Account",
-    secondaryLabel: "See how it works ↓",
+    secondaryLabel: "See how it works",
     proofNote: proofNote ?? PRE_ORDERS_HUB.proofNote,
     ...rest,
     heroVisual: heroVisual ?? "makeList",

@@ -18,7 +18,7 @@ export default function ProFeaturedBenefits({ socialReady, checkoutHref }: Props
               <div className="flex items-center justify-between gap-3">
                 <Icon aria-hidden className="size-5 text-[var(--leaf)]" />
                 <span
-                  className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                  className={`rounded-full px-2 py-0.5 text-xs font-semibold ${
                     soon ? "border border-[var(--line)] text-[var(--muted)]" : "bg-[var(--marigold)]/25 text-[var(--field)]"
                   }`}
                 >

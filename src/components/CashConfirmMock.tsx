@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import BrandMark from "@/components/BrandMark";
 
 type CashConfirmMockProps = {
@@ -39,8 +40,8 @@ export default function CashConfirmMock({ compact = false }: CashConfirmMockProp
           <p className="mt-1 text-center font-receipt text-3xl font-semibold text-[var(--field)]">
             $12.00
           </p>
-          <p className="mt-4 rounded-[var(--radius-pill)] bg-[var(--leaf)] py-2.5 text-center text-[11px] font-semibold text-white">
-            I have paid cash ✓
+          <p className="mt-4 flex items-center justify-center gap-1 rounded-[var(--radius-pill)] bg-[var(--leaf)] py-2.5 text-center text-[11px] font-semibold text-white">
+            I have paid cash <Check aria-hidden className="size-3" strokeWidth={3} />
           </p>
           <p className="mt-2 text-center text-[10px] font-medium text-[var(--field)]">
             Confirmed - owner alerted

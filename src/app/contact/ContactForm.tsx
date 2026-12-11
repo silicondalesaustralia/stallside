@@ -2,6 +2,8 @@
 
 import { useActionState } from "react";
 import { submitContact, type ContactState } from "./actions";
+import { ArrowRight } from "lucide-react";
+import { HOME_BUTTON } from "@/components/home/home-styles";
 import {
   CONTACT_SUBJECTS,
   type ContactSubject,
@@ -10,7 +12,7 @@ import {
 const initial: ContactState = { ok: false };
 
 const fieldClass =
-  "mt-1.5 w-full rounded-[var(--radius)] border border-[var(--line)] bg-[var(--panel)] px-3 py-2.5 text-[var(--ink)] outline-none focus:border-[var(--leaf)]";
+  "mt-1.5 w-full rounded-md border border-[var(--line)] bg-white px-3.5 py-3 text-base text-[var(--field)] outline-none ring-[var(--leaf)] focus:ring-2";
 
 export default function ContactForm({
   defaultSubject = "General",
@@ -22,7 +24,7 @@ export default function ContactForm({
   if (state.ok && !state.error) {
     return (
       <p
-        className="rounded-[var(--radius)] border border-[var(--leaf)]/40 bg-[var(--panel)] p-5 text-[var(--field)]"
+        className="rounded-md border border-[var(--leaf)]/40 bg-white p-5 text-[var(--field)]"
         role="status"
       >
         Thanks. Your message was sent. We&apos;ll get back to you soon.
@@ -118,9 +120,9 @@ export default function ContactForm({
       <button
         type="submit"
         disabled={pending}
-        className="rounded-[var(--radius-pill)] bg-[var(--leaf)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--leaf-dark)] disabled:opacity-60"
+        className={`${HOME_BUTTON} disabled:opacity-60`}
       >
-        {pending ? "Sending…" : "Send message"}
+        {pending ? "Sending…" : "Send message"} <ArrowRight aria-hidden className="size-4 shrink-0" />
       </button>
     </form>
   );

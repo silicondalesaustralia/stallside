@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { STITCHSTACK_ANALYTICS_HANDOFF_PATH } from "@/lib/stitchstack-constants";
 import type { StitchstackAnalyticsSnapshot } from "@/lib/stitchstack-analytics";
 
@@ -68,10 +69,10 @@ export default function StitchstackDashboardCard({
             href={STITCHSTACK_ANALYTICS_HANDOFF_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-teal-500"
+            className="inline-flex shrink-0 items-center justify-center rounded-lg bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-teal-500"
             data-testid="dashboard-connect-stitchstack"
           >
-            Connect Analytics ↗
+            Connect Analytics<ArrowUpRight aria-hidden className="ml-1.5 size-3.5" />
           </a>
         </div>
         {status === "missing_email" ? (
@@ -105,10 +106,10 @@ export default function StitchstackDashboardCard({
             href={STITCHSTACK_ANALYTICS_HANDOFF_PATH}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-3 py-2 text-sm font-bold text-white hover:bg-teal-500"
+            className="inline-flex items-center justify-center rounded-lg bg-teal-600 px-3 py-2 text-sm font-semibold text-white hover:bg-teal-500"
             data-testid="dashboard-open-stitchstack"
           >
-            Open Analytics ↗
+            Open Analytics<ArrowUpRight aria-hidden className="ml-1.5 size-3.5" />
           </a>
           <form action="/dashboard/analytics/stitchstack/sync" method="post">
             <input type="hidden" name="range" value={rangeKey} />
@@ -148,7 +149,7 @@ export default function StitchstackDashboardCard({
 
       {analytics?.top_referrers?.length ? (
         <div>
-          <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Top referrers</h3>
+          <h3 className="text-xs font-semibold text-[var(--muted)]">Top referrers</h3>
           <ul className="mt-2 space-y-1 text-sm text-[var(--ink)]">
             {analytics.top_referrers.slice(0, 5).map((row) => (
               <li className="flex justify-between gap-3" key={row.referrer}>
@@ -174,7 +175,7 @@ function Metric({
 }) {
   return (
     <div className="rounded-xl border border-[var(--line)] bg-[var(--sand)]/40 px-3 py-3 text-center">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">{label}</p>
+      <p className="text-xs font-semibold text-[var(--muted)]">{label}</p>
       <p className="mt-2 font-receipt text-xl font-semibold tabular-nums text-[var(--ink)]">{value}</p>
       {typeof prev === "number" ? (
         <p className="mt-1 text-xs text-[var(--muted)]">prev {prev}</p>

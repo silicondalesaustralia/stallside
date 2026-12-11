@@ -6,8 +6,8 @@ export default function ProUpgradeCard({ eyebrow, children }: { eyebrow: string;
   return (
     <section className="dash-card flex flex-col gap-3 p-5">
       <div className="flex items-center gap-2">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">{eyebrow}</p>
-        <span className="rounded-full bg-[var(--marigold)]/25 px-2 py-0.5 text-[10px] font-bold text-[var(--field)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">{eyebrow}</p>
+        <span className="rounded-full bg-[var(--marigold)]/25 px-2 py-0.5 text-[10px] font-semibold text-[var(--field)]">
           PRO
         </span>
       </div>

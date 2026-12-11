@@ -19,7 +19,7 @@ export default function NotificationsHeader({
   return (
     <div className="mb-6 flex items-center justify-between gap-4">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           Notifications
         </h1>
         {unreadCount > 0 ? (

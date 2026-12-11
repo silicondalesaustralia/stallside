@@ -56,7 +56,7 @@ export default function MakersLpPlanFeaturesModal({ open, onClose, plan, title, 
         <div className="gap-10 sm:columns-2 lg:columns-3">
           {groups.map((group) => (
             <section key={group.heading} className="mb-8 break-inside-avoid">
-              <h3 className="mb-3 text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--muted)]">
+              <h3 className="mb-3 text-xs font-medium text-[var(--muted)]">
                 {group.heading}
               </h3>
               <ul className="space-y-2.5 text-sm">

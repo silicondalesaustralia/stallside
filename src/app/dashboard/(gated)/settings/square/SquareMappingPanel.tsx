@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowRight } from "lucide-react";
 import { useState, useTransition } from "react";
 import {
   confirmSquareProductMapping,
@@ -87,7 +88,7 @@ export default function SquareMappingPanel({
           >
             <span className="min-w-0">
               <span className="block font-medium">
-                {s.squareName} <span className="text-[var(--muted)]">→</span> {s.productName}
+                {s.squareName} <ArrowRight aria-hidden className="mx-1 inline size-3.5 align-middle text-[var(--muted)]" /> {s.productName}
               </span>
               <span className="block text-xs text-[var(--muted)]">
                 Square item → Vendl product · {MATCH_LABEL[s.confidence] ?? s.confidence}

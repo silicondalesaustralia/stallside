@@ -78,8 +78,8 @@ export function DashboardMetricGrid({
           key={item.label}
           className="min-w-0 rounded-xl border border-[#FFD100]/25 bg-[#FFFBEA] p-3"
         >
-          <p className="text-xs font-medium uppercase tracking-wide text-[#886600]">{item.label}</p>
-          <p className={`mt-1 break-words text-xl font-bold ${item.alert ? 'text-red-600' : 'text-gray-900'}`}>
+          <p className="text-xs font-medium text-[#886600]">{item.label}</p>
+          <p className={`mt-1 break-words text-xl font-semibold ${item.alert ? 'text-red-600' : 'text-gray-900'}`}>
             {item.value}
           </p>
           {item.hint ? <p className="mt-0.5 text-xs text-gray-400">{item.hint}</p> : null}

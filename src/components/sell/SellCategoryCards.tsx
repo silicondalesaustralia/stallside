@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { SELL_CATEGORIES, getMarket } from "@/lib/sell";
 import { CATEGORY_IMAGES } from "@/lib/sell/category-assets";
 
@@ -24,14 +25,14 @@ export default function SellCategoryCards() {
                 return (
                   <li key={slug}>
                     <Link href={`/sell/${slug}`}>
-                      {market.label} <span aria-hidden="true">→</span>
+                      {market.label} <ArrowRight aria-hidden className="size-3.5 shrink-0" />
                     </Link>
                   </li>
                 );
               })}
             </ul>
             <Link className="all" href={`#all-${category.id}`}>
-              View all {category.marketCount} →
+              View all {category.marketCount} <ArrowRight aria-hidden className="inline size-3.5 align-[-2px]" />
             </Link>
           </div>
         </article>

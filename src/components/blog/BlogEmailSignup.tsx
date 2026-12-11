@@ -20,17 +20,17 @@ export default function BlogEmailSignup({ slug }: { slug: string }) {
   }
 
   return (
-    <section className="mt-14 rounded-[var(--radius-md)] bg-[var(--wash)] p-6 ring-1 ring-[var(--line)] sm:p-8" aria-labelledby="blog-email-heading">
-      <h2 id="blog-email-heading" className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+    <section className="mt-12 rounded-lg bg-[#f1efe8] p-6 ring-1 ring-[var(--line)] sm:p-8" aria-labelledby="blog-email-heading">
+      <h2 id="blog-email-heading" className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
         Get new guides by email
       </h2>
       <p className="mt-1 text-sm text-[var(--muted)]">
         Practical guides for stall, market and home-food sellers. No spam, unsubscribe any time.
       </p>
       {status?.ok ? (
-        <p className="mt-4 text-sm font-semibold text-[var(--leaf-dark)]" role="status">{status.message}</p>
+        <p className="mt-4 text-sm font-medium text-[var(--leaf-dark)]" role="status">{status.message}</p>
       ) : (
-        <form action={submit} className="mt-4 flex flex-col gap-2 sm:flex-row">
+        <form action={submit} className="mt-4 flex flex-col gap-3 sm:flex-row">
           <input type="hidden" name="sourceSlug" value={slug} />
           <input type="text" name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden />
           <label htmlFor="blog-email" className="sr-only">Email</label>
@@ -40,12 +40,12 @@ export default function BlogEmailSignup({ slug }: { slug: string }) {
             name="email"
             required
             placeholder="you@example.com"
-            className="min-w-0 flex-1 rounded-full border border-[var(--line)] bg-white px-4 py-2.5 text-sm"
+            className="min-w-0 flex-1 rounded-md border border-[var(--line)] bg-white px-3.5 py-2.5 text-sm text-[var(--field)] outline-none ring-[var(--leaf)] focus:ring-2"
           />
           <button
             type="submit"
             disabled={pending}
-            className="rounded-full bg-[var(--leaf)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--leaf-dark)] disabled:opacity-60"
+            className="rounded-md bg-[var(--leaf)] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--leaf-dark)] disabled:opacity-60"
           >
             {pending ? "Signing up…" : "Subscribe"}
           </button>

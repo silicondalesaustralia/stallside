@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 };
 
 const BUTTON_CLASS =
-  "mt-6 inline-flex items-center justify-center rounded-[var(--radius-pill)] bg-[var(--leaf)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--leaf-dark)]";
+  "mt-6 inline-flex items-center justify-center rounded-[var(--radius-pill)] bg-[var(--leaf)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--leaf-dark)]";
 
 export default async function SignupCompletePage({
   searchParams,

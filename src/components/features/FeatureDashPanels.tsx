@@ -80,7 +80,7 @@ export function PreordersPanel() {
   return (
     <FeatureChrome path="/dashboard/pre-orders" caption="Inside Vendl · pre-order window">
       <div className="rounded-md border border-[var(--line)] bg-[var(--wash)] p-3">
-        <p className="text-[10px] font-bold tracking-[0.12em] text-[var(--leaf)]">OPEN NOW</p>
+        <p className="text-[11px] font-medium text-[var(--leaf)]">Open now</p>
         <p className={`${HOME_HEADING_FONT} mt-1 text-xl`}>Saturday bake</p>
         <p className="mt-1 text-xs text-[var(--muted)]">Closes Thu 8pm · Collect Sat 9–11am</p>
       </div>

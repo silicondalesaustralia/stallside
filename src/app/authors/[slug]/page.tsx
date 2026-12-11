@@ -72,7 +72,7 @@ export default async function AuthorPage({ params }: PageProps) {
 
         {author.expertise.length ? (
           <section className="mt-8" aria-labelledby="author-expertise">
-            <h2 id="author-expertise" className="text-sm font-semibold uppercase tracking-wide text-[var(--muted)]">
+            <h2 id="author-expertise" className="text-sm font-medium text-[var(--muted)]">
               Writes about
             </h2>
             <p className="mt-2 text-base text-[var(--ink)]">{author.expertise.join(" · ")}</p>

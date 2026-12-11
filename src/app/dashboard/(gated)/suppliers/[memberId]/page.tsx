@@ -45,7 +45,7 @@ export default async function SupplierMemberPage({
         <Link href="/dashboard/suppliers" className="text-sm text-[var(--leaf-dark)] underline">
           Suppliers
         </Link>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
           {member.name}
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import SquareStripeCallout from "@/components/lp/home-producers/SquareStripeCallout";
 import LpStartFreeLink from "@/components/lp/LpStartFreeLink";
 import {
@@ -59,9 +60,7 @@ export default function WhyVendlSection() {
               className="rounded-[20px] border border-[var(--line)] bg-[var(--panel)] p-5 shadow-sm"
             >
               <h3 className="flex items-start gap-2 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
-                <span aria-hidden className="text-[var(--leaf)]">
-                  ✓
-                </span>
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-[var(--leaf)]" strokeWidth={2.25} />
                 {r.title}
               </h3>
               <p className="mt-1.5 text-sm leading-relaxed text-[var(--muted)]">{r.body}</p>

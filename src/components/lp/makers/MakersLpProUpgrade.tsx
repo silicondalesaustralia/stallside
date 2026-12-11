@@ -1,4 +1,4 @@
-import { Calculator, Clapperboard, Globe, type LucideIcon } from "lucide-react";
+import { ArrowUp, Calculator, Clapperboard, Globe, type LucideIcon } from "lucide-react";
 import { HOME_EYEBROW, HOME_H2, HOME_H3, HOME_HEADING_FONT, HOME_TEXT_LINK, HOME_WRAP } from "@/components/lp/makers/makers-lp-styles";
 
 type Pillar = { title: string; body: string; icon: LucideIcon; href: string; link: string };
@@ -25,8 +25,8 @@ export default function MakersLpProUpgrade() {
   return (
     <section id="pro" className={`${HOME_WRAP} scroll-mt-6 pt-16 md:pt-[100px]`}>
       <div className="mb-10 max-w-[760px]">
-        <p className={HOME_EYEBROW}>VENDL PRO</p>
-        <h2 className={HOME_H2}>Know What It Costs to Make. Get More Eyes on What You Sell.</h2>
+        <p className={HOME_EYEBROW}>Vendl Pro</p>
+        <h2 className={HOME_H2}>Know what it costs to make. Get more eyes on what you sell.</h2>
         <p className="mt-5 text-base text-[var(--muted)]">
           Vendl Pro brings production costing, pricing tools and social marketing features together, helping makers
           manage the numbers behind their products and promote what they&apos;ve created.
@@ -38,8 +38,8 @@ export default function MakersLpProUpgrade() {
             <Icon aria-hidden className="mb-6 size-8 text-[var(--marigold)]" />
             <h3 className={`${HOME_HEADING_FONT} mb-3 text-[26px] leading-[1.15] md:text-[30px]`}>{title}</h3>
             <p className="mb-6 text-[15px] text-[#bdcbb7]">{body}</p>
-            <a href={href} className="mt-auto self-start text-sm font-semibold text-[var(--marigold)] hover:underline">
-              {link} ↑
+            <a href={href} className="mt-auto inline-flex items-center gap-1.5 self-start text-sm font-semibold text-[var(--marigold)] hover:underline">
+              {link} <ArrowUp aria-hidden className="size-4" />
             </a>
           </article>
         ))}
@@ -53,7 +53,7 @@ export default function MakersLpProUpgrade() {
           </p>
         </div>
         <a href="#platform" className={`${HOME_TEXT_LINK} self-start sm:self-center`}>
-          See the website editor ↑
+          See the website editor <ArrowUp aria-hidden className="size-4" />
         </a>
       </article>
     </section>

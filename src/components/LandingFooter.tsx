@@ -8,7 +8,7 @@ import {
 import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
 
 const linkClass =
-  "text-sm text-[var(--ink-on-dark)]/75 transition hover:text-[var(--ink-on-dark)]";
+  "text-sm text-[var(--ink-on-dark)]/75 transition-colors hover:text-[var(--ink-on-dark)]";
 
 const PRODUCT = [
   { href: "/sell", label: "What you make" },
@@ -70,7 +70,7 @@ function LinkList({
 
 export default function LandingFooter() {
   return (
-    <footer className="bg-[var(--field)] px-6 py-10 text-[var(--ink-on-dark)]">
+    <footer className="bg-[var(--field)] px-6 py-12 text-[var(--ink-on-dark)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <BrandLockup variant="dark" href="/" />
@@ -83,7 +83,7 @@ export default function LandingFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${APP_NAME} on ${social.label}`}
-                className="text-[var(--ink-on-dark)]/70 transition hover:text-[var(--ink-on-dark)]"
+                className="text-[var(--ink-on-dark)]/70 transition-colors hover:text-[var(--ink-on-dark)]"
               >
                 <FooterSocialIcon path={social.path} className="size-5" />
               </a>

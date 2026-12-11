@@ -12,7 +12,7 @@ export default function FeatureBulletCards({
 
   return (
     <section className={`${HOME_WRAP} border-t border-[var(--line)] py-16 md:py-[88px]`}>
-      <p className={HOME_EYEBROW}>WHAT YOU GET</p>
+      <p className={HOME_EYEBROW}>What you get</p>
       <h2 className={HOME_H2}>Built for how you already sell.</h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2">
         {bullets.map((item, index) => {

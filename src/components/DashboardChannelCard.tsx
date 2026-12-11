@@ -22,7 +22,7 @@ export default function DashboardChannelCard({
 }) {
   return (
     <div className="dash-card flex min-h-[180px] flex-1 flex-col p-5">
-      <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+      <p className="text-xs font-semibold text-[var(--muted)]">
         {title}
       </p>
       <p className="mt-3 font-receipt text-3xl font-semibold tabular-nums">

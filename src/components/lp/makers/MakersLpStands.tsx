@@ -1,7 +1,7 @@
 import Image from "next/image";
 import MakersLpSignupLink from "@/components/lp/makers/MakersLpSignupLink";
 import QRCode from "qrcode";
-import { BellRing, Printer, QrCode, Smartphone, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, BellRing, Printer, QrCode, Smartphone, type LucideIcon } from "lucide-react";
 import MakersLpStandPoster from "@/components/lp/makers/MakersLpStandPoster";
 import { HOME_BUTTON, HOME_EYEBROW, HOME_H2, HOME_PLAN_TAG, HOME_WRAP } from "@/components/lp/makers/makers-lp-styles";
 import { websiteDemoStandSlug } from "@/lib/demo/green-valley/constants";
@@ -42,8 +42,8 @@ export default async function MakersLpStands() {
         <MakersLpStandPoster qrSrc={qrSrc} />
       </div>
       <div>
-        <p className={HOME_EYEBROW}>FARM STANDS, MARKETS &amp; STALLS</p>
-        <span className={HOME_PLAN_TAG}>FREE &amp; PRO</span>
+        <p className={HOME_EYEBROW}>Farm stands, markets &amp; stalls</p>
+        <span className={HOME_PLAN_TAG}>Free &amp; Pro</span>
         <h2 className={`${HOME_H2} mb-6 mt-4`}>
           Sell at the gate.
           <br />
@@ -62,7 +62,7 @@ export default async function MakersLpStands() {
           ))}
         </ul>
         <MakersLpSignupLink placement="stands" className={HOME_BUTTON}>
-          Start free <span aria-hidden>↗</span>
+          Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
         </MakersLpSignupLink>
       </div>
     </section>

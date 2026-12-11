@@ -12,7 +12,7 @@ function Stat({ label, value, tone }: { label: string; value: string; tone?: "lo
   const color = tone === "loss" ? "text-red-700" : tone === "good" ? "text-[var(--leaf)]" : "text-[var(--field)]";
   return (
     <div className="rounded-lg bg-[var(--wash)] px-3 py-2">
-      <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[var(--muted)]">{label}</p>
+      <p className="text-xs font-medium text-[var(--muted)]">{label}</p>
       <p className={`text-lg font-semibold tabular-nums ${color}`}>{value}</p>
     </div>
   );

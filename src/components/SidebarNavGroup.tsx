@@ -30,7 +30,7 @@ export default function SidebarNavGroup({
           type="button"
           onClick={() => toggleNavGroup(heading)}
           aria-expanded={!closed}
-          className="flex w-full items-center justify-between rounded-md px-3 pb-1 pt-0.5 text-[11px] font-bold uppercase tracking-wide text-[var(--marigold)]/85 hover:text-[var(--marigold)]"
+          className="flex w-full items-center justify-between rounded-md px-3 pb-1 pt-0.5 text-xs font-semibold text-[var(--marigold)]/85 hover:text-[var(--marigold)]"
         >
           {heading}
           <svg

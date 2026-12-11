@@ -31,7 +31,7 @@ export default async function CommunicationDetailPage({
             Communication
           </Link>
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           {campaign.name}
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

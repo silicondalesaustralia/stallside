@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { ListChecks } from "lucide-react";
+import { Check, ListChecks } from "lucide-react";
 import { HOME_EYEBROW, HOME_H3, HOME_HEADING_FONT } from "@/components/lp/makers/makers-lp-styles";
 
 type MakersLpPriceCardProps = {
@@ -45,9 +45,7 @@ export default function MakersLpPriceCard({
       <ul className="my-6 text-sm text-[var(--field)]">
         {perks.map((perk) => (
           <li key={perk} className="flex gap-3 py-2">
-            <span aria-hidden className="text-[var(--leaf)]">
-              ✓
-            </span>
+            <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[var(--leaf)]" strokeWidth={2.25} />
             {perk}
           </li>
         ))}

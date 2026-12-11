@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import BrandLockup from "@/components/BrandLockup";
 import BrandMark from "@/components/BrandMark";
 import DashboardBusinessSelect from "@/components/DashboardBusinessSelect";
@@ -40,7 +41,7 @@ export default function DashboardSidebar({
   const activeHref = activeNavHref(pathname, groups.flatMap((g) => g.links));
   return (
     <aside
-      className={`sticky top-3 m-3 hidden h-[calc(100vh-1.5rem)] shrink-0 flex-col rounded-2xl bg-[var(--field)] shadow-2xl print:hidden md:flex [color-scheme:dark] ${
+      className={`sticky top-3 m-3 hidden h-[calc(100vh-1.5rem)] shrink-0 flex-col rounded-2xl bg-[var(--field)] print:hidden md:flex [color-scheme:dark] ${
         collapsed ? "w-[4.5rem]" : "w-64"
       }`}
     >
@@ -62,7 +63,7 @@ export default function DashboardSidebar({
           onClick={onToggle}
           className="rounded-lg p-2 text-[var(--ink-on-dark)]/70 hover:bg-white/10 hover:text-[var(--ink-on-dark)]"
         >
-          <span className="text-xs font-bold">{collapsed ? "»" : "«"}</span>
+          {collapsed ? <ChevronsRight aria-hidden className="size-4" /> : <ChevronsLeft aria-hidden className="size-4" />}
         </button>
       </div>
       <nav className="flex-1 overflow-y-auto px-2 py-3">

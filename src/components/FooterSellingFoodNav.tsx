@@ -2,7 +2,7 @@ import Link from "next/link";
 import { AU_HUB_PATH, US_HUB_PATH } from "@/lib/jurisdictions";
 
 const linkClass =
-  "text-sm text-[var(--ink-on-dark)]/75 transition hover:text-[var(--ink-on-dark)]";
+  "text-sm text-[var(--ink-on-dark)]/75 transition-colors hover:text-[var(--ink-on-dark)]";
 
 /** Footer guides column: country hubs only. */
 export default function FooterSellingFoodNav() {

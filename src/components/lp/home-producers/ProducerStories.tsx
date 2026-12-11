@@ -18,7 +18,7 @@ export default function ProducerStories() {
     >
       <div className="mx-auto max-w-6xl">
         <div className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--muted)] sm:text-sm">
+          <p className="text-xs font-medium text-[var(--muted)] sm:text-sm">
             Testimonials
           </p>
           <h2

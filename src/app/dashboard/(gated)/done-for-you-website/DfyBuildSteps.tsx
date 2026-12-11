@@ -11,7 +11,7 @@ export default function DfyBuildSteps() {
           <li key={step.title} className="flex gap-3">
             <span
               aria-hidden
-              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--marigold)]/30 text-sm font-bold text-[var(--field)]"
+              className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--marigold)]/30 text-sm font-semibold text-[var(--field)]"
             >
               {i + 1}
             </span>

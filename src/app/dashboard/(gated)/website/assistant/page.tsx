@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import WebsiteAssistant from "@/components/website-assistant/WebsiteAssistant";
 import AssistantHowItWorks from "@/components/website-assistant/AssistantHowItWorks";
@@ -12,9 +13,9 @@ export default async function WebsiteAssistantPage() {
     <main className="mx-auto flex max-w-3xl flex-col gap-6">
       <div>
         <Link href="/dashboard/website/web-studio" className="text-sm text-[var(--muted)] underline">
-          ← Website
+          <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Website
         </Link>
-        <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+        <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
           Create your website with AI
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">

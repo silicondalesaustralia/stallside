@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import EntitySeoCard from "@/components/website/seo/EntitySeoCard";
 import { studioEditorPath } from "@/lib/studio/editor-target";
@@ -22,9 +23,9 @@ export default function HomePageSettings({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <Link href="/dashboard/website/pages" className="text-sm font-semibold text-[var(--leaf-dark)] underline">
-            ← Pages
+            <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Pages
           </Link>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
             Edit: Home
           </h1>
           <p className="mt-1 text-sm text-[var(--muted)]">

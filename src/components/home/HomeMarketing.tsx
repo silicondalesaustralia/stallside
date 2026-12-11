@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import HomeEmailShot from "@/components/home/HomeEmailShot";
 import HomeMarketingTools from "@/components/home/HomeMarketingTools";
 import HomeSocialCreateShot from "@/components/home/HomeSocialCreateShot";
@@ -8,11 +9,11 @@ import { homeMarketingPoints } from "@/lib/home-marketing-copy";
 
 export default function HomeMarketing({ showSocial }: { showSocial: boolean }) {
   return (
-    <section id="marketing" className={`${HOME_WRAP} scroll-mt-6 py-16 md:py-[100px]`}>
-      <div className="grid items-center gap-14 md:grid-cols-2 md:gap-20">
+    <section id="marketing" className={`${HOME_WRAP} scroll-mt-6 py-16 md:py-24`}>
+      <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
         <div>
-          <p className={HOME_EYEBROW}>MARKETING</p>
-          <span className={HOME_PLAN_TAG}>PRO</span>
+          <p className={HOME_EYEBROW}>Marketing</p>
+          <span className={HOME_PLAN_TAG}>Pro</span>
           <h2 className={`${HOME_H2} mb-6 mt-4`}>
             {showSocial ? "One product." : "Bring them back."}
             <br />
@@ -23,7 +24,7 @@ export default function HomeMarketing({ showSocial }: { showSocial: boolean }) {
               ? "Pick a product and Vendl helps you turn it into a social post, a short video or a customer email, without leaving your dashboard."
               : "Email your customers from the same place you run your business, using what they’ve actually bought."}
           </p>
-          <ul className="mb-6 space-y-3.5 text-sm text-[var(--field)]">
+          <ul className="mb-6 space-y-4 text-sm text-[var(--field)]">
             {homeMarketingPoints(showSocial).map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-start gap-3">
                 <Icon aria-hidden className="mt-0.5 size-[18px] shrink-0 text-[var(--leaf)]" />
@@ -36,7 +37,7 @@ export default function HomeMarketing({ showSocial }: { showSocial: boolean }) {
             {showSocial ? " Social uses credits: Pro includes 5 designs and 5 video clips a month, and anyone can buy packs." : null}
           </p>
           <Link href="/signup" className={HOME_BUTTON}>
-            Start free <span aria-hidden>↗</span>
+            Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </Link>
         </div>
         <div className="relative min-w-0 sm:pb-10">

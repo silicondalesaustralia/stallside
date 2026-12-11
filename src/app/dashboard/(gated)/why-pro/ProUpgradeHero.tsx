@@ -7,8 +7,8 @@ type Props = { cards: ProCard[]; monthlyPrice: string; checkoutHref: string };
 export default function ProUpgradeHero({ cards, monthlyPrice, checkoutHref }: Props) {
   return (
     <section aria-labelledby="pro-hero-heading" className="rounded-2xl bg-[var(--field)] p-6 text-[var(--ink-on-dark)] md:p-8">
-      <p className="text-xs font-bold uppercase tracking-[0.14em] text-[var(--marigold)]">Vendl Pro</p>
-      <h1 id="pro-hero-heading" className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight md:text-4xl">
+      <p className="text-xs font-semibold text-[var(--marigold)]">Vendl Pro</p>
+      <h1 id="pro-hero-heading" className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight md:text-4xl">
         Make More of What You Sell.
       </h1>
       <p className="mt-3 max-w-2xl text-[15px] leading-relaxed opacity-90">
@@ -30,7 +30,7 @@ export default function ProUpgradeHero({ cards, monthlyPrice, checkoutHref }: Pr
         </ProUpgradeLink>
         <ContinueWithFreeLink placement="hero" onDark />
         <div>
-          <p className="font-[family-name:var(--font-display)] text-2xl font-bold">
+          <p className="font-[family-name:var(--font-display)] text-2xl font-semibold">
             {monthlyPrice}
             <span className="text-sm font-semibold opacity-80"> / month</span>
           </p>

@@ -55,7 +55,7 @@ export default async function ArticleLayout({ article }: { article: NewsArticle 
   const testimonial = testimonials.find((t) => t.id === SIDEBAR_TESTIMONIAL_ID) ?? testimonials[0];
 
   return (
-    <div className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
+    <div className="mx-auto w-full max-w-6xl px-6 py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-12">
       <NewsArticleView article={article} layout="column">
         <BlogEmailSignup slug={article.slug} />
         <ArticleKeepReading items={related.slice(0, KEEP_READING_COUNT)} />

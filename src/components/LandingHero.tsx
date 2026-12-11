@@ -138,7 +138,7 @@ export default function LandingHero() {
             </Link>
             <Link
               href="#pricing"
-              className="inline-flex rounded-[var(--radius-pill)] border border-[var(--ink-on-dark)]/35 px-6 py-3 text-sm font-semibold text-[var(--ink-on-dark)] transition hover:bg-white/5"
+              className="inline-flex rounded-[var(--radius-pill)] border border-[var(--ink-on-dark)]/35 px-6 py-3 text-sm font-semibold text-[var(--ink-on-dark)] transition-colors hover:bg-white/5"
             >
               See pricing
             </Link>

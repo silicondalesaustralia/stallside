@@ -4,9 +4,6 @@ export default function DashboardGreeting({
   standName: string;
 }) {
   const now = new Date();
-  const hour = now.getHours();
-  const hello =
-    hour < 12 ? "Good morning" : hour < 17 ? "Good afternoon" : "Good evening";
   const when = now.toLocaleDateString(undefined, {
     weekday: "long",
     month: "long",
@@ -15,12 +12,12 @@ export default function DashboardGreeting({
 
   return (
     <div>
-      <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
-        {when}
-      </p>
-      <h1 className="mt-1 font-[family-name:var(--font-display)] text-[30px] font-bold leading-tight tracking-tight text-[var(--field)]">
-        {hello}, {standName}
+      <h1 className="font-[family-name:var(--font-display)] text-[30px] font-semibold leading-tight tracking-tight text-[var(--field)]">
+        Dashboard
       </h1>
+      <p className="mt-1 text-sm text-[var(--muted)]">
+        {standName} · {when}
+      </p>
     </div>
   );
 }

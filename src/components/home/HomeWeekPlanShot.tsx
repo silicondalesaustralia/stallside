@@ -14,8 +14,8 @@ export default function HomeWeekPlanShot() {
       aria-hidden
       className="pointer-events-none select-none overflow-hidden rounded-lg border border-[var(--line)] bg-white shadow-[0_8px_25px_#17361f16]"
     >
-      <div className="border-b border-[#FFD100]/40 bg-gradient-to-r from-[#FFFBEA] to-white px-3 py-2.5">
-        <p className="text-[8px] font-bold uppercase tracking-wide text-[#886600]">Plan your whole week</p>
+      <div className="border-b border-[#FFD100]/40 bg-[#FFFBEA] px-3 py-2.5">
+        <p className="text-[9px] font-medium text-[#886600]">Plan your whole week</p>
         <p className="text-[11px] font-black text-[#111]">Week of 9 Nov · 4 posts</p>
       </div>
       <ul className="divide-y divide-[#f0f0f0]">

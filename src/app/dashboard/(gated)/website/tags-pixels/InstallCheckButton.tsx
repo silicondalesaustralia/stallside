@@ -1,5 +1,6 @@
 "use client";
 
+import { Check, X } from "lucide-react";
 import { useActionState } from "react";
 import { checkTagInstallation } from "./check-actions";
 import { INITIAL_INSTALL_CHECK, type InstallCheckState } from "./tags-state";
@@ -26,7 +27,7 @@ export default function InstallCheckButton() {
           {state.lines.map((line) => (
             <li key={line.label} className="flex gap-2 px-3 py-2">
               <span aria-hidden className={line.ok ? "text-[var(--ok)]" : "text-[var(--gone)]"}>
-                {line.ok ? "✓" : "✗"}
+                {line.ok ? <Check aria-hidden className="size-3.5" /> : <X aria-hidden className="size-3.5" />}
               </span>
               <span>
                 <span className="font-medium">{line.label}</span>

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { FOOTER_SOCIALS, FooterSocialIcon } from "@/components/footer-socials";
 
 const BUTTON =
-  "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--leaf-dark)] transition hover:border-[var(--leaf)] hover:bg-[var(--panel)]";
+  "inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--line)] bg-white text-[var(--leaf-dark)] transition-colors hover:border-[var(--leaf)] hover:bg-[var(--panel)]";
 const ICON = "h-4 w-4";
 
 const FACEBOOK_PATH = FOOTER_SOCIALS.find((s) => s.label === "Facebook")?.path ?? "";
@@ -35,7 +35,7 @@ export default function ArticleShareButtons({ url, title }: { url: string; title
 
   return (
     <div className="mt-5 flex flex-wrap items-center gap-2" aria-label="Share this article">
-      <span className="mr-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Share</span>
+      <span className="mr-1 text-sm font-medium text-[var(--muted)]">Share</span>
       <a
         href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
         target="_blank"

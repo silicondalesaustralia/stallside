@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { ArrowDown } from "lucide-react";
 import { highlightBrandInHeadline } from "@/components/lp/highlightBrandInHeadline";
 import LpHeroFeaturePoints, {
   DEFAULT_HERO_FEATURE_POINTS,
@@ -14,7 +15,7 @@ const DEFAULTS = {
     "Give your stall one QR code so customers can choose what they are taking and pay on their phone - even when nobody is there.",
   chips: ["A$0 monthly on Free", "No customer app", "Instant sale alerts"],
   ctaLabel: "Create my free stall",
-  secondaryLabel: "See how it works ↓",
+  secondaryLabel: "See how it works",
   secondaryHref: "#how-it-works",
 } as const;
 
@@ -53,8 +54,8 @@ export default function LpHero({
       />
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[48%_52%] lg:gap-10">
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--leaf)]">
-            {eyebrow}
+        <p className="text-sm font-medium text-[var(--leaf)]">
+          {eyebrow}
           </p>
           <h1 className="mt-3 font-[family-name:var(--font-display)] text-[2.4rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-5xl lg:text-[clamp(3rem,5vw,4.5rem)]">
             {highlightBrandInHeadline(headline)}
@@ -75,9 +76,10 @@ export default function LpHero({
             </p>
             <a
               href={secondaryHref}
-              className="text-sm font-semibold text-[var(--leaf-dark)] underline-offset-2 hover:underline"
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--leaf-dark)] underline-offset-2 hover:underline"
             >
               {secondaryLabel}
+              <ArrowDown aria-hidden className="size-4" />
             </a>
           </div>
 

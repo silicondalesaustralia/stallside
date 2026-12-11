@@ -1,3 +1,5 @@
+import { Check } from "lucide-react";
+
 type Stat = { label: string; value: string; warn?: boolean };
 
 type Props = {
@@ -44,7 +46,7 @@ export default function LpProductProof({
     <section className="px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-2 lg:gap-12">
         <div className="order-first rounded-[var(--radius)] border border-[var(--line)] bg-white p-4 shadow-md sm:p-5 lg:order-none">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <p className="text-xs font-medium text-[var(--muted)]">
             {panelTitle}
           </p>
           <p className="mt-1 font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
@@ -73,7 +75,7 @@ export default function LpProductProof({
           </div>
         </div>
         <div>
-          <p className="text-sm font-semibold uppercase tracking-wide text-[var(--leaf)]">
+          <p className="text-sm font-medium text-[var(--leaf)]">
             {eyebrow}
           </p>
           <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,3rem)]">
@@ -85,9 +87,7 @@ export default function LpProductProof({
           <ul className="mt-6 space-y-2.5">
             {benefits.map((b) => (
               <li key={b} className="flex gap-2.5 text-sm text-[var(--ink)] sm:text-base">
-                <span aria-hidden className="mt-0.5 text-[var(--leaf)]">
-                  ✓
-                </span>
+                <Check aria-hidden className="mt-1 size-4 shrink-0 text-[var(--leaf)]" strokeWidth={2.25} />
                 {b}
               </li>
             ))}

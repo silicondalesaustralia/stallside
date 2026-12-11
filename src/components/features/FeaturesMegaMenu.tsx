@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { featureIcon } from "@/lib/features/icons";
 import { FEATURE_MENU_COLUMNS } from "@/lib/features/menu";
 
@@ -52,9 +53,7 @@ export default function FeaturesMegaMenu({ className }: { className?: string }) 
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURE_MENU_COLUMNS.map((column) => (
               <div key={column.heading}>
-                <p className="text-[10px] font-bold tracking-[0.14em] text-[var(--muted)]">
-                  {column.heading.toUpperCase()}
-                </p>
+                <p className="text-xs font-medium text-[var(--muted)]">{column.heading}</p>
                 <ul className="mt-2 space-y-1">
                   {column.items.map((item) => {
                     const Icon = featureIcon(item.slug);
@@ -78,8 +77,13 @@ export default function FeaturesMegaMenu({ className }: { className?: string }) 
             ))}
           </div>
           <div className="mt-5 flex flex-wrap gap-4 border-t border-[var(--line)] pt-4 text-sm font-semibold">
-            <Link href="/features" className="text-[var(--leaf)] hover:underline" onClick={() => setOpen(false)}>
-              All product features →
+            <Link
+              href="/features"
+              className="inline-flex items-center gap-1.5 text-[var(--leaf)] hover:underline"
+              onClick={() => setOpen(false)}
+            >
+              All product features
+              <ArrowRight aria-hidden className="size-4 shrink-0" />
             </Link>
             <Link
               href="/#pricing"

@@ -1,3 +1,4 @@
+import { ArrowDown } from "lucide-react";
 import BotanicalSprig from "@/components/lp/home-producers/BotanicalSprig";
 import LpScrollLink from "@/components/lp/LpScrollLink";
 import { HOME_PRODUCERS_TESTIMONIALS_ID } from "@/lib/home-producers-lp";
@@ -16,7 +17,7 @@ export default function ProducerProof() {
           <BotanicalSprig className="h-52 w-auto text-[var(--leaf)]/70 lg:h-60" />
         </div>
         <figure>
-          <p className="text-xs font-semibold uppercase tracking-[0.08em] text-[var(--muted)] sm:text-sm">
+          <p className="text-xs font-medium text-[var(--muted)] sm:text-sm">
             Made for real home producers
           </p>
           <blockquote className="mt-3">
@@ -38,7 +39,7 @@ export default function ProducerProof() {
             className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-[var(--leaf-dark)] underline-offset-4 hover:underline"
           >
             Read their story
-            <span aria-hidden>&darr;</span>
+            <ArrowDown aria-hidden className="size-4" />
           </LpScrollLink>
         </figure>
       </div>

@@ -17,7 +17,7 @@ export default async function DataImportPage() {
             Data management
           </Link>
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
           Import data
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

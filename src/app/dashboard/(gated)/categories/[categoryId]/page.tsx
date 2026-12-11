@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { requireOwner } from "@/lib/session";
@@ -65,9 +66,9 @@ export default async function CategoryDetailPage({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <Link href="/dashboard/categories" className="text-sm font-semibold text-[var(--leaf-dark)] underline">
-            ← Categories
+            <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Categories
           </Link>
-          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+          <h1 className="mt-2 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
             {category.title}
           </h1>
         </div>

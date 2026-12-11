@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Check } from "lucide-react";
 
 const TABS = ["Create", "Planner", "Library", "Videos"] as const;
 
@@ -17,7 +18,7 @@ function Tick({ on }: { on: boolean }) {
         on ? "border-black bg-black text-white" : "border-[#ccc] bg-white"
       }`}
     >
-      {on ? "✓" : ""}
+      {on ? <Check aria-hidden className="size-2.5" strokeWidth={3} /> : null}
     </span>
   );
 }
@@ -51,7 +52,7 @@ export default function MakersLpSocialCreateShot() {
             className="aspect-square w-full object-cover"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 to-transparent p-2.5 pt-8 text-white">
-            <p className="text-[8px] font-bold tracking-[0.14em] text-[#F5C518]">FRESH BATCH</p>
+            <p className="text-[9px] font-medium text-[#F5C518]">Fresh batch</p>
             <p className="text-[13px] font-black leading-tight sm:text-[15px]">Goat’s Milk &amp; Honey Soap</p>
             <p className="mt-0.5 text-[8px] opacity-80">Fletcherbrook Farm · shop link in bio</p>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useTransition } from "react";
+import { ArrowRight } from "lucide-react";
 import { HOME_BUTTON, HOME_TEXT_LINK } from "@/components/home/home-styles";
 import { requestLoginCode, verifyLoginCode } from "../actions";
 
@@ -76,7 +77,7 @@ export default function LoginCodeForm({
         </label>
         {message ? <p className="text-sm text-red-700">{message}</p> : null}
         <button type="submit" disabled={pending} className={`${HOME_BUTTON} mt-2 w-full disabled:opacity-60`}>
-          {pending ? "Signing in…" : "Sign in"} <span aria-hidden>↗</span>
+          {pending ? "Signing in…" : "Sign in"} <ArrowRight aria-hidden className="size-4" />
         </button>
       </form>
       <form action={onResend}>

@@ -7,10 +7,10 @@ export default function DomainPathCards() {
     <div className="grid gap-4 md:grid-cols-2">
       <section className="dash-card flex flex-col gap-3 p-5">
         <div className="flex items-center gap-2">
-          <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <p className="text-xs font-semibold text-[var(--muted)]">
             New domain
           </p>
-          <span className="rounded-full bg-[var(--line)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-[var(--muted)]">
+          <span className="rounded-full bg-[var(--line)] px-2 py-0.5 text-xs font-semibold text-[var(--muted)]">
             Coming soon
           </span>
         </div>
@@ -29,7 +29,7 @@ export default function DomainPathCards() {
       </section>
 
       <section className="dash-card flex flex-col gap-3 p-5">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           Existing domain
         </p>
         <p className="text-sm text-[var(--muted)]">

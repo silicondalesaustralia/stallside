@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import ContinueWithFreeLink from "./ContinueWithFreeLink";
 import { FREE_INCLUDES } from "./free-includes";
 
@@ -21,7 +22,7 @@ export default function ProFreeReassurance({ socialReady }: { socialReady: boole
         </summary>
         <ul className="mt-2 grid gap-x-6 gap-y-1.5 text-sm text-[var(--muted)] sm:grid-cols-2">
           {items.map((item) => (
-            <li key={item}>✓ {item}</li>
+            <li key={item} className="flex gap-2"><Check aria-hidden className="mt-0.5 size-3.5 shrink-0 text-[var(--leaf)]" /><span>{item}</span></li>
           ))}
         </ul>
       </details>

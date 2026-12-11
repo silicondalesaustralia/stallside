@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import NoBusinessYet from "@/components/NoBusinessYet";
@@ -56,7 +57,7 @@ export default async function RecipePage({ params }: { params: Promise<{ recipeI
       }
     >
       <Link href="/dashboard/production/recipes" className="text-sm text-[var(--leaf-dark)] underline">
-        ← All recipes
+        <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> All recipes
       </Link>
 
       <div className="grid gap-6 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">

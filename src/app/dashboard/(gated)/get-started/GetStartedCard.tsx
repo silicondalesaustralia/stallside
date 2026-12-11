@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Check } from "lucide-react";
 import OnboardingStepIcon, {
   type OnboardingStepIconName,
 } from "@/components/onboarding/OnboardingStepIcon";
@@ -32,7 +33,7 @@ export default function GetStartedCard({
         <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--leaf)]/10 text-[var(--leaf)]">
           <OnboardingStepIcon name={icon} />
           <span className="absolute -right-1 -top-1 flex size-5 items-center justify-center rounded-full bg-[var(--leaf)] text-[11px] font-semibold text-white">
-            {done ? "✓" : number}
+            {done ? <Check aria-hidden className="size-3" strokeWidth={3} /> : number}
           </span>
         </span>
         <h2 className={`font-semibold ${done ? "text-[var(--muted)] line-through" : ""}`}>

@@ -12,7 +12,7 @@ export default function ConnectDomainForm() {
   return (
     <form action={connectDomainAction} className="dash-card flex flex-col gap-4 p-5">
       <div className="flex flex-col gap-3 text-sm text-[var(--muted)]">
-        <p className="text-xs font-semibold uppercase tracking-wide">
+        <p className="text-xs font-semibold">
           Connect an existing domain
         </p>
         <div>

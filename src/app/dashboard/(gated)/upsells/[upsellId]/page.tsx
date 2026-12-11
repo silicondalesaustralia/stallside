@@ -20,7 +20,7 @@ export default async function EditUpsellPage({ params }: { params: Promise<{ ups
             Upsells &amp; offers
           </Link>
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">{upsell.name}</h1>
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">{upsell.name}</h1>
       </div>
       <UpsellForm upsellId={upsell.id} initial={upsell.input} {...options} />
     </main>

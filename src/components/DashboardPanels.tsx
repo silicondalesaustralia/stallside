@@ -29,7 +29,7 @@ export default function DashboardPanels({
   return (
     <div className="flex flex-col gap-5 lg:flex-row">
       <div className="dash-card flex flex-[1.15] flex-col p-5">
-        <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           Snapshot
         </p>
         <p className="mt-2 text-sm text-[var(--muted)]">
@@ -52,7 +52,7 @@ export default function DashboardPanels({
       </div>
       <div className="dash-card flex-1 p-5">
         <div className="flex items-center justify-between">
-          <p className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+          <p className="text-xs font-semibold text-[var(--muted)]">
             Recent sales
           </p>
           <Link

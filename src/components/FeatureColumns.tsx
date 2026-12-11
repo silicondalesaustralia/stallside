@@ -77,7 +77,7 @@ function FeatureBlock({
       className={`rounded-[var(--radius)] border-2 ${a.border} ${a.wash} p-[var(--pad-lg)] sm:p-8`}
     >
       <p
-        className={`text-sm font-semibold uppercase tracking-[0.14em] ${a.eyebrow}`}
+        className={`text-sm font-medium ${a.eyebrow}`}
       >
         {eyebrow}
       </p>

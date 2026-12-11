@@ -9,6 +9,7 @@ import {
   LEGAL_ENTITY,
 } from "@/lib/legal";
 import { contactSubjectFromParam } from "@/lib/contact-subjects";
+import { HOME_HEADING_FONT } from "@/components/home/home-styles";
 import { marketingPageGraphSchema } from "@/lib/schema";
 
 const title = "Contact";
@@ -38,8 +39,8 @@ export default async function ContactPage({
           type: "ContactPage",
         })}
       />
-      <main className="mx-auto w-full max-w-2xl px-5 py-12 sm:px-6 sm:py-16">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">
+      <main className="mx-auto w-full max-w-2xl px-6 py-16">
+        <h1 className={`${HOME_HEADING_FONT} text-[36px] leading-[1.08] text-[var(--field)] sm:text-[44px]`}>
           Contact us
         </h1>
         <p className="mt-4 text-[var(--muted)]">

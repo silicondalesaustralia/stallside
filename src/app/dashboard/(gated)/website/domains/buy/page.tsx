@@ -44,7 +44,7 @@ export default async function BuyDomainPage({
   if (!domain) {
     return (
       <main className="flex flex-col gap-4">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold">
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold">
           Buy a domain
         </h1>
         <p className="text-sm text-[var(--muted)]">Pick a domain from search first.</p>
@@ -74,10 +74,10 @@ export default async function BuyDomainPage({
   return (
     <main className="mx-auto flex w-full max-w-xl flex-col gap-6">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           Buy a domain
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold">
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold">
           {domain}
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

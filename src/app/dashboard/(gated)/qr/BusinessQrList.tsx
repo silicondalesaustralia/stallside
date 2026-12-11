@@ -18,7 +18,7 @@ const COLUMNS: DataColumn[] = [{ label: "Business" }, { label: "Opens" }, { labe
 export default function BusinessQrList({ stands }: { stands: BusinessQrRow[] }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">Farmstand QR</h2>
+      <h2 className="text-xs font-semibold text-[var(--muted)]">Farmstand QR</h2>
       <DataTable columns={COLUMNS}>
         {stands.map((stand) => {
           const target = stand.url;

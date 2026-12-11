@@ -100,7 +100,7 @@ function LabelCell({
         </div>
       ) : null}
       <p
-        className="shrink-0 font-bold"
+        className="shrink-0 font-semibold"
         style={{ fontSize: compact ? "9pt" : "10pt" }}
       >
         {order.customerName ?? "Customer"}

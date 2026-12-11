@@ -3,7 +3,7 @@ import Link from "next/link";
 export default function ProductEditNotFound() {
   return (
     <main className="flex flex-col gap-4 py-8">
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
         Product not found
       </h1>
       <p className="text-sm text-[var(--muted)]">

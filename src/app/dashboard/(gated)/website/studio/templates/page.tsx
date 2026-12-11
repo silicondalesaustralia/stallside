@@ -1,3 +1,4 @@
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { requireOwner } from "@/lib/session";
@@ -38,10 +39,10 @@ export default async function WebsiteStudioTemplatesPage({
       <div>
         <p className="text-sm">
           <Link href="/dashboard/website/web-studio?tab=studio" className="font-semibold text-[var(--leaf-dark)] underline">
-            ← Back to Edit layout
+            <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Back to Edit layout
           </Link>
         </p>
-        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold text-[var(--field)]">
+        <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold text-[var(--field)]">
           Choose a template
         </h1>
         <p className="mt-2 max-w-2xl text-[var(--muted)]">
@@ -61,9 +62,9 @@ export default async function WebsiteStudioTemplatesPage({
               className={`${tpl.cssClass} flex min-h-[10rem] flex-col justify-end p-5`}
               style={tpl.style}
             >
-              <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">{tpl.tagline}</p>
+              <p className="text-xs font-semibold text-[var(--muted)]">{tpl.tagline}</p>
               <p className="text-sm text-[var(--muted)]">{tpl.selectorSubtitle}</p>
-              <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
+              <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
                 {tpl.label}
               </h2>
             </div>

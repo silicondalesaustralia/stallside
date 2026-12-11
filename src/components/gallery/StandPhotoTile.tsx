@@ -27,7 +27,7 @@ export default function StandPhotoTile({
           src={photo.imageUrl}
           alt={`${photo.displayName}, ${photo.location}`}
           fill
-          className="object-cover transition duration-500 group-hover:scale-105"
+          className="object-cover"
           sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
           unoptimized={remote}
         />

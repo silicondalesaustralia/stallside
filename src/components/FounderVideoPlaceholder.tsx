@@ -12,7 +12,7 @@ export default function FounderVideoPlaceholder({ video }: { video: FounderVideo
       <Video aria-hidden className="size-8 text-[var(--marigold)]" />
       <p className="font-semibold">{video.title}</p>
       <p className="text-sm opacity-85">{video.placeholderMessage}</p>
-      <span className="rounded-full border border-white/25 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide opacity-90">
+      <span className="rounded-full border border-white/25 px-2.5 py-0.5 text-xs font-medium opacity-90">
         Coming soon · {video.durationLabel}
       </span>
     </div>

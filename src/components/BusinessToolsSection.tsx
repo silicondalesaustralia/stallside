@@ -1,3 +1,4 @@
+import { Check } from "lucide-react";
 import { MARKETING_FEATURE_GROUPS } from "@/lib/marketing-feature-groups";
 
 export default function BusinessToolsSection({
@@ -35,9 +36,7 @@ export default function BusinessToolsSection({
             <ul className="mt-4 space-y-2 text-sm leading-relaxed text-[var(--field)]/85">
               {group.items.map((item) => (
                 <li key={item} className="flex gap-2">
-                  <span aria-hidden className="text-[var(--leaf)]">
-                    ✓
-                  </span>
+                  <Check aria-hidden className="mt-0.5 size-4 shrink-0 text-[var(--leaf)]" strokeWidth={2.25} />
                   <span>{item}</span>
                 </li>
               ))}

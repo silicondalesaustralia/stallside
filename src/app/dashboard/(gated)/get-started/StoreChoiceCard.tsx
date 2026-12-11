@@ -28,7 +28,7 @@ export default function StoreChoiceCard({ number, standId }: { number: number; s
       <div className="mt-auto flex flex-wrap items-center gap-3 text-sm">
         <Link
           href={WHY_PRO_PATH}
-          className="rounded-full bg-[var(--marigold)] px-4 py-2 font-bold text-[var(--field)] hover:brightness-105"
+          className="rounded-full bg-[var(--marigold)] px-4 py-2 font-semibold text-[var(--field)] hover:brightness-105"
         >
           Upgrade to Pro
         </Link>

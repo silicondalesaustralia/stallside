@@ -5,12 +5,12 @@ const TOPICS = ["Materials", "Batch costing", "Pricing"] as const;
 
 export default function HomeProduction() {
   return (
-    <section id="production" className="scroll-mt-6 bg-[#e8eddf] py-14 md:py-20">
+    <section id="production" className="scroll-mt-6 bg-[#f1efe8] py-16 md:py-20">
       <div className={HOME_WRAP}>
         <div className="mb-8 grid gap-6 md:mb-10 md:grid-cols-[1fr_1fr] md:items-end md:gap-20">
           <div>
-            <p className={HOME_EYEBROW}>MADE WITH CARE. PRICED WITH CONFIDENCE.</p>
-            <span className={HOME_PLAN_TAG}>PRO</span>
+            <p className={HOME_EYEBROW}>Made with care, priced with confidence</p>
+            <span className={HOME_PLAN_TAG}>Pro</span>
             <h2 className={`${HOME_H2} mt-4 max-w-[340px] md:max-w-none`}>What does it really cost to make?</h2>
           </div>
           <div>

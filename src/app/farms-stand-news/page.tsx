@@ -5,6 +5,7 @@ import BlogArticleList from "@/components/blog/BlogArticleList";
 import { APP_NAME } from "@/lib/constants";
 import { getAllArticles } from "@/lib/farms-stand-news";
 import { DEFAULT_OG_IMAGE } from "@/lib/og-image";
+import { HOME_HEADING_FONT } from "@/components/home/home-styles";
 import { marketingPageGraphSchema } from "@/lib/schema";
 
 const title = "Farm Stand News";
@@ -39,8 +40,8 @@ export default async function FarmsStandNewsPage() {
           type: "CollectionPage",
         })}
       />
-      <main className="mx-auto w-full max-w-6xl px-5 py-12 sm:px-6 sm:py-16">
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">
+      <main className="mx-auto w-full max-w-6xl px-6 py-16">
+        <h1 className={`${HOME_HEADING_FONT} text-[36px] leading-[1.08] text-[var(--field)] sm:text-[44px]`}>
           Farm Stand News
         </h1>
         <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">

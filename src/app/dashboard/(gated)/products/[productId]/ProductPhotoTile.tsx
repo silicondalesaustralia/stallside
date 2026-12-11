@@ -1,7 +1,7 @@
 "use client";
 
 import type { DragEvent } from "react";
-import { ChevronLeft, ChevronRight, Star, Trash2 } from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, Star, Trash2 } from "lucide-react";
 
 const ICON_BTN =
   "inline-flex size-7 items-center justify-center rounded-md bg-white/95 text-[var(--ink)] shadow-sm hover:bg-white disabled:opacity-40";
@@ -53,11 +53,11 @@ export default function ProductPhotoTile({ url, alt, editingAlt, onEditAlt, inde
         disabled={busy}
         title={alt ? `Alt text: ${alt}` : "Add alt text"}
         aria-label={alt ? "Edit alt text" : "Add alt text"}
-        className={`absolute right-2 top-2 rounded-md px-1.5 py-0.5 text-[11px] font-bold shadow-sm disabled:opacity-40 ${
+        className={`absolute right-2 top-2 rounded-md px-1.5 py-0.5 text-[11px] font-semibold shadow-sm disabled:opacity-40 ${
           alt ? "bg-[var(--leaf)] text-white" : "bg-white/95 text-[var(--ink)] hover:bg-white"
         }`}
       >
-        {alt ? "ALT ✓" : "+ ALT"}
+        {alt ? <Check aria-hidden className="size-3" /> : "+"} Alt
       </button>
       <div className="absolute inset-x-0 bottom-0 flex justify-between gap-1 bg-gradient-to-t from-black/45 to-transparent p-1.5 pt-6">
         <div className="flex gap-1">

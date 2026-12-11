@@ -6,7 +6,7 @@ export default function FeatureFaqSection({ faqs }: { faqs: FeatureFaq[] }) {
 
   return (
     <section className={`${HOME_WRAP} border-t border-[var(--line)] py-16 md:py-[88px]`}>
-      <p className={HOME_EYEBROW}>QUESTIONS</p>
+      <p className={HOME_EYEBROW}>Questions</p>
       <h2 className={`${HOME_H2} mb-8`}>A few things people ask.</h2>
       <div className="divide-y divide-[var(--line)] border-y border-[var(--line)]">
         {faqs.map((faq) => (

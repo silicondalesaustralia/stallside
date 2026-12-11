@@ -31,8 +31,8 @@ function StepCard({
         >
           <Icon aria-hidden className="size-5" strokeWidth={2} />
         </span>
-        <p className="text-[11px] font-bold tracking-[0.14em]" style={{ color: theme.accent }}>
-          STEP {String(index + 1).padStart(2, "0")}
+        <p className="text-xs font-medium" style={{ color: theme.accent }}>
+          Step {String(index + 1).padStart(2, "0")}
         </p>
       </div>
       <h3 className={`${HOME_H3} mt-3 text-lg`}>{label}</h3>
@@ -49,7 +49,7 @@ export default function FeatureFlow({ flow }: { flow: Flow }) {
   return (
     <section id="flow" className="scroll-mt-24 border-t border-[var(--line)] bg-[#f3f6f0] py-16 md:py-[88px]">
       <div className={HOME_WRAP}>
-        <p className={HOME_EYEBROW}>PROCESS FLOW</p>
+        <p className={HOME_EYEBROW}>Process flow</p>
         <h2 className={HOME_H2}>{flow.heading}</h2>
         <p className="mt-3 max-w-[520px] text-sm text-[var(--muted)]">
           Follow the wavy path — each step has its own colour and icon.

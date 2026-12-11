@@ -38,7 +38,7 @@ export default async function NewProductPage({
 
   return (
     <main className="flex flex-col gap-6">
-      <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+      <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
         Add product
       </h1>
       <NewProductForm

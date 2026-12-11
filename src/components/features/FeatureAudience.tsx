@@ -5,7 +5,7 @@ export default function FeatureAudience({ labels }: { labels: string[] }) {
 
   return (
     <section className={`${HOME_WRAP} border-t border-[var(--line)] py-10 md:py-12`}>
-      <p className={`${HOME_EYEBROW} mb-3`}>BEST FOR</p>
+      <p className={`${HOME_EYEBROW} mb-3`}>Best for</p>
       <ul className="flex flex-wrap gap-2">
         {labels.map((label) => (
           <li

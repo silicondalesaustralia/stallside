@@ -1,5 +1,6 @@
 import ChangeBadge from "@/components/ChangeBadge";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import type { ReactNode } from "react";
 
 export default function DashboardStat({
@@ -22,14 +23,14 @@ export default function DashboardStat({
     <>
       {href ? (
         <span className="absolute right-4 top-4 text-sm text-[var(--muted)] transition group-hover:text-[var(--marigold)]">
-          ↗
+          <ArrowUpRight aria-hidden className="size-4" />
         </span>
       ) : null}
-      <p className="flex items-center justify-center gap-1 text-center text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">
+      <p className="flex items-center justify-center gap-1 text-center text-xs font-semibold text-[var(--muted)]">
         <span>{label}</span>
         {tip ? (
           <span
-            className="inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full border border-[var(--line)] text-[10px] font-bold normal-case tracking-normal text-[var(--muted)]"
+            className="inline-flex h-4 w-4 cursor-help items-center justify-center rounded-full border border-[var(--line)] text-[11px] font-semibold text-[var(--muted)]"
             title={tip}
           >
             ?

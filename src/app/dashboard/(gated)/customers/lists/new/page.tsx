@@ -20,7 +20,7 @@ export default async function NewListFromRulesPage() {
             Lists
           </Link>
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
           List from rules
         </h1>
         <p className="mt-1 text-sm text-[var(--muted)]">

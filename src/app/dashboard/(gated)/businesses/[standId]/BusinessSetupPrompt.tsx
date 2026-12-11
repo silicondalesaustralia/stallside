@@ -11,10 +11,10 @@ export default function BusinessSetupPrompt({
 
   return (
     <section className="rounded-[var(--radius-card)] border border-[var(--marigold)]/50 bg-[var(--marigold)]/15 p-5">
-      <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--leaf-dark)]">
+      <p className="text-xs font-semibold text-[var(--leaf-dark)]">
         Your next move
       </p>
-      <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-bold text-[var(--ink)]">
+      <h2 className="mt-2 font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--ink)]">
         Add what you sell
       </h2>
       <p className="mt-2 max-w-xl text-sm text-[var(--muted)]">
@@ -24,7 +24,7 @@ export default function BusinessSetupPrompt({
       <div className="mt-4 flex flex-wrap gap-3">
         <Link
           href={`/dashboard/products/new?standId=${standId}`}
-          className="inline-flex rounded-full bg-[var(--leaf)] px-5 py-2.5 text-sm font-bold text-white hover:bg-[var(--leaf-dark)]"
+          className="inline-flex rounded-full bg-[var(--leaf)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--leaf-dark)]"
         >
           Add product
         </Link>

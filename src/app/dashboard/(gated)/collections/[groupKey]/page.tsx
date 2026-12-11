@@ -51,7 +51,7 @@ export default async function CollectionGroupPage({ params }: { params: Promise<
             </>
           ) : null}
         </p>
-        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">{group.title}</h1>
+        <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">{group.title}</h1>
         <p className="mt-1 text-[var(--muted)]">
           {group.collectionLabel}
           {group.windowClosed ? " · date passed" : ""} · {group.orders.length} order

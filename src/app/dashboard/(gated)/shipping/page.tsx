@@ -24,7 +24,7 @@ export default async function ShippingPage({
   return (
     <main className="flex flex-col gap-6">
       <div>
-        <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">Shipping</h1>
+        <h1 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">Shipping</h1>
         <p className="mt-1 text-[var(--muted)]">
           {stand
             ? `What ships and what it costs · ${stand.name}. Add tracking on each order in Orders.`

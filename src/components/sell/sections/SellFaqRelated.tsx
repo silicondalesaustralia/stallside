@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import type { SellMarket } from "@/lib/sell";
 
 export default function SellFaqRelated({
@@ -23,11 +24,13 @@ export default function SellFaqRelated({
         <h3 className="space-top">Explore more of what you make.</h3>
         <div className="related">
           {related.map((item) => (
-            <Link key={item.slug} href={`/sell/${item.slug}`}>
-              {item.label} →
+            <Link key={item.slug} href={`/sell/${item.slug}`} className="inline-flex items-center gap-1.5">
+              {item.label} <ArrowRight aria-hidden className="size-3.5 shrink-0" />
             </Link>
           ))}
-          <Link href="/sell">All maker businesses →</Link>
+          <Link href="/sell" className="inline-flex items-center gap-1.5">
+            All maker businesses <ArrowRight aria-hidden className="size-3.5 shrink-0" />
+          </Link>
         </div>
       </div>
     </section>

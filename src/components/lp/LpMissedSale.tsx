@@ -1,3 +1,5 @@
+import { ArrowRight } from "lucide-react";
+
 type Props = {
   eyebrow?: string;
   headline?: string;
@@ -28,7 +30,7 @@ export default function LpMissedSale({
   return (
     <section className="px-5 py-10 sm:px-6 sm:py-12">
       <div className="mx-auto max-w-6xl rounded-[var(--radius)] border border-[var(--line)] bg-[var(--wash)] p-6 shadow-sm sm:p-10">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--marigold)]">
+        <p className="text-xs font-medium text-[var(--marigold)]">
           {eyebrow}
         </p>
         <h2 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl lg:text-[clamp(2rem,3vw,2.75rem)]">
@@ -52,9 +54,7 @@ export default function LpMissedSale({
                 {step}
               </span>
               {i < flow.length - 1 ? (
-                <span aria-hidden className="hidden text-[var(--muted)] sm:inline">
-                  →
-                </span>
+                <ArrowRight aria-hidden className="hidden size-4 shrink-0 text-[var(--muted)] sm:block" />
               ) : null}
             </li>
           ))}

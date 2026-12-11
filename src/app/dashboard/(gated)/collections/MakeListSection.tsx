@@ -15,7 +15,7 @@ export default function MakeListSection({
 
   return (
     <section className="dash-card px-4 py-3">
-      <h2 className="text-xs font-bold uppercase tracking-[0.08em] text-[var(--muted)]">Make list</h2>
+      <h2 className="text-xs font-semibold text-[var(--muted)]">Make list</h2>
       {skus.length === 0 ? (
         <p className="mt-1 text-sm text-[var(--muted)]">No items</p>
       ) : (

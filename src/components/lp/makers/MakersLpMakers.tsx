@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { HOME_EYEBROW, HOME_H2, HOME_HEADING_FONT, HOME_TEXT_LINK, HOME_WRAP } from "@/components/lp/makers/makers-lp-styles";
 
 const STORIES = "/testimonials-and-gallery";
@@ -9,14 +10,15 @@ export default function MakersLpMakers() {
     <section id="makers" className={`${HOME_WRAP} scroll-mt-6 py-16 md:py-[100px]`}>
       <div className="mb-7 items-end justify-between gap-9 md:mb-10 md:flex">
         <div className="max-w-[720px]">
-          <p className={HOME_EYEBROW}>THE PEOPLE BEHIND THE PRODUCTS</p>
+          <p className={HOME_EYEBROW}>The people behind the products</p>
           <h2 className={HOME_H2}>Made for Makers. Backed by Their Experiences.</h2>
           <p className="mt-5 text-base text-[var(--muted)]">
             See how makers are using Vendl, explore real shops and get a closer look at the tools behind the platform.
           </p>
         </div>
-        <Link href={STORIES} className={`${HOME_TEXT_LINK} mt-5 inline-block md:mt-0`}>
-          Meet our makers ↗
+        <Link href={STORIES} className={`${HOME_TEXT_LINK} mt-5 md:mt-0`}>
+          Meet our makers
+          <ArrowUpRight aria-hidden className="size-4 shrink-0" />
         </Link>
       </div>
       <div className="grid gap-8 lg:grid-cols-[1.65fr_1fr] lg:gap-6">
@@ -30,13 +32,17 @@ export default function MakersLpMakers() {
             className="h-full min-h-[350px] w-full object-cover md:min-h-[390px]"
           />
           <div className="px-5 py-6 md:px-7 md:py-9">
-            <p className="mb-5 text-[11px] font-bold tracking-[0.15em] text-[#b4c2ad]">FLETCHERBROOK SMALL FARM</p>
+            <p className="mb-5 text-xs font-medium text-[#b4c2ad]">Fletcherbrook Small Farm</p>
             <blockquote className={`${HOME_HEADING_FONT} mb-7 text-[22px] leading-[1.25] md:text-[26px]`}>
               “The team has made it feel like a real partnership. It feels like we’re on this journey together.”
             </blockquote>
             <p className="text-[13px] text-[#b4c2ad]">The Fletchers · Donnybrook, WA</p>
-            <Link href={`${STORIES}#fletcherbrook`} className="mt-5 block text-sm text-[var(--marigold)] hover:underline">
-              Read their story ↗
+            <Link
+              href={`${STORIES}#fletcherbrook`}
+              className="mt-5 inline-flex items-center gap-1.5 text-sm text-[var(--marigold)] hover:underline"
+            >
+              Read their story
+              <ArrowUpRight aria-hidden className="size-3.5 shrink-0" />
             </Link>
           </div>
         </article>
@@ -53,8 +59,9 @@ export default function MakersLpMakers() {
             “Thank you for making a great platform we can use to make payments easier.”
           </blockquote>
           <p className="text-[13px] text-[var(--muted)]">Jacaranda Hill Farm · Fairbridge, WA</p>
-          <Link href={`${STORIES}#jacaranda-hill`} className={`${HOME_TEXT_LINK} mt-4 inline-block`}>
-            Read their story ↗
+          <Link href={`${STORIES}#jacaranda-hill`} className={`${HOME_TEXT_LINK} mt-4`}>
+            Read their story
+            <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </Link>
         </article>
       </div>

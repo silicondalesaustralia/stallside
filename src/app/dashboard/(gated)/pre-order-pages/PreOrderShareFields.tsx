@@ -56,7 +56,7 @@ export default function PreOrderShareFields({
             </div>
           )}
           <div className="space-y-1 border-t border-[var(--line)] px-3 py-2">
-            <p className="text-[10px] uppercase tracking-wide text-[var(--muted)]">
+            <p className="text-[11px] text-[var(--muted)]">
               {APP_DOMAIN}
             </p>
             <p className="line-clamp-2 text-sm font-semibold leading-snug">

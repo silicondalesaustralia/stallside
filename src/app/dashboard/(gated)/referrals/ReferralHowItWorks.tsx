@@ -24,7 +24,7 @@ export default function ReferralHowItWorks() {
       <ol className="mt-3 grid gap-4 sm:grid-cols-2">
         {STEPS.map((step, i) => (
           <li key={step.title} className="flex gap-3">
-            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--field)] text-sm font-bold text-[var(--ink-on-dark)]">
+            <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--field)] text-sm font-semibold text-[var(--ink-on-dark)]">
               {i + 1}
             </span>
             <span>

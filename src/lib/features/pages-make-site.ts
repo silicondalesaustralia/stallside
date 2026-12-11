@@ -5,8 +5,8 @@ export const MAKE_SITE_FEATURES: FeaturePage[] = [
     slug: "costing",
     title: "Recipes & costing",
     menuBlurb: "Materials, labour, overheads and margin.",
-    eyebrow: "WHAT DOES IT COST TO MAKE?",
-    plan: "PRO",
+    eyebrow: "What does it cost to make?",
+    plan: "Pro",
     metaTitle: "Recipes & costing · Vendl",
     metaDescription:
       "Bring materials, packaging, labour and overheads into one calculation. Cost batches and set a price with your margin in mind.",
@@ -42,8 +42,8 @@ export const MAKE_SITE_FEATURES: FeaturePage[] = [
     slug: "website",
     title: "Web Studio",
     menuBlurb: "Pages, blog and your own domain.",
-    eyebrow: "YOUR OWN WEBSITE",
-    plan: "PRO",
+    eyebrow: "Your own website",
+    plan: "Pro",
     metaTitle: "Web Studio · Vendl",
     metaDescription:
       "Build your website with Web Studio — pages, blog, custom domain, reviews, tags and pixels on Pro.",

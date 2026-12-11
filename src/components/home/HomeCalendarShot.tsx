@@ -47,7 +47,7 @@ export default function HomeCalendarShot({ showSocial }: { showSocial: boolean }
       </div>
       <div className="mt-3 grid grid-cols-7 overflow-hidden rounded-md border border-[var(--line)] text-[8px] sm:text-[9px]">
         {WEEKDAYS.map((d) => (
-          <p key={d} className="border-b border-[var(--line)] py-1 text-center font-bold uppercase text-[var(--muted)]">
+          <p key={d} className="border-b border-[var(--line)] py-1 text-center font-semibold text-[var(--muted)]">
             {d}
           </p>
         ))}

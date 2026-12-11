@@ -38,7 +38,7 @@ export default function StandPaymentToggles({
   return (
     <div className="flex flex-col divide-y divide-[var(--line)]">
       <div>
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           At pickup
         </p>
         <CheckoutPaymentRow
@@ -81,7 +81,7 @@ export default function StandPaymentToggles({
       </div>
 
       <div className="pt-3">
-        <p className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
+        <p className="text-xs font-semibold text-[var(--muted)]">
           Card &amp; wallets
         </p>
         <CheckoutPaymentRow

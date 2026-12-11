@@ -7,9 +7,9 @@ import { chooseWelcome } from "./actions";
 type Props = { proFirst: boolean; currency: string | null; interval: string | null };
 
 const PRIMARY =
-  "inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-pill)] bg-[var(--leaf)] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[var(--leaf-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--leaf)]";
+  "inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-pill)] bg-[var(--leaf)] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--leaf-dark)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--leaf)]";
 const SECONDARY =
-  "inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-pill)] border border-[var(--line)] bg-white px-6 py-3 text-sm font-semibold text-[var(--field)] transition hover:border-[var(--field)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--leaf)]";
+  "inline-flex min-h-11 w-full items-center justify-center rounded-[var(--radius-pill)] border border-[var(--line)] bg-white px-6 py-3 text-sm font-semibold text-[var(--field)] transition-colors hover:border-[var(--field)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--leaf)]";
 
 /** Free first and primary; "Choose Pro" signups (proFirst) get Pro as the primary card instead. */
 export default function WelcomeChoiceCards({ proFirst, currency, interval }: Props) {

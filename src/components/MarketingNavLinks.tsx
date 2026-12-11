@@ -14,8 +14,8 @@ export default function MarketingNavLinks({
 }) {
   const linkClass =
     variant === "dark"
-      ? "text-sm font-medium text-[var(--ink-on-dark)]/80 transition hover:text-[var(--ink-on-dark)]"
-      : "text-sm font-medium text-[var(--muted)] transition hover:text-[var(--ink)]";
+      ? "text-sm font-medium text-[var(--ink-on-dark)]/80 transition-colors hover:text-[var(--ink-on-dark)]"
+      : "text-sm font-medium text-[var(--muted)] transition-colors hover:text-[var(--ink)]";
 
   return (
     <nav

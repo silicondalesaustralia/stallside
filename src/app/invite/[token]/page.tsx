@@ -123,7 +123,7 @@ export default async function LifetimeInvitePage({
         </label>
         <button
           type="submit"
-          className="rounded-[var(--radius-pill)] bg-[var(--leaf)] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[var(--leaf-dark)]"
+          className="rounded-[var(--radius-pill)] bg-[var(--leaf)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--leaf-dark)]"
         >
           Claim Pro-for-life
         </button>

@@ -66,17 +66,17 @@ export default function DashboardNextCard({
   return (
     <div className="relative flex min-h-[205px] flex-[1.5] overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-[var(--field)] to-[var(--leaf-dark)] p-6 text-[var(--ink-on-dark)] shadow-[0_0_38px_-18px_rgb(23_54_31_/_0.5)]">
       <div className="flex min-w-0 flex-1 flex-col">
-        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-[var(--marigold)]">
+        <p className="text-xs font-semibold text-[var(--marigold)]">
           Your next move
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-[23px] font-bold leading-tight">
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-[23px] font-semibold leading-tight">
           {move.title}
         </h2>
         <p className="mt-3 text-sm text-[var(--ink-on-dark)]/75">{move.body}</p>
         <div className="mt-auto flex flex-col gap-2 pt-4">
           <Link
             href={move.href}
-            className="inline-flex w-fit rounded-full bg-[var(--marigold)] px-5 py-2.5 text-sm font-bold text-[var(--field)]"
+            className="inline-flex w-fit rounded-full bg-[var(--marigold)] px-5 py-2.5 text-sm font-semibold text-[var(--field)]"
           >
             {move.cta}
           </Link>
@@ -95,7 +95,7 @@ export default function DashboardNextCard({
           <div key={label} className="flex gap-3" style={{ flex: i < 3 ? 1 : 0 }}>
             <div className="flex flex-col items-center">
               <span
-                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-bold ${
+                className={`flex h-7 w-7 items-center justify-center rounded-full text-[11px] font-semibold ${
                   i === active
                     ? "bg-[var(--marigold)] text-[var(--field)]"
                     : done[i]

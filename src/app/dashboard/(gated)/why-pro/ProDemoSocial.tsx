@@ -13,7 +13,7 @@ export default function ProDemoSocial({ socialReady }: { socialReady: boolean })
             Turn what you make into content you can share
           </h3>
           {socialReady ? null : (
-            <span className="rounded-full border border-[var(--line)] px-2 py-0.5 text-xs font-bold text-[var(--muted)]">
+            <span className="rounded-full border border-[var(--line)] px-2 py-0.5 text-xs font-semibold text-[var(--muted)]">
               COMING SOON
             </span>
           )}

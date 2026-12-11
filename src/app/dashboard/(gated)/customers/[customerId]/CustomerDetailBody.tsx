@@ -59,7 +59,7 @@ export default function CustomerDetailBody({
               Customers
             </Link>
           </p>
-          <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+          <h1 className="mt-1 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight">
             {customer.name || customer.email || "Customer"}
           </h1>
           <p className="mt-1 text-[var(--muted)]">

@@ -7,10 +7,10 @@ import { HOME_EYEBROW, HOME_H2, HOME_WRAP } from "@/components/home/home-styles"
 
 export default function HomePlatform({ showSocial }: { showSocial: boolean }) {
   return (
-    <section id="platform" className={`${HOME_WRAP} scroll-mt-6 py-16 md:py-[100px]`}>
-      <div className="mb-7 items-end gap-16 md:mb-10 md:flex lg:gap-28">
+    <section id="platform" className={`${HOME_WRAP} scroll-mt-6 py-16 md:py-24`}>
+      <div className="mb-8 items-end gap-16 md:mb-10 md:flex lg:gap-28">
         <div>
-          <p className={HOME_EYEBROW}>YOUR BUSINESS, ALL TOGETHER</p>
+          <p className={HOME_EYEBROW}>Your business, all together</p>
           <h2 className={HOME_H2}>
             From the workbench
             <br />

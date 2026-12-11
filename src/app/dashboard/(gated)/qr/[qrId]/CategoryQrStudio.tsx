@@ -104,7 +104,7 @@ export default function CategoryQrStudio({
           <button
             type="submit"
             disabled={pending}
-            className="self-start rounded-full bg-[var(--field)] px-4 py-2 text-sm font-bold text-[var(--ink-on-dark)] disabled:opacity-60"
+            className="self-start rounded-full bg-[var(--field)] px-4 py-2 text-sm font-semibold text-[var(--ink-on-dark)] disabled:opacity-60"
           >
             {pending ? "Saving…" : "Save name"}
           </button>

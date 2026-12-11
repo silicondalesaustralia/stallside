@@ -91,7 +91,7 @@ export default function HeroOwnerPhoneAlert() {
 
   return (
     <div className="flex w-full max-w-[180px] flex-col items-center gap-1">
-      <p className="text-[10px] font-semibold tracking-wide text-[var(--ink-on-dark)]/55 uppercase">
+      <p className="text-[10px] font-medium text-[var(--ink-on-dark)]/55">
         Owner phone
       </p>
       <DemoPhoneFrame

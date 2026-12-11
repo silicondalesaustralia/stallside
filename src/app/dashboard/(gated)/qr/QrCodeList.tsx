@@ -15,7 +15,7 @@ const COLUMNS: DataColumn[] = [
 export default function QrCodeList({ codes }: { codes: OwnerQrCode[] }) {
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-[11px] font-bold uppercase tracking-[0.12em] text-[var(--muted)]">QR codes for pages</h2>
+      <h2 className="text-xs font-semibold text-[var(--muted)]">QR codes for pages</h2>
       {codes.length === 0 ? (
         <div className="dash-card px-4 py-10 text-center text-sm text-[var(--muted)]">
           None yet. Make one for a category shelf, a product, a menu or your checkout.

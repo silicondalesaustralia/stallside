@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Check } from "lucide-react";
 
 const SETTINGS = [
   { label: "Layout", value: "Classic" },
@@ -19,7 +20,7 @@ export default function HomeProductEditorShot() {
       className="pointer-events-none absolute bottom-3 right-4 hidden w-[340px] rotate-[2.5deg] select-none overflow-hidden rounded-lg border border-[#d9d5c9] bg-white shadow-[0_18px_45px_#17361f30] sm:block lg:w-[380px]"
     >
       <div className="flex items-center gap-1.5 border-b border-[var(--line)] bg-[var(--panel)] px-2.5 py-1.5 text-[8px] font-semibold text-[var(--field)]">
-        <span className="rounded-[var(--radius-pill)] bg-[var(--field)] px-2 py-0.5 text-white">EDITING</span>
+        <span className="rounded-[var(--radius-pill)] bg-[var(--field)] px-2 py-0.5 text-white">Editing</span>
         <span className="rounded-[var(--radius-pill)] border border-[var(--line)] bg-white px-2 py-0.5">Product page ▾</span>
       </div>
       <div className="flex">
@@ -59,7 +60,7 @@ export default function HomeProductEditorShot() {
                   t.on ? "border-[var(--leaf)] bg-[var(--leaf)] text-white" : "border-[var(--line)] bg-white"
                 }`}
               >
-                {t.on ? "✓" : ""}
+                {t.on ? <Check aria-hidden className="size-2" strokeWidth={4} /> : null}
               </span>
               {t.label}
             </p>

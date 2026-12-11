@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 
 /** Title row for dashboard list and detail pages: optional back link, title, badges, actions. */
 export default function PageHeader({
@@ -24,11 +25,11 @@ export default function PageHeader({
             href={backHref}
             className="mb-1 inline-flex items-center gap-1 text-sm font-semibold text-[var(--muted)] hover:text-[var(--field)]"
           >
-            <span aria-hidden>←</span> {backLabel ?? "Back"}
+            <ArrowLeft aria-hidden className="size-4" /> {backLabel ?? "Back"}
           </Link>
         ) : null}
         <div className="flex flex-wrap items-center gap-2">
-          <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight">
+          <h1 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight">
             {title}
           </h1>
           {badges}

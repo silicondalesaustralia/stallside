@@ -26,7 +26,7 @@ export default function HomeSocialPostShot() {
         </p>
       </div>
       <div className="px-3 pb-3">
-        <p className="mb-1 text-[8px] font-bold uppercase text-[#888]">Posting method</p>
+        <p className="mb-1 text-[9px] font-medium text-[#888]">Posting method</p>
         <div className="mb-2.5 grid grid-cols-2 gap-1.5 text-[9px]">
           <span className="rounded border-2 border-black px-2 py-1 font-semibold text-[#333]">● Automatic</span>
           <span className="rounded border border-[#ddd] px-2 py-1 text-[#888]">○ Manual</span>

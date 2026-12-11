@@ -1,5 +1,6 @@
 "use client";
 
+import { ArrowDown, ArrowUp } from "lucide-react";
 import { useState } from "react";
 import {
   createDefaultDocument,
@@ -168,7 +169,7 @@ export default function EmailBlockEditor({
 
       <div className="grid gap-2 rounded-lg border border-[var(--line)] bg-white p-3 sm:grid-cols-3 lg:grid-cols-5">
         <div className="flex flex-wrap items-center justify-between gap-2 sm:col-span-3 lg:col-span-5">
-          <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Brand colours</p>
+          <p className="text-xs font-semibold text-[var(--muted)]">Brand colours</p>
           {siteBrand ? (
             <button
               type="button"
@@ -315,16 +316,16 @@ export default function EmailBlockEditor({
                 >
                   ⋮⋮
                 </button>
-                <span className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">
+                <span className="text-xs font-semibold text-[var(--muted)]">
                   {BLOCK_LABEL[block.type]}
                 </span>
               </div>
               <div className="flex gap-1">
                 <button type="button" className="rounded border border-[var(--line)] px-2 py-0.5 text-xs" onClick={() => move(i, -1)} disabled={i === 0}>
-                  ↑
+                  <ArrowUp aria-hidden className="size-3.5" />
                 </button>
                 <button type="button" className="rounded border border-[var(--line)] px-2 py-0.5 text-xs" onClick={() => move(i, 1)} disabled={i === blocks.length - 1}>
-                  ↓
+                  <ArrowDown aria-hidden className="size-3.5" />
                 </button>
                 <button
                   type="button"
