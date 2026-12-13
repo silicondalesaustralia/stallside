@@ -38,7 +38,7 @@ export default function FeaturedOnPage() {
         <ul className="mt-10 flex flex-wrap items-center gap-6">
           {FEATURED_ON_BADGES.map((badge) => (
             <li key={badge.href}>
-              <a href={badge.href} rel={badge.rel}>
+              <a href={badge.href} rel={badge.rel} target={badge.target}>
                 {/* External directory badges must load from their host. */}
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
