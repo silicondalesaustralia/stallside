@@ -47,6 +47,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/stall/community-fridges",
     "/about",
     "/testimonials-and-gallery",
+    "/featured-on",
     "/contact",
     "/privacy",
     "/terms",

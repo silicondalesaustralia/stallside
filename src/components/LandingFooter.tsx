@@ -22,6 +22,7 @@ const PRODUCT = [
 const COMPANY = [
   { href: "/about", label: "About" },
   { href: "/testimonials-and-gallery", label: "Testimonials & gallery" },
+  { href: "/featured-on", label: "Featured on" },
   { href: "/farms-stand-news", label: "News" },
   { href: "/guides", label: "Guides" },
   { href: "/contact", label: "Contact" },
