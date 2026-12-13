@@ -4,8 +4,9 @@ export type FeaturedOnBadge = {
   imgSrc: string;
   alt: string;
   width: number;
-  height: number;
+  height?: number;
   rel?: string;
+  target?: "_blank";
 };
 
 export const FEATURED_ON_BADGES: readonly FeaturedOnBadge[] = [
@@ -16,5 +17,14 @@ export const FEATURED_ON_BADGES: readonly FeaturedOnBadge[] = [
     width: 160,
     height: 44,
     rel: "dofollow",
+  },
+  {
+    href: "https://fazier.com/launches/vendl.app",
+    imgSrc:
+      "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light",
+    alt: "Fazier badge",
+    width: 250,
+    target: "_blank",
+    rel: "noopener noreferrer",
   },
 ];
