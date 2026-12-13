@@ -8,10 +8,11 @@ import {
 import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
 
 const linkClass =
-  "text-sm text-[var(--ink-on-dark)]/75 transition hover:text-[var(--ink-on-dark)]";
+  "text-sm text-[var(--ink-on-dark)]/75 transition-colors hover:text-[var(--ink-on-dark)]";
 
 const PRODUCT = [
-  { href: "/demo", label: "Try Demo" },
+  { href: "/sell", label: "What you make" },
+  { href: "/features", label: "Product Features" },
   { href: "/stall", label: "Stall" },
   { href: "/pre-orders", label: "Pre-orders" },
   { href: "/#pricing", label: "Pricing" },
@@ -21,6 +22,7 @@ const PRODUCT = [
 const COMPANY = [
   { href: "/about", label: "About" },
   { href: "/testimonials-and-gallery", label: "Testimonials & gallery" },
+  { href: "/featured-on", label: "Featured on" },
   { href: "/farms-stand-news", label: "News" },
   { href: "/guides", label: "Guides" },
   { href: "/contact", label: "Contact" },
@@ -69,7 +71,7 @@ function LinkList({
 
 export default function LandingFooter() {
   return (
-    <footer className="bg-[var(--field)] px-6 py-10 text-[var(--ink-on-dark)]">
+    <footer className="bg-[var(--field)] px-6 py-12 text-[var(--ink-on-dark)]">
       <div className="mx-auto flex max-w-6xl flex-col gap-10">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <BrandLockup variant="dark" href="/" />
@@ -82,7 +84,7 @@ export default function LandingFooter() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`${APP_NAME} on ${social.label}`}
-                className="text-[var(--ink-on-dark)]/70 transition hover:text-[var(--ink-on-dark)]"
+                className="text-[var(--ink-on-dark)]/70 transition-colors hover:text-[var(--ink-on-dark)]"
               >
                 <FooterSocialIcon path={social.path} className="size-5" />
               </a>
