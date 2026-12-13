@@ -9,6 +9,16 @@ export type FeaturedOnBadge = {
   target?: "_blank";
 };
 
+export const FAZIER_FEATURED_BADGE: FeaturedOnBadge = {
+  href: "https://fazier.com/launches/vendl.app",
+  imgSrc:
+    "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light",
+  alt: "Fazier badge",
+  width: 250,
+  target: "_blank",
+  rel: "noopener noreferrer",
+};
+
 export const FEATURED_ON_BADGES: readonly FeaturedOnBadge[] = [
   {
     href: "https://thesaasdir.com/product/vendl?ref=badge",
@@ -18,13 +28,5 @@ export const FEATURED_ON_BADGES: readonly FeaturedOnBadge[] = [
     height: 44,
     rel: "dofollow",
   },
-  {
-    href: "https://fazier.com/launches/vendl.app",
-    imgSrc:
-      "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light",
-    alt: "Fazier badge",
-    width: 250,
-    target: "_blank",
-    rel: "noopener noreferrer",
-  },
+  FAZIER_FEATURED_BADGE,
 ];

@@ -6,6 +6,7 @@ import {
   FooterSocialIcon,
 } from "@/components/footer-socials";
 import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
+import { FAZIER_FEATURED_BADGE } from "@/lib/featured-on";
 
 const linkClass =
   "text-sm text-[var(--ink-on-dark)]/75 transition-colors hover:text-[var(--ink-on-dark)]";
@@ -109,6 +110,21 @@ export default function LandingFooter() {
             <LinkList items={LEGAL} />
           </FooterColumn>
         </nav>
+
+        <a
+          href={FAZIER_FEATURED_BADGE.href}
+          target={FAZIER_FEATURED_BADGE.target}
+          rel={FAZIER_FEATURED_BADGE.rel}
+          className="inline-block"
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={FAZIER_FEATURED_BADGE.imgSrc}
+            alt={FAZIER_FEATURED_BADGE.alt}
+            width={FAZIER_FEATURED_BADGE.width}
+            height={FAZIER_FEATURED_BADGE.height}
+          />
+        </a>
       </div>
     </footer>
   );
