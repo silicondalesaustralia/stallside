@@ -48,6 +48,12 @@ import {
   CART_MIX_TAKE_NOW_PREORDER,
   type PreOrderPaymentTiming,
 } from "@/lib/pre-order";
+import {
+  applyPageScheduleToCard,
+  cartScheduleToFields,
+  type CartPreOrderPageSchedule,
+} from "@/lib/pre-order-page-schedule";
+import { DEFAULT_TIMEZONE } from "@/lib/stand-timezone";
 import { cartLineKey, unitPriceWithOptions } from "@/lib/product-options";
 import {
   formatTierSaving,
@@ -136,6 +142,8 @@ export default function StandCartCheckout({
   upsell = null,
   preOrderUpsell = null,
   pagePreOrderUpsells = [],
+  preOrderPages = [],
+  timeZone = DEFAULT_TIMEZONE,
   upsellRules = NO_UPSELL_RULES,
   discountChannel = null,
   discountCodesEnabled = true,
@@ -166,6 +174,9 @@ export default function StandCartCheckout({
   upsell?: CartUpsellConfig | null;
   preOrderUpsell?: CartUpsellConfig | null;
   pagePreOrderUpsells?: PagePreOrderUpsell[];
+  /** Active pre-order pages so cart lines can show the page they came from. */
+  preOrderPages?: CartPreOrderPageSchedule[];
+  timeZone?: string;
   upsellRules?: UpsellRule[];
   /** Set when the business has live discounts (code or automatic) for this channel. */
   discountChannel?: DiscountChannel | null;
@@ -219,10 +230,28 @@ export default function StandCartCheckout({
   }
 
   const lines = useMemo(() => {
+    const pageById = new Map(preOrderPages.map((p) => [p.id, p]));
     return cartLines
       .map((line) => {
-        const product = products.find((p) => p.id === line.productId);
-        if (!product) return null;
+        const raw = products.find((p) => p.id === line.productId);
+        if (!raw) return null;
+        let page = line.preOrderPageId
+          ? pageById.get(line.preOrderPageId) ?? null
+          : null;
+        if (!page && raw.isPreOrder) {
+          const candidates = preOrderPages.filter((p) =>
+            p.productIds.includes(raw.id),
+          );
+          if (candidates.length === 1) page = candidates[0];
+          else if (line.collectionAtMs != null) {
+            page =
+              candidates.find((p) => p.collectionAtMs === line.collectionAtMs) ??
+              null;
+          }
+        }
+        const product = page
+          ? applyPageScheduleToCard(raw, cartScheduleToFields(page), timeZone)
+          : raw;
         const deltas = product.optionGroups.map((g, i) => {
           const choice = g.choices.find((c) => c.id === line.choiceIds[i]);
           return choice?.priceDeltaCents ?? 0;
@@ -314,6 +343,7 @@ export default function StandCartCheckout({
         return {
           key: `${cartLineKey(line.productId, line.choiceIds, line.variantId)}${asUpsell ? "|u" : ""}`,
           product,
+          preOrderPageId: page?.id ?? line.preOrderPageId,
           variantId: variant?.id,
           maxStock: variant?.stockQuantity ?? product.stockQuantity,
           quantity: line.quantity,
@@ -327,7 +357,16 @@ export default function StandCartCheckout({
         };
       })
       .filter((l): l is NonNullable<typeof l> => Boolean(l));
-  }, [products, cartLines, upsell, preOrderUpsell, pagePreOrderUpsells, upsellRules]);
+  }, [
+    products,
+    cartLines,
+    upsell,
+    preOrderUpsell,
+    pagePreOrderUpsells,
+    preOrderPages,
+    timeZone,
+    upsellRules,
+  ]);
 
   const preOrderOnly =
     lines.length > 0 && lines.every((l) => l.product.isPreOrder);
@@ -357,6 +396,7 @@ export default function StandCartCheckout({
     quantity: l.quantity,
     choiceIds: l.choiceIds,
     asUpsell: l.asUpsell || undefined,
+    preOrderPageId: l.preOrderPageId || undefined,
   }));
   const discount = useCartDiscount({
     standSlug,
@@ -679,6 +719,7 @@ export default function StandCartCheckout({
               currency={currency}
               siteStyle={siteStyle}
               onAdd={() => {
+                const from = cartLines.find((l) => l.preOrderPageId);
                 persist([
                   ...cartLines,
                   {
@@ -686,6 +727,12 @@ export default function StandCartCheckout({
                     quantity: 1,
                     choiceIds: [],
                     asUpsell: true,
+                    ...(from?.preOrderPageId
+                      ? {
+                          preOrderPageId: from.preOrderPageId,
+                          collectionAtMs: from.collectionAtMs,
+                        }
+                      : {}),
                   },
                 ]);
               }}

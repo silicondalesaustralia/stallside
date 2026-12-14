@@ -13,6 +13,10 @@ export type CartLine = {
   choiceIds: string[];
   /** Priced via stand upsell override (ignore tiers). */
   asUpsell?: boolean;
+  /** Pre-order page this line was added from; checkout uses that page's schedule. */
+  preOrderPageId?: string;
+  /** Collection instant from that page (client conflict checks). */
+  collectionAtMs?: number;
 };
 
 /** @deprecated Prefer CartLine[]; kept for gradual migration. */
@@ -72,12 +76,16 @@ function normalizeLines(raw: unknown): CartLine[] {
         : [];
       if (!productId || !Number.isInteger(quantity) || quantity <= 0) continue;
       const variantId = String((line as CartLine).variantId ?? "");
+      const preOrderPageId = String((line as CartLine).preOrderPageId ?? "");
+      const collectionAtMs = Number((line as CartLine).collectionAtMs);
       out.push({
         productId,
         ...(variantId ? { variantId } : {}),
         quantity,
         choiceIds,
         asUpsell: Boolean((line as CartLine).asUpsell),
+        ...(preOrderPageId ? { preOrderPageId } : {}),
+        ...(Number.isFinite(collectionAtMs) ? { collectionAtMs } : {}),
       });
     }
     return out;
@@ -174,6 +182,7 @@ export function addToStandCart(
   maxStock: number,
   choiceIds: string[] = [],
   variantId?: string,
+  opts?: { preOrderPageId?: string; collectionAtMs?: number; asUpsell?: boolean },
 ): CartLine[] {
   const lines = readStandCartLines(standSlug);
   const idx = lineIndex(lines, cartLineKey(productId, choiceIds, variantId));
@@ -183,17 +192,29 @@ export function addToStandCart(
     0,
     Math.min(maxStock - otherQty, currentLineQty + delta),
   );
+  const stamp = {
+    ...(opts?.preOrderPageId ? { preOrderPageId: opts.preOrderPageId } : {}),
+    ...(opts?.collectionAtMs != null ? { collectionAtMs: opts.collectionAtMs } : {}),
+    ...(opts?.asUpsell ? { asUpsell: true } : {}),
+  };
   const next = [...lines];
   if (nextLineQty <= 0) {
     if (idx >= 0) next.splice(idx, 1);
   } else if (idx >= 0) {
-    next[idx] = { ...next[idx], quantity: nextLineQty };
+    next[idx] = {
+      ...next[idx],
+      quantity: nextLineQty,
+      ...stamp,
+      preOrderPageId: opts?.preOrderPageId ?? next[idx].preOrderPageId,
+      collectionAtMs: opts?.collectionAtMs ?? next[idx].collectionAtMs,
+    };
   } else {
     next.push({
       productId,
       ...(variantId ? { variantId } : {}),
       quantity: nextLineQty,
       choiceIds: [...choiceIds],
+      ...stamp,
     });
   }
   writeStandCartLines(standSlug, next);

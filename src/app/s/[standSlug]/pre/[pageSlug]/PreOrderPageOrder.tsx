@@ -16,6 +16,7 @@ import SectionElement from "@/components/studio/SectionElement";
 
 export default function PreOrderPageOrder({
   standSlug,
+  pageId,
   currency,
   products,
   catalogProducts,
@@ -25,6 +26,7 @@ export default function PreOrderPageOrder({
   cardReady = true,
 }: {
   standSlug: string;
+  pageId: string;
   currency: string;
   products: PublicProductCard[];
   catalogProducts: PublicProductCard[];
@@ -76,6 +78,7 @@ export default function PreOrderPageOrder({
         picks,
         qtys,
         catalogProducts,
+        preOrderPageId: pageId,
       });
       if (!result.ok) {
         setError(result.error);

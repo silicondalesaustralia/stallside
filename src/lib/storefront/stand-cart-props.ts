@@ -21,6 +21,7 @@ import {
   standPagePreOrderUpsells,
   standPreOrderUpsell,
 } from "./cart-upsell-offers";
+import { standCartPreOrderPages } from "./cart-preorder-pages";
 import { loadUpsellRules, type UpsellChannel } from "@/lib/upsells/load-rules";
 import {
   hasLiveAutomaticDiscounts,
@@ -128,6 +129,8 @@ export async function loadStandCartData(
       upsell: standCartUpsell(stand),
       preOrderUpsell: standPreOrderUpsell(stand),
       pagePreOrderUpsells: await standPagePreOrderUpsells(stand),
+      preOrderPages: await standCartPreOrderPages(stand.id),
+      timeZone: stand.timezone,
       upsellRules: ownerIsPro ? await loadUpsellRules(stand.id, channel) : [],
       discountChannel: liveCodes || liveAutomatic ? channel : null,
       discountCodesEnabled: liveCodes,

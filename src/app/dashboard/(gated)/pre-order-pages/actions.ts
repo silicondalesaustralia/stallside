@@ -15,6 +15,7 @@ import { resolveAddonPricing } from "@/lib/preorder-upsell-pricing";
 import { upsertPreOrderAddonProduct } from "@/lib/preorder-upsell-addon";
 import { uploadPreOrderPageImage } from "@/lib/preorder-page-image-upload";
 import { clearOrphanedPreOrderFlags } from "@/lib/pre-order-pages/orphans";
+import { syncPageScheduleToProducts } from "@/lib/pre-order-pages/sync-products";
 import { deleteOwnerPreOrderPage } from "@/lib/pre-order-pages/service";
 
 async function resolvePageImageUrl(input: {
@@ -277,9 +278,11 @@ export async function createPreOrderPage(formData: FormData) {
       },
     });
 
-    await tx.product.updateMany({
-      where: { id: { in: productIds }, standId: stand.id },
-      data: schedule,
+    await syncPageScheduleToProducts(tx, {
+      standId: stand.id,
+      pageId: created.id,
+      productIds,
+      schedule,
     });
 
     return created;
@@ -433,9 +436,11 @@ export async function updatePreOrderPage(pageId: string, formData: FormData) {
         },
       },
     });
-    await tx.product.updateMany({
-      where: { id: { in: productIds }, standId: existing.standId },
-      data: schedule,
+    await syncPageScheduleToProducts(tx, {
+      standId: existing.standId,
+      pageId: existing.id,
+      productIds,
+      schedule,
     });
     await clearOrphanedPreOrderFlags(tx, removedIds);
   });

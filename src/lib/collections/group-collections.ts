@@ -31,6 +31,8 @@ export type CollectionOrderView = {
   /** Present when this order came from a shopper subscription cycle. */
   subscriptionOfferId?: string | null;
   subscriptionOfferTitle?: string | null;
+  /** Pre-order page the shopper ordered from, when known. */
+  preOrderPageId?: string | null;
   items: {
     id: string;
     productId?: string;

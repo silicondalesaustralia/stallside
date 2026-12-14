@@ -117,6 +117,8 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      // Belt-and-suspenders for the beta project; middleware also sets this for
+      // non-apex platform hosts (beta, staging leftovers, vercel previews).
       ...(process.env.VENDL_BETA_APP === "1"
         ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
         : []),

@@ -179,6 +179,7 @@ export async function createPendingSquareOrder(input: SquareCheckoutCartInput) {
       customerName: shopper.customerName || null,
       customerPhone: shopper.customerPhone,
       isPreOrder: Boolean(preOrderCart),
+      preOrderPageId: preOrderCart?.preOrderPageId ?? null,
       collectionAt: preOrderCart?.collectionAt ?? null,
       collectionNote: preOrderCart?.collectionNote ?? null,
       collectionStatus: preOrderCart ? CollectionStatus.ORDERED : null,

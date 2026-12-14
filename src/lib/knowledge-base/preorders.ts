@@ -42,7 +42,7 @@ export const preOrderArticles: KnowledgeArticle[] = [
     ],
     tips: [
       "Hide on business page is ticked by default, so these products only sell through this page's link and QR.",
-      "Saving a page copies its order window, payment option and handover onto its products. If a product is on two pages, the last saved page's settings win.",
+      "The same product can sit on more than one page (for example Friday business and Saturday delivery). Each page keeps its own collection day — shoppers see and check out with the page they opened.",
       "The Suburb / location you enter here also updates your business's location.",
       "If you connected Square before deposits were available, reconnect Square once so it can save shoppers' cards.",
     ],

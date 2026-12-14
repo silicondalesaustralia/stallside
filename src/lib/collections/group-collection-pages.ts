@@ -39,6 +39,9 @@ function scoreOrderToPage(
   order: CollectionOrderView,
   page: CollectionPageRef,
 ): number {
+  if (order.preOrderPageId) {
+    return order.preOrderPageId === page.id ? 10_000 : 0;
+  }
   const at = order.collectionAt;
   if (!at) return 0;
   const sameDay =

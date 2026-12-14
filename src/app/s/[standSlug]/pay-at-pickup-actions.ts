@@ -79,6 +79,7 @@ export async function placePayAtPickupOrder(input: {
             receiptEmail: customerEmail,
             ...orderLineFields(lineData, loaded.discountCents, loaded.taxRule),
             isPreOrder: true,
+            preOrderPageId: preOrderCart.preOrderPageId,
             collectionAt: preOrderCart.collectionAt,
             collectionNote: preOrderCart.collectionNote,
             collectionStatus: CollectionStatus.ORDERED,

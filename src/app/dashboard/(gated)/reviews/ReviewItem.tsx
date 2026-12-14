@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowUpRight, Check } from "lucide-react";
 import { deleteReview, emailReviewer, saveReviewReply, setReviewStatus } from "./actions";
 import { REVIEW_REPLY_MAX } from "@/lib/reviews/review-fields";
 import StatusPill, { type PillSpec } from "@/components/dashboard/ui/StatusPill";
@@ -54,7 +55,8 @@ export default function ReviewItem({
               <>
                 on{" "}
                 <a href={targetUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--ink)] underline hover:text-[var(--leaf)]">
-                  {productName} ↗
+                  {productName}
+                  <ArrowUpRight aria-hidden className="ml-0.5 inline size-3.5" />
                 </a>
               </>
             ) : (
@@ -64,7 +66,8 @@ export default function ReviewItem({
             <>
               about{" "}
               <a href={targetUrl} target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--ink)] underline hover:text-[var(--leaf)]">
-                your website ↗
+                your website
+                <ArrowUpRight aria-hidden className="ml-0.5 inline size-3.5" />
               </a>
             </>
           ) : (
@@ -78,7 +81,7 @@ export default function ReviewItem({
       <p className="text-sm text-[var(--muted)]">
         {r.customer ? <Link href={`/dashboard/customers/${r.customer.id}`} className="font-semibold underline">{name}</Link> : <span className="font-semibold">{name}</span>}
         {email ? ` · ${email}` : ""}
-        {r.verified ? <span className="ml-2 rounded-full bg-green-50 px-2 py-0.5 text-xs font-semibold text-green-800">✓ Verified buyer</span> : null}
+        {r.verified ? <span className="ml-2 rounded-full bg-green-50 px-2 py-0.5 text-xs font-semibold text-green-800"><Check aria-hidden className="mr-1 inline size-3" />Verified buyer</span> : null}
       </p>
 
       <div className="flex flex-wrap gap-2">
