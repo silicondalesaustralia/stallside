@@ -6,6 +6,8 @@ const materials = [
   { id: "flour", name: "Bread flour", supplier: "Bakers Supply" },
   { id: "choc", name: "Dark chocolate chips", supplier: null },
   { id: "butter", name: "Butter", supplier: null },
+  { id: "alexa-butter", name: "Butter (Alexa)", supplier: "Hills Wholesale" },
+  { id: "alexa-flour", name: "Bread flour (Alexa)", supplier: "Hills Wholesale" },
 ];
 
 describe("matchMaterial", () => {
@@ -16,7 +18,24 @@ describe("matchMaterial", () => {
     assert.equal(matchMaterial("Unsalted butter 500g", null, materials), "butter");
   });
 
-  it("returns null for unrelated lines", () => {
+  it("ignores parenthetical tags like (Alexa) when scoring", () => {
+    assert.equal(
+      matchMaterial("Butter 2kg", "Hills Wholesale Foods", [
+        { id: "alexa-butter", name: "Butter (Alexa)", supplier: "Hills Wholesale" },
+      ]),
+      "alexa-butter",
+    );
+    assert.equal(
+      matchMaterial("Bread flour 12.5kg", "Hills Wholesale Foods", [
+        { id: "alexa-flour", name: "Bread flour (Alexa)", supplier: "Hills Wholesale" },
+      ]),
+      "alexa-flour",
+    );
+  });
+
+  it("returns null for unrelated lines so the review can create a new material", () => {
     assert.equal(matchMaterial("Delivery fee", null, materials), null);
+    assert.equal(matchMaterial("Honey 500g", null, materials), null);
+    assert.equal(matchMaterial("Rolled oats 1kg", null, materials), null);
   });
 });

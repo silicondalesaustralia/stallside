@@ -57,6 +57,7 @@ export default function InvoiceLineCard({
               NEW,
               ...materials.map((m) => ({ id: m.id, label: m.name })),
             ]}
+            pinnedIds={[NEW.id]}
             selected={line.materialId ? [line.materialId] : []}
             multiple={false}
             placeholder="Choose…"

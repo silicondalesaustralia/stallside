@@ -35,7 +35,7 @@ export default function InvoiceLineRow({
         {line.confidence === "low" ? <p className="mt-1 text-xs text-amber-700">Hard to read — please check</p> : null}
       </td>
       <td className={`${tdClass} min-w-[11rem]`}>
-        <select className={cellInput} value={line.materialId} onChange={(e) => onChange({ materialId: e.target.value })}>
+        <select className={cellInput} value={line.materialId || ""} onChange={(e) => onChange({ materialId: e.target.value })}>
           <option value="">Choose…</option>
           <option value="new">+ New material</option>
           {materials.map((m) => (

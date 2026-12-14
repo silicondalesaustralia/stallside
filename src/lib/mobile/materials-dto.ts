@@ -32,10 +32,13 @@ function toMobileMaterial(m: MaterialRow, currency: string): MobileMaterial {
   };
 }
 
-/** Every material, as on the web Materials page. */
+/** Active materials, as on the web Materials page (archived are hidden from the list). */
 export async function loadMaterialsResponse(ownerId: string, stand: Stand): Promise<MaterialsResponse> {
   const [{ materials }, locale] = await Promise.all([loadCostContext(ownerId), loadStandLocale(stand)]);
-  return { ...locale, materials: materials.map((m) => toMobileMaterial(m, locale.currency)) };
+  return {
+    ...locale,
+    materials: materials.filter((m) => m.isActive).map((m) => toMobileMaterial(m, locale.currency)),
+  };
 }
 
 /** Active materials an invoice line can be matched to. */

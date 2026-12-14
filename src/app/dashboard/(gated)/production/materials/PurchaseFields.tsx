@@ -25,6 +25,10 @@ export default function PurchaseFields({
               </option>
             ))}
           </select>
+          <span className={hintClass}>
+            New material? Add it under <strong>Add a material</strong> below, then record the purchase here — or scan an
+            invoice and choose <strong>+ New material</strong> on the line.
+          </span>
         </label>
       )}
       <div className={labelClass}>

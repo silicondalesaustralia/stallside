@@ -11,6 +11,8 @@ type Props = {
   multiple: boolean;
   placeholder: string;
   onChange: (ids: string[]) => void;
+  /** Option ids that stay visible even while searching (e.g. "+ New material"). */
+  pinnedIds?: string[];
 };
 
 function summary(
@@ -31,6 +33,7 @@ export default function PickerField({
   multiple,
   placeholder,
   onChange,
+  pinnedIds,
 }: Props) {
   const [open, setOpen] = useState(false);
   return (
@@ -54,6 +57,7 @@ export default function PickerField({
         visible={open}
         title={label}
         options={options}
+        pinnedIds={pinnedIds}
         selected={selected}
         multiple={multiple}
         onChange={onChange}

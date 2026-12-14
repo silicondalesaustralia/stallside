@@ -81,4 +81,23 @@ describe("buildReview tax handling", () => {
     assert.equal(review.lines[0].totalCents, 2400);
     assert.equal(review.lines[0].taxCents, 400);
   });
+
+  it("unmatched material lines default to creating a new material", () => {
+    const review = buildReview(
+      invoice({
+        lines: [line("Honey 500g", 9.5), line("Rolled oats 1kg", 4.2, { packCount: 2, packSize: 1, packUnit: "KG" })],
+      }),
+      {
+        ...ctx("AUD", true),
+        materials: [{ id: "butter", name: "Butter (Alexa)", supplier: "Hills Wholesale" }],
+      },
+    );
+    assert.deepEqual(
+      review.lines.map((l) => ({ description: l.description, materialId: l.materialId, include: l.include })),
+      [
+        { description: "Honey 500g", materialId: "new", include: true },
+        { description: "Rolled oats 1kg", materialId: "new", include: true },
+      ],
+    );
+  });
 });

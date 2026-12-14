@@ -21,6 +21,8 @@ type Props = {
   multiple: boolean;
   onChange: (ids: string[]) => void;
   onClose: () => void;
+  /** Option ids that stay visible even while searching (e.g. "+ New material"). */
+  pinnedIds?: string[];
 };
 
 /** Full-screen searchable checklist for picking products or categories. */
@@ -32,11 +34,13 @@ export default function PickerSheet({
   multiple,
   onChange,
   onClose,
+  pinnedIds = [],
 }: Props) {
   const [query, setQuery] = useState("");
   const q = query.trim().toLowerCase();
+  const pinned = new Set(pinnedIds);
   const matches = q
-    ? options.filter((o) => o.label.toLowerCase().includes(q))
+    ? options.filter((o) => pinned.has(o.id) || o.label.toLowerCase().includes(q))
     : options;
   const chosen = new Set(selected);
 

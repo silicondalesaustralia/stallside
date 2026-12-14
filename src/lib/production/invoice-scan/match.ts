@@ -5,6 +5,8 @@ const STOP_WORDS = new Set(["the", "and", "with", "pack", "bag", "box", "of", "x
 function tokens(value: string): string[] {
   return value
     .toLowerCase()
+    // Ignore "(Alexa)" / other parenthetical tags so demo suffixes don't block matches.
+    .replace(/\([^)]*\)/g, " ")
     .replace(/[^a-z\s]/g, " ")
     .split(/\s+/)
     .filter((t) => t.length > 1 && !STOP_WORDS.has(t))

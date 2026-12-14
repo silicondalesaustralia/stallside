@@ -25,9 +25,9 @@ export default async function MaterialsPage({ searchParams }: { searchParams: Pr
   const { materials } = await loadCostContext(scope.ownerId);
   const active = materials.filter((m) => m.isActive);
   const lowCount = active.filter(isLowMaterial).length;
-  const packaging = materials.filter((m) => m.kind === "PACKAGING");
-  const shown = tab === "all" ? materials : tab === "packaging" ? packaging : materials.filter((m) => m.kind === "INGREDIENT");
-  const counts = { all: materials.length, ingredients: materials.length - packaging.length, packaging: packaging.length };
+  const packaging = active.filter((m) => m.kind === "PACKAGING");
+  const shown = tab === "all" ? active : tab === "packaging" ? packaging : active.filter((m) => m.kind === "INGREDIENT");
+  const counts = { all: active.length, ingredients: active.length - packaging.length, packaging: packaging.length };
 
   return (
     <ProductionShell
@@ -51,10 +51,10 @@ export default async function MaterialsPage({ searchParams }: { searchParams: Pr
         </details>
       ) : null}
 
-      {materials.length > 0 ? <MaterialsTabs active={tab} counts={counts} /> : null}
+      {active.length > 0 ? <MaterialsTabs active={tab} counts={counts} /> : null}
       <MaterialsTable rows={shown} currency={scope.stand.currency} />
 
-      <details className={cardClass} open={materials.length === 0}>
+      <details className={cardClass} open={active.length === 0}>
         <summary className="cursor-pointer font-semibold">Add a material</summary>
         <ActionForm action={saveMaterial} submitLabel="Add material" className="mt-3 flex flex-col gap-3">
           <MaterialFields defaultKind={tab === "packaging" ? "PACKAGING" : "INGREDIENT"} />
