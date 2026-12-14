@@ -115,6 +115,11 @@ export async function placePayAtPickupOrder(input: {
           .catch((error) => {
             console.error("Transactional SMS enqueue failed", error);
           }),
+        import("@/lib/stitchstack-order-hooks")
+          .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(order.id))
+          .catch((error) => {
+            console.error("Stitchstack order sync enqueue failed", error);
+          }),
         syncSaleToSquare({ ownerId: stand.ownerId, orderId: order.id, items }),
         linkOrderToCustomer({
           orderId: order.id,

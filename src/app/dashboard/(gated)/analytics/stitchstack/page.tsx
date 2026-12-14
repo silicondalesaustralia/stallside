@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 
 import { prisma } from "@/lib/prisma";
@@ -9,6 +10,10 @@ import {
   isStitchstackPartnerConfigured,
 } from "@/lib/stitchstack";
 import { saveStorefrontStitchstackPixel } from "@/lib/stitchstack-pixel";
+import {
+  needsStitchstackOrderBackfill,
+  syncStitchstackForOwner,
+} from "@/lib/stitchstack-sync";
 import { storefrontPublicUrl } from "@/lib/tenancy/public-url";
 
 /**
@@ -78,12 +83,37 @@ export default async function StitchstackAnalyticsHandoffPage() {
     });
 
     // Pixel-first: install Stitchstack collector on the seller site before SSO redirect.
+    let shouldBackfillOrders = false;
     if (result.pixel) {
       try {
+        const before = await prisma.storefront.findUnique({
+          where: { ownerId: owner.id },
+          select: { stitchstackPixel: true },
+        });
+        shouldBackfillOrders =
+          !before?.stitchstackPixel || needsStitchstackOrderBackfill(before.stitchstackPixel);
         await saveStorefrontStitchstackPixel(owner.id, businessName, result.pixel);
       } catch (installError) {
         console.error("[vendl] Stitchstack pixel install failed", installError);
       }
+    } else {
+      const existing = await prisma.storefront.findUnique({
+        where: { ownerId: owner.id },
+        select: { stitchstackPixel: true },
+      });
+      shouldBackfillOrders = needsStitchstackOrderBackfill(existing?.stitchstackPixel);
+    }
+
+    // Historical backfill on first enable / re-link (does not block SSO redirect).
+    if (shouldBackfillOrders) {
+      after(() =>
+        syncStitchstackForOwner(owner.id).catch((error) => {
+          console.error("[vendl] Stitchstack first-connect order backfill failed", {
+            ownerId: owner.id,
+            error,
+          });
+        }),
+      );
     }
 
     redirect(result.handoff_url);

@@ -100,6 +100,11 @@ export async function chargeOrderBalance(orderId: string, squareSourceId?: strin
       .catch((error) => {
         console.error("Transactional SMS fully-paid enqueue failed", error);
       });
+    void import("@/lib/stitchstack-order-hooks")
+      .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(order.id))
+      .catch((error) => {
+        console.error("Stitchstack order sync enqueue failed", error);
+      });
     return { ok: true };
   }
   if (order.paymentMethod === PaymentMethod.SQUARE) {
@@ -111,6 +116,11 @@ export async function chargeOrderBalance(orderId: string, squareSourceId?: strin
         )
         .catch((error) => {
           console.error("Transactional SMS fully-paid enqueue failed", error);
+        });
+      void import("@/lib/stitchstack-order-hooks")
+        .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(order.id))
+        .catch((error) => {
+          console.error("Stitchstack order sync enqueue failed", error);
         });
     }
     return squareResult;
@@ -165,6 +175,11 @@ export async function chargeOrderBalance(orderId: string, squareSourceId?: strin
         )
         .catch((error) => {
           console.error("Transactional SMS fully-paid enqueue failed", error);
+        });
+      void import("@/lib/stitchstack-order-hooks")
+        .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(order.id))
+        .catch((error) => {
+          console.error("Stitchstack order sync enqueue failed", error);
         });
       return { ok: true };
     }

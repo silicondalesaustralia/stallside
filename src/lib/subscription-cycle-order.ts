@@ -137,6 +137,11 @@ export async function createSubscriptionCycleOrder(
         .catch((error) => {
           console.error("Transactional SMS enqueue failed", error);
         }),
+      import("@/lib/stitchstack-order-hooks")
+        .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(order.id))
+        .catch((error) => {
+          console.error("Stitchstack order sync enqueue failed", error);
+        }),
     ]),
   );
   return order.id;

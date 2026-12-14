@@ -69,6 +69,11 @@ export async function advanceOwnerCollection(
       .catch((error) => {
         console.error("Transactional SMS fully-paid enqueue failed", error);
       });
+    void import("@/lib/stitchstack-order-hooks")
+      .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(order.id))
+      .catch((error) => {
+        console.error("Stitchstack order sync enqueue failed", error);
+      });
     revalidatePath("/dashboard/orders", "layout");
   }
   revalidatePath("/dashboard/collections", "layout");

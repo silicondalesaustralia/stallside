@@ -1,4 +1,5 @@
 import { STITCHSTACK_APP_URL } from "@/lib/stitchstack";
+import { stitchstackPartnerPost } from "@/lib/stitchstack-partner-http";
 import type { RangeKey } from "@/lib/date-range";
 
 export type StitchstackAnalyticsSnapshot = {
@@ -58,15 +59,11 @@ export async function fetchStitchstackAnalytics(input: {
   }
 
   try {
-    const response = await fetch(`${STITCHSTACK_APP_URL}/api/partners/vendl/analytics`, {
-      method: "POST",
-      headers: {
-        Authorization: `Bearer ${apiKey}`,
-        "Content-Type": "application/json",
-        Accept: "application/json",
-      },
-      body: JSON.stringify(body),
-      cache: "no-store",
+    const response = await stitchstackPartnerPost({
+      url: `${STITCHSTACK_APP_URL}/api/partners/vendl/analytics`,
+      apiKey,
+      accountId: input.externalAccountId,
+      body,
     });
     if (!response.ok) return null;
     const json = (await response.json()) as StitchstackAnalyticsSnapshot;

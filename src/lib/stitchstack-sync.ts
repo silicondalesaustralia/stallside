@@ -1,40 +1,19 @@
 import { Prisma } from "@/generated/prisma/client";
-import type { RangeKey } from "@/lib/date-range";
 import { prisma } from "@/lib/prisma";
 import { isStitchstackPartnerConfigured } from "@/lib/stitchstack";
-import {
-  fetchStitchstackAnalytics,
-  type StitchstackAnalyticsSnapshot,
-} from "@/lib/stitchstack-analytics";
-import { readStitchstackPixel, type StitchstackPixelConfig } from "@/lib/stitchstack-pixel-parse";
+import { fetchStitchstackAnalytics } from "@/lib/stitchstack-analytics";
+import { readStitchstackPixel } from "@/lib/stitchstack-pixel-parse";
 import { pushOrdersToStitchstack } from "@/lib/stitchstack-orders-sync";
+import {
+  needsStitchstackOrderBackfill,
+  readStoredStitchstackPixel,
+  type StitchstackAnalyticsRange,
+  type StoredStitchstackPixel,
+  type StitchstackSyncMeta,
+} from "@/lib/stitchstack-sync-meta";
 
-export type StitchstackAnalyticsRange = {
-  range: RangeKey;
-  fromParam?: string;
-  toParam?: string;
-};
-
-export type StitchstackSyncMeta = {
-  lastOrderSyncAt?: string;
-  lastAnalyticsSyncAt?: string;
-  analyticsCache?: StitchstackAnalyticsSnapshot & { fetchedAt: string };
-};
-
-export type StoredStitchstackPixel = StitchstackPixelConfig & StitchstackSyncMeta;
-
-export function readStoredStitchstackPixel(raw: unknown): StoredStitchstackPixel | null {
-  const pixel = readStitchstackPixel(raw);
-  if (!pixel || !raw || typeof raw !== "object" || Array.isArray(raw)) return null;
-  const obj = raw as Record<string, unknown>;
-  const meta: StitchstackSyncMeta = {};
-  if (typeof obj.lastOrderSyncAt === "string") meta.lastOrderSyncAt = obj.lastOrderSyncAt;
-  if (typeof obj.lastAnalyticsSyncAt === "string") meta.lastAnalyticsSyncAt = obj.lastAnalyticsSyncAt;
-  if (obj.analyticsCache && typeof obj.analyticsCache === "object") {
-    meta.analyticsCache = obj.analyticsCache as StitchstackSyncMeta["analyticsCache"];
-  }
-  return { ...pixel, ...meta };
-}
+export type { StitchstackAnalyticsRange, StoredStitchstackPixel, StitchstackSyncMeta };
+export { needsStitchstackOrderBackfill, readStoredStitchstackPixel };
 
 async function saveStoredPixel(ownerId: string, stored: StoredStitchstackPixel) {
   await prisma.storefront.updateMany({
@@ -45,11 +24,8 @@ async function saveStoredPixel(ownerId: string, stored: StoredStitchstackPixel) 
 
 /**
  * Bidirectional sync for one owner:
- * Vendl → SS orders (incremental after first full push)
+ * Vendl → SS orders (full history on first sync, then incremental by watermark)
  * SS → Vendl pixel analytics cache (matches dashboard date picker when provided)
- *
- * Orders push even when the storefront pixel JSON is missing — Sync now / cron
- * must not no-op sales backfill just because analytics install is incomplete.
  */
 export async function syncStitchstackForOwner(
   ownerId: string,
@@ -68,7 +44,7 @@ export async function syncStitchstackForOwner(
   });
   const stored = readStoredStitchstackPixel(storefront?.stitchstackPixel);
   const since = stored?.lastOrderSyncAt ? new Date(stored.lastOrderSyncAt) : null;
-  // Overlap window so late updates still upsert.
+  // First enable / re-link: full historical backfill. Else watermark − 24h overlap.
   const sinceWithOverlap =
     since && !Number.isNaN(since.getTime())
       ? new Date(since.getTime() - 24 * 60 * 60 * 1000)

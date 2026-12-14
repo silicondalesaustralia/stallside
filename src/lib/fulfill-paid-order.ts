@@ -171,6 +171,11 @@ async function fulfillPaidOnlineOrder(
       .catch((error) => {
         console.error("Transactional SMS enqueue failed", error);
       }),
+    import("@/lib/stitchstack-order-hooks")
+      .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(orderId))
+      .catch((error) => {
+        console.error("Stitchstack order sync enqueue failed", error);
+      }),
     skipStock
       ? Promise.resolve()
       : syncSaleToSquare({ ownerId: order.ownerId, orderId, items }),

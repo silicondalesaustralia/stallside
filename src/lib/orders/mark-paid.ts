@@ -25,6 +25,11 @@ export async function markOwnerOrderPaid(
     .catch((error) => {
       console.error("Transactional SMS fully-paid enqueue failed", error);
     });
+  void import("@/lib/stitchstack-order-hooks")
+    .then(({ hookStitchstackOrderSync }) => hookStitchstackOrderSync(id))
+    .catch((error) => {
+      console.error("Stitchstack order sync enqueue failed", error);
+    });
   revalidatePath("/dashboard/orders");
   revalidatePath(`/dashboard/orders/${id}`);
   return { ok: true };

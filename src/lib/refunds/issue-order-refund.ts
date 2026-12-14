@@ -259,5 +259,15 @@ export async function issueOrderRefund(input: IssueRefundInput): Promise<IssueRe
     });
   }
 
+  try {
+    const { hookStitchstackOrderSync } = await import("@/lib/stitchstack-order-hooks");
+    hookStitchstackOrderSync(ctx.order.id);
+  } catch (error) {
+    console.error("Stitchstack order sync enqueue failed", {
+      orderId: ctx.order.id,
+      error,
+    });
+  }
+
   return { ok: true, ...totals };
 }

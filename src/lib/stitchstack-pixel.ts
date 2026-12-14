@@ -20,7 +20,7 @@ export async function saveStorefrontStitchstackPixel(
     import("@/lib/catalogue/storefront"),
     import("@/lib/prisma"),
   ]);
-  const { readStoredStitchstackPixel } = await import("@/lib/stitchstack-sync");
+  const { readStoredStitchstackPixel } = await import("@/lib/stitchstack-sync-meta");
   const storefront = await ensureStorefront(ownerId, businessName);
   const existing = readStoredStitchstackPixel(storefront.stitchstackPixel);
   // Preserve sync cache timestamps when reinstalling/refreshing the pixel script.

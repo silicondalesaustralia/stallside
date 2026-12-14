@@ -7,8 +7,8 @@ export const runtime = "nodejs";
 export const maxDuration = 300;
 
 /**
- * Bidirectional Stitchstack sync every 12 hours:
- * Vendl orders → SS, SS pixel analytics → Vendl dashboard cache.
+ * Hourly safety-net Stitchstack sync:
+ * Vendl orders → SS (since watermark), SS pixel analytics → Vendl dashboard cache.
  */
 export async function GET(req: NextRequest) {
   const authHeader = req.headers.get("authorization");

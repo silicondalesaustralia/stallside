@@ -62,7 +62,7 @@ export default function StitchstackDashboardCard({
             <h2 className="text-base font-semibold text-[var(--ink)]">Stitchstack Analytics</h2>
             <p className="mt-1 text-sm text-[var(--muted)]">
               Connect once to install the storefront pixel, push orders into Stitchstack, and open your
-              Analytics dashboard. Sync then runs automatically every 12 hours.
+              Analytics dashboard. Sync then runs automatically every hour.
             </p>
           </div>
           <a
@@ -93,7 +93,7 @@ export default function StitchstackDashboardCard({
           <h2 className="text-base font-semibold text-[var(--ink)]">Stitchstack Analytics</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
             {analytics?.range_label ??
-              "Orders push to Stitchstack; pixel traffic pulls back here every 12 hours."}
+              "Orders push to Stitchstack; pixel traffic pulls back here every hour."}
           </p>
           {lastSyncedAt ? (
             <p className="mt-1 text-xs text-[var(--muted)]">

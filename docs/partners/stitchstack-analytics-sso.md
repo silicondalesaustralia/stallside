@@ -7,8 +7,12 @@ Vendl dashboard nav **Stitchstack Analytics** → server handoff → Stitchstack
 | Piece | Path |
 |-------|------|
 | Nav | `StitchstackAnalyticsNavLink` → `/dashboard/analytics/stitchstack` |
-| Handoff route | `GET /dashboard/analytics/stitchstack` |
+| Handoff route | `GET /dashboard/analytics/stitchstack` (first connect also backfills orders) |
+| Sync now | `POST /dashboard/analytics/stitchstack/sync` |
+| Hourly cron | `GET /api/cron/stitchstack-sync` (`0 * * * *`) |
+| Real-time order push | `hookStitchstackOrderSync` on paid / refund / balance paths |
 | Client | `src/lib/stitchstack.ts` → `POST {STITCHSTACK_APP_URL}/api/partners/vendl/ensure-account` |
+| Orders | `src/lib/stitchstack-orders-sync.ts` → `POST …/orders` (≤500/batch, retries, rate limits) |
 
 ### Env (Vendl / beta)
 
