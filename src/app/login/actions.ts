@@ -31,12 +31,13 @@ export async function requestLoginCode(formData: FormData) {
   }
   let callbackUrl = safeCallbackUrl(String(formData.get("callbackUrl") ?? ""));
 
-  // First-time sign-in via /login still needs the thank-you page for pixels.
+  // First-time sign-in via /login must hit the thank-you page for pixels.
+  // Deep-link callbacks like /dashboard/get-started used to skip it.
   const existing = await prisma.user.findUnique({
     where: { email },
     select: { id: true },
   });
-  if (!existing && (callbackUrl === "/dashboard" || !callbackUrl)) {
+  if (!existing) {
     callbackUrl = "/signup-complete";
   }
 
