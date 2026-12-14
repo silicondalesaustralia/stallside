@@ -31,40 +31,17 @@ export async function requestLoginCode(formData: FormData) {
   if (!email || !email.includes("@")) {
     throw new Error("Enter a valid email address.");
   }
-  let callbackUrl = safeCallbackUrl(String(formData.get("callbackUrl") ?? ""));
+  const callbackUrl = safeCallbackUrl(String(formData.get("callbackUrl") ?? ""));
 
-  // First-time sign-in via /login must hit the thank-you page for pixels.
-  // Deep-link callbacks like /dashboard/get-started used to skip it.
+  // Login is existing accounts only. New owners must use /signup so pixels fire.
   const existing = await prisma.user.findUnique({
     where: { email },
     select: { id: true },
   });
   if (!existing) {
-    callbackUrl = "/signup-complete";
-  }
-
-  // Capture fbclid even when first contact is /login, not /signup.
-  if (!existing) {
-    const adAttribution = attributionFromFormData(formData);
-    const referral = await referralIntentData();
-    const name = email.split("@")[0] || "My stand";
-    await prisma.signupIntent.upsert({
-      where: { email },
-      create: {
-        email,
-        name,
-        ...referral,
-        ...(adAttribution
-          ? { adAttribution: adAttribution as Prisma.InputJsonValue }
-          : {}),
-      },
-      update: {
-        ...referral,
-        ...(adAttribution
-          ? { adAttribution: adAttribution as Prisma.InputJsonValue }
-          : {}),
-      },
-    });
+    const qs = new URLSearchParams({ unknown: "1" });
+    if (callbackUrl !== "/dashboard") qs.set("callbackUrl", callbackUrl);
+    redirect(`/login?${qs.toString()}`);
   }
 
   try {

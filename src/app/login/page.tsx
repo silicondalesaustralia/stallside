@@ -12,11 +12,12 @@ import { requestLoginCode } from "./actions";
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ callbackUrl?: string }>;
+  searchParams: Promise<{ callbackUrl?: string; unknown?: string }>;
 }) {
   const session = await auth();
   const params = await searchParams;
   const callbackUrl = safeCallbackUrl(params.callbackUrl);
+  const unknownEmail = params.unknown === "1";
 
   if (session?.user?.id) {
     redirect(callbackUrl);
@@ -30,8 +31,17 @@ export default async function LoginPage({
           Owner sign in
         </h1>
         <p className="mt-3 text-base text-[var(--muted)]">
-          We&apos;ll email a 6-digit code. Enter it here - no passwords, no App Store.
+          Existing accounts only. We&apos;ll email a 6-digit code - no passwords.
         </p>
+        {unknownEmail ? (
+          <p className="mt-4 rounded-md border border-[var(--line)] bg-white px-3.5 py-3 text-sm text-[var(--field)]">
+            No Vendl account for that email.{" "}
+            <Link href="/signup" className="font-semibold text-[var(--leaf-dark)] underline">
+              Get Free Account
+            </Link>{" "}
+            to sign up first.
+          </p>
+        ) : null}
         <form action={requestLoginCode} className="mt-8 flex w-full flex-col gap-4">
           <AdAttributionFields />
           {callbackUrl !== "/dashboard" ? (

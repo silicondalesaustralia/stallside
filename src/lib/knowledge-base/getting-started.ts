@@ -59,8 +59,8 @@ export const gettingStartedArticles: KnowledgeArticle[] = [
     related: ["alerts-push", "first-stand"],
     ctas: [{ label: "Notifications", href: "/dashboard/notifications" }],
     steps: [
-      "On your phone, go to vendl.app and tap Owner login (or Get Free Account if you're new).",
-      "Enter your email and tap Email me a code.",
+      "New to Vendl? On your phone go to vendl.app and tap Get Free Account. Already have an account? Tap Owner login.",
+      "Enter your email and tap Email me a code (Owner login only works for emails that already have an account).",
       "Type the 6-digit code from your inbox into Enter your code and tap Sign in. Codes expire after 10 minutes; tap Resend code if needed.",
       "On iPhone: tap Share → Add to Home Screen → Add. Open Vendl from that icon from now on, not from a Safari tab.",
       "On Android: open the Chrome menu → Add to Home screen, then open Vendl from the icon.",

@@ -28,10 +28,16 @@ export async function authorizeEmailOtp(emailRaw: string, codeRaw: string) {
     const supplierUser = await claimSupplierInvite(email);
     if (supplierUser) return supplierUser;
 
+    // New owners only via /signup (or lifetime invite) → SignupIntent.
+    // Never create an account from bare /login OTP.
     const intent = await prisma.signupIntent.findUnique({ where: { email } });
-    const name = (intent?.name || email.split("@")[0] || "My stand").trim();
-    const inviteToken = intent?.inviteToken?.trim() || null;
-    const adAttribution = normalizeAttribution(intent?.adAttribution);
+    if (!intent) {
+      console.warn("OTP ok but no signup intent; refusing account create", { email });
+      return null;
+    }
+    const name = (intent.name || email.split("@")[0] || "My stand").trim();
+    const inviteToken = intent.inviteToken?.trim() || null;
+    const adAttribution = normalizeAttribution(intent.adAttribution);
 
     user = await prisma.user.create({
       data: {
@@ -82,12 +88,10 @@ export async function authorizeEmailOtp(emailRaw: string, codeRaw: string) {
       ownerId: owner.id,
       userId: user.id,
       email,
-      referralCode: intent?.referralCode,
+      referralCode: intent.referralCode,
     });
-    if (intent) {
-      await grantBetaAppAccessOnBeta(owner.id);
-      await prisma.signupIntent.delete({ where: { email } }).catch(() => null);
-    }
+    await grantBetaAppAccessOnBeta(owner.id);
+    await prisma.signupIntent.delete({ where: { email } }).catch(() => null);
     try {
       await notifyAdminNewSignup({
         name,
