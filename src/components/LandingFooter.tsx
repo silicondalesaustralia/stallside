@@ -109,6 +109,13 @@ export default function LandingFooter() {
             <LinkList items={LEGAL} />
           </FooterColumn>
         </nav>
+
+        <a
+          href="https://twelve.tools"
+          className="text-sm text-[var(--field)] hover:text-[var(--field)]"
+        >
+          Twelve Tools
+        </a>
       </div>
     </footer>
   );
