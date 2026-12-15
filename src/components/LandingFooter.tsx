@@ -110,12 +110,27 @@ export default function LandingFooter() {
           </FooterColumn>
         </nav>
 
-        <a
-          href="https://twelve.tools"
-          className="text-sm text-[var(--field)] hover:text-[var(--field)]"
-        >
-          Twelve Tools
-        </a>
+        <div className="flex flex-wrap items-center gap-3">
+          <a
+            href="https://twelve.tools"
+            className="text-sm text-[var(--field)] hover:text-[var(--field)]"
+          >
+            Twelve Tools
+          </a>
+          <a
+            href="https://indielaunch.dev/?ref=badge"
+            target="_blank"
+            rel="noopener"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://indielaunch.dev/badges/indielaunch-light.svg"
+              alt="Featured on IndieLaunch"
+              width={80}
+              height={22}
+            />
+          </a>
+        </div>
       </div>
     </footer>
   );
