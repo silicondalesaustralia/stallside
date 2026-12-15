@@ -29,4 +29,13 @@ export const FEATURED_ON_BADGES: readonly FeaturedOnBadge[] = [
     rel: "dofollow",
   },
   FAZIER_FEATURED_BADGE,
+  {
+    href: "https://productwatch.io/products/vendl?utm_source=badge",
+    imgSrc:
+      "https://productwatch.io/backend/api/v1/badge/featured?productId=63fdf7f7-d5da-4fe1-80d1-b9dfc45faafe&darkMode=false",
+    alt: "Vendl",
+    width: 200,
+    target: "_blank",
+    rel: "noopener noreferrer",
+  },
 ];
