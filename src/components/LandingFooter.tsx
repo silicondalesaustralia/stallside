@@ -125,6 +125,7 @@ export default function LandingFooter() {
             <img
               src="https://productwatch.io/backend/api/v1/badge/featured?productId=63fdf7f7-d5da-4fe1-80d1-b9dfc45faafe&darkMode=false"
               alt="Vendl"
+              width={200}
             />
           </a>
           <a href="https://fazier.com" target="_blank">
