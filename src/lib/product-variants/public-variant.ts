@@ -32,7 +32,7 @@ type VariantRow = VariantOptionValues & {
 
 export function mapPublicVariants(
   product: Partial<VariantOptionNames> & { variants?: VariantRow[] },
-  closed: boolean,
+  _closed?: boolean,
 ): { optionNames: string[]; variants: PublicVariant[] } {
   const rows = product.variants ?? [];
   if (rows.length === 0) return { optionNames: [], variants: [] };
@@ -49,7 +49,9 @@ export function mapPublicVariants(
     label: variantLabel(v),
     priceCents: v.priceCents,
     compareAtCents: v.compareAtCents,
-    stockQuantity: closed ? 0 : v.stockQuantity,
+    // Keep real stock when the product schedule is closed; callers gate on
+    // soldOut / page overlay so cart can revive stock for an open page.
+    stockQuantity: v.stockQuantity,
     imageUrl: v.imageUrl,
   }));
   return { optionNames, variants };

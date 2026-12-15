@@ -24,9 +24,15 @@ const baseCard = {
     note: "Delivered direct to business",
   },
   optionGroups: [],
+  variantOptionNames: [],
+  variants: [],
   hasOptions: false,
   freshnessNote: null,
   priceTiers: [],
+  images: [],
+  imageAlts: [],
+  fulfilment: "PICKUP" as const,
+  shippingCents: null,
   handoverMode: "DELIVER" as const,
   paymentTiming: "PAY_UPFRONT" as const,
   paymentOptions: ["PAY_UPFRONT" as const],
@@ -87,5 +93,39 @@ describe("pre-order page schedule overlay", () => {
     assert.match(card.label, /Sat,\s*12\s*Dec/);
     assert.match(card.preOrderDetails?.collectionLabel ?? "", /Sat,\s*12\s*Dec/);
     assert.equal(card.preOrderDetails?.note, "Local delivery");
+  });
+
+  it("open page schedule revives stock when the shared product row is closed", () => {
+    // Catalog mapped the product with stale closed dates → soldOut, but stock kept.
+    const closedProductCard: PublicProductCard = {
+      ...baseCard,
+      stockQuantity: 4,
+      soldOut: true,
+      label: "Orders closed (Wed, 2 Dec, 6:00 pm)",
+      collectionAtMs: Date.parse("2026-12-04T21:00:00.000Z"),
+      preOrderDetails: {
+        ordersCloseLabel: null,
+        collectionLabel: "Fri, 4 Dec",
+        note: "Delivered direct to business",
+      },
+    };
+    const card = applyPageScheduleToCard(
+      closedProductCard,
+      {
+        id: "fri",
+        orderByAt: new Date("2026-12-16T07:00:00.000Z"),
+        collectionAt: new Date("2026-12-17T22:00:00.000Z"),
+        collectionNote: "Delivered direct to business",
+        handoverMode: "DELIVER",
+        paymentTiming: "PAY_UPFRONT",
+        paymentOptions: ["PAY_UPFRONT"],
+        depositPercent: null,
+      },
+      "Australia/Melbourne",
+      Date.parse("2026-12-15T10:00:00.000Z"),
+    );
+    assert.equal(card.soldOut, false);
+    assert.equal(card.stockQuantity, 4);
+    assert.match(card.label, /Available for Fri,\s*18\s*Dec/);
   });
 });

@@ -345,7 +345,9 @@ export default function StandCartCheckout({
           product,
           preOrderPageId: page?.id ?? line.preOrderPageId,
           variantId: variant?.id,
-          maxStock: variant?.stockQuantity ?? product.stockQuantity,
+          maxStock: product.soldOut
+            ? 0
+            : (variant?.stockQuantity ?? product.stockQuantity),
           quantity: line.quantity,
           choiceIds: line.choiceIds,
           asUpsell,

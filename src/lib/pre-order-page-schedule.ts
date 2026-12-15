@@ -86,6 +86,10 @@ export function applyPageScheduleToCard(
     stockQuantity: qty,
     soldOut: qty <= 0,
     label,
+    variants: card.variants.map((v) => ({
+      ...v,
+      stockQuantity: closed ? 0 : v.stockQuantity,
+    })),
     collectionAtMs: page.collectionAt.getTime(),
     preOrderDetails: {
       ordersCloseLabel: closed

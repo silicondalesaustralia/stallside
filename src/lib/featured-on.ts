@@ -10,7 +10,7 @@ export type FeaturedOnBadge = {
 };
 
 export const FAZIER_FEATURED_BADGE: FeaturedOnBadge = {
-  href: "https://fazier.com",
+  href: "https://fazier.com/launches/vendl.app",
   imgSrc:
     "https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light",
   alt: "Fazier badge",

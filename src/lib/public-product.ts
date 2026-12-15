@@ -218,7 +218,9 @@ export function mapPublicProduct(
     imageAlts: imageAltList(images, parseImageAlts(p.imageAlts)),
     priceCents: p.priceCents,
     compareAtPriceCents: isOnSale(p.priceCents, p.compareAtPriceCents) ? p.compareAtPriceCents : null,
-    stockQuantity: closed ? 0 : p.stockQuantity,
+    // Keep real inventory even when orders are closed so a cart/page schedule
+    // overlay can revive stock for an open pre-order page.
+    stockQuantity: p.stockQuantity,
     label,
     soldOut,
     isPreOrder: Boolean(isPre),
