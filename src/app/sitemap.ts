@@ -1,7 +1,6 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/legal";
 import { prisma } from "@/lib/prisma";
-import { isDemoStandSlug } from "@/lib/demo";
 import { newsIndexPath } from "@/lib/farms-stand-news";
 import {
   authorsIndexPath,
@@ -26,6 +25,10 @@ import {
   loadAllUsJurisdictionRecords,
   loadJurisdictionCouncils,
 } from "@/lib/jurisdictions";
+import {
+  activeCustomDomainSelect,
+  standBelongsInPlatformSitemap,
+} from "@/lib/seo/sitemap-stands";
 
 /** Refresh storefront URLs hourly so new stands/products show up for crawlers. */
 export const revalidate = 3600;
@@ -118,18 +121,36 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const stands = await prisma.stand.findMany({
       where: { isActive: true },
       select: {
+        id: true,
         slug: true,
+        cartMode: true,
         updatedAt: true,
         products: {
           where: businessPageProductWhere,
           select: { slug: true, updatedAt: true },
+        },
+        owner: {
+          select: {
+            storefront: {
+              select: {
+                isPublished: true,
+                draftConfig: true,
+                domains: activeCustomDomainSelect,
+              },
+            },
+            stands: {
+              select: { id: true },
+              orderBy: { createdAt: "asc" },
+            },
+          },
         },
       },
       orderBy: { updatedAt: "desc" },
     });
 
     for (const stand of stands) {
-      if (isDemoStandSlug(stand.slug)) continue;
+      // Skip custom-domain / published-website / test / /pay-redirect stands.
+      if (!standBelongsInPlatformSitemap(stand)) continue;
 
       entries.push({
         url: `${SITE_URL}${standCatalogPath(encodeURIComponent(stand.slug))}`,

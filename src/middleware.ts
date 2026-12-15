@@ -8,6 +8,8 @@ import {
 } from "@/lib/auth-session";
 
 const STALLSIDE_HOSTS = new Set(["stallside.app", "www.stallside.app"]);
+const WWW_VENDL_HOST = "www.vendl.app";
+const APEX_VENDL_HOST = "vendl.app";
 
 /** Paths that must keep working on stallside (printed QR posters + checkout returns). */
 function keepOnStallside(pathname: string): boolean {
@@ -27,11 +29,21 @@ function keepOnStallside(pathname: string): boolean {
 /** Expose path for login callbackUrl; refresh Auth.js JWT cookie (sliding session). */
 export async function middleware(request: NextRequest) {
   const host = (request.headers.get("host") ?? "").split(":")[0].toLowerCase();
+
+  // Permanent www → apex so marketing and sitemap stay on one host.
+  if (host === WWW_VENDL_HOST) {
+    const dest = new URL(
+      `https://${APEX_VENDL_HOST}${request.nextUrl.pathname}${request.nextUrl.search}`,
+    );
+    return NextResponse.redirect(dest, 308);
+  }
+
+  // Legacy stallside hosts redirect to vendl.app (permanent 308, path-preserving).
   if (STALLSIDE_HOSTS.has(host) && !keepOnStallside(request.nextUrl.pathname)) {
     const dest = new URL(
-      `https://www.vendl.app${request.nextUrl.pathname}${request.nextUrl.search}`,
+      `https://${APEX_VENDL_HOST}${request.nextUrl.pathname}${request.nextUrl.search}`,
     );
-    return NextResponse.redirect(dest, 307);
+    return NextResponse.redirect(dest, 308);
   }
 
   const requestHeaders = new Headers(request.headers);
