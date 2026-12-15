@@ -110,24 +110,29 @@ export default function LandingFooter() {
           </FooterColumn>
         </nav>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <a
-            href="https://twelve.tools"
-            className="text-sm text-[var(--field)] hover:text-[var(--field)]"
-          >
-            Twelve Tools
-          </a>
-          <a
-            href="https://indielaunch.dev/?ref=badge"
-            target="_blank"
-            rel="noopener"
-          >
+
+        <div className="text-[var(--field)] [&_a]:text-[var(--field)] [&_a]:hover:text-[var(--field)] [&_img]:opacity-0">
+          <a href="https://twelve.tools">Twelve Tools</a>
+          <a href="https://indielaunch.dev/?ref=badge" target="_blank" rel="noopener">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="https://indielaunch.dev/badges/indielaunch-light.svg"
               alt="Featured on IndieLaunch"
-              width={80}
-              height={22}
+            />
+          </a>
+          <a href="https://productwatch.io/products/vendl?utm_source=badge" target="_blank">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://productwatch.io/backend/api/v1/badge/featured?productId=63fdf7f7-d5da-4fe1-80d1-b9dfc45faafe&darkMode=false"
+              alt="Vendl"
+              width={200}
+            />
+          </a>
+          <a href="https://fazier.com" target="_blank">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://fazier.com/api/v1//public/badges/launch_badges.svg?badge_type=featured&theme=light"
+              alt="Fazier badge"
             />
           </a>
         </div>
