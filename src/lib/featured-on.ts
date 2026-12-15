@@ -38,4 +38,12 @@ export const FEATURED_ON_BADGES: readonly FeaturedOnBadge[] = [
     target: "_blank",
     rel: "noopener noreferrer",
   },
+  {
+    href: "https://twelve.tools",
+    imgSrc: "https://twelve.tools/badge0-white.svg",
+    alt: "Featured on Twelve Tools",
+    width: 200,
+    target: "_blank",
+    rel: "noopener noreferrer",
+  },
 ];
