@@ -373,7 +373,7 @@ export default function StandCartCheckout({
         line.product.id,
         line.choiceIds,
         nextQty,
-        line.product.stockQuantity,
+        line.product.soldOut ? 0 : line.product.stockQuantity,
       ),
     );
   }

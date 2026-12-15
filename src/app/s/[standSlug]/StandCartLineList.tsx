@@ -117,8 +117,9 @@ export default function StandCartLineList({
               <button
                 type="button"
                 disabled={
+                  line.product.soldOut ||
                   productQtyInCart(cartLines, line.product.id) >=
-                  line.product.stockQuantity
+                    line.product.stockQuantity
                 }
                 onClick={() => onBump(line, 1)}
                 className="flex size-14 items-center justify-center rounded-[var(--radius-pill)] text-2xl disabled:opacity-40"

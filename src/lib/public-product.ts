@@ -177,7 +177,9 @@ export function mapPublicProduct(
     description: p.description,
     imageUrl: p.imageUrl,
     priceCents: p.priceCents,
-    stockQuantity: closed ? 0 : p.stockQuantity,
+    // Keep real inventory even when orders are closed so a cart/page schedule
+    // overlay can revive stock for an open pre-order page.
+    stockQuantity: p.stockQuantity,
     label,
     soldOut,
     isPreOrder: Boolean(isPre),
