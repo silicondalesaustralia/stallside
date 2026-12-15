@@ -25,4 +25,10 @@ describe("mapLegacyStandRest", () => {
     assert.equal(productRelativePath("dozen-eggs", null), "/products/dozen-eggs");
     assert.equal(productRelativePath("dozen-eggs", "bakery"), "/bakery/dozen-eggs");
   });
+
+  it("maps product URLs one-to-one onto category paths, never /shop", () => {
+    assert.notEqual(productRelativePath("goat-plushy", "other"), "/shop");
+    assert.equal(productRelativePath("goat-plushy", "other"), "/other/goat-plushy");
+    assert.equal(productRelativePath("mediterranean", "goats-milk-soaps"), "/goats-milk-soaps/mediterranean");
+  });
 });

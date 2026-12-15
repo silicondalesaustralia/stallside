@@ -9,15 +9,15 @@ describe("isIndexableMarketingHost", () => {
     else process.env.VENDL_BETA_APP = prev;
   });
 
-  it("allows only apex and www", () => {
+  it("allows only the apex host", () => {
     delete process.env.VENDL_BETA_APP;
     assert.equal(isIndexableMarketingHost("vendl.app"), true);
-    assert.equal(isIndexableMarketingHost("www.vendl.app"), true);
-    assert.equal(isIndexableMarketingHost("WWW.VENDL.APP."), true);
+    assert.equal(isIndexableMarketingHost("VENDL.APP."), true);
   });
 
-  it("blocks seller hosts, staging, and beta", () => {
+  it("blocks www, seller hosts, staging, and beta", () => {
     delete process.env.VENDL_BETA_APP;
+    assert.equal(isIndexableMarketingHost("www.vendl.app"), false);
     assert.equal(isIndexableMarketingHost("alexasegg.vendl.app"), false);
     assert.equal(isIndexableMarketingHost("beta.vendl.app"), false);
     assert.equal(isIndexableMarketingHost("staging.vendl.app"), false);

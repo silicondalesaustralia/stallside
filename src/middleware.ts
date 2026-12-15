@@ -6,8 +6,9 @@ import {
   requestIsSecure,
   sessionCookieName,
 } from "@/lib/auth-session";
+import { APP_DOMAIN } from "@/lib/constants";
 import { resolveHostname } from "@/lib/tenancy/hostname";
-import { appRedirectHost } from "@/lib/tenancy/host-mode";
+import { appRedirectHost, stagingRootHost } from "@/lib/tenancy/host-mode";
 import { betaAppMainOnlyPath, betaAppSkipsCron, mainAppUrl } from "@/lib/beta-app";
 import { requestPublicHostname } from "@/lib/tenancy/request-hostname";
 import { legacyStorefrontRedirect } from "@/lib/tenancy/legacy-redirects";
@@ -15,6 +16,20 @@ import { resolveCustomDomainSlug } from "@/lib/domains/middleware-lookup";
 import { farmstandTenantPath } from "@/lib/tenancy/farmstand-routing";
 
 const STALLSIDE_HOSTS = new Set(["stallside.app", "www.stallside.app"]);
+
+/** Permanent www → apex so marketing and sitemap stay on one host. */
+function wwwToApexRedirect(request: NextRequest, host: string): NextResponse | null {
+  const staging = stagingRootHost();
+  let apex: string | null = null;
+  if (host === `www.${APP_DOMAIN}`) apex = APP_DOMAIN;
+  else if (host === `www.${staging}`) apex = staging;
+  if (!apex) return null;
+  const proto = requestIsSecure(request) ? "https" : "http";
+  const dest = new URL(
+    `${proto}://${apex}${request.nextUrl.pathname}${request.nextUrl.search}`,
+  );
+  return NextResponse.redirect(dest, 308);
+}
 
 /** This environment's app host (vendl.app, or the staging host on staging), so checkout and login stay on it. */
 function apexOrigin(request: NextRequest): string {
@@ -140,6 +155,9 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(`${mainAppUrl()}${pathname}${request.nextUrl.search}`, 307);
   }
 
+  const wwwRedirect = wwwToApexRedirect(request, host);
+  if (wwwRedirect) return wwwRedirect;
+
   const legacyDest = legacyStorefrontRedirect(
     pathname,
     request.nextUrl.search,
@@ -178,9 +196,9 @@ export async function middleware(request: NextRequest) {
 
   if (STALLSIDE_HOSTS.has(host) && !keepOnStallside(pathname)) {
     const dest = new URL(
-      `https://www.vendl.app${pathname}${request.nextUrl.search}`,
+      `https://${APP_DOMAIN}${pathname}${request.nextUrl.search}`,
     );
-    return NextResponse.redirect(dest, 307);
+    return NextResponse.redirect(dest, 308);
   }
 
   if (

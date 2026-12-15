@@ -1,5 +1,5 @@
 import { headers } from "next/headers";
-import { redirect } from "next/navigation";
+import { permanentRedirect, redirect } from "next/navigation";
 import { resolveHostname } from "@/lib/tenancy/hostname";
 import { publicHostnameFromHeaders } from "@/lib/tenancy/request-hostname";
 import { customDomainsRoutingEnabled } from "@/lib/domains/config";
@@ -15,8 +15,9 @@ import {
  * Sends a published site to its preferred origin, keeping the deep path + query:
  * - primary custom domain set → subdomain, `/shop/{slug}` and other custom hosts (www/apex) go there;
  * - otherwise `vendl.app/shop/{slug}` goes to `{slug}.vendl.app`.
- * Temporary (307) because the preferred origin changes when a domain is added, made
- * primary or removed, and browsers cache permanent redirects.
+ * Custom-domain moves are permanent (308) so search engines consolidate on the
+ * live domain. Subdomain-only preferred origin stays temporary (307) because it
+ * flips when a custom domain is added or removed.
  */
 export async function applyPreferredOriginRedirect(storefrontSlug: string) {
   const headersList = await headers();
@@ -46,7 +47,7 @@ export async function applyPreferredOriginRedirect(storefrontSlug: string) {
       resolution.slug === storefront.slug;
     const onOtherCustomHost = resolution.type === "CUSTOM_DOMAIN";
     if (onOwnSubdomain || onApexPath || onOtherCustomHost) {
-      redirect(`https://${primary}${destPath}${search}`);
+      permanentRedirect(`https://${primary}${destPath}${search}`);
     }
     return;
   }
