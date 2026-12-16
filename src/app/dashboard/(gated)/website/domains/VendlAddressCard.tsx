@@ -42,8 +42,8 @@ export default function VendlAddressCard({
             Your website isn&apos;t published yet
           </p>
           <p className="text-sm text-[var(--muted)]">
-            {primaryHost} will show &ldquo;page not found&rdquo; until you publish. Preview your
-            draft at{" "}
+            {primaryHost}{" "}
+            will show &ldquo;page not found&rdquo; until you publish. Preview your draft at{" "}
             <a href={previewUrl} target="_blank" rel="noreferrer" className="font-medium underline">
               {vendlHost}
             </a>
