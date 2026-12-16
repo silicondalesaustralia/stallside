@@ -85,10 +85,10 @@ export default function StudioEditorHeader() {
         </div>
       </div>
       <div className="flex flex-wrap items-center gap-2">
-        {dirty || saveStatus === "saving" || saveStatus === "saved" ? (
+        {pending || dirty || saveStatus === "saving" || saveStatus === "saved" ? (
           <span role="status" className="text-xs text-[var(--muted)]">
-            {saveStatus === "saving"
-              ? "Saving draft…"
+            {pending || saveStatus === "saving"
+              ? "Saving…"
               : saveStatus === "saved" && !dirty
                 ? "Draft saved"
                 : "Unsaved changes"}

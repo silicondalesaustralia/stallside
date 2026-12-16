@@ -1,27 +1,34 @@
 "use client";
 
-import { useMemo, type RefObject } from "react";
-import { saveStorefrontNavTextSize } from "@/app/dashboard/(gated)/website/studio/page-background-actions";
-import { useDraftSetting } from "./useDraftSetting";
+import { useCallback, useMemo, useState } from "react";
+import type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
+import type { ThemeOverridesCoalesce } from "./useThemeOverridesCoalesce";
 
-const save = (navTextSize: number | null, expectedRevision: number) =>
-  saveStorefrontNavTextSize({ navTextSize, expectedRevision });
-const problem = () => null;
-
-/** Header menu link text size: previewed at once, saved to the draft shortly after. */
+/** Header menu link text size: previewed at once, saved with other theme tweaks. */
 export function useNavTextSize(input: {
   initial: number | null;
-  revisionRef: RefObject<number>;
-  runExclusive: <T>(task: () => Promise<T>) => Promise<T>;
+  themeSave: ThemeOverridesCoalesce;
 }) {
-  const setting = useDraftSetting({ ...input, save, problem, logLabel: "menu text size" });
+  const { themeSave } = input;
+  const [value, setValue] = useState<number | null>(input.initial);
+  const [status, setStatus] = useState<SiteSettingStatus>("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  const update = useCallback(
+    (next: number | null) => {
+      setValue(next);
+      themeSave.queue("navTextSize", { navTextSize: next }, { setStatus, setError });
+    },
+    [themeSave],
+  );
+
   return useMemo(
     () => ({
-      navTextSize: setting.value,
-      setNavTextSize: (next: number | null) => setting.update(next),
-      navTextSizeStatus: setting.status,
-      navTextSizeError: setting.error,
+      navTextSize: value,
+      setNavTextSize: update,
+      navTextSizeStatus: status,
+      navTextSizeError: error,
     }),
-    [setting],
+    [value, update, status, error],
   );
 }

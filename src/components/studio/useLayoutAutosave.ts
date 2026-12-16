@@ -14,6 +14,8 @@ type Callbacks = {
   setDirty: (dirty: boolean) => void;
   setSaveStatus: (status: StudioSaveStatus) => void;
   setSaveError: (message: string | null) => void;
+  /** When true, skip flipping the header to "saved" (manual Save/Publish owns that). */
+  manualSaveInFlightRef: RefObject<boolean>;
 };
 
 /**
@@ -44,7 +46,7 @@ export function useLayoutAutosave(input: {
     const nodes = serializedRef.current;
     if (stoppedRef.current || !nodes || nodes === baselineRef.current) return false;
     const cb = callbacks.current;
-    cb.setSaveStatus("saving");
+    if (!cb.manualSaveInFlightRef.current) cb.setSaveStatus("saving");
     try {
       const target = JSON.parse(targetKey) as AutosaveTargetInput;
       const result = await autosaveWebsiteLayout(target, nodes, revisionRef.current);
@@ -53,7 +55,9 @@ export function useLayoutAutosave(input: {
         baselineRef.current = nodes;
         const clean = serializedRef.current === nodes;
         cb.setDirty(!clean);
-        cb.setSaveStatus(clean ? "saved" : "idle");
+        if (!cb.manualSaveInFlightRef.current) {
+          cb.setSaveStatus(clean ? "saved" : "idle");
+        }
         cb.setSaveError(null);
         return false;
       }
@@ -94,7 +98,9 @@ export function useLayoutAutosave(input: {
     }
     if (serializedRef.current === baselineRef.current) return;
     callbacks.current.setDirty(true);
-    callbacks.current.setSaveStatus("idle");
+    if (!callbacks.current.manualSaveInFlightRef.current) {
+      callbacks.current.setSaveStatus("idle");
+    }
     if (!stoppedRef.current) schedule(DELAY_MS);
   }, [changeTick, schedule, serializedRef]);
 
@@ -143,10 +149,21 @@ export function useLayoutAutosave(input: {
 
   /** Call before a manual save/publish so it sends the latest revision. */
   const settle = useCallback(async () => {
-    if (timerRef.current) clearTimeout(timerRef.current);
-    timerRef.current = null;
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+      const run = (inFlightRef.current ?? Promise.resolve()).then(save);
+      inFlightRef.current = run.then(() => undefined);
+    }
     await inFlightRef.current;
-  }, []);
+  }, [save]);
 
-  return { markInteraction, settle, runExclusive };
+  /** True when the Craft tree differs from the last saved baseline. */
+  const needsLayoutSave = useCallback(() => {
+    if (stoppedRef.current) return false;
+    const nodes = serializedRef.current;
+    return Boolean(nodes && nodes !== baselineRef.current);
+  }, [serializedRef]);
+
+  return { markInteraction, settle, runExclusive, needsLayoutSave };
 }

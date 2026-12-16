@@ -118,3 +118,63 @@ export async function saveStorefrontSiteStyle(input: {
   const siteStyle = Object.keys(parsed.data).length ? parsed.data : null;
   return writeThemeOverrides({ siteStyle }, input.expectedRevision, "site-wide style");
 }
+
+export type ThemeOverridesPatch = {
+  pageBackground?: string | null;
+  buttonColour?: string | null;
+  buttonTextColour?: string | null;
+  linkColour?: string | null;
+  navTextSize?: number | null;
+  brandNameSize?: number | null;
+  siteStyle?: SiteStyle | null;
+};
+
+/**
+ * Applies several theme override fields in one draft write. Used by the editor to
+ * coalesce rapid sitewide colour/size/style tweaks into a single save.
+ */
+export async function saveStorefrontThemeOverrides(input: {
+  patch: ThemeOverridesPatch;
+  expectedRevision: number;
+}): Promise<SaveResult> {
+  const patch: Record<string, string | number | SiteStyle | null | undefined> = {};
+  const colourKeys = ["pageBackground", "buttonColour", "buttonTextColour", "linkColour"] as const;
+  for (const key of colourKeys) {
+    if (!(key in input.patch)) continue;
+    const value = input.patch[key];
+    if (value !== null && value !== undefined && !isColourValue(value)) {
+      return { ok: false, error: "Pick a theme colour or a #rrggbb colour." };
+    }
+    patch[key] = value;
+  }
+  if ("navTextSize" in input.patch) {
+    const size = input.patch.navTextSize === null || input.patch.navTextSize === undefined
+      ? null
+      : clampNavTextSize(input.patch.navTextSize);
+    if (size === undefined) return { ok: false, error: "Pick a menu text size." };
+    patch.navTextSize = size;
+  }
+  if ("brandNameSize" in input.patch) {
+    const size = input.patch.brandNameSize === null || input.patch.brandNameSize === undefined
+      ? null
+      : clampBrandNameSize(input.patch.brandNameSize);
+    if (size === undefined) return { ok: false, error: "Pick a name text size." };
+    patch.brandNameSize = size;
+  }
+  if ("siteStyle" in input.patch) {
+    const raw = input.patch.siteStyle;
+    if (raw === null || raw === undefined) {
+      patch.siteStyle = null;
+    } else {
+      const parsed = siteStyleSchema.strict().safeParse(raw);
+      if (!parsed.success) {
+        return { ok: false, error: parsed.error.issues[0]?.message ?? "Check the site-wide settings." };
+      }
+      patch.siteStyle = Object.keys(parsed.data).length ? parsed.data : null;
+    }
+  }
+  if (Object.keys(patch).length === 0) {
+    return { ok: true, revision: input.expectedRevision };
+  }
+  return writeThemeOverrides(patch, input.expectedRevision, "theme overrides");
+}

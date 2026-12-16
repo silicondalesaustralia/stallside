@@ -1,27 +1,34 @@
 "use client";
 
-import { useMemo, type RefObject } from "react";
-import { saveStorefrontLinkColour } from "@/app/dashboard/(gated)/website/studio/page-background-actions";
-import { useDraftSetting } from "./useDraftSetting";
+import { useCallback, useMemo, useState } from "react";
+import type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
+import type { ThemeOverridesCoalesce } from "./useThemeOverridesCoalesce";
 
-const save = (linkColour: string | null, expectedRevision: number) =>
-  saveStorefrontLinkColour({ linkColour, expectedRevision });
-const problem = () => null;
-
-/** One colour for text links on every page: previewed at once, saved to the draft shortly after. */
+/** One colour for text links on every page: previewed at once, saved with other theme tweaks. */
 export function useSiteLinkColour(input: {
   initial: string | null;
-  revisionRef: RefObject<number>;
-  runExclusive: <T>(task: () => Promise<T>) => Promise<T>;
+  themeSave: ThemeOverridesCoalesce;
 }) {
-  const setting = useDraftSetting({ ...input, save, problem, logLabel: "site link colour" });
+  const { themeSave } = input;
+  const [value, setValue] = useState<string | null>(input.initial);
+  const [status, setStatus] = useState<SiteSettingStatus>("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  const update = useCallback(
+    (next: string | null) => {
+      setValue(next);
+      themeSave.queue("linkColour", { linkColour: next }, { setStatus, setError });
+    },
+    [themeSave],
+  );
+
   return useMemo(
     () => ({
-      siteLinkColour: setting.value,
-      setSiteLinkColour: (next: string | null) => setting.update(next),
-      siteLinkColourStatus: setting.status,
-      siteLinkColourError: setting.error,
+      siteLinkColour: value,
+      setSiteLinkColour: update,
+      siteLinkColourStatus: status,
+      siteLinkColourError: error,
     }),
-    [setting],
+    [value, update, status, error],
   );
 }

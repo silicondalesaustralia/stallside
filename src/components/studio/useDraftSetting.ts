@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from "react";
 import type { DraftKeyResult } from "@/lib/website/persistence/draft-key";
-import type { SiteSettingStatus } from "./useSitePageBackground";
+import type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
 
 /**
  * A site-wide draft setting edited in the builder: shown at once, saved shortly after the

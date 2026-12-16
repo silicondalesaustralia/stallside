@@ -1,32 +1,39 @@
 "use client";
 
-import { useMemo, type RefObject } from "react";
-import { saveStorefrontButtonColours } from "@/app/dashboard/(gated)/website/studio/page-background-actions";
+import { useCallback, useMemo, useState } from "react";
 import type { SiteButtonColours } from "@/lib/storefront/site-buttons";
-import { useDraftSetting } from "./useDraftSetting";
+import type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
+import type { ThemeOverridesCoalesce } from "./useThemeOverridesCoalesce";
 
-const save = (colours: SiteButtonColours, expectedRevision: number) =>
-  saveStorefrontButtonColours({
-    buttonColour: colours.background,
-    buttonTextColour: colours.text,
-    expectedRevision,
-  });
-const problem = () => null;
-
-/** One colour for every main button on the site: previewed at once, saved to the draft shortly after. */
+/** One colour for every main button on the site: previewed at once, saved with other theme tweaks. */
 export function useSiteButtonColours(input: {
   initial: SiteButtonColours;
-  revisionRef: RefObject<number>;
-  runExclusive: <T>(task: () => Promise<T>) => Promise<T>;
+  themeSave: ThemeOverridesCoalesce;
 }) {
-  const setting = useDraftSetting({ ...input, save, problem, logLabel: "site button colours" });
+  const { themeSave } = input;
+  const [value, setValue] = useState<SiteButtonColours>(input.initial);
+  const [status, setStatus] = useState<SiteSettingStatus>("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  const update = useCallback(
+    (next: SiteButtonColours) => {
+      setValue(next);
+      themeSave.queue(
+        "buttons",
+        { buttonColour: next.background, buttonTextColour: next.text },
+        { setStatus, setError },
+      );
+    },
+    [themeSave],
+  );
+
   return useMemo(
     () => ({
-      siteButtonColours: setting.value,
-      setSiteButtonColours: (next: SiteButtonColours) => setting.update(next),
-      siteButtonColoursStatus: setting.status,
-      siteButtonColoursError: setting.error,
+      siteButtonColours: value,
+      setSiteButtonColours: update,
+      siteButtonColoursStatus: status,
+      siteButtonColoursError: error,
     }),
-    [setting],
+    [value, update, status, error],
   );
 }

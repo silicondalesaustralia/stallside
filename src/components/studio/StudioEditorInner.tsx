@@ -41,6 +41,7 @@ import StudioSettingsColumn from "./StudioSettingsColumn";
 import StudioAddSectionModal from "./StudioAddSectionModal";
 import StudioPageAddFooter from "./StudioPageAddFooter";
 import { useLayoutAutosave } from "./useLayoutAutosave";
+import { useThemeOverridesCoalesce } from "./useThemeOverridesCoalesce";
 import { useSitePageBackground } from "./useSitePageBackground";
 import { useHeaderMenu } from "./useHeaderMenu";
 import { useAnnouncementBar } from "./useAnnouncementBar";
@@ -109,6 +110,7 @@ export default function StudioEditorInner({
   const [pending, startSaveTransition] = useTransition();
   const serializedRef = useRef<string>("");
   const revisionRef = useRef(metadata.draftRevision);
+  const manualSaveInFlightRef = useRef(false);
   useEffect(() => {
     revisionRef.current = Math.max(revisionRef.current, metadata.draftRevision);
   }, [metadata.draftRevision]);
@@ -122,7 +124,7 @@ export default function StudioEditorInner({
           : { kind: "home", templateId },
     [commercePageKind, pageId, templateId],
   );
-  const { markInteraction, settle, runExclusive } = useLayoutAutosave({
+  const { markInteraction, settle, runExclusive, needsLayoutSave } = useLayoutAutosave({
     target: autosaveTarget,
     serializedRef,
     revisionRef,
@@ -131,24 +133,24 @@ export default function StudioEditorInner({
     setDirty,
     setSaveStatus,
     setSaveError,
+    manualSaveInFlightRef,
   });
+  const themeSave = useThemeOverridesCoalesce({ revisionRef, runExclusive });
   const sitePageBackground = useSitePageBackground({
     initial: metadata.resolvedBranding.pageBackground,
-    revisionRef,
-    runExclusive,
+    themeSave,
   });
   const headerMenuState = useHeaderMenu({ initial: metadata.headerMenu, revisionRef, runExclusive });
   const announcementState = useAnnouncementBar({ initial: metadata.announcementBar, revisionRef, runExclusive });
   const footerState = useFooterSettings({ initial: metadata.footer, revisionRef, runExclusive });
   const siteButtonState = useSiteButtonColours({
     initial: siteButtonColoursOf(metadata.resolvedBranding),
-    revisionRef,
-    runExclusive,
+    themeSave,
   });
-  const siteLinkState = useSiteLinkColour({ initial: metadata.resolvedBranding.linkColour, revisionRef, runExclusive });
-  const navTextSizeState = useNavTextSize({ initial: metadata.resolvedBranding.navTextSize, revisionRef, runExclusive });
-  const brandNameSizeState = useBrandNameSize({ initial: metadata.resolvedBranding.brandNameSize, revisionRef, runExclusive });
-  const siteStyleState = useSiteStyle({ initial: metadata.resolvedBranding.siteStyle, revisionRef, runExclusive });
+  const siteLinkState = useSiteLinkColour({ initial: metadata.resolvedBranding.linkColour, themeSave });
+  const navTextSizeState = useNavTextSize({ initial: metadata.resolvedBranding.navTextSize, themeSave });
+  const brandNameSizeState = useBrandNameSize({ initial: metadata.resolvedBranding.brandNameSize, themeSave });
+  const siteStyleState = useSiteStyle({ initial: metadata.resolvedBranding.siteStyle, themeSave });
   const faviconState = useSiteFavicon({ initial: metadata.resolvedBranding.faviconUrl, revisionRef, runExclusive });
   const [chromeTarget, setChromeTarget] = useState<ChromeTarget>(null);
   const [siteWideOpen, setSiteWideOpen] = useState(false);
@@ -194,9 +196,16 @@ export default function StudioEditorInner({
     (mode: "save" | "publish") => {
       setSaveStatus("saving");
       setSaveError(null);
+      manualSaveInFlightRef.current = true;
       startSaveTransition(async () => {
         try {
+          await themeSave.flush();
           await settle();
+          if (mode === "save" && !needsLayoutSave()) {
+            setDirty(false);
+            setSaveStatus("saved");
+            return;
+          }
           const nodes = serializedRef.current;
           const revision = revisionRef.current;
           const publish = mode === "publish";
@@ -232,10 +241,12 @@ export default function StudioEditorInner({
           console.error("[editor save]", err);
           setSaveStatus("error");
           setSaveError("Could not save. Check your connection and try again.");
+        } finally {
+          manualSaveInFlightRef.current = false;
         }
       });
     },
-    [templateId, pageId, commercePageKind, returnTo, settle],
+    [templateId, pageId, commercePageKind, returnTo, settle, themeSave, needsLayoutSave],
   );
   const onSave = useCallback(() => runSave("save"), [runSave]);
   const onPublish = useCallback(() => runSave("publish"), [runSave]);

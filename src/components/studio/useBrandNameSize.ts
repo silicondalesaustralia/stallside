@@ -1,27 +1,34 @@
 "use client";
 
-import { useMemo, type RefObject } from "react";
-import { saveStorefrontBrandNameSize } from "@/app/dashboard/(gated)/website/studio/page-background-actions";
-import { useDraftSetting } from "./useDraftSetting";
+import { useCallback, useMemo, useState } from "react";
+import type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
+import type { ThemeOverridesCoalesce } from "./useThemeOverridesCoalesce";
 
-const save = (brandNameSize: number | null, expectedRevision: number) =>
-  saveStorefrontBrandNameSize({ brandNameSize, expectedRevision });
-const problem = () => null;
-
-/** Header business name text size: previewed at once, saved to the draft shortly after. */
+/** Header business name text size: previewed at once, saved with other theme tweaks. */
 export function useBrandNameSize(input: {
   initial: number | null;
-  revisionRef: RefObject<number>;
-  runExclusive: <T>(task: () => Promise<T>) => Promise<T>;
+  themeSave: ThemeOverridesCoalesce;
 }) {
-  const setting = useDraftSetting({ ...input, save, problem, logLabel: "name text size" });
+  const { themeSave } = input;
+  const [value, setValue] = useState<number | null>(input.initial);
+  const [status, setStatus] = useState<SiteSettingStatus>("idle");
+  const [error, setError] = useState<string | null>(null);
+
+  const update = useCallback(
+    (next: number | null) => {
+      setValue(next);
+      themeSave.queue("brandNameSize", { brandNameSize: next }, { setStatus, setError });
+    },
+    [themeSave],
+  );
+
   return useMemo(
     () => ({
-      brandNameSize: setting.value,
-      setBrandNameSize: (next: number | null) => setting.update(next),
-      brandNameSizeStatus: setting.status,
-      brandNameSizeError: setting.error,
+      brandNameSize: value,
+      setBrandNameSize: update,
+      brandNameSizeStatus: status,
+      brandNameSizeError: error,
     }),
-    [setting],
+    [value, update, status, error],
   );
 }

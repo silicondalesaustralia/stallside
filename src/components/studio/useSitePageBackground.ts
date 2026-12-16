@@ -1,17 +1,17 @@
 "use client";
 
-import { useCallback, useMemo, useState, type RefObject } from "react";
-import { saveStorefrontPageBackground } from "@/app/dashboard/(gated)/website/studio/page-background-actions";
+import { useCallback, useMemo, useState } from "react";
+import type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
+import type { ThemeOverridesCoalesce } from "./useThemeOverridesCoalesce";
 
-export type SiteSettingStatus = "idle" | "saving" | "saved" | "error";
+export type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
 
-/** Site-wide page background: shown in the editor immediately, saved to the draft right away. */
+/** Site-wide page background: shown in the editor immediately, saved with other theme tweaks. */
 export function useSitePageBackground(input: {
   initial: string | null;
-  revisionRef: RefObject<number>;
-  runExclusive: <T>(task: () => Promise<T>) => Promise<T>;
+  themeSave: ThemeOverridesCoalesce;
 }) {
-  const { revisionRef, runExclusive } = input;
+  const { themeSave } = input;
   const [value, setValue] = useState<string | null>(input.initial);
   const [status, setStatus] = useState<SiteSettingStatus>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -19,28 +19,9 @@ export function useSitePageBackground(input: {
   const save = useCallback(
     (next: string | null) => {
       setValue(next);
-      setStatus("saving");
-      setError(null);
-      void (async () => {
-        try {
-          const result = await runExclusive(() =>
-            saveStorefrontPageBackground({ pageBackground: next, expectedRevision: revisionRef.current }),
-          );
-          if (result.ok) {
-            revisionRef.current = result.revision;
-            setStatus("saved");
-          } else {
-            setError(result.error);
-            setStatus("error");
-          }
-        } catch (err) {
-          console.error("[site page background]", err);
-          setError("Couldn't reach the server. Try again.");
-          setStatus("error");
-        }
-      })();
+      themeSave.queue("pageBackground", { pageBackground: next }, { setStatus, setError });
     },
-    [revisionRef, runExclusive],
+    [themeSave],
   );
 
   return useMemo(
