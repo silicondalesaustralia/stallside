@@ -24,7 +24,10 @@ export default function PhotoList({ brief, update }: Props) {
   return (
     <section className="flex flex-col gap-2">
       <h3 className="text-sm font-medium text-[var(--field)]">More photos</h3>
-      <p className="text-xs text-[var(--muted)]">Your own photos are used on About and story sections.</p>
+      <p className="text-xs text-[var(--muted)]">
+        Used on About and story sections. Ideal size 1600 × 1200 (4:3), at least 1200px wide. Product close-ups,
+        people and place all work well.
+      </p>
       <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {photos.map((photo, i) => (
           <li key={`${photo.url}-${i}`} className="flex flex-col gap-1 text-xs">
