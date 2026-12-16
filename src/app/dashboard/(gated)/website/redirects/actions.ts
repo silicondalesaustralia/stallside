@@ -62,46 +62,6 @@ export async function addStorefrontRedirect(formData: FormData) {
   redirect("/dashboard/website/redirects?saved=1");
 }
 
-export async function deleteStorefrontRedirect(formData: FormData) {
-  const { owner } = await requireRedirectsOwner();
-  const id = String(formData.get("id") ?? "");
-  const storefront = await ensureStorefront(owner.id, owner.businessName);
-  const existing = extractStorefrontRedirects(storefront.draftConfig);
-  const next = existing.filter((r) => r.id !== id);
-  const merged = mergeStorefrontRedirectsIntoRaw(storefront.draftConfig, next);
-  await writeDraftOrRedirect({
-    ownerId: owner.id,
-    expectedRevision: storefront.draftRevision,
-    draftConfig: merged as Prisma.InputJsonValue,
-    conflictPath: REDIRECTS_PATH,
-  });
-
-  revalidatePath("/dashboard/website/redirects");
-  revalidatePath(storefrontPublicPath(storefront.slug));
-  redirect("/dashboard/website/redirects?deleted=1");
-}
-
-export async function toggleStorefrontRedirect(formData: FormData) {
-  const { owner } = await requireRedirectsOwner();
-  const id = String(formData.get("id") ?? "");
-  const storefront = await ensureStorefront(owner.id, owner.businessName);
-  const existing = extractStorefrontRedirects(storefront.draftConfig);
-  const next = existing.map((r) =>
-    r.id === id ? { ...r, enabled: !r.enabled } : r,
-  );
-  const merged = mergeStorefrontRedirectsIntoRaw(storefront.draftConfig, next);
-  await writeDraftOrRedirect({
-    ownerId: owner.id,
-    expectedRevision: storefront.draftRevision,
-    draftConfig: merged as Prisma.InputJsonValue,
-    conflictPath: REDIRECTS_PATH,
-  });
-
-  revalidatePath("/dashboard/website/redirects");
-  revalidatePath(storefrontPublicPath(storefront.slug));
-  redirect("/dashboard/website/redirects?saved=1");
-}
-
 /** Makes only the redirect list live; other draft changes wait for "Publish website". */
 export async function publishStorefrontRedirects() {
   const { owner } = await requireRedirectsOwner();

@@ -45,7 +45,8 @@ export default async function WebsiteSeoRedirectsPage({
           <>
             Send old storefront paths to a new page after you change a slug. Paths are relative to your shop (e.g.{" "}
             <code>/products/old-name</code>). &quot;Publish redirects only&quot; makes just this list live; other
-            website edits stay in your draft. Publishing your website also publishes redirects.
+            website edits stay in your draft. Publishing your website also publishes redirects. Permanent (301)
+            redirects can stick in the browser after you disable them — try a private window to verify.
           </>
         }
         actions={

@@ -4,11 +4,8 @@ import {
   normalizeRedirectFromPath,
   type StorefrontRedirect,
 } from "@/lib/studio/redirects";
-import {
-  deleteStorefrontRedirect,
-  publishOneStorefrontRedirect,
-  toggleStorefrontRedirect,
-} from "./actions";
+import { publishOneStorefrontRedirect } from "./actions";
+import { deleteStorefrontRedirect, toggleStorefrontRedirect } from "./row-actions";
 
 const COLUMNS: DataColumn[] = [
   { label: "From" },
