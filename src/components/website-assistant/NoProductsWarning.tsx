@@ -6,7 +6,7 @@ export default function NoProductsWarning() {
     <div className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
       <p className="font-medium">Add some products first for the best result</p>
       <p className="mt-1">
-        Your products give the AI builder much more context to create your store — a Shop page, product sections and
+        Your products give the builder much more context to create your store — a Shop page, product sections and
         copy about what you actually sell. You can still build now and add a shop later.
       </p>
       <Link

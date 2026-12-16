@@ -35,7 +35,7 @@ export default function WebStudioAiPanel({
     return (
       <>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
-          AI builder
+          Build my site
         </h1>
         <p className="text-sm text-[var(--muted)]">
           This beta path is turned off in this environment.
@@ -49,10 +49,10 @@ export default function WebStudioAiPanel({
     return (
       <>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
-          AI builder
+          Build my site
         </h1>
         <p className="text-sm text-[var(--muted)]">
-          The AI builder isn&apos;t available on your account yet.
+          Site building isn&apos;t available on your account yet.
         </p>
         <p className="text-sm text-[var(--muted)]">Use the Edit layout tab instead.</p>
       </>
@@ -63,7 +63,7 @@ export default function WebStudioAiPanel({
     <>
       <div>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
-          AI builder
+          Build my site
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Build a scaffold, choose a starting style, pick a colour palette, then generate your draft.

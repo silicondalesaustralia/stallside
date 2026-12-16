@@ -8,11 +8,11 @@ const STEPS = [
   "Vendl plans and writes each page from your real details and builds a draft. This takes a minute or two.",
 ];
 
-/** Explains the AI builder and offers the manual route into the front-end editor. */
+/** Explains the guided builder and offers the manual route into the front-end editor. */
 export default function AssistantHowItWorks({ editorHref }: { editorHref: string }) {
   return (
     <div className="space-y-3 rounded-2xl border border-[var(--line)] bg-white p-5 text-sm">
-      <h2 className="font-semibold text-[var(--field)]">How the AI builder works</h2>
+      <h2 className="font-semibold text-[var(--field)]">How building your site works</h2>
       <ol className="list-decimal space-y-1 pl-5 text-[var(--muted)]">
         {STEPS.map((s) => (
           <li key={s}>{s}</li>
@@ -23,7 +23,7 @@ export default function AssistantHowItWorks({ editorHref }: { editorHref: string
         sections, pages and colours — in the front-end editor.
       </p>
       <p className="border-t border-[var(--line)] pt-3 text-[var(--muted)]">
-        Rather build it yourself? Skip the AI and go straight to the front-end editor.{" "}
+        Rather build it yourself? Skip this and go straight to the front-end editor.{" "}
         <Link href={editorHref} className="font-medium text-[var(--field)] underline">
           Build manually in the editor
         </Link>

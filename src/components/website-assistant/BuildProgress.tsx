@@ -69,7 +69,7 @@ export default function BuildProgress({ jobId, previewPath, editorHref, onReset 
       </div>
       {status.status === "RETRY_WAIT" ? <p className="text-xs text-[var(--muted)]">The AI service is busy — retrying shortly.</p> : null}
       <p className="text-xs text-[var(--muted)]">
-        You can leave this page — we&apos;ll keep building. Website → Create with AI shows when it&apos;s ready.
+        You can leave this page — we&apos;ll keep building. Website → Build my site shows when it&apos;s ready.
       </p>
       {error ? <p className="text-xs text-[var(--muted)]">{error}</p> : null}
       <button type="button" className={`${secondaryButton} w-fit`} disabled={pending} onClick={() => act(() => cancelBuildAction(jobId))}>

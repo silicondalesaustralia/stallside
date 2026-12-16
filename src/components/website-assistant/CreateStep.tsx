@@ -56,11 +56,11 @@ export default function CreateStep({ brief, hasExistingSite, isPublished, aiAvai
         {aiAvailable ? (
           <div className="flex flex-col gap-2 rounded-md border border-[var(--border)] p-4">
             <button type="button" className={primaryButton} disabled={blocked} onClick={() => begin("ai")}>
-              {pending ? "Starting…" : "Create my website with AI"}
+              {pending ? "Starting…" : "Build my site"}
             </button>
             <p className="text-xs text-[var(--muted)]">
-              Recommended. AI writes every page from your details — headings, intros, About, FAQ and draft policies —
-              and builds the full site. Takes 1–3 minutes.
+              Recommended. Writes every page from your details — headings, intros, About, FAQ and draft policies — and
+              builds the full site. Takes 1–3 minutes.
             </p>
           </div>
         ) : null}
@@ -71,16 +71,18 @@ export default function CreateStep({ brief, hasExistingSite, isPublished, aiAvai
             disabled={blocked}
             onClick={() => begin("basic")}
           >
-            Build from my own words (no AI)
+            Build from my own words
           </button>
           <p className="text-xs text-[var(--muted)]">
-            Uses only what you&apos;ve entered, with no AI writing. Your products and details still show, but FAQ and
-            policy pages are left for you to fill in. Quick and predictable.
+            Uses only what you&apos;ve entered. Your products and details still show, but FAQ and policy pages are left
+            for you to fill in. Quick and predictable.
           </p>
         </div>
       </div>
       {!aiAvailable ? (
-        <p className="text-xs text-[var(--muted)]">AI writing isn&apos;t available right now, so we&apos;ll build a starter from your own words.</p>
+        <p className="text-xs text-[var(--muted)]">
+          Full page writing isn&apos;t available right now, so we&apos;ll build a starter from your own words.
+        </p>
       ) : null}
       {error ? <p className="text-sm text-red-700">{error}</p> : null}
     </div>

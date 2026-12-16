@@ -13,13 +13,13 @@ type Props = {
   previewPath: string;
 };
 
-/** Replaces the template/look-based AI builder for owners on the guided assistant. */
+/** Entry point into the guided site builder for owners on the assistant path. */
 export default function AssistantEntryCard({ hasSite, productCount, editorHref, build, previewPath }: Props) {
   return (
     <>
       <div>
         <h1 className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]">
-          Create your website with AI
+          Build my site
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Answer a few questions about your business and Vendl builds a draft website you can preview and edit.
@@ -30,7 +30,7 @@ export default function AssistantEntryCard({ hasSite, productCount, editorHref, 
       {productCount === 0 ? <NoProductsWarning /> : null}
       {hasSite ? (
         <p className="rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-          You already have a website draft. Running the assistant again replaces its layouts and design — you&apos;ll be
+          You already have a website draft. Running the builder again replaces its layouts and design — you&apos;ll be
           asked to confirm, and you can restore it afterwards.
         </p>
       ) : null}
@@ -38,7 +38,7 @@ export default function AssistantEntryCard({ hasSite, productCount, editorHref, 
         href={ASSISTANT_PATH}
         className="w-fit rounded-full bg-[var(--field)] px-5 py-2.5 text-sm font-semibold text-white"
       >
-        {hasSite ? "Rebuild my website with AI" : "Create my website with AI"}
+        {hasSite ? "Rebuild my site" : "Build my site"}
       </Link>
     </>
   );

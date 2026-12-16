@@ -16,7 +16,7 @@ export default function PublishLockedNote({ createHref, editorHref }: Props) {
       <p className="text-xs text-[var(--muted)]">
         You can publish once your website is created.{" "}
         <Link href={createHref} className="font-medium text-[var(--field)] underline">
-          Create it with AI
+          Build my site
         </Link>{" "}
         or{" "}
         <Link href={editorHref} className="font-medium text-[var(--field)] underline">

@@ -30,7 +30,7 @@ export default function PolicyReviewList({ pageIds }: Props) {
     <section className="rounded-md border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900">
       <p className="font-medium">Review required before publishing</p>
       <p className="mt-1 text-xs">
-        These policies were drafted by AI from your details. Read each one in the preview or editor, fix anything that&apos;s
+        These policies were drafted from your details. Read each one in the preview or editor, fix anything that&apos;s
         wrong, then tick it. This isn&apos;t legal advice.
       </p>
       <ul className="mt-2 flex flex-col gap-1">

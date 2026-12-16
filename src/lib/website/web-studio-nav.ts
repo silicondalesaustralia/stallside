@@ -6,16 +6,16 @@ export const WEB_STUDIO_TABS: {
 }[] = [
   { id: "details", label: "1 · Business details" },
   { id: "branding", label: "2 · Branding" },
-  { id: "ai", label: "3 · AI builder" },
+  { id: "ai", label: "3 · Build my site" },
   { id: "studio", label: "4 · Edit layout" },
 ];
 
-/** Tab order for owners on the guided AI assistant: create first, then details/publish, branding, editor. */
+/** Tab order for owners on the guided assistant: create first, then details/publish, branding, editor. */
 export const WEB_STUDIO_ASSISTANT_TABS: {
   id: WebStudioTabId;
   label: string;
 }[] = [
-  { id: "ai", label: "1 · Create with AI" },
+  { id: "ai", label: "1 · Build my site" },
   { id: "details", label: "2 · Details & publish" },
   { id: "branding", label: "3 · Branding" },
   { id: "studio", label: "4 · Edit layout" },

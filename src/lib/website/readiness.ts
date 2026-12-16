@@ -39,7 +39,7 @@ export function websiteReadiness(input: ReadinessInput): {
     },
     {
       id: "layout",
-      label: input.useAssistant ? "Create your website with AI" : "Choose a starting layout",
+      label: input.useAssistant ? "Build my site" : "Choose a starting layout",
       href: input.useAssistant ? ASSISTANT_PATH : "/dashboard/website/studio/templates",
       done: input.hasLayout,
       optional: false,

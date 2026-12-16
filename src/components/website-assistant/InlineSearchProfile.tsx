@@ -46,7 +46,7 @@ export default function InlineSearchProfile({ profile: initialProfile, defaultTy
       <div>
         <h3 className="font-semibold text-[var(--field)]">Google &amp; search profile (optional)</h3>
         <p className="mt-1 text-[var(--muted)]">
-          You don&apos;t have to fill this in. It gives the AI builder more context — your business type, location,
+          You don&apos;t have to fill this in. It gives the builder more context — your business type, location,
           opening hours and what you&apos;re known for — and once your site is published it tells Google and other
           search engines how to show your business in Maps and search results.
         </p>

@@ -5,7 +5,7 @@ import { ASSISTANT_PATH } from "@/lib/website/readiness";
 type Props = {
   editorHref: string;
   flash?: { published?: boolean };
-  /** Guided AI assistant replaces template and old AI builder links. */
+  /** Guided assistant replaces template / legacy builder links. */
   useAssistant?: boolean;
 };
 
@@ -32,7 +32,7 @@ export default function WebStudioLayoutPanel({ editorHref, flash, useAssistant }
         </Link>
         {useAssistant ? (
           <Link href={ASSISTANT_PATH} className="text-sm font-semibold underline">
-            Rebuild with AI
+            Rebuild my site
           </Link>
         ) : (
           <>
@@ -40,7 +40,7 @@ export default function WebStudioLayoutPanel({ editorHref, flash, useAssistant }
               Change template
             </Link>
             <Link href={webStudioPath("ai")} className="text-sm font-semibold underline">
-              AI builder
+              Build my site
             </Link>
           </>
         )}

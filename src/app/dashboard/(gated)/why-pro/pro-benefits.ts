@@ -50,7 +50,7 @@ const MARKETING: ProBenefit[] = [
   included("PayPal checkout", "Let customers pay with PayPal alongside cards, cash and bank payments."),
   {
     title: "Web Studio, pages & blog",
-    body: "Build a full website with your own pages, blog and branding, with AI to help you write it, and publish whenever you're ready.",
+    body: "Build a full website with your own pages, blog and branding, and publish whenever you're ready.",
     free: "Store link only",
     pro: "Full website",
   },

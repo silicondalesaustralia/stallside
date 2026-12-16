@@ -11,7 +11,7 @@ const COPY = {
   failed: { text: "Your last build didn't finish.", action: "Try again", tone: "border-red-200 bg-red-50 text-red-900" },
 } as const;
 
-/** Shows a running or recently finished AI build on the Create with AI tab. */
+/** Shows a running or recently finished build on the Build my site tab. */
 export default function AssistantBuildBanner({ state, previewPath, editorHref }: Props) {
   const c = COPY[state];
   return (

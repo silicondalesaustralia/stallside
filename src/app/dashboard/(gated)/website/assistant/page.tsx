@@ -16,7 +16,7 @@ export default async function WebsiteAssistantPage() {
           <ArrowLeft aria-hidden className="inline size-3.5 align-middle" /> Website
         </Link>
         <h1 className="mt-2 font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]">
-          Create your website with AI
+          Build my site
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
           Answer a few questions and Vendl builds a draft website from your real details. You can edit everything afterwards.

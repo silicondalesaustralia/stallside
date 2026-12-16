@@ -15,9 +15,8 @@ export default function WebStudioSteps() {
         Web Studio
       </p>
       <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
-        First add your business details, then your branding. Our AI builder uses those
-        to draft your site — then preview, edit the layout, and publish when
-        you&apos;re ready.
+        First add your business details, then your branding. We use those to draft your
+        site — then preview, edit the layout, and publish when you&apos;re ready.
       </p>
       <nav
         aria-label="Web Studio steps"

@@ -53,7 +53,7 @@ export default function WebStudioBrandingPanel({
       />
 
       <p className="text-sm text-[var(--muted)]">
-        Next: open the AI builder tab to draft your site, or skip to Edit layout.
+        Next: open Build my site to draft your site, or skip to Edit layout.
       </p>
     </>
   );

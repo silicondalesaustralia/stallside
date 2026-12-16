@@ -71,7 +71,7 @@ export default function WebStudioShell({
         <p className="max-w-2xl text-sm leading-relaxed text-[var(--muted)]">
           {useAssistant
             ? "Answer a few questions and Vendl builds a draft website from your real details. Then preview, edit the layout, and publish when you're ready."
-            : "First add your business details, then your branding. Our AI builder uses those to draft your site — then preview, edit the layout, and publish when you're ready."}
+            : "First add your business details, then your branding. We use those to draft your site — then preview, edit the layout, and publish when you're ready."}
         </p>
         <nav
           aria-label="Web Studio steps"
