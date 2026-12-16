@@ -9,6 +9,7 @@ import { trackingSecretsStatus } from "@/lib/website/tracking/secrets";
 import MakeLiveButton from "../MakeLiveButton";
 import ServerConversionsForm from "../ServerConversionsForm";
 import ServerTestButton from "../ServerTestButton";
+import TagBrandIcon from "../TagBrandIcon";
 import TagItemForm from "../TagItemForm";
 import { loadTagsPageData, tagStatusPill } from "../tags-data";
 import { TAGS_PATH } from "../tags-state";
@@ -23,7 +24,6 @@ export default async function TagDetailPage({
   searchParams: Promise<{ published?: string; error?: string }>;
 }) {
   const { tag } = await params;
-  if (tag === "google-analytics" || tag === "google-search-console") redirect(TAGS_PATH);
   const item = tagItemBySlug(tag);
   if (!item) notFound();
   const { owner } = await requireOwner();
@@ -35,7 +35,12 @@ export default async function TagDetailPage({
   return (
     <main className="flex max-w-3xl flex-col gap-5">
       <PageHeader
-        title={item.label}
+        title={
+          <span className="inline-flex items-center gap-3">
+            <TagBrandIcon slug={item.slug} className="size-9" />
+            {item.label}
+          </span>
+        }
         subtitle={item.summary}
         backHref={TAGS_PATH}
         backLabel="Tags & Pixels"

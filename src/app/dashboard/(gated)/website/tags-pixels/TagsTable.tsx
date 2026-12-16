@@ -5,6 +5,7 @@ import StatusPill from "@/components/dashboard/ui/StatusPill";
 import { tagItemStatus, tagItemValue, type TagItem } from "@/lib/website/tracking/catalog";
 import type { TrackingSecretsStatus } from "@/lib/website/tracking/secrets";
 import type { StorefrontTracking } from "@/lib/website/tracking/types";
+import TagBrandIcon from "./TagBrandIcon";
 import { tagStatusPill } from "./tags-data";
 import { TAGS_PATH } from "./tags-state";
 
@@ -41,10 +42,15 @@ export default function TagsTable({
         return (
           <DataTableRow key={item.slug} href={href}>
             <td className={`${cellClass(columns[0])} max-w-[320px]`}>
-              <Link href={href} prefetch={false} className="block truncate font-semibold hover:underline">
-                {item.label}
-              </Link>
-              <p className={`truncate text-xs ${muted}`}>{item.summary}</p>
+              <div className="flex items-start gap-3">
+                <TagBrandIcon slug={item.slug} className="mt-0.5 size-8" />
+                <div className="min-w-0">
+                  <Link href={href} prefetch={false} className="block truncate font-semibold hover:underline">
+                    {item.label}
+                  </Link>
+                  <p className={`truncate text-xs ${muted}`}>{item.summary}</p>
+                </div>
+              </div>
             </td>
             <td className={`${cellClass(columns[1])} max-w-[220px] truncate font-mono text-xs`}>
               {value ?? <span className={muted}>—</span>}

@@ -10,7 +10,7 @@ export default function PageHeader({
   badges,
   actions,
 }: {
-  title: string;
+  title: React.ReactNode;
   subtitle?: React.ReactNode;
   backHref?: string;
   backLabel?: string;
