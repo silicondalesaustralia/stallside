@@ -58,7 +58,10 @@ export default function BrandingStep({ brief, update }: Props) {
 
       <section className="flex flex-col gap-2">
         <h3 className="text-sm font-medium text-[var(--field)]">Main photo</h3>
-        <p className="text-xs text-[var(--muted)]">Shown at the top of your homepage. A wide photo works best.</p>
+        <p className="text-xs text-[var(--muted)]">
+          Shown at the top of your homepage. A wide photo works best — ideal size 1920 × 1080 (16:9), at least 1600px
+          wide.
+        </p>
         {br.heroImageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={br.heroImageUrl} alt="Main website photo" className="h-32 w-auto max-w-full rounded-md object-cover" />
