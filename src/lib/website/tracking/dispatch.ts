@@ -106,9 +106,18 @@ export function dispatchPageView(ids: TrackingIds) {
 export function loadedTagLibraries(): Record<string, boolean> {
   const w = window as unknown as Record<string, unknown>;
   return {
-    gtag: typeof w.gtag === "function", dataLayer: Array.isArray(w.dataLayer), fbq: typeof w.fbq === "function",
-    ttq: Boolean(w.ttq), pintrk: typeof w.pintrk === "function", uetq: Boolean(w.uetq), snaptr: typeof w.snaptr === "function",
-    lintrk: typeof w.lintrk === "function", twq: typeof w.twq === "function", rdt: typeof w.rdt === "function",
-    clarity: typeof w.clarity === "function", hj: typeof w.hj === "function",
+    stitchstack: Boolean(document.getElementById("vendl-stitchstack-pixel")),
+    gtag: typeof w.gtag === "function",
+    dataLayer: Array.isArray(w.dataLayer),
+    fbq: typeof w.fbq === "function",
+    ttq: Boolean(w.ttq),
+    pintrk: typeof w.pintrk === "function",
+    uetq: Boolean(w.uetq),
+    snaptr: typeof w.snaptr === "function",
+    lintrk: typeof w.lintrk === "function",
+    twq: typeof w.twq === "function",
+    rdt: typeof w.rdt === "function",
+    clarity: typeof w.clarity === "function",
+    hj: typeof w.hj === "function",
   };
 }

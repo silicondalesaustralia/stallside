@@ -51,7 +51,7 @@ describe("tracking id normalisation", () => {
 });
 
 describe("tracking config", () => {
-  it("defaults when missing, drops invalid ids, and strips Stitchstack-managed GA4/GSC", () => {
+  it("defaults when missing and drops invalid ids; keeps GA4 and Search Console", () => {
     const raw = {
       storefrontTracking: {
         ids: {
@@ -64,7 +64,11 @@ describe("tracking config", () => {
       },
     };
     const t = extractStorefrontTracking(raw);
-    assert.deepEqual(t.ids, { gtmId: "GTM-ABC1234" });
+    assert.deepEqual(t.ids, {
+      ga4Id: "G-ABCD1234",
+      gscVerification: "AbC_def-1234567890xyzQWERTY",
+      gtmId: "GTM-ABC1234",
+    });
     assert.equal(t.consentMode, "eu");
     assert.deepEqual(extractStorefrontTracking(null), DEFAULT_STOREFRONT_TRACKING);
   });

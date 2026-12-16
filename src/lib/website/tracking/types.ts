@@ -55,4 +55,6 @@ export type PublicTagsConfig = {
   euVisitor: boolean;
   debug: boolean;
   privacyHref: string;
+  /** Stitchstack pixel is installed on this storefront (separate from Tags & Pixels). */
+  stitchstackLive: boolean;
 };

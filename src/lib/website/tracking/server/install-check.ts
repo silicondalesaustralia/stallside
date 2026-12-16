@@ -7,7 +7,12 @@ export type InstallCheckResult =
   | { ok: true; url: string; lines: InstallCheckLine[] }
   | { ok: false; url: string; error: string };
 
+export type InstallCheckStitchstack = {
+  scriptSrc: string;
+};
+
 const TIMEOUT_MS = 10_000;
+const STITCHSTACK_SCRIPT_ID = "vendl-stitchstack-pixel";
 
 const VERIFICATION_META: Partial<Record<TrackingIdKey, string>> = {
   gscVerification: "google-site-verification",
@@ -21,11 +26,22 @@ function hasMetaTag(html: string, name: string, content: string): boolean {
   return tags.some((tag) => tag.includes(`name="${name}"`) && tag.includes(`content="${content}"`));
 }
 
+function htmlHasStitchstack(html: string, scriptSrc: string): boolean {
+  if (html.includes(`id="${STITCHSTACK_SCRIPT_ID}"`)) return true;
+  // Serialized HTML may escape & in the query string.
+  const markers = [scriptSrc, scriptSrc.replace(/&/g, "&amp;")];
+  return markers.some((m) => m.length > 0 && html.includes(m));
+}
+
 /**
  * Fetches the live homepage and confirms each live tag is on it. Pixel ids are passed to
  * the page's tag loader, so they appear in the HTML even though the scripts load in the browser.
  */
-export async function checkTrackingInstall(url: string, live: StorefrontTracking): Promise<InstallCheckResult> {
+export async function checkTrackingInstall(
+  url: string,
+  live: StorefrontTracking,
+  stitchstack?: InstallCheckStitchstack | null,
+): Promise<InstallCheckResult> {
   let html: string;
   try {
     const res = await fetch(url, {
@@ -37,10 +53,27 @@ export async function checkTrackingInstall(url: string, live: StorefrontTracking
     if (!res.ok) return { ok: false, url, error: `Your homepage returned HTTP ${res.status}.` };
     html = await res.text();
   } catch (error) {
-    return { ok: false, url, error: error instanceof Error ? `Couldn't load your homepage: ${error.message}` : "Couldn't load your homepage." };
+    return {
+      ok: false,
+      url,
+      error:
+        error instanceof Error
+          ? `Couldn't load your homepage: ${error.message}`
+          : "Couldn't load your homepage.",
+    };
   }
 
   const lines: InstallCheckLine[] = [];
+  if (stitchstack?.scriptSrc) {
+    const found = htmlHasStitchstack(html, stitchstack.scriptSrc);
+    lines.push({
+      label: "Stitchstack Analytics",
+      ok: found,
+      detail: found
+        ? "Pixel script is in your page head."
+        : "Not found on your homepage. Reconnect Stitchstack from the dashboard, then check again.",
+    });
+  }
   for (const [key, value] of Object.entries(live.ids) as [TrackingIdKey, string][]) {
     const label = TRACKING_FIELD_BY_KEY.get(key)?.label ?? key;
     const metaName = VERIFICATION_META[key];
@@ -49,7 +82,9 @@ export async function checkTrackingInstall(url: string, live: StorefrontTracking
       label,
       ok: found,
       detail: found
-        ? metaName ? "Meta tag is in your page head." : "Tag is installed on your homepage."
+        ? metaName
+          ? "Meta tag is in your page head."
+          : "Tag is installed on your homepage."
         : "Not found on your homepage. Make tags live, then check again in a minute.",
     });
   }

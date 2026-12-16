@@ -27,7 +27,8 @@ export default async function WebsiteTagsPixelsPage({
       </main>
     );
   }
-  const { storefront, draft, live, sitePublished, inSync, origin } = await loadTagsPageData(owner);
+  const { storefront, draft, live, sitePublished, inSync, origin, stitchstackLive } =
+    await loadTagsPageData(owner);
   const secrets = trackingSecretsStatus(storefront.trackingSecrets);
 
   return (
@@ -58,6 +59,7 @@ export default async function WebsiteTagsPixelsPage({
         inSync={inSync}
         liveIds={live.ids}
         testUrl={`${origin}/?${TAGS_DEBUG_PARAM}=1`}
+        stitchstackLive={stitchstackLive}
       />
     </main>
   );

@@ -4,12 +4,6 @@ import type { StorefrontTracking, TrackingIdKey } from "./types";
 
 export type TagGroup = TrackingFieldGroup | "settings";
 
-/**
- * GA4 + GSC are provisioned via Stitchstack (free for Vendl users).
- * Kept out of Tags & Pixels and stripped from storefront injection.
- */
-export const STITCHSTACK_MANAGED_TRACKING_KEYS = ["gscVerification", "ga4Id"] as const satisfies readonly TrackingIdKey[];
-
 /** One row on the Tags & Pixels list; `kind` decides which form its page shows. */
 export type TagItem = {
   slug: string;
@@ -29,6 +23,8 @@ const idItem = (slug: string, keys: TrackingIdKey[], summary: string, server?: S
 };
 
 export const TAG_ITEMS: TagItem[] = [
+  idItem("google-analytics", ["ga4Id"], "Measure traffic and purchases (or connect via Stitchstack)", "ga4"),
+  idItem("google-search-console", ["gscVerification"], "Verify ownership for Search Console (or connect via Stitchstack)"),
   idItem("bing-webmaster", ["bingVerification"], "Verify your site with Bing"),
   idItem("meta-domain", ["metaDomainVerification"], "Verify your domain with Meta"),
   idItem("pinterest-domain", ["pinterestDomainVerify"], "Claim your site on Pinterest"),

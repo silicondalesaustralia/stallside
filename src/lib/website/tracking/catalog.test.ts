@@ -1,7 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
-  STITCHSTACK_MANAGED_TRACKING_KEYS,
   TAG_ITEMS,
   tagItemBySlug,
   tagItemStatus,
@@ -12,15 +11,12 @@ import { TRACKING_ID_KEYS, DEFAULT_STOREFRONT_TRACKING, type StorefrontTracking 
 const withIds = (ids: StorefrontTracking["ids"]): StorefrontTracking => ({ ...DEFAULT_STOREFRONT_TRACKING, ids });
 
 describe("tag catalog", () => {
-  it("covers every editable tracking ID exactly once; GA4/GSC are Stitchstack-managed", () => {
+  it("covers every editable tracking ID exactly once, including GA4 and Search Console", () => {
     const keys = TAG_ITEMS.flatMap((item) => item.keys);
-    assert.deepEqual(
-      [...keys, ...STITCHSTACK_MANAGED_TRACKING_KEYS].sort(),
-      [...TRACKING_ID_KEYS].sort(),
-    );
+    assert.deepEqual([...keys].sort(), [...TRACKING_ID_KEYS].sort());
     assert.equal(new Set(TAG_ITEMS.map((i) => i.slug)).size, TAG_ITEMS.length);
-    assert.equal(tagItemBySlug("google-analytics"), undefined);
-    assert.equal(tagItemBySlug("google-search-console"), undefined);
+    assert.equal(tagItemBySlug("google-analytics")?.keys[0], "ga4Id");
+    assert.equal(tagItemBySlug("google-search-console")?.keys[0], "gscVerification");
   });
 
   it("reports live, pending, removing and off", () => {

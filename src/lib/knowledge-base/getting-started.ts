@@ -46,7 +46,7 @@ export const gettingStartedArticles: KnowledgeArticle[] = [
     ],
     tips: [
       "Tap Go To Skool at the bottom of the sidebar (More on your phone) to open the Vendl community on Skool in a new tab.",
-      "Tap Stitchstack Analytics below Go To Skool to install the Stitchstack site pixel and open analytics. GA4 and Search Console are optional there. Website → Tags & Pixels is for other platform pixels and tags only.",
+      "Tap Stitchstack Analytics below Go To Skool to install the Stitchstack site pixel. Add GA4 and Search Console either in Stitchstack or under Website → Tags & Pixels (not both). Tags & Pixels also covers other platform pixels; Validate checks installation and opens test mode.",
       "Need help? Tap Contact Support at the very bottom of the sidebar (More on your phone) to send us a message.",
     ],
   },

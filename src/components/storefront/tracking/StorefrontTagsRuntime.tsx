@@ -14,7 +14,13 @@ export default function StorefrontTagsRuntime({ config }: { config: PublicTagsCo
       {bannerOpen ? (
         <ConsentBanner privacyHref={config.privacyHref} current={choice} onDecide={decide} onClose={closeBanner} />
       ) : null}
-      {config.debug ? <TagsDebugPanel ids={config.ids} consent={consentLabel} /> : null}
+      {config.debug ? (
+        <TagsDebugPanel
+          ids={config.ids}
+          consent={consentLabel}
+          stitchstackLive={config.stitchstackLive}
+        />
+      ) : null}
     </>
   );
 }

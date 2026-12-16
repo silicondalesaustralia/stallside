@@ -82,7 +82,25 @@ export default async function WebsiteSeoRedirectsPage({
 
       <RedirectAddForm />
 
-      {redirects.length === 0 ? (
+      {redirects.length === 0 && published.length > 0 ? (
+        <div className="dash-card flex flex-col gap-3 px-4 py-6 text-sm">
+          <p className="font-medium text-[var(--field)]">
+            Draft is empty, but {published.length} redirect
+            {published.length === 1 ? " is" : "s are"} still live on the site.
+          </p>
+          <p className="text-[var(--muted)]">
+            Click &quot;Publish redirects only&quot; to clear them from the live storefront.
+          </p>
+          <ul className="font-mono text-xs text-[var(--muted)]">
+            {published.map((r) => (
+              <li key={r.id}>
+                {r.fromPath} → {r.toPath}
+                {r.enabled ? "" : " (disabled)"}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : redirects.length === 0 ? (
         <div className="dash-card px-4 py-10 text-center text-sm text-[var(--muted)]">No redirects yet.</div>
       ) : (
         <RedirectsTable redirects={redirects} published={published} />

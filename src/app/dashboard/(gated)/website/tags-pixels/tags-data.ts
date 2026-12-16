@@ -1,5 +1,6 @@
 import type { PillSpec } from "@/components/dashboard/ui/StatusPill";
 import { ensureStorefront } from "@/lib/catalogue/storefront";
+import { readStitchstackPixel } from "@/lib/stitchstack-pixel-parse";
 import type { TagItemStatus } from "@/lib/website/tracking/catalog";
 import { extractStorefrontTracking, trackingMatches } from "@/lib/website/tracking/config";
 import { liveSiteOrigin } from "@/lib/website/tracking/server/live-origin";
@@ -11,7 +12,9 @@ export async function loadTagsPageData(owner: { id: string; businessName: string
   const sitePublished = storefront.isPublished && storefront.publishedConfig !== null;
   const inSync = trackingMatches(draft, live);
   const origin = await liveSiteOrigin(storefront);
-  return { storefront, draft, live, sitePublished, inSync, origin };
+  const stitchstack = readStitchstackPixel(storefront.stitchstackPixel);
+  const stitchstackLive = Boolean(stitchstack?.enabled && stitchstack.scriptSrc);
+  return { storefront, draft, live, sitePublished, inSync, origin, stitchstackLive };
 }
 
 export function liveStatusText(sitePublished: boolean, inSync: boolean): string {
