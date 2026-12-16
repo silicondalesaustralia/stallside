@@ -189,9 +189,7 @@ export async function saveStorefrontHeaderStyle(input: {
       draftConfig: nextDraft as Prisma.InputJsonValue,
     });
     if (!saved.ok) return { ok: false, error: DRAFT_CONFLICT_MESSAGE };
-    revalidatePath("/dashboard/website/web-studio");
-    revalidatePath("/dashboard/website/studio");
-    revalidatePath(`${storefrontPublicPath(storefront.slug)}/studio-preview`);
+    // Editor applies header style live; skip revalidate for snappy sitewide tweaks.
     return { ok: true, revision: saved.revision };
   } catch (err) {
     return {

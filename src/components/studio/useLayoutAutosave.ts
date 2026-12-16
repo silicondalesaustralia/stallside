@@ -92,11 +92,19 @@ export function useLayoutAutosave(input: {
 
   useEffect(() => {
     if (changeTick === 0) return;
-    if (!interactedRef.current) {
-      baselineRef.current = serializedRef.current;
+    const nodes = serializedRef.current;
+    if (!nodes) return;
+    // First serialize (or first after chrome clicks before Craft settles) is
+    // load noise — adopt as baseline. Do not mark dirty or schedule a write.
+    if (baselineRef.current === null) {
+      baselineRef.current = nodes;
       return;
     }
-    if (serializedRef.current === baselineRef.current) return;
+    if (!interactedRef.current) {
+      baselineRef.current = nodes;
+      return;
+    }
+    if (nodes === baselineRef.current) return;
     callbacks.current.setDirty(true);
     if (!callbacks.current.manualSaveInFlightRef.current) {
       callbacks.current.setSaveStatus("idle");
@@ -162,8 +170,56 @@ export function useLayoutAutosave(input: {
   const needsLayoutSave = useCallback(() => {
     if (stoppedRef.current) return false;
     const nodes = serializedRef.current;
-    return Boolean(nodes && nodes !== baselineRef.current);
+    if (!nodes) return false;
+    if (baselineRef.current === null) {
+      baselineRef.current = nodes;
+      return false;
+    }
+    return nodes !== baselineRef.current;
   }, [serializedRef]);
 
-  return { markInteraction, settle, runExclusive, needsLayoutSave };
+  /** Quiet draft write for manual Save — never redirects. Queued on the autosave lane. */
+  const saveLayoutNow = useCallback((): Promise<"clean" | "saved" | "error"> => {
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const run = (inFlightRef.current ?? Promise.resolve()).then(async (): Promise<"clean" | "saved" | "error"> => {
+      const nodes = serializedRef.current;
+      if (!nodes || nodes === baselineRef.current) return "clean";
+      if (stoppedRef.current) return "error";
+      const cb = callbacks.current;
+      try {
+        const target = JSON.parse(targetKey) as AutosaveTargetInput;
+        const result = await autosaveWebsiteLayout(target, nodes, revisionRef.current);
+        if (result.ok) {
+          revisionRef.current = result.revision;
+          baselineRef.current = nodes;
+          cb.setDirty(serializedRef.current !== nodes);
+          cb.setSaveError(null);
+          return "saved";
+        }
+        if (result.error === "conflict" || result.error === "missing") stoppedRef.current = true;
+        cb.setSaveStatus(result.error === "conflict" ? "conflict" : "error");
+        cb.setSaveError(result.message);
+        return "error";
+      } catch (err) {
+        console.error("[website layout save]", err);
+        cb.setSaveStatus("error");
+        cb.setSaveError("Couldn't reach the server. Try again.");
+        return "error";
+      }
+    });
+    const tail = run.then(
+      () => undefined,
+      () => undefined,
+    );
+    inFlightRef.current = tail;
+    void tail.finally(() => {
+      if (inFlightRef.current === tail) inFlightRef.current = null;
+    });
+    return run.catch(() => "error" as const);
+  }, [targetKey, serializedRef, revisionRef]);
+
+  return { markInteraction, settle, runExclusive, needsLayoutSave, saveLayoutNow };
 }

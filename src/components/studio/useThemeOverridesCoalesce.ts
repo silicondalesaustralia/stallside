@@ -7,7 +7,8 @@ import {
 } from "@/app/dashboard/(gated)/website/studio/page-background-actions";
 import type { SiteSettingStatus } from "./useSitePageBackgroundStatus";
 
-const DELAY_MS = 450;
+/** Quiet window after the last tweak before a trailing save. First tweak saves immediately. */
+const TRAILING_MS = 120;
 
 type Subscriber = {
   setStatus: (status: SiteSettingStatus) => void;
@@ -15,7 +16,8 @@ type Subscriber = {
 };
 
 /**
- * Merges rapid sitewide theme edits into one draft write after a short pause.
+ * Merges rapid sitewide theme edits into one draft write.
+ * First change saves right away; further changes within the quiet window coalesce.
  * Call `flush()` before manual Save/Publish so pending patches are not dropped.
  */
 export function useThemeOverridesCoalesce(input: {
@@ -28,6 +30,8 @@ export function useThemeOverridesCoalesce(input: {
   const pendingIdsRef = useRef<Set<string>>(new Set());
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const flushPromiseRef = useRef<Promise<void> | null>(null);
+  /** True while a persist is running or a trailing timer is armed after a leading save. */
+  const busyRef = useRef(false);
 
   useEffect(
     () => () => {
@@ -36,6 +40,15 @@ export function useThemeOverridesCoalesce(input: {
     [],
   );
 
+  const markSaving = (ids: string[]) => {
+    for (const id of ids) {
+      const sub = subscribersRef.current.get(id);
+      if (!sub) continue;
+      sub.setStatus("saving");
+      sub.setError(null);
+    }
+  };
+
   const persist = useCallback(async () => {
     const patch = pendingRef.current;
     const ids = [...pendingIdsRef.current];
@@ -43,12 +56,7 @@ export function useThemeOverridesCoalesce(input: {
     pendingIdsRef.current.clear();
     if (Object.keys(patch).length === 0) return;
 
-    for (const id of ids) {
-      const sub = subscribersRef.current.get(id);
-      if (!sub) continue;
-      sub.setStatus("saving");
-      sub.setError(null);
-    }
+    markSaving(ids);
 
     try {
       const result = await runExclusive(() =>
@@ -57,7 +65,10 @@ export function useThemeOverridesCoalesce(input: {
       if (result.ok) {
         revisionRef.current = result.revision;
         for (const id of ids) {
-          subscribersRef.current.get(id)?.setStatus("saved");
+          // Only mark saved if nothing newer is pending for this subscriber.
+          if (!pendingIdsRef.current.has(id)) {
+            subscribersRef.current.get(id)?.setStatus("saved");
+          }
         }
       } else {
         for (const id of ids) {
@@ -82,6 +93,23 @@ export function useThemeOverridesCoalesce(input: {
     }
   }, [revisionRef, runExclusive]);
 
+  const scheduleTrailing = useCallback(() => {
+    if (timerRef.current) clearTimeout(timerRef.current);
+    timerRef.current = setTimeout(() => {
+      timerRef.current = null;
+      const run = persist().finally(() => {
+        busyRef.current = Object.keys(pendingRef.current).length > 0 || timerRef.current !== null;
+      });
+      flushPromiseRef.current = run.then(
+        () => undefined,
+        () => undefined,
+      );
+      void flushPromiseRef.current.finally(() => {
+        if (flushPromiseRef.current) flushPromiseRef.current = null;
+      });
+    }, TRAILING_MS);
+  }, [persist]);
+
   const flush = useCallback(async () => {
     if (timerRef.current) {
       clearTimeout(timerRef.current);
@@ -89,6 +117,7 @@ export function useThemeOverridesCoalesce(input: {
     }
     if (Object.keys(pendingRef.current).length === 0) {
       if (flushPromiseRef.current) await flushPromiseRef.current;
+      busyRef.current = false;
       return;
     }
     const run = (flushPromiseRef.current ?? Promise.resolve()).then(persist);
@@ -98,6 +127,7 @@ export function useThemeOverridesCoalesce(input: {
     );
     await flushPromiseRef.current;
     flushPromiseRef.current = null;
+    busyRef.current = Object.keys(pendingRef.current).length > 0;
   }, [persist]);
 
   const queue = useCallback(
@@ -105,12 +135,21 @@ export function useThemeOverridesCoalesce(input: {
       subscribersRef.current.set(subscriberId, subscriber);
       pendingIdsRef.current.add(subscriberId);
       pendingRef.current = { ...pendingRef.current, ...patch };
-      subscriber.setStatus("idle");
+      // Immediate feedback — don't wait for the network round-trip to say "Saving…".
+      subscriber.setStatus("saving");
       subscriber.setError(null);
-      if (timerRef.current) clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => {
-        timerRef.current = null;
-        const run = persist();
+
+      const shouldLead = !busyRef.current && !flushPromiseRef.current && !timerRef.current;
+      if (shouldLead) {
+        busyRef.current = true;
+        // Leading save: take the current patch now, leave room for trailing coalesces.
+        const run = persist().finally(() => {
+          if (Object.keys(pendingRef.current).length > 0) {
+            scheduleTrailing();
+          } else {
+            busyRef.current = false;
+          }
+        });
         flushPromiseRef.current = run.then(
           () => undefined,
           () => undefined,
@@ -118,9 +157,13 @@ export function useThemeOverridesCoalesce(input: {
         void flushPromiseRef.current.finally(() => {
           flushPromiseRef.current = null;
         });
-      }, DELAY_MS);
+        return;
+      }
+
+      busyRef.current = true;
+      scheduleTrailing();
     },
-    [persist],
+    [persist, scheduleTrailing],
   );
 
   return useMemo(() => ({ queue, flush }), [queue, flush]);

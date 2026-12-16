@@ -18,7 +18,7 @@ export function useDraftSetting<T>(input: {
   logLabel: string;
 }) {
   const { save, problem, revisionRef, runExclusive, logLabel } = input;
-  const delayMs = input.delayMs ?? 800;
+  const delayMs = input.delayMs ?? 200;
   const [value, setValue] = useState<T>(input.initial);
   const [status, setStatus] = useState<SiteSettingStatus>("idle");
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +59,7 @@ export function useDraftSetting<T>(input: {
         setStatus("error");
         return;
       }
-      setStatus("idle");
+      setStatus("saving");
       timer.current = setTimeout(() => void persist(next), immediate ? 0 : delayMs);
     },
     [persist, problem, delayMs],

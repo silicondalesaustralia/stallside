@@ -11,6 +11,8 @@ export async function writeDraftConfigKey(input: {
   key: string;
   value: unknown;
   expectedRevision: number;
+  /** Skip Next.js path revalidation (editor applies live; use for frequent sitewide tweaks). */
+  skipRevalidate?: boolean;
 }): Promise<DraftKeyResult> {
   const storefront = await ensureStorefront(input.owner.id, input.owner.businessName);
   const raw: Record<string, unknown> =
@@ -25,6 +27,8 @@ export async function writeDraftConfigKey(input: {
     draftConfig: raw as Prisma.InputJsonValue,
   });
   if (!saved.ok) return { ok: false, error: DRAFT_CONFLICT_MESSAGE };
-  revalidatePath(`${storefrontPublicPath(storefront.slug)}/studio-preview`);
+  if (!input.skipRevalidate) {
+    revalidatePath(`${storefrontPublicPath(storefront.slug)}/studio-preview`);
+  }
   return { ok: true, revision: saved.revision };
 }

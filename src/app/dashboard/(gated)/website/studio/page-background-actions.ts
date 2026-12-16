@@ -1,9 +1,9 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import { requireWebsiteProOwner } from "@/lib/website/require-website-owner";
-import type { Prisma } from "@/generated/prisma/client";
-import { ensureStorefront, storefrontPublicPath } from "@/lib/catalogue/storefront";
+import { Prisma } from "@/generated/prisma/client";
+import { prisma } from "@/lib/prisma";
+import { ensureStorefront } from "@/lib/catalogue/storefront";
 import { DRAFT_CONFLICT_MESSAGE, writeStorefrontDraft } from "@/lib/website/persistence/draft-store";
 import { parseStorefrontConfig } from "@/lib/storefront/config";
 import { isColourValue } from "@/lib/website/sections/section-style";
@@ -33,13 +33,20 @@ async function writeThemeOverrides(
 ): Promise<SaveResult> {
   const { owner } = await requireWebsiteProOwner();
   try {
-    const storefront = await ensureStorefront(owner.id, owner.businessName);
+    // Lean read: editor theme tweaks are frequent; avoid ensureStorefront seed work when possible.
+    const existing = await prisma.storefront.findUnique({
+      where: { ownerId: owner.id },
+      select: { draftConfig: true },
+    });
+    const draftConfig =
+      existing?.draftConfig ??
+      (await ensureStorefront(owner.id, owner.businessName)).draftConfig;
     const raw =
-      storefront.draftConfig && typeof storefront.draftConfig === "object" && !Array.isArray(storefront.draftConfig)
-        ? (storefront.draftConfig as Record<string, unknown>)
+      draftConfig && typeof draftConfig === "object" && !Array.isArray(draftConfig)
+        ? { ...(draftConfig as Record<string, unknown>) }
         : {};
     const themeOverrides: Record<string, unknown> = {
-      ...parseStorefrontConfig(storefront.draftConfig).themeOverrides,
+      ...parseStorefrontConfig(draftConfig).themeOverrides,
     };
     for (const [key, value] of Object.entries(patch)) {
       if (value !== null && value !== undefined && value !== "") themeOverrides[key] = value;
@@ -51,7 +58,8 @@ async function writeThemeOverrides(
       draftConfig: { ...raw, themeOverrides } as Prisma.InputJsonValue,
     });
     if (!saved.ok) return { ok: false, error: DRAFT_CONFLICT_MESSAGE };
-    revalidatePath(`${storefrontPublicPath(storefront.slug)}/studio-preview`);
+    // Skip revalidatePath: the Craft editor applies theme live from React state.
+    // Draft preview routes pick up the next navigation / hard refresh.
     return { ok: true, revision: saved.revision };
   } catch (err) {
     console.error(`[${logLabel} save]`, err);

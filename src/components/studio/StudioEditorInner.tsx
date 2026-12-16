@@ -10,17 +10,10 @@ import type { StudioMetadata, StudioTemplateId } from "@/lib/studio/types";
 import { resolveStudioTemplate } from "@/lib/studio/templates";
 import {
   publishWebsiteStudioDraft,
-  saveWebsiteStudioDraft,
   saveStorefrontHeaderStyle,
 } from "@/app/dashboard/(gated)/website/studio/actions";
-import {
-  publishCustomPageDraft,
-  saveCustomPageDraft,
-} from "@/app/dashboard/(gated)/website/pages/actions";
-import {
-  publishCommerceLayoutDraft,
-  saveCommerceLayoutDraft,
-} from "@/app/dashboard/(gated)/website/commerce/actions";
+import { publishCustomPageDraft } from "@/app/dashboard/(gated)/website/pages/actions";
+import { publishCommerceLayoutDraft } from "@/app/dashboard/(gated)/website/commerce/actions";
 import { buildCustomPageStarterTree } from "@/lib/studio/page-starters";
 import { buildCommerceStarterTree } from "@/lib/studio/commerce-starters";
 import type { CustomPageTemplateId } from "@/lib/studio/custom-pages";
@@ -124,7 +117,7 @@ export default function StudioEditorInner({
           : { kind: "home", templateId },
     [commercePageKind, pageId, templateId],
   );
-  const { markInteraction, settle, runExclusive, needsLayoutSave } = useLayoutAutosave({
+  const { markInteraction, settle, runExclusive, needsLayoutSave, saveLayoutNow } = useLayoutAutosave({
     target: autosaveTarget,
     serializedRef,
     revisionRef,
@@ -201,30 +194,24 @@ export default function StudioEditorInner({
         try {
           await themeSave.flush();
           await settle();
-          if (mode === "save" && !needsLayoutSave()) {
+          // Draft save stays in the editor: quiet layout write, no redirect/revalidate.
+          if (mode === "save") {
+            if (needsLayoutSave()) {
+              const outcome = await saveLayoutNow();
+              if (outcome === "error") return;
+            }
             setDirty(false);
             setSaveStatus("saved");
             return;
           }
           const nodes = serializedRef.current;
           const revision = revisionRef.current;
-          const publish = mode === "publish";
           const result: EditorSaveResult | undefined = commercePageKind
-            ? await (publish ? publishCommerceLayoutDraft : saveCommerceLayoutDraft)(
-                commercePageKind,
-                nodes,
-                revision,
-                returnTo,
-              )
+            ? await publishCommerceLayoutDraft(commercePageKind, nodes, revision, returnTo)
             : pageId
-              ? await (publish ? publishCustomPageDraft : saveCustomPageDraft)(pageId, nodes, revision, returnTo)
-              : await (publish ? publishWebsiteStudioDraft : saveWebsiteStudioDraft)(
-                  nodes,
-                  templateId,
-                  revision,
-                  returnTo,
-                );
-          // Successful saves redirect, so the action resolves without a result.
+              ? await publishCustomPageDraft(pageId, nodes, revision, returnTo)
+              : await publishWebsiteStudioDraft(nodes, templateId, revision, returnTo);
+          // Successful publish redirects, so the action resolves without a result.
           if (!result) {
             setDirty(false);
             setSaveStatus("saved");
@@ -246,7 +233,7 @@ export default function StudioEditorInner({
         }
       });
     },
-    [templateId, pageId, commercePageKind, returnTo, settle, themeSave, needsLayoutSave],
+    [templateId, pageId, commercePageKind, returnTo, settle, themeSave, needsLayoutSave, saveLayoutNow],
   );
   const onSave = useCallback(() => runSave("save"), [runSave]);
   const onPublish = useCallback(() => runSave("publish"), [runSave]);

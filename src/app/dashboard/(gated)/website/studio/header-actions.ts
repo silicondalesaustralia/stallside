@@ -21,7 +21,13 @@ export async function saveStorefrontHeaderMenu(input: {
     menu = parsed.data;
   }
   try {
-    return await writeDraftConfigKey({ owner, key: "headerMenu", value: menu, expectedRevision: input.expectedRevision });
+    return await writeDraftConfigKey({
+      owner,
+      key: "headerMenu",
+      value: menu,
+      expectedRevision: input.expectedRevision,
+      skipRevalidate: true,
+    });
   } catch (err) {
     console.error("[header menu save]", err);
     return { ok: false, error: err instanceof Error ? err.message : "Could not save the header menu." };
@@ -40,7 +46,13 @@ export async function saveStorefrontAnnouncementBar(input: {
   const problem = announcementBarProblem(bar);
   if (problem) return { ok: false, error: problem };
   try {
-    return await writeDraftConfigKey({ owner, key: "announcementBar", value: bar, expectedRevision: input.expectedRevision });
+    return await writeDraftConfigKey({
+      owner,
+      key: "announcementBar",
+      value: bar,
+      expectedRevision: input.expectedRevision,
+      skipRevalidate: true,
+    });
   } catch (err) {
     console.error("[announcement bar save]", err);
     return { ok: false, error: err instanceof Error ? err.message : "Could not save the announcement bar." };
@@ -60,7 +72,13 @@ export async function saveStorefrontFooter(input: {
     footer = parsed.data;
   }
   try {
-    return await writeDraftConfigKey({ owner, key: "footer", value: footer, expectedRevision: input.expectedRevision });
+    return await writeDraftConfigKey({
+      owner,
+      key: "footer",
+      value: footer,
+      expectedRevision: input.expectedRevision,
+      skipRevalidate: true,
+    });
   } catch (err) {
     console.error("[footer save]", err);
     return { ok: false, error: err instanceof Error ? err.message : "Could not save the footer." };
