@@ -11,13 +11,18 @@ import {
 } from "@/lib/catalogue/storefront";
 import {
   extractStorefrontRedirects,
+  healStorefrontRedirects,
   mergeStorefrontRedirectsIntoRaw,
   sanitizeRedirectInput,
 } from "@/lib/studio/redirects";
 import type { Prisma } from "@/generated/prisma/client";
 import { writeDraftOrRedirect } from "@/lib/website/persistence/draft-redirect";
-
-const REDIRECTS_PATH = "/dashboard/website/redirects";
+import {
+  healDraftRedirectsIfNeeded,
+  REDIRECTS_PATH,
+  sameFromPath,
+  upsertLiveRedirect,
+} from "./publish-helpers";
 
 /** Website owner gate plus Pro; non-Pro owners land back on the page's upgrade card. */
 async function requireRedirectsOwner() {
@@ -29,7 +34,7 @@ async function requireRedirectsOwner() {
 export async function addStorefrontRedirect(formData: FormData) {
   const { owner } = await requireRedirectsOwner();
   const storefront = await ensureStorefront(owner.id, owner.businessName);
-  const existing = extractStorefrontRedirects(storefront.draftConfig);
+  const existing = healStorefrontRedirects(extractStorefrontRedirects(storefront.draftConfig));
   const next = sanitizeRedirectInput({
     fromPath: String(formData.get("fromPath") ?? ""),
     toPath: String(formData.get("toPath") ?? ""),
@@ -37,7 +42,7 @@ export async function addStorefrontRedirect(formData: FormData) {
     enabled: true,
   });
   if (!next) redirect("/dashboard/website/redirects?error=invalid");
-  if (existing.some((r) => r.fromPath === next.fromPath)) {
+  if (existing.some((r) => sameFromPath(r.fromPath, next.fromPath))) {
     redirect("/dashboard/website/redirects?error=duplicate");
   }
 
@@ -101,12 +106,40 @@ export async function toggleStorefrontRedirect(formData: FormData) {
 export async function publishStorefrontRedirects() {
   const { owner } = await requireRedirectsOwner();
   const storefront = await ensureStorefront(owner.id, owner.businessName);
-  const redirects = extractStorefrontRedirects(storefront.draftConfig);
+  const raw = extractStorefrontRedirects(storefront.draftConfig);
+  const redirects = healStorefrontRedirects(raw);
+  await healDraftRedirectsIfNeeded(owner.id, storefront, redirects, raw);
   const applied = await patchLiveConfig(
     owner.id,
     (publishedConfig) =>
       mergeStorefrontRedirectsIntoRaw(publishedConfig, redirects) as Prisma.InputJsonValue,
   );
+  if (!applied) redirect(`${REDIRECTS_PATH}?error=not_published`);
+
+  revalidatePath(REDIRECTS_PATH);
+  revalidatePath(storefrontPublicPath(storefront.slug));
+  redirect(`${REDIRECTS_PATH}?published=1`);
+}
+
+/** Publishes a single draft redirect onto the live site. */
+export async function publishOneStorefrontRedirect(formData: FormData) {
+  const { owner } = await requireRedirectsOwner();
+  const id = String(formData.get("id") ?? "");
+  const storefront = await ensureStorefront(owner.id, owner.businessName);
+  const raw = extractStorefrontRedirects(storefront.draftConfig);
+  const draftList = healStorefrontRedirects(raw);
+  const one = draftList.find((r) => r.id === id);
+  if (!one) redirect(`${REDIRECTS_PATH}?error=invalid`);
+
+  await healDraftRedirectsIfNeeded(owner.id, storefront, draftList, raw);
+
+  const applied = await patchLiveConfig(owner.id, (publishedConfig) => {
+    const live = extractStorefrontRedirects(publishedConfig);
+    return mergeStorefrontRedirectsIntoRaw(
+      publishedConfig,
+      upsertLiveRedirect(live, one),
+    ) as Prisma.InputJsonValue;
+  });
   if (!applied) redirect(`${REDIRECTS_PATH}?error=not_published`);
 
   revalidatePath(REDIRECTS_PATH);

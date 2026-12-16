@@ -12,7 +12,13 @@ export default function RedirectAddForm() {
       >
         <label className="block text-sm">
           <span className="font-medium">From path</span>
-          <input name="fromPath" required placeholder="/products/old-slug" className={inputClass} />
+          <input
+            name="fromPath"
+            required
+            placeholder="/products/old-slug"
+            className={inputClass}
+            title="Storefront path, e.g. /products/old-slug. Full shop URLs are converted to a path."
+          />
         </label>
         <label className="block text-sm">
           <span className="font-medium">To path or URL</span>

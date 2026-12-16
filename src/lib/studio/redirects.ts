@@ -2,7 +2,7 @@ export type StorefrontRedirectCode = 301 | 302;
 
 export type StorefrontRedirect = {
   id: string;
-  /** Storefront-relative path, e.g. /product/old-slug */
+  /** Storefront-relative path, e.g. /products/old-slug */
   fromPath: string;
   /** Storefront-relative path or absolute https URL */
   toPath: string;
@@ -10,6 +10,7 @@ export type StorefrontRedirect = {
   enabled: boolean;
 };
 
+/** Relative path, or absolute http(s) URL kept as a destination. */
 export function normalizeRedirectPath(input: string): string | null {
   const raw = input.trim();
   if (!raw) return null;
@@ -22,6 +23,29 @@ export function normalizeRedirectPath(input: string): string | null {
       return null;
     }
   }
+  return normalizeRelativeRedirectPath(raw);
+}
+
+/**
+ * From paths must be storefront-relative. Pasting a full shop URL is accepted
+ * and reduced to its pathname so matching still works.
+ */
+export function normalizeRedirectFromPath(input: string): string | null {
+  const raw = input.trim();
+  if (!raw) return null;
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      const u = new URL(raw);
+      if (u.protocol !== "http:" && u.protocol !== "https:") return null;
+      return normalizeRelativeRedirectPath(u.pathname);
+    } catch {
+      return null;
+    }
+  }
+  return normalizeRelativeRedirectPath(raw);
+}
+
+function normalizeRelativeRedirectPath(raw: string): string | null {
   let path = raw.split("?")[0]?.split("#")[0] ?? "";
   if (!path.startsWith("/")) path = `/${path}`;
   path = path.replace(/\/{2,}/g, "/");
@@ -83,8 +107,22 @@ export function findStorefrontRedirect(
 ): StorefrontRedirect | null {
   const key = relativePath.toLowerCase();
   return (
-    redirects.find((r) => r.enabled && r.fromPath.toLowerCase() === key) ?? null
+    redirects.find((r) => {
+      if (!r.enabled) return false;
+      const from = normalizeRedirectFromPath(r.fromPath) ?? r.fromPath.toLowerCase();
+      return from === key;
+    }) ?? null
   );
+}
+
+/** Rewrites absolute From URLs to relative paths (heals older saved rows). */
+export function healStorefrontRedirects(
+  redirects: StorefrontRedirect[],
+): StorefrontRedirect[] {
+  return redirects.map((r) => {
+    const fromPath = normalizeRedirectFromPath(r.fromPath);
+    return fromPath && fromPath !== r.fromPath ? { ...r, fromPath } : r;
+  });
 }
 
 export function sanitizeRedirectInput(input: {
@@ -94,7 +132,7 @@ export function sanitizeRedirectInput(input: {
   code?: string | number;
   enabled?: boolean;
 }): StorefrontRedirect | null {
-  const fromPath = normalizeRedirectPath(input.fromPath);
+  const fromPath = normalizeRedirectFromPath(input.fromPath);
   const toPath = normalizeRedirectPath(input.toPath);
   if (!fromPath || !toPath) return null;
   if (fromPath === toPath) return null;

@@ -45,6 +45,7 @@ import {
 } from "./commerce-pages";
 import {
   findStorefrontRedirect,
+  normalizeRedirectFromPath,
   normalizeRedirectPath,
   sanitizeRedirectInput,
   storefrontRelativePath,
@@ -398,6 +399,19 @@ describe("storefront redirects", () => {
     assert.equal(normalizeRedirectPath("/shop/demo/product/x"), null);
   });
 
+  it("strips absolute From URLs to relative paths", () => {
+    assert.equal(
+      normalizeRedirectFromPath("https://alexasegg.store/products/1-x-dozen-eggs-2"),
+      "/products/1-x-dozen-eggs-2",
+    );
+    const saved = sanitizeRedirectInput({
+      fromPath: "https://alexasegg.store/products/old",
+      toPath: "/",
+    });
+    assert.equal(saved?.fromPath, "/products/old");
+    assert.equal(saved?.toPath, "/");
+  });
+
   it("matches relative storefront paths", () => {
     assert.equal(
       storefrontRelativePath("/shop/demo/product/old", "demo"),
@@ -423,6 +437,22 @@ describe("storefront redirects", () => {
       }),
       null,
     );
+  });
+
+  it("matches From paths saved as absolute shop URLs", () => {
+    const hit = findStorefrontRedirect(
+      [
+        {
+          id: "1",
+          fromPath: "https://alexasegg.store/products/1-x-dozen-eggs-2",
+          toPath: "/",
+          code: 301,
+          enabled: true,
+        },
+      ],
+      "/products/1-x-dozen-eggs-2",
+    );
+    assert.equal(hit?.toPath, "/");
   });
 });
 

@@ -73,7 +73,9 @@ export default async function WebsiteSeoRedirectsPage({
         fallback={
           sp.error === "duplicate"
             ? "A redirect already exists for that from path."
-            : "Check both paths — use storefront paths like /products/slug, or a full https URL for the destination."
+            : sp.error === "not_published"
+              ? "Publish your website first, then you can publish redirects."
+              : "From must be a storefront path like /products/slug (a full shop URL is fine — we keep the path). To can be a path or https URL."
         }
       />
 
