@@ -27,6 +27,6 @@ export const BAKERS_UK_LP: ProductLpContent = {
   proofRecentTitle: "28 orders · window closed",
   testimonialExtra: "",
   testimonialPlace: "United Kingdom",
-  pricingHeadline: "£0 per month, with every Vendl feature.",
+  pricingHeadline: "£0 per month to start selling.",
   closingNote: "£0 monthly on Free · Shop included, no website needed",
 };

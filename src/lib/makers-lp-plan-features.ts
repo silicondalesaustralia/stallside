@@ -66,6 +66,7 @@ const FREE_GROUPS: PlanFeatureGroup[] = [
     items: [
       { label: "Customer list and smart lists", icon: Users },
       { label: "Restock sign-ups customers can opt in to", icon: BellRing },
+      { label: "Email campaigns (25/month)", icon: Mail },
       { label: "First-order discount and cart upsells", icon: Gift },
       { label: SOCIAL_PAYG, icon: Sparkles },
     ],

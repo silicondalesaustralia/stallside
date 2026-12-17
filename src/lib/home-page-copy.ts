@@ -83,22 +83,26 @@ export const HOME_COMMUNITY_POINTS = [
   },
 ] as const;
 
-export const HOME_FREE_PERKS = [
-  "Products, stock and orders",
-  "Pre-orders, subscriptions & memberships",
-  "QR checkout for stands & markets",
-  "Customer lists & restock sign-ups",
-  "Maker community access",
-] as const;
+export function homeFreePerks(showSocial: boolean): string[] {
+  return [
+    "Products, stock and orders",
+    "Pre-orders, subscriptions & memberships",
+    "QR checkout for stands & markets",
+    "Customer lists, restock sign-ups & 25 emails/month",
+    ...(showSocial ? ["Social posts with pay-as-you-go credits"] : []),
+    "Maker community access",
+  ];
+}
 
 export function homeProPerks(showSocial: boolean): string[] {
   const social = showSocial
-    ? ["Social posts, scheduling & publishing", "Video clips with captions", "5 design + 5 video credits every month"]
-    : ["Discount codes, upsell rules & shipping rates"];
+    ? ["5 design + 5 video credits every month"]
+    : [];
   return [
-    "Email marketing & newsletters",
+    "1,000 campaign emails/month",
     "Your website & custom domain connection",
     "Production, costing & pricing tools",
+    "Discounts, reviews & calendar",
     ...social,
     "Product imports & the Vendl mobile app",
   ];

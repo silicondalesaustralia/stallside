@@ -5,7 +5,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "Can I really start selling with Vendl for free?",
     answer:
-      "Yes. Vendl Free costs $0 per month and includes a shareable online shop, product listings, stock and order management, a customer list and access to the Skool community. Email marketing and newsletters are included with Pro. A 2.5% Vendl fee applies to eligible payments, in addition to payment-provider fees.",
+      "Yes. Vendl Free costs $0 per month and includes a shareable online shop, product listings, stock and order management, a customer list, 25 campaign emails per month, social posts with pay-as-you-go credits, and access to the Skool community. Pro includes 1,000 emails per month plus website, production and more. A 2.5% Vendl fee applies to eligible payments, in addition to payment-provider fees.",
   },
   {
     question: "Do I need a website to start selling?",
@@ -20,7 +20,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "What's the difference between Vendl Free and Pro?",
     answer:
-      "Free includes the essentials for selling and managing products, stock and orders. Pro adds production costing and pricing, website-building tools, advanced marketing, additional business-management features and exclusive Skool resources. Pro also removes Vendl's transaction fee, although payment-provider fees still apply.",
+      "Free includes the essentials for selling and managing products, stock and orders, plus 25 campaign emails per month and social with credit packs. Pro adds production costing and pricing, website-building tools, 1,000 emails per month, discounts, reviews, calendar, the Vendl app and exclusive Skool resources. Pro also removes Vendl's transaction fee, although payment-provider fees still apply.",
   },
   {
     question: "How does Vendl help me calculate product costs and set prices?",

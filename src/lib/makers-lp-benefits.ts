@@ -39,7 +39,7 @@ export const MAKERS_LP_CORE_BENEFITS: MakersLpBenefit[] = [
   { title: "Price with confidence", body: "Set prices using target margins.", icon: Coins, tag: "PRO" },
   { title: "Keep stock and orders organised", body: "Manage the selling side of your business.", icon: Boxes, tag: "FREE & PRO" },
   { title: "Sell online with ease", body: "Start with a shareable shop.", icon: Store, tag: "FREE & PRO" },
-  { title: "Market your products", body: "Access email, promotions, and social marketing tools.", icon: Megaphone, tag: "PRO" },
+  { title: "Market your products", body: "Email campaigns, promotions, and social marketing tools — Free includes 25 emails/month.", icon: Megaphone, tag: "FREE & PRO" },
   { title: "Keep more of what you earn", body: "Start Free; Pro has no Vendl transaction fee.", icon: PiggyBank, tag: "FREE & PRO" },
 ];
 
@@ -105,9 +105,9 @@ export const MAKERS_LP_FEATURES: MakersLpFeature[] = [
   },
   {
     title: "Email marketing and newsletters",
-    body: "Stay connected with customers using branded email campaigns and newsletters, alongside discounts, promotions, retention tools and social marketing features.",
+    body: "Branded email campaigns and newsletters to saved lists. Free includes 25 emails/month; Pro includes 1,000. Buy extra packs anytime.",
     icon: Mail,
-    tag: "PRO",
+    tag: "FREE & PRO",
     group: "growth",
   },
   {

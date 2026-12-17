@@ -126,7 +126,7 @@ export const STALL_HUB: ProductLpContent = {
   testimonialCite: "Marnie",
   testimonialPlace: "Melbourne, Australia",
   pricingEyebrow: "Start free. Pay only when a card sale is made.",
-  pricingHeadline: "A$0 per month, with every Vendl feature.",
+  pricingHeadline: "A$0 per month to start selling.",
   pricingBody: [
     "Cash and PayID have no Vendl fee. Card, Tap & Go and pay-later sales on Free include a 2.5% Vendl fee, plus standard Stripe processing fees.",
     "You can absorb the Vendl fee or pass it on to customers. Upgrade to Pro later to remove it.",

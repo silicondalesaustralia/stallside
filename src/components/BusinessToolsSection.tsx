@@ -3,7 +3,7 @@ import { MARKETING_FEATURE_GROUPS } from "@/lib/marketing-feature-groups";
 
 export default function BusinessToolsSection({
   heading = "Run your whole business",
-  support = "More than a checkout. Stock, your shop, customers and suppliers - all included on Free and Pro.",
+  support = "More than a checkout. Stock, your shop, customers and suppliers — included on Free. Pro adds website, production and more.",
 }: {
   heading?: string;
   support?: string;

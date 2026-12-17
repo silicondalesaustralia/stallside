@@ -69,7 +69,7 @@ export const MAKERS_LP_FREE_PERKS = [
   "Product listings",
   "Stock management",
   "Order management",
-  "Customer list and restock sign-ups",
+  "Customer list, restock sign-ups and 25 emails/month",
   "Skool community access",
 ] as const;
 
@@ -78,8 +78,9 @@ export const MAKERS_LP_PRO_PERKS = [
   "Production costing and pricing",
   "Recipes, materials, and batches",
   "Web Studio and custom domain",
-  "Email marketing, newsletters and social tools",
-  "Additional selling and business-management features",
+  "1,000 campaign emails/month",
+  "Discounts, reviews and calendar",
+  "5 design + 5 video credits every month",
   "Exclusive Skool community resources",
   "No Vendl transaction fee",
 ] as const;

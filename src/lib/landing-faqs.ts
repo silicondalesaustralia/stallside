@@ -12,7 +12,7 @@ export const LANDING_FAQS: FaqItem[] = [
   {
     question: `What is ${APP_NAME}?`,
     answer:
-      "Vendl is QR self-checkout and inventory for unattended stalls of any kind: produce, firewood, flowers, car parks and more. Shoppers scan a printed QR, pick what they're taking, and pay, while you track stock and sales from your phone. It also includes your own online shop, pre-orders, subscriptions and memberships, a customer list, supplier logins, and email campaigns on Pro.",
+      "Vendl is QR self-checkout and inventory for unattended stalls of any kind: produce, firewood, flowers, car parks and more. Shoppers scan a printed QR, pick what they're taking, and pay, while you track stock and sales from your phone. It also includes your own online shop, pre-orders, subscriptions and memberships, a customer list, supplier logins, and email campaigns (25/month on Free; 1,000 on Pro).",
   },
   {
     question: "Do I get an online shop?",
@@ -27,7 +27,7 @@ export const LANDING_FAQS: FaqItem[] = [
   {
     question: "Can I email my customers?",
     answer:
-      "Yes, with Vendl Pro. Vendl builds a customer list from your orders, with lifetime spend and notes. Make smart lists (for example, everyone who bought eggs in the last 30 days) or upload your own, then send branded email campaigns and see sent and click counts. Unsubscribes and marketing consent are handled for you.",
+      "Yes. Vendl builds a customer list from your orders, with lifetime spend and notes. Make smart lists (for example, everyone who bought eggs in the last 30 days) or upload your own, then send branded email campaigns and see sent and click counts. Free includes 25 campaign emails per month; Pro includes 1,000. Buy extra packs anytime. Unsubscribes and marketing consent are handled for you.",
   },
   {
     question: "Can I sell stock from other producers?",
@@ -42,7 +42,7 @@ export const LANDING_FAQS: FaqItem[] = [
   {
     question: "What's the difference between Free and Pro?",
     answer:
-      "Free and Pro include every Vendl feature. Free is $0/mo with a 2.5% Vendl platform fee on card, Tap & Go and pay-later via Stripe, Square or PayPal (cash and PayID stay free). Absorb that fee or pass it on at checkout. Pro is a flat monthly fee with no Vendl platform fee on any sale. Standard Stripe processing fees apply on both plans.",
+      "Free is $0/mo with everything you need to sell: stall checkout, shop, pre-orders, subscriptions, customers, social (with credit packs), and 25 campaign emails/month. Free has a 2.5% Vendl platform fee on card, Tap & Go and pay-later via Stripe, Square or PayPal (cash and PayID stay free). Absorb that fee or pass it on at checkout. Pro removes the Vendl fee and adds your website, production costing, calendar, discounts, reviews, 1,000 emails/month, the Vendl app and more. Standard Stripe processing fees apply on both plans.",
   },
   {
     question: "Does Vendl charge transaction fees?",

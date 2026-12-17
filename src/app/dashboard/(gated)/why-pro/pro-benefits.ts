@@ -64,8 +64,8 @@ const MARKETING: ProBenefit[] = [
   {
     title: "Email marketing",
     body: "Send branded email campaigns and newsletters to saved lists, past buyers or one customer, with sent and click counts, and email your restock list when you're back in stock.",
-    free: "Restock sign-ups only",
-    pro: "Campaigns & newsletters",
+    free: "25 emails/month",
+    pro: "1,000 emails/month",
   },
   included("Reviews", "Collect product reviews on your website, approve them before they show, and reply publicly."),
   included("URL redirects", "Rename a product or page without breaking old links, so customers and Google never hit a dead end."),

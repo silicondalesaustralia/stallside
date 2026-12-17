@@ -4,7 +4,7 @@ import { useState, useSyncExternalStore } from "react";
 import HomePlanFeaturesModal from "@/components/home/HomePlanFeaturesModal";
 import HomePriceCard from "@/components/home/HomePriceCard";
 import { HOME_EYEBROW, HOME_H2, HOME_WRAP } from "@/components/home/home-styles";
-import { HOME_FREE_PERKS, homeProPerks } from "@/lib/home-page-copy";
+import { homeFreePerks, homeProPerks } from "@/lib/home-page-copy";
 import { freePlanFeatures, proPlanFeatures } from "@/lib/home-plan-features";
 import {
   BILLING_CURRENCIES,
@@ -83,7 +83,7 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
           title="Your first step."
           price={planPrice(0, currency)}
           summary="Your shop link and the tools to start selling."
-          perks={HOME_FREE_PERKS}
+          perks={homeFreePerks(showSocial)}
           fee="2.5% Vendl fee on card, Tap & Go and pay-later payments. Cash and local bank payments have no Vendl fee. Payment processing fees apply separately."
           cta="Start free"
           onSeeAll={() => setFeaturesPlan("free")}

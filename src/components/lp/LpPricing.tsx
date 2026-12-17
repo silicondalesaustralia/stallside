@@ -30,7 +30,7 @@ function scrubPaymentExtras(items: string[]): string[] {
 
 export default function LpPricing({
   eyebrow = "Start free. Pay only when a card sale is made.",
-  headline = "A$0 per month, with every Vendl feature.",
+  headline = "A$0 per month to start selling.",
   included = [],
   ctaLabel,
   signupHref,

@@ -233,7 +233,7 @@ export const FEATURE_FAQS: Record<string, FeatureFaq[]> = {
     },
     {
       q: "How does this connect to email?",
-      a: "On Pro, send campaigns to a smart list. On Free you still have the list plus restock alerts.",
+      a: "Send campaigns to a smart list from Communication. Free includes 25 campaign emails per month; Pro includes 1,000. Restock alerts use the same allowance.",
     },
     {
       q: "Are customer tools on Free?",
@@ -243,7 +243,7 @@ export const FEATURE_FAQS: Record<string, FeatureFaq[]> = {
   "email-marketing": [
     {
       q: "Is email on Free?",
-      a: "Branded campaigns are Pro. Free still includes the customer list and restock sign-ups.",
+      a: "Yes — Free includes 25 campaign emails per month. Pro includes 1,000. Both can buy extra email packs. Restock sign-ups collect on every plan.",
     },
     {
       q: "Can I email one collection day?",

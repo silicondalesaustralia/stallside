@@ -135,7 +135,7 @@ export const PRE_ORDERS_HUB: ProductLpContent = {
   testimonialCite: "Marnie",
   testimonialPlace: "Melbourne, Australia",
   pricingEyebrow: "Start free. Pay only when a card sale is made.",
-  pricingHeadline: "A$0 per month, with every Vendl feature.",
+  pricingHeadline: "A$0 per month to start selling.",
   pricingBody: [
     "Card sales on Free include a 2.5% Vendl fee, plus standard Stripe processing fees.",
     "Upgrade to Pro later to remove the Vendl fee. No monthly commitment on Free.",

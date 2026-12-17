@@ -13,7 +13,7 @@ export default function HomeMarketing({ showSocial }: { showSocial: boolean }) {
       <div className="grid items-center gap-12 md:grid-cols-2 md:gap-20">
         <div>
           <p className={HOME_EYEBROW}>Marketing</p>
-          <span className={HOME_PLAN_TAG}>Pro</span>
+          <span className={HOME_PLAN_TAG}>Free &amp; Pro</span>
           <h2 className={`${HOME_H2} mb-6 mt-4`}>
             {showSocial ? "One product." : "Bring them back."}
             <br />
@@ -33,8 +33,8 @@ export default function HomeMarketing({ showSocial }: { showSocial: boolean }) {
             ))}
           </ul>
           <p className="mb-8 text-xs text-[var(--muted)]">
-            Email marketing is included with Pro.
-            {showSocial ? " Social uses credits: Pro includes 5 designs and 5 video clips a month, and anyone can buy packs." : null}
+            Free includes 25 campaign emails a month; Pro includes 1,000. Buy extra packs anytime.
+            {showSocial ? " Social uses credits: pay-as-you-go on Free; Pro includes 5 designs and 5 video clips a month." : null}
           </p>
           <Link href="/signup" className={HOME_BUTTON}>
             Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />

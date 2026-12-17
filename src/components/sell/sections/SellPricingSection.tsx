@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
-import { HOME_FREE_PERKS, homeProPerks } from "@/lib/home-page-copy";
+import { homeFreePerks, homeProPerks } from "@/lib/home-page-copy";
 import {
   BILLING_CURRENCIES,
   BILLING_CURRENCY_STORAGE_KEY,
@@ -42,7 +42,7 @@ export default function SellPricingSection({
   const [picked, setPicked] = useState<BillingCurrency | null>(null);
   const detected = useSyncExternalStore(noSubscription, savedCurrency, () => "USD" as const);
   const currency = picked ?? detected;
-  const freePerks = HOME_FREE_PERKS.slice(0, 3);
+  const freePerks = homeFreePerks(true).slice(0, 3);
   const proPerks = homeProPerks(true).slice(0, 3);
 
   function selectCurrency(value: string) {

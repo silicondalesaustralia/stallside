@@ -53,12 +53,13 @@ export default function PricingTiers() {
         </h2>
       </div>
       <p className="mb-8 max-w-2xl text-base text-[var(--muted)] sm:text-lg">
-        Start free with every Vendl feature - stall checkout (Product or
-        Customer Choice cart), pre-orders, subscriptions, upsells, and more.
-        Cash and local bank payments stay free. On card, wallets and pay-later
-        transactions, Free charges a 2.5% Vendl fee (Stripe, Square and
-        PayPal) in addition to standard processing fees. Outside Australia you can pass the Vendl fee on
-        to customers or absorb it yourself. Upgrade to Pro to remove the Vendl fee entirely.
+        Start free with stall checkout (Product or Customer Choice cart),
+        pre-orders, subscriptions, upsells, and more. Cash and local bank
+        payments stay free. On card, wallets and pay-later transactions, Free
+        charges a 2.5% Vendl fee (Stripe, Square and PayPal) in addition to
+        standard processing fees. Outside Australia you can pass the Vendl fee
+        on to customers or absorb it yourself. Upgrade to Pro to remove the
+        Vendl fee and unlock website, production, calendar and more.
       </p>
 
       <p className="mb-2 text-sm font-semibold text-[var(--field)]">
@@ -137,7 +138,7 @@ export default function PricingTiers() {
 
       <div className="mt-10">
         <p className="text-sm font-semibold text-[var(--field)]">
-          Included on Free and Pro.
+          Selling tools on Free (and Pro).
         </p>
         <ul className="mt-3 grid list-disc gap-1.5 pl-5 text-sm text-[var(--muted)] sm:grid-cols-2">
           {sharedPlanFeatures(currency).map((feature) => (
