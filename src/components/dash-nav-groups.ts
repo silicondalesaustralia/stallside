@@ -103,6 +103,8 @@ export const DASH_NAV_GROUPS: DashNavGroup[] = [
     links: [
       { href: "/dashboard/notifications", label: "Notifications" },
       { href: "/dashboard/knowledge", label: "Guides" },
+      { href: "/dashboard/connectors", label: "Connectors", pro: true },
     ],
   },
 ];
+

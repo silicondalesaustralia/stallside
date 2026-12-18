@@ -67,5 +67,6 @@ export async function disconnectCalendarAction(
     await prisma.calendarConnection.delete({ where: { id: conn.id } });
   }
   revalidatePath("/dashboard/calendar");
+  revalidatePath("/dashboard/connectors");
   return readState(owner.id);
 }

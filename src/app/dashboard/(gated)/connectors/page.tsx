@@ -1,6 +1,6 @@
-import { redirect } from "next/navigation";
+import CalendarConnectorsView from '@/components/connectors/CalendarConnectorsView'
+import { CONNECTORS_PATH } from '@/lib/socialHost/hostConfig'
 
-/** Connectors UI removed — Social integrations will ship via a new partner setup. */
 export default function ConnectorsPage() {
-  redirect("/dashboard/social");
+  return <CalendarConnectorsView integrationsPath={CONNECTORS_PATH} />
 }

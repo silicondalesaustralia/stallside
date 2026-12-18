@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import CalendarConnectorsView from "@/components/connectors/CalendarConnectorsView";
 import UnifiedCalendar from "@/components/unified-calendar/UnifiedCalendar";
 import {
   loadUnifiedCalendar,
@@ -35,6 +36,8 @@ export default async function CalendarPage({
       <Suspense fallback={<div className="dash-card h-96 animate-pulse" />}>
         <UnifiedCalendar {...data} />
       </Suspense>
+
+      <CalendarConnectorsView integrationsPath="/dashboard/calendar" embedded />
     </main>
   );
 }
