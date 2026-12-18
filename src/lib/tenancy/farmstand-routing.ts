@@ -7,6 +7,11 @@ export type FarmstandLookup = {
   standSlugs: string[];
 };
 
+/** How middleware should handle farmstand traffic on a seller host. */
+export type FarmstandTenantAction =
+  | { kind: "rewrite"; path: string }
+  | { kind: "redirect-apex"; path: string };
+
 const cache = new Map<string, { at: number; value: FarmstandLookup | null }>();
 const TTL_MS = 60_000;
 
@@ -65,12 +70,30 @@ export function farmstandPathFor(pathname: string, info: FarmstandLookup): strin
   return `/s/${named ?? info.mainStandSlug}${rest.length ? `/${rest.join("/")}` : ""}`;
 }
 
+/**
+ * Seller-host farmstand: rewrite on the host only after Publish; otherwise send Free /
+ * unpublished traffic to apex `vendl.app/s/…`.
+ */
+export async function resolveFarmstandOnSellerHost(
+  slug: string,
+  pathname: string,
+  requestUrl: URL,
+): Promise<FarmstandTenantAction | null> {
+  if (!mayBeFarmstand(pathname)) return null;
+  const info = await lookupFarmstand(slug, requestUrl);
+  if (!info) return null;
+  const path = farmstandPathFor(pathname, info);
+  if (!path) return null;
+  if (!info.isPublished) return { kind: "redirect-apex", path };
+  return { kind: "rewrite", path };
+}
+
+/** @deprecated Prefer resolveFarmstandOnSellerHost — rewrite only when published. */
 export async function farmstandTenantPath(
   slug: string,
   pathname: string,
   requestUrl: URL,
 ): Promise<string | null> {
-  if (!mayBeFarmstand(pathname)) return null;
-  const info = await lookupFarmstand(slug, requestUrl);
-  return info ? farmstandPathFor(pathname, info) : null;
+  const action = await resolveFarmstandOnSellerHost(slug, pathname, requestUrl);
+  return action?.kind === "rewrite" ? action.path : null;
 }

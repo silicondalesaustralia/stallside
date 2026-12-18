@@ -9,8 +9,8 @@ import { storefrontSubdomainPrimaryEnabled } from "@/lib/tenancy/public-url";
 import { farmstandRootPath, withCartModePath } from "./paths";
 
 /**
- * Public farmstand base for an active stand: custom domain when connected, else
- * `{sub}.vendl.app/farmstand[/{stand}]`. Null when seller hosts aren't served.
+ * Public farmstand on the seller host — only after the website is Published (Pro).
+ * Until then Free (and unpublished Pro) keep `vendl.app/s/{stand}`.
  */
 export async function farmstandSubdomainBase(standSlug: string): Promise<string | null> {
   if (!storefrontSubdomainPrimaryEnabled()) return null;
@@ -23,8 +23,9 @@ export async function farmstandSubdomainBase(standSlug: string): Promise<string 
   const storefront =
     (await prisma.storefront.findUnique({
       where: { ownerId: stand.ownerId },
-      select: { id: true, slug: true, draftConfig: true },
+      select: { id: true, slug: true, isPublished: true, draftConfig: true },
     })) ?? (await ensureStorefront(stand.ownerId, stand.owner.businessName || stand.name));
+  if (!storefront.isPublished) return null;
   const stands = await prisma.stand.findMany({
     where: { ownerId: stand.ownerId },
     orderBy: { createdAt: "asc" },
@@ -38,7 +39,7 @@ export async function farmstandSubdomainBase(standSlug: string): Promise<string 
   );
 }
 
-/** The farmstand's home, falling back to `vendl.app/s/{stand}`. Never throws. */
+/** The farmstand's home, falling back to `vendl.app/s/{stand}` until Publish. Never throws. */
 export async function standFarmstandBase(standSlug: string): Promise<string> {
   try {
     const base = await farmstandSubdomainBase(standSlug);

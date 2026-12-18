@@ -13,7 +13,7 @@ import { betaAppMainOnlyPath, betaAppSkipsCron, mainAppUrl } from "@/lib/beta-ap
 import { requestPublicHostname } from "@/lib/tenancy/request-hostname";
 import { legacyStorefrontRedirect } from "@/lib/tenancy/legacy-redirects";
 import { resolveCustomDomainSlug } from "@/lib/domains/middleware-lookup";
-import { farmstandTenantPath } from "@/lib/tenancy/farmstand-routing";
+import { resolveFarmstandOnSellerHost } from "@/lib/tenancy/farmstand-routing";
 
 const STALLSIDE_HOSTS = new Set(["stallside.app", "www.stallside.app"]);
 
@@ -115,7 +115,13 @@ async function applyTenantRewrite(
   slug: string,
   pathname: string,
 ) {
-  const farmstand = await farmstandTenantPath(slug, pathname, request.nextUrl);
+  const farmstand = await resolveFarmstandOnSellerHost(slug, pathname, request.nextUrl);
+  if (farmstand?.kind === "redirect-apex") {
+    const dest = new URL(
+      `${apexOrigin(request)}${farmstand.path}${request.nextUrl.search}`,
+    );
+    return NextResponse.redirect(dest, 307);
+  }
   if (shouldRedirectTenantToApex(pathname) && !farmstand) {
     const dest = new URL(
       `${apexOrigin(request)}${pathname}${request.nextUrl.search}`,
@@ -123,7 +129,7 @@ async function applyTenantRewrite(
     return NextResponse.redirect(dest, 307);
   }
 
-  const rewritten = farmstand ?? tenantRewritePath(slug, pathname);
+  const rewritten = farmstand?.path ?? tenantRewritePath(slug, pathname);
   if (rewritten && rewritten !== pathname) {
     const url = request.nextUrl.clone();
     url.pathname = rewritten;

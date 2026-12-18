@@ -3,7 +3,8 @@ import { prisma } from "@/lib/prisma";
 import { pickMainCategory } from "@/lib/catalogue/main-category";
 import { isReservedProductSlug } from "@/lib/slug";
 import { productLiveWhere } from "@/lib/product-visibility";
-import { productMetadata } from "@/lib/stand-seo";
+import { productMetadata, standProductPath } from "@/lib/stand-seo";
+import { SITE_URL } from "@/lib/legal";
 import { productPublicUrl } from "@/lib/storefront/stand-public-url";
 import { richTextToPlainOrNull } from "@/lib/website/rich-text/plain";
 
@@ -37,13 +38,15 @@ export async function standProductPageMetadata(
   });
   const linked = new Set(product.categoryLinks.map((l) => l.categoryId));
   const mainCategory = pickMainCategory(product.primaryCategoryId, linked, categories);
-  const canonicalUrl = await productPublicUrl({
+  const shopUrl = await productPublicUrl({
     ownerId: stand.owner.id,
     businessName: stand.owner.businessName || stand.name,
     standSlug: stand.slug,
     productSlug: product.slug,
     categorySlug: mainCategory?.slug,
   });
+  const canonicalUrl =
+    shopUrl ?? `${SITE_URL}${standProductPath(stand.slug, product.slug)}`;
 
   return productMetadata({
     standName: stand.name,

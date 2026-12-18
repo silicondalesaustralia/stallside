@@ -49,8 +49,8 @@ export default async function FarmstandPage() {
         </a>
         <p className="text-sm text-[var(--muted)]">
           {storefront?.isPublished
-            ? "Your website is live at your subdomain or custom domain. This farmstand link and your QR code stay the same."
-            : "This farmstand link stays your public shop until you publish a website in Web Studio (Pro). Your subdomain does not go live until you publish."}
+            ? "Your website is live on your subdomain or custom domain. Farmstand and QR use this link; old vendl.app/s/… links still work."
+            : "On Free, your public shop is this vendl.app/s/… farmstand link (and QR). Subdomain and custom-domain shop links appear after you publish a website on Pro."}
           {stand.cartMode === "CUSTOMER_CHOICE" ? " Customers choose what they pay, so the link opens the pay page." : ""}
         </p>
         <div className="flex flex-wrap items-center gap-4">

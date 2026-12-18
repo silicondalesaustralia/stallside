@@ -6,16 +6,16 @@ import { getCanonicalStorefrontUrl } from "@/lib/domains/preferred-origin";
 export type SitePathBuilder = (storefrontSlug: string, draft: boolean, basePath?: string) => string;
 
 /**
- * Where the owner's "View on site" button should go: the public shop host
- * (`{slug}.vendl.app/…`), published or not. Null when the owner has no storefront yet.
+ * Where the owner's "View shop" button should go after Publish.
+ * Null when there is no storefront yet, or the website is not published (Free keeps `/s/…`).
  */
 export async function ownerSiteUrl(ownerId: string, build: SitePathBuilder): Promise<string | null> {
   try {
     const storefront = await prisma.storefront.findUnique({
       where: { ownerId },
-      select: { id: true, slug: true },
+      select: { id: true, slug: true, isPublished: true },
     });
-    if (!storefront) return null;
+    if (!storefront?.isPublished) return null;
     const primaryCustomHostname = await loadPrimaryCustomHostname(storefront.id);
     return getCanonicalStorefrontUrl(
       { slug: storefront.slug, primaryCustomHostname },

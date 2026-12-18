@@ -33,8 +33,9 @@ export type ProductFields = {
   standId: string;
   standName: string;
   standSlug: string;
-  publicUrl: string;
-  /** Same product on the farmstand (QR) surface. */
+  /** Website shop URL after Publish; null on Free / unpublished. */
+  publicUrl: string | null;
+  /** Same product on the farmstand (QR) surface — `/s/…` until Publish, then seller host. */
   farmstandUrl: string;
   cardTier: boolean;
   preOrderEligible: boolean;

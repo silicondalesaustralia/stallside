@@ -68,33 +68,35 @@ export default function StripeSetupBanner({
 
   return (
     <div
-      className={`relative mb-4 rounded-[var(--radius-card)] border p-4 print:hidden ${
+      className={`mb-4 rounded-[var(--radius-card)] border p-4 print:hidden ${
         urgent
           ? "border-amber-300 bg-amber-50"
           : "border-[var(--line)] bg-[var(--panel)]"
       }`}
     >
-      {!urgent ? (
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label="Close payments setup"
-          className="absolute right-3 top-3 rounded-full p-1.5 text-[var(--muted)] transition hover:bg-[var(--wash)] hover:text-[var(--field)]"
+      <div className="mb-2 flex items-center justify-between gap-3">
+        <p
+          className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
+            urgent ? "text-amber-900" : "text-[var(--muted)]"
+          }`}
         >
-          <X className="size-4" aria-hidden />
-        </button>
-      ) : null}
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
-        <div className={`min-w-0 ${urgent ? "" : "pr-8"}`}>
-          <p
-            className={`text-[11px] font-bold uppercase tracking-[0.14em] ${
-              urgent ? "text-amber-900" : "text-[var(--muted)]"
-            }`}
+          {urgent ? "Action required" : "Optional setup"}
+        </p>
+        {!urgent ? (
+          <button
+            type="button"
+            onClick={dismiss}
+            aria-label="Close payments setup"
+            className="inline-flex size-8 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--wash)] text-[var(--ink)] transition hover:border-[var(--ink)]/25 hover:bg-[var(--panel)]"
           >
-            {urgent ? "Action required" : "Optional setup"}
-          </p>
+            <X className="size-4" aria-hidden strokeWidth={2.5} />
+          </button>
+        ) : null}
+      </div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <h2
-            className={`mt-1 font-[family-name:var(--font-display)] text-lg font-bold ${
+            className={`font-[family-name:var(--font-display)] text-lg font-bold ${
               urgent ? "text-amber-950" : "text-[var(--ink)]"
             }`}
           >

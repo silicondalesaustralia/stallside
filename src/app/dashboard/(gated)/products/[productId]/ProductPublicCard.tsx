@@ -8,7 +8,8 @@ export default function ProductPublicCard({
   farmstandUrl,
   onError,
 }: {
-  publicUrl: string;
+  /** Website shop URL after Publish; null on Free / unpublished. */
+  publicUrl: string | null;
   farmstandUrl: string;
   onError: (msg: string) => void;
 }) {
@@ -26,30 +27,30 @@ export default function ProductPublicCard({
 
   return (
     <div className="flex flex-col gap-3 text-sm">
-      <div>
-        <p className="text-xs font-semibold text-[var(--muted)]">Shop</p>
-        <p className="mt-1 break-all text-[var(--muted)]">{publicUrl}</p>
-        <div className="mt-2 flex flex-wrap gap-3">
-          <button
-            type="button"
-            className="font-semibold text-[var(--leaf-dark)] underline"
-            onClick={() => copy(publicUrl, "shop")}
-          >
-            {copied === "shop" ? "Copied" : "Copy link"}
-          </button>
-          <Link
-            href={publicUrl}
-            target="_blank"
-            className="font-semibold text-[var(--leaf-dark)] underline"
-          >
-            Open
-          </Link>
+      {publicUrl ? (
+        <div>
+          <p className="text-xs font-semibold text-[var(--muted)]">Shop</p>
+          <p className="mt-1 break-all text-[var(--muted)]">{publicUrl}</p>
+          <div className="mt-2 flex flex-wrap gap-3">
+            <button
+              type="button"
+              className="font-semibold text-[var(--leaf-dark)] underline"
+              onClick={() => copy(publicUrl, "shop")}
+            >
+              {copied === "shop" ? "Copied" : "Copy link"}
+            </button>
+            <Link
+              href={publicUrl}
+              target="_blank"
+              className="font-semibold text-[var(--leaf-dark)] underline"
+            >
+              Open
+            </Link>
+          </div>
         </div>
-      </div>
+      ) : null}
       <div>
-        <p className="text-xs font-semibold text-[var(--muted)]">
-          Farmstand
-        </p>
+        <p className="text-xs font-semibold text-[var(--muted)]">Farmstand</p>
         <p className="mt-1 break-all text-[var(--muted)]">{farmstandUrl}</p>
         <div className="mt-2 flex flex-wrap gap-3">
           <button

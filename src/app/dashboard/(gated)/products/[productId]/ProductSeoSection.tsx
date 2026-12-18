@@ -12,7 +12,8 @@ export default function ProductSeoSection({ product }: { product: ProductFields 
   const [slug, setSlug] = useState(product.slug);
   const [title, setTitle] = useState(product.seoTitle ?? "");
   const [description, setDescription] = useState(product.seoDescription ?? "");
-  const base = product.publicUrl.slice(0, product.publicUrl.length - product.slug.length);
+  const previewUrl = product.publicUrl ?? product.farmstandUrl;
+  const base = previewUrl.slice(0, previewUrl.length - product.slug.length);
   const previewDescription = description || richTextToPlain(product.description).slice(0, 160);
 
   return (

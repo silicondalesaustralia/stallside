@@ -96,7 +96,7 @@ export default async function EditProductPage({
             {product.name}
           </h1>
         </div>
-        <ViewOnSiteLink href={publicUrl} />
+        <ViewOnSiteLink href={publicUrl ?? farmstandUrl} />
       </div>
       <ProductEditForm
         product={{

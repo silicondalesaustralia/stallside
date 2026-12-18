@@ -1,10 +1,8 @@
 import { prisma } from "@/lib/prisma";
-import { SITE_URL } from "@/lib/legal";
 import { ensureStorefront } from "@/lib/catalogue/storefront";
 import { loadPrimaryCustomHostname } from "@/lib/domains/resolve";
 import { getCanonicalStorefrontUrl } from "@/lib/domains/preferred-origin";
 import { shopPagePath, shopProductPath } from "@/lib/storefront/paths";
-import { standProductPath } from "@/lib/stand-seo";
 
 export type StorefrontPublicSite = {
   storefrontSlug: string;
@@ -32,16 +30,20 @@ export function storefrontPublicUrl(site: StorefrontPublicSite, path: string): s
   );
 }
 
-/** `https://{sub}.vendl.app/products/{slug}` or `/{category}/{slug}` — same shape as Web Studio. */
+/**
+ * Website product URL after Publish — `https://{sub|custom}/products/…`.
+ * Null until Publish so Free (and unpublished Pro) only use farmstand `/s/…` links.
+ */
 export async function productPublicUrl(opts: {
   ownerId: string;
   businessName: string;
   standSlug: string;
   productSlug: string;
   categorySlug?: string | null;
-}): Promise<string> {
+}): Promise<string | null> {
   try {
     const site = await storefrontPublicSiteForOwner(opts.ownerId, opts.businessName);
+    if (!site.published) return null;
     return storefrontPublicUrl(
       site,
       shopProductPath(
@@ -53,14 +55,15 @@ export async function productPublicUrl(opts: {
     );
   } catch (err) {
     console.error("[productPublicUrl] storefront lookup failed", err);
-    return `${SITE_URL}${standProductPath(opts.standSlug, opts.productSlug)}`;
+    return null;
   }
 }
 
-/** Shop catalogue home on the owner's public host. */
+/** Shop catalogue home on the owner's public host — only after Publish. */
 export async function shopPublicUrl(ownerId: string, businessName: string): Promise<string | null> {
   try {
     const site = await storefrontPublicSiteForOwner(ownerId, businessName);
+    if (!site.published) return null;
     return storefrontPublicUrl(site, shopPagePath(site.storefrontSlug, "shop", false, ""));
   } catch (err) {
     console.error("[shopPublicUrl] storefront lookup failed", err);
