@@ -5,7 +5,8 @@ import { JOURNEY_OWNER_SELECT, deliverJourneyEmail, type JourneyOwner } from "./
 
 function inJourneyScope(owner: { createdAt: Date }): boolean {
   const since = journeysSince();
-  return !since || owner.createdAt >= since;
+  // Fail closed: no SINCE means nobody is in the v2 journeys (avoids blasting old accounts).
+  return Boolean(since && owner.createdAt >= since);
 }
 
 async function loadOwner(ownerId: string) {

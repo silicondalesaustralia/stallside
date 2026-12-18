@@ -26,11 +26,17 @@ export type JourneysCronResult = { checked: number; sent: number; skipped: numbe
 /** Daily Free / recovery / Pro journeys (one email per owner per run). */
 export async function runJourneysCron(now = new Date()): Promise<JourneysCronResult> {
   const since = journeysSince();
+  if (!since) {
+    console.warn(
+      "[lifecycle] journeys cron skipped: set LIFECYCLE_JOURNEYS_V2_SINCE to an ISO date (new signups only)",
+    );
+    return { checked: 0, sent: 0, skipped: 0, failed: 0, proStarted: 0 };
+  }
   const owners = await prisma.owner.findMany({
     where: {
       deletedAt: null,
       lifecycleEmailsOptOutAt: null,
-      ...(since ? { createdAt: { gte: since } } : {}),
+      createdAt: { gte: since },
     },
     select: CRON_OWNER_SELECT,
   });
