@@ -55,6 +55,8 @@ export default function WebStudioDetailsPanel({
           </h1>
           <p className="mt-2 text-sm text-[var(--muted)]">
             Name, story, URL and contact — the facts AI and your storefront use.
+            Your farmstand link stays live until you publish; then your subdomain
+            (or custom domain) goes live.
           </p>
         </div>
         <div className="flex flex-wrap gap-2">

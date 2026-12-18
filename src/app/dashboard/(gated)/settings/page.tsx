@@ -71,13 +71,14 @@ export default async function SettingsPage() {
       <section className="space-y-2 text-sm">
         <h2 className="text-lg font-semibold">Owner guides</h2>
         <p className="text-[var(--muted)]">
-          How-tos for businesses, QR, stock, alerts, and billing.
+          How-tos and videos now live in the Vendl Skool community. Sign up once,
+          then open Guides anytime from the sidebar.
         </p>
         <Link
           href="/dashboard/knowledge"
           className="inline-flex text-[var(--leaf-dark)] underline"
         >
-          Open guides
+          Open guides on Skool
         </Link>
       </section>
 

@@ -42,7 +42,7 @@ export function featureAnnounceHtml(name: string): string {
       <strong>My Businesses → QR &amp; Print</strong> and select either
       <strong>Product Cart</strong> or <strong>Customer Choice</strong>.</p>
       <p>You can switch between the two anytime.</p>
-      <p><a href="${L.knowledge}/customer-choice-cart">Customer Choice guide</a></p>
+      <p><a href="${L.knowledge}">Guides on Skool</a></p>
 
       <p><strong>New: Live QR poster editor</strong></p>
       <p>On the <strong>QR &amp; Print</strong> page, you can now edit your
@@ -83,9 +83,7 @@ export function featureAnnounceHtml(name: string): string {
         <li><strong>Subscriptions</strong> - recurring boxes on card; shoppers
         can skip, pause or cancel themselves.</li>
       </ul>
-      <p>Guides:
-      <a href="${L.knowledge}/pre-order-pages">Pre-order pages</a> ·
-      <a href="${L.knowledge}/subscriptions">Subscriptions</a></p>
+      <p><a href="${L.knowledge}">Guides on Skool</a></p>
 
       <p><strong>Coming soon: SMS for pre-orders and subscriptions</strong></p>
       <p>We're also working on <strong>SMS messaging for pre-orders and

@@ -193,7 +193,7 @@ export function InfoGuide({
                     data-testid={`info-guide-help-link-${topic}`}
                     onClick={() => apply('escape')}
                   >
-                    {help.learnMore ? 'Open Help' : 'Learn more'}
+                    {help.learnMore ? 'Open guides' : 'Learn more'}
                   </Link>
                 )}
               </div>

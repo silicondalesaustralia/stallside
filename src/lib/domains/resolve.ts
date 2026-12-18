@@ -12,8 +12,9 @@ export type ResolvedStorefrontHost = {
 };
 
 /**
- * Look up an ACTIVE custom hostname → storefront slug. Unpublished shops resolve too, so the
- * domain shows a coming-soon page instead of a 404.
+ * Look up an ACTIVE custom hostname → storefront slug.
+ * Routing still resolves unpublished shops so DNS can be checked early; the shop
+ * itself only renders after Publish (`loadStorefrontContext`).
  */
 export async function resolveActiveCustomHostname(
   hostname: string,

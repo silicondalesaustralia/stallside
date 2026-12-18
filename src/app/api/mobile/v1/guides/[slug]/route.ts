@@ -1,18 +1,14 @@
 import type { NextRequest } from "next/server";
-import type { GuideResponse } from "@/contracts/mobile/guides";
 import { requireMobileOwner } from "@/lib/mobile/require-owner";
-import { getArticle } from "@/lib/knowledge-base";
-import { toGuideResponse } from "@/lib/mobile/guide-dto";
-import { mobileError, mobileJson, mobileServerError } from "@/lib/mobile/http";
+import { mobileError, mobileServerError } from "@/lib/mobile/http";
 
+/** Guides moved to Skool; article payloads stay in lib/knowledge-base but are not served. */
 export async function GET(request: NextRequest, ctx: RouteContext<"/api/mobile/v1/guides/[slug]">) {
   const guard = await requireMobileOwner(request);
   if (!guard.ok) return guard.response;
   try {
-    const { slug } = await ctx.params;
-    const article = getArticle(slug);
-    if (!article) return mobileError(404, "Guide not found.");
-    return mobileJson<GuideResponse>(toGuideResponse(article));
+    await ctx.params;
+    return mobileError(404, "Guides now live in the Vendl Skool community.");
   } catch (error) {
     return mobileServerError("Mobile guide failed", error);
   }

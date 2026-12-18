@@ -1,5 +1,5 @@
 import type { GuideResponse, GuidesResponse, MobileGuideSummary } from "@/contracts/mobile/guides";
-import { getRelatedArticles, listCategories, type KnowledgeArticle } from "@/lib/knowledge-base";
+import { getRelatedArticles, type KnowledgeArticle } from "@/lib/knowledge-base";
 
 /** App Store rules bar pointing iOS users at web billing; /login means nothing inside the app. */
 const HIDDEN_LINKS = ["/dashboard/settings/billing", "/login"];
@@ -14,14 +14,9 @@ function toSummary(article: KnowledgeArticle): MobileGuideSummary {
   };
 }
 
+/** In-app guides moved to Skool; article source stays in lib/knowledge-base. */
 export function toGuidesResponse(): GuidesResponse {
-  return {
-    categories: listCategories().map((category) => ({
-      id: category.id,
-      title: category.title,
-      guides: category.articles.map(toSummary),
-    })),
-  };
+  return { categories: [] };
 }
 
 export function toGuideResponse(article: KnowledgeArticle): GuideResponse {

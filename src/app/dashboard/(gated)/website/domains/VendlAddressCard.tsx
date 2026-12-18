@@ -34,7 +34,7 @@ export default function VendlAddressCard({
       <p className="text-sm text-[var(--muted)]">
         {customHostname?.trim()
           ? `Custom domain connected. Vendl address stays ${vendlHost}.`
-          : "Included with every account. Add a custom domain below if you want your own web address."}
+          : "Claimed with Pro. Publish to go live here. Add a custom domain below if you want your own web address."}
       </p>
       {!published ? (
         <div className="flex flex-col gap-3 rounded-lg border border-[var(--warn)]/40 bg-[var(--marigold)]/10 p-4">
@@ -42,12 +42,13 @@ export default function VendlAddressCard({
             Your website isn&apos;t published yet
           </p>
           <p className="text-sm text-[var(--muted)]">
-            {primaryHost}{" "}
-            will show &ldquo;page not found&rdquo; until you publish. Preview your draft at{" "}
+            Your farmstand link keeps working. {primaryHost}{" "}
+            stays offline until you publish. Preview your draft at{" "}
             <a href={previewUrl} target="_blank" rel="noreferrer" className="font-medium underline">
               {vendlHost}
             </a>
-            , then publish to go live.
+            , then publish to go live on your subdomain
+            {customHostname?.trim() ? " or custom domain" : ""}.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/dashboard/website/studio" className={dashCtaClass}>

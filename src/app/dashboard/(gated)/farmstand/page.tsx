@@ -49,8 +49,8 @@ export default async function FarmstandPage() {
         </a>
         <p className="text-sm text-[var(--muted)]">
           {storefront?.isPublished
-            ? "Your website is live at your web address. The farmstand stays at this link, and your QR code opens it."
-            : "Until you publish a website, your web address shows this farmstand too."}
+            ? "Your website is live at your subdomain or custom domain. This farmstand link and your QR code stay the same."
+            : "This farmstand link stays your public shop until you publish a website in Web Studio (Pro). Your subdomain does not go live until you publish."}
           {stand.cartMode === "CUSTOMER_CHOICE" ? " Customers choose what they pay, so the link opens the pay page." : ""}
         </p>
         <div className="flex flex-wrap items-center gap-4">

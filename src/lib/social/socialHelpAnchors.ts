@@ -23,7 +23,7 @@ export function socialHelpPageHref(anchor: SocialHelpPageAnchor): string {
   return `/dashboard/social?tab=help#${anchor}`
 }
 
-/** Contextual InfoGuide → owner guide slugs under /dashboard/knowledge. */
+/** Topics that used to deep-link into in-app knowledge articles (now Skool). */
 export const SOCIAL_HELP_TOPIC_ARTICLES: Partial<Record<SocialHelpTopicId, string>> = {
   aiDesigned: 'social-ai-images',
   buildLayout: 'social-ai-images',
@@ -75,7 +75,7 @@ export const SOCIAL_HELP_TOPIC_ANCHORS: Partial<Record<SocialHelpTopicId, Social
   renderBalance: 'renders',
 }
 
+/** InfoGuide “Learn more” → Skool explainer (articles are no longer in-app). */
 export function socialHelpTopicHref(topic: SocialHelpTopicId): string | null {
-  const articleId = SOCIAL_HELP_TOPIC_ARTICLES[topic]
-  return articleId ? `/dashboard/knowledge/${articleId}` : null
+  return topic in SOCIAL_HELP_TOPIC_ARTICLES ? '/dashboard/knowledge' : null
 }

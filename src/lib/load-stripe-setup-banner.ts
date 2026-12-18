@@ -21,7 +21,7 @@ export type StripeSetupBanner = {
 const STRIPE_SETTINGS_HREF = "/dashboard/settings/stripe";
 const SQUARE_SETTINGS_HREF = "/dashboard/settings/square";
 const PAYPAL_SETTINGS_HREF = "/dashboard/settings/paypal";
-const CHOOSE_PROVIDER_HREF = "/dashboard/knowledge/payments-overview";
+const CHOOSE_PROVIDER_HREF = "/dashboard/knowledge";
 const PAYPAL_STEP = "PayPal (Pro): add a PayPal button alongside Stripe or Square";
 
 async function squareStatus(ownerId: string, billingCurrency: string | null) {

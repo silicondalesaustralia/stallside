@@ -51,14 +51,14 @@ const MARKETING: ProBenefit[] = [
   {
     title: "Web Studio, pages & blog",
     body: "Build a full website with your own pages, blog and branding, and publish whenever you're ready.",
-    free: "Store link only",
-    pro: "Full website",
+    free: "Farmstand link only",
+    pro: "Full website — publish when ready",
   },
   {
     title: "Your own web address",
-    body: "Claim your yourname.vendl.app address or connect a domain you own, with security certificates handled for you.",
+    body: "Claim your yourname.vendl.app address or connect a domain you own. Nothing goes live until you publish; your farmstand link keeps working until then.",
     free: "vendl.app/s/… link",
-    pro: "Subdomain or custom domain",
+    pro: "Subdomain or custom domain after Publish",
   },
   included("Tags & Pixels", "Connect Google Analytics, Search Console, Google Ads, Meta, TikTok, Pinterest and more, with server-side purchase tracking, a cookie banner and an automatic privacy notice."),
   {

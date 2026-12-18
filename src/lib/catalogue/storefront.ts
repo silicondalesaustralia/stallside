@@ -16,6 +16,7 @@ import {
   SEED_OWNER_SELECT,
   buildSeededDraftConfig,
 } from "@/lib/website/persistence/seed-draft";
+import { shouldServePublicStorefront } from "@/lib/catalogue/storefront-public-access";
 
 const ownerInclude = {
   user: { select: { email: true, role: true } },
@@ -118,15 +119,22 @@ export async function loadStorefrontContext(
     options.ownerId === storefront.ownerId;
 
   if (options.draft && !isOwnerPreview) return null;
-  // Unpublished shops still serve from the draft so free subdomain links
-  // (`/{category|products}/{slug}`) work the same as a published site.
-  const liveFromDraft = !storefront.isPublished || Boolean(options.draft);
+  // Public subdomain /shop / custom-domain traffic only after an explicit Publish.
+  // Owners still preview drafts with ?draft=1. Farmstand stays on /s/{stand}.
+  if (
+    !shouldServePublicStorefront({
+      isPublished: storefront.isPublished,
+      ownerDraftPreview: isOwnerPreview,
+    })
+  ) {
+    return null;
+  }
 
   const stand = pickWebsiteStand(storefront.owner.stands, storefront.draftConfig);
   if (!stand?.isActive) return null;
 
   const config = parseStorefrontConfig(
-    liveFromDraft || !storefront.publishedConfig
+    isOwnerPreview || !storefront.publishedConfig
       ? storefront.draftConfig
       : storefront.publishedConfig,
   );
