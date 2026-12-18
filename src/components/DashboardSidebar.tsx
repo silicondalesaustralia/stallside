@@ -38,7 +38,11 @@ export default function DashboardSidebar({
 }) {
   const pathname = usePathname();
   const groups = visibleNavGroups(navAccess.website, navAccess.social, navAccess.pro);
-  const activeHref = activeNavHref(pathname, groups.flatMap((g) => g.links));
+  const accountLink = { href: "/dashboard/settings", label: "Account" };
+  const activeHref = activeNavHref(pathname, [
+    ...groups.flatMap((g) => g.links),
+    accountLink,
+  ]);
   return (
     <aside
       className={`sticky top-3 m-3 hidden h-[calc(100vh-1.5rem)] shrink-0 flex-col rounded-2xl bg-[var(--field)] print:hidden md:flex [color-scheme:dark] ${
@@ -113,6 +117,12 @@ export default function DashboardSidebar({
         )}
         <SkoolNavLink collapsed={collapsed} />
         <StitchstackAnalyticsNavLink collapsed={collapsed} />
+        <SidebarNavItem
+          href={accountLink.href}
+          label={accountLink.label}
+          collapsed={collapsed}
+          active={accountLink.href === activeHref}
+        />
         <SupportNavLink collapsed={collapsed} />
       </div>
     </aside>

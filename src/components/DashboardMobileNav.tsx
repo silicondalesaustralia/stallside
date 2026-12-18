@@ -106,6 +106,10 @@ export default function DashboardMobileNav({
               <div className="mt-3 space-y-2 border-t border-white/10 pt-3">
                 <SkoolNavLink />
                 <StitchstackAnalyticsNavLink />
+                <MobileNavLinkItem
+                  link={{ href: "/dashboard/settings", label: "Account" }}
+                  onNavigate={() => setOpen(false)}
+                />
                 <SupportNavLink />
               </div>
             </nav>
