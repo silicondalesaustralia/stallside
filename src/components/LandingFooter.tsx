@@ -27,6 +27,7 @@ const COMPANY: FooterLink[] = [
   { href: "/testimonials-and-gallery", label: "Testimonials & gallery" },
   { href: "/featured-on", label: "Featured on" },
   { href: "/farms-stand-news", label: "News" },
+  { href: "/changelog", label: "Changelog" },
   { href: "/guides", label: "Guides" },
   { href: HOME_SKOOL_URL, label: "Join Our School", external: true },
   { href: HOME_SKOOL_URL, label: "Knowledge Base", external: true },

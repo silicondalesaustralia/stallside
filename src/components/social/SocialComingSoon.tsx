@@ -92,8 +92,9 @@ export default function SocialComingSoon() {
           Social posts, made from your shop
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          We&apos;re building a simple way to keep your socials busy without the hours.
-          Here&apos;s what&apos;s coming.
+          We&apos;re finishing a new social setup that plugs into Vendl the same way our other
+          partner tools do. The features below stay the same — you&apos;ll still create,
+          schedule and publish from your shop.
         </p>
       </div>
 
