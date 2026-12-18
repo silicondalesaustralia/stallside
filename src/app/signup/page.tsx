@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import AdAttributionFields from "@/components/AdAttributionFields";
-import AgeConfirmField from "@/components/AgeConfirmField";
 import BrandLockup from "@/components/BrandLockup";
 import { HOME_BUTTON, HOME_EYEBROW, HOME_HEADING_FONT } from "@/components/home/home-styles";
 import { APP_NAME } from "@/lib/constants";
@@ -38,7 +37,9 @@ export default async function SignupPage({
           <AdAttributionFields />
           {wantsPro ? <input type="hidden" name="plan" value="pro" /> : null}
           {wantsPro && currency ? <input type="hidden" name="currency" value={currency} /> : null}
-          {wantsPro && params.interval === "year" ? <input type="hidden" name="interval" value="year" /> : null}
+          {wantsPro && params.interval === "year" ? (
+            <input type="hidden" name="interval" value="year" />
+          ) : null}
           <label className="flex flex-col gap-2 text-sm">
             <span className="font-medium text-[var(--field)]">Name</span>
             <input
@@ -62,14 +63,17 @@ export default async function SignupPage({
               className={INPUT_CLASS}
             />
           </label>
-          <AgeConfirmField />
           <button type="submit" className={`${HOME_BUTTON} mt-2 w-full`}>
-            {wantsPro ? "Create account" : "Get Free Account"} <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+            {wantsPro ? "Create account" : "Get Free Account"}{" "}
+            <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </button>
         </form>
         <p className="mt-6 text-sm text-[var(--muted)]">
           Already have an account?{" "}
-          <Link href="/login" className="border-b border-current pb-0.5 font-medium text-[var(--field)] transition-colors hover:text-[var(--leaf)]">
+          <Link
+            href="/login"
+            className="border-b border-current pb-0.5 font-medium text-[var(--field)] transition-colors hover:text-[var(--leaf)]"
+          >
             Sign in
           </Link>
         </p>

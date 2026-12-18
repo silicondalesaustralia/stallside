@@ -95,7 +95,6 @@ export async function verifyLoginCode(formData: FormData): Promise<
 
 /** Signup: name + email → Free account intent, then email code. */
 export async function requestSignup(formData: FormData) {
-  requireAgeConfirmed(formData);
   const email = normalizeEmail(formData.get("email"));
   const name = String(formData.get("name") ?? "").trim();
   if (!email || !email.includes("@")) {
