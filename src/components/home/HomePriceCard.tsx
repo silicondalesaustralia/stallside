@@ -10,11 +10,24 @@ type HomePriceCardProps = {
   perks: readonly string[];
   fee: string;
   cta: string;
+  /** Free → `/signup`; Pro → `/signup?plan=pro&currency=…` then Stripe after account. */
+  href?: string;
   featured?: boolean;
   onSeeAll: () => void;
 };
 
-export default function HomePriceCard({ plan, title, price, summary, perks, fee, cta, featured = false, onSeeAll }: HomePriceCardProps) {
+export default function HomePriceCard({
+  plan,
+  title,
+  price,
+  summary,
+  perks,
+  fee,
+  cta,
+  href = "/signup",
+  featured = false,
+  onSeeAll,
+}: HomePriceCardProps) {
   return (
     <article
       className={`flex flex-col border p-6 md:p-10 ${
@@ -45,7 +58,7 @@ export default function HomePriceCard({ plan, title, price, summary, perks, fee,
         See all features
       </button>
       <p className="max-w-[390px] text-xs text-[var(--muted)] md:min-h-[60px]">{fee}</p>
-      <Link href="/signup" className={`${featured ? HOME_BUTTON_GOLD : HOME_BUTTON_OUTLINE} mt-auto`}>
+      <Link href={href} className={`${featured ? HOME_BUTTON_GOLD : HOME_BUTTON_OUTLINE} mt-auto`}>
         {cta} <ArrowUpRight aria-hidden className="size-4 shrink-0" />
       </Link>
     </article>

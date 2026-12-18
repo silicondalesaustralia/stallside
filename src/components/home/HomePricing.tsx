@@ -86,6 +86,7 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
           perks={homeFreePerks(showSocial)}
           fee="2.5% Vendl fee on card, Tap & Go and pay-later payments. Cash and local bank payments have no Vendl fee. Payment processing fees apply separately."
           cta="Start free"
+          href="/signup"
           onSeeAll={() => setFeaturesPlan("free")}
         />
         <HomePriceCard
@@ -96,6 +97,7 @@ export default function HomePricing({ showSocial }: { showSocial: boolean }) {
           perks={homeProPerks(showSocial)}
           fee="No Vendl transaction fee. Payment processing fees still apply. Domain purchases cost extra."
           cta="Get started"
+          href={`/signup?plan=pro&currency=${currency}`}
           featured
           onSeeAll={() => setFeaturesPlan("pro")}
         />

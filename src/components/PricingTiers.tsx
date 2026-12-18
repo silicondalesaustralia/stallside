@@ -127,7 +127,7 @@ export default function PricingTiers() {
           </div>
           <div className="mt-6">
             <Link
-              href="/signup"
+              href={`/signup?plan=pro&currency=${currency}`}
               className="inline-flex rounded-[var(--radius-pill)] bg-[var(--leaf)] px-5 py-3 text-sm font-semibold text-white hover:bg-[var(--leaf-dark)]"
             >
               Go Pro
