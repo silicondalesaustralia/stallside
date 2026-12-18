@@ -5,11 +5,6 @@ export const PRO_GATES = {
     eyebrow: "Website builder",
     body: "Build your own website with Web Studio, add pages and a blog, claim your vendl.app subdomain or connect your own domain, set up redirects, and add Google, Meta and TikTok tags.",
   },
-  discounts: {
-    title: "Discounts",
-    eyebrow: "Discount codes",
-    body: "Create discount codes or automatic minimum-spend offers for your online store and stall checkout: percentage or amount off, free shipping, start and end dates, usage limits and first-order codes.",
-  },
   reviews: {
     title: "Reviews",
     eyebrow: "Customer reviews",

@@ -5,9 +5,16 @@ const LEGACY_GROUPS: { heading: string; titles: string[] }[] = [
   { heading: "Keep more of every sale", titles: ["No Vendl fee on card sales", "PayPal checkout"] },
   {
     heading: "Your own website",
-    titles: ["Web Studio, pages & blog", "Your own web address", "Tags & Pixels", "Reviews", "URL redirects"],
+    titles: [
+      "Web Studio, pages & blog",
+      "Your own web address",
+      "Tags & Pixels",
+      "Product feeds",
+      "Reviews",
+      "URL redirects",
+    ],
   },
-  { heading: "Sell more", titles: ["Email marketing", "Discount codes", "Cart upsell rules", "Shipping rates"] },
+  { heading: "Sell more", titles: ["Email marketing", "Cart upsell rules", "Shipping rates"] },
   {
     heading: "Run your kitchen",
     titles: ["Batches & materials", "Recipes, costing & pricing", "AI invoice scanning", "Profit & loss"],

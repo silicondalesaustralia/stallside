@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import type { DiscountChannel } from "./resolve-code";
 
 async function livePromoExists(
@@ -8,7 +7,6 @@ async function livePromoExists(
   channel: DiscountChannel,
   applyMode: "CODE" | "AUTOMATIC" | "any",
 ): Promise<boolean> {
-  if (!(await ownerIdHasProAccess(ownerId))) return false;
   const now = new Date();
   const found = await prisma.promotion.findFirst({
     where: {

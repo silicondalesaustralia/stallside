@@ -83,7 +83,7 @@ export const SHARED_PLAN_FEATURES = sharedPlanFeatures("AUD");
 export const CARD_PLAN_FEATURES = [
   "Pre-orders - customers pay to reserve, with an order-by deadline and collection day",
   "Shopper subscriptions - weekly, fortnightly, or monthly recurring boxes",
-  "Cart upsells, pre-order add-ons, and first-order discounts",
+  "Cart upsells, pre-order add-ons, and discount codes",
   "Volume and bundle pricing (e.g. 2 for $9)",
   "Product options / variants - up to 3 groups with 12 choices each",
   "Collections - track paid pre-orders by day and mark Ready, then Collected",

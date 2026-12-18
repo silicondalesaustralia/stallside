@@ -70,7 +70,7 @@ export default async function DashboardLayout({
         ) : null}
         <div className="mx-auto w-full max-w-[86rem] flex-1 px-4 py-6 print:max-w-none print:px-0 print:py-0 md:px-6 md:py-8">
           {stripeSetupBanner ? (
-            <StripeSetupBanner banner={stripeSetupBanner} />
+            <StripeSetupBanner banner={stripeSetupBanner} ownerId={owner.id} />
           ) : null}
           {paidDays != null ? (
             <TrialDaysBadge daysLeft={paidDays} mode="paid" />

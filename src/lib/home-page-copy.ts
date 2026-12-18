@@ -102,7 +102,7 @@ export function homeProPerks(showSocial: boolean): string[] {
     "1,000 campaign emails/month",
     "Your website & custom domain connection",
     "Production, costing & pricing tools",
-    "Discounts, reviews & calendar",
+    "Reviews & calendar",
     ...social,
     "Product imports & the Vendl mobile app",
   ];

@@ -4,7 +4,7 @@ export const PRO_PLAN_PERKS = [
   "PayPal checkout",
   "Your own website: Web Studio, pages, blog and your own domain",
   "Tags & Pixels, product reviews and URL redirects",
-  "Discount codes, cart upsell rules and shipping rates",
+  "Cart upsell rules and shipping rates",
   "Production: batches, recipes & costing, AI invoice scanning, profit & loss",
   "Calendar with Google Calendar sync, more QR codes and data import",
   "The Vendl app for iPhone and Android",

@@ -79,7 +79,7 @@ export const MAKERS_LP_PRO_PERKS = [
   "Recipes, materials, and batches",
   "Web Studio and custom domain",
   "1,000 campaign emails/month",
-  "Discounts, reviews and calendar",
+  "Reviews and calendar",
   "5 design + 5 video credits every month",
   "Exclusive Skool community resources",
   "No Vendl transaction fee",

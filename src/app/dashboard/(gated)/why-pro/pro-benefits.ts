@@ -74,12 +74,6 @@ const MARKETING: ProBenefit[] = [
   included("Reviews", "Collect product reviews on your website, approve them before they show, and reply publicly."),
   included("URL redirects", "Rename a product or page without breaking old links, so customers and Google never hit a dead end."),
   {
-    title: "Discount codes",
-    body: "Codes for your website and stall checkout: percentage or amount off, free shipping, minimum spend, start and end dates, usage limits and first-order codes.",
-    free: "First-order discount",
-    pro: "Unlimited discount codes",
-  },
-  {
     title: "Cart upsell rules",
     body: "Offer the right extra item for everything, chosen categories or chosen products, separately on your website and at your stall.",
     free: "Default and product upsells",

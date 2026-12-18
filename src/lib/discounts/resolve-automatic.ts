@@ -1,6 +1,5 @@
 import { prisma } from "@/lib/prisma";
 import { PaymentStatus } from "@/generated/prisma/client";
-import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { formatMoney } from "@/lib/money";
 import { computeCodeDiscount, type DiscountLine } from "./compute";
 import {
@@ -34,7 +33,6 @@ const PAID = [PaymentStatus.CUSTOMER_CONFIRMED, PaymentStatus.PAID];
 export async function resolveAutomaticDiscount(
   input: ResolveInput,
 ): Promise<ResolvedCode | null> {
-  if (!(await ownerIdHasProAccess(input.ownerId))) return null;
   const now = new Date();
   const promos = await prisma.promotion.findMany({
     where: {

@@ -20,7 +20,7 @@ export const HOME_FAQS: FaqItem[] = [
   {
     question: "What's the difference between Vendl Free and Pro?",
     answer:
-      "Free includes the essentials for selling and managing products, stock and orders, plus 25 campaign emails per month and social with credit packs. Pro adds production costing and pricing, website-building tools, 1,000 emails per month, discounts, reviews, calendar, the Vendl app and exclusive Skool resources. Pro also removes Vendl's transaction fee, although payment-provider fees still apply.",
+      "Free includes the essentials for selling and managing products, stock and orders, discount codes, plus 25 campaign emails per month and social with credit packs. Pro adds production costing and pricing, website-building tools, 1,000 emails per month, reviews, calendar, the Vendl app and exclusive Skool resources. Pro also removes Vendl's transaction fee, although payment-provider fees still apply.",
   },
   {
     question: "How does Vendl help me calculate product costs and set prices?",

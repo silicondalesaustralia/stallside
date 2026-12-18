@@ -1,5 +1,4 @@
 import { prisma } from "@/lib/prisma";
-import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { formatMoney } from "@/lib/money";
 import type { DiscountLine } from "./compute";
 import { buildCtaMessage, ctaSurfaces, pickPrimaryCta, type DiscountCtaState } from "./cta";
@@ -25,7 +24,6 @@ export type DiscountCtaCartInput = {
 export async function loadPrimaryDiscountCta(
   input: DiscountCtaCartInput,
 ): Promise<DiscountCtaState | null> {
-  if (!(await ownerIdHasProAccess(input.ownerId))) return null;
   const now = new Date();
   const promos = await prisma.promotion.findMany({
     where: {

@@ -42,7 +42,7 @@ export const LANDING_FAQS: FaqItem[] = [
   {
     question: "What's the difference between Free and Pro?",
     answer:
-      "Free is $0/mo with everything you need to sell: stall checkout, shop, pre-orders, subscriptions, customers, social (with credit packs), and 25 campaign emails/month. Free has a 2.5% Vendl platform fee on card, Tap & Go and pay-later via Stripe, Square or PayPal (cash and PayID stay free). Absorb that fee or pass it on at checkout. Pro removes the Vendl fee and adds your website, production costing, calendar, discounts, reviews, 1,000 emails/month, the Vendl app and more. Standard Stripe processing fees apply on both plans.",
+      "Free is $0/mo with everything you need to sell: stall checkout, shop, pre-orders, subscriptions, customers, discount codes, social (with credit packs), and 25 campaign emails/month. Free has a 2.5% Vendl platform fee on card, Tap & Go and pay-later via Stripe, Square or PayPal (cash and PayID stay free). Absorb that fee or pass it on at checkout. Pro removes the Vendl fee and adds your website, production costing, calendar, reviews, 1,000 emails/month, the Vendl app and more. Standard Stripe processing fees apply on both plans.",
   },
   {
     question: "Does Vendl charge transaction fees?",
