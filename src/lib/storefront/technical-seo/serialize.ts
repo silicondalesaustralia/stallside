@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { NOISY_SCRAPER_USER_AGENTS } from "@/lib/seo/noisy-scrapers";
 
 function escapeXml(value: string): string {
   return value
@@ -29,11 +30,24 @@ export function sitemapXml(entries: MetadataRoute.Sitemap): string {
   ].join("\n");
 }
 
-/** robots.txt for one user-agent group plus an optional sitemap line. */
-export function robotsTxt(input: { allow?: string[]; disallow: string[]; sitemap?: string }): string {
+export type RobotsTxtInput = {
+  allow?: string[];
+  disallow: string[];
+  /** Extra user-agents that get Disallow: / (defaults to noisy scrapers when true). */
+  blockNoisyScrapers?: boolean;
+  sitemap?: string;
+};
+
+/** robots.txt for the default group, optional scraper block list, and sitemap. */
+export function robotsTxt(input: RobotsTxtInput): string {
   const lines = ["User-agent: *"];
   for (const path of input.allow ?? []) lines.push(`Allow: ${path}`);
   for (const path of input.disallow) lines.push(`Disallow: ${path}`);
+  if (input.blockNoisyScrapers) {
+    lines.push("");
+    for (const ua of NOISY_SCRAPER_USER_AGENTS) lines.push(`User-agent: ${ua}`);
+    lines.push("Disallow: /");
+  }
   if (input.sitemap) lines.push("", `Sitemap: ${input.sitemap}`);
   return `${lines.join("\n")}\n`;
 }

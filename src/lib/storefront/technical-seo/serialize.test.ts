@@ -21,4 +21,16 @@ describe("robotsTxt", () => {
       "User-agent: *\nAllow: /\nDisallow: /craft-preview\n\nSitemap: https://shop.example/sitemap.xml\n",
     );
   });
+
+  it("appends noisy scraper blocks when asked", () => {
+    const body = robotsTxt({
+      allow: ["/"],
+      disallow: ["/studio-preview"],
+      blockNoisyScrapers: true,
+      sitemap: "https://shop.example/sitemap.xml",
+    });
+    assert.match(body, /^User-agent: \*\nAllow: \/\nDisallow: \/studio-preview\n\n/);
+    assert.match(body, /User-agent: Bytespider\n/);
+    assert.match(body, /User-agent: BLEXBot\nDisallow: \/\n\nSitemap: https:\/\/shop.example\/sitemap.xml\n$/);
+  });
 });
