@@ -35,3 +35,19 @@ test("absolute CTA links are kept", () => {
   assert.equal(ctaHref("https://www.skool.com/x"), "https://www.skool.com/x");
   assert.match(ctaHref("/dashboard"), /\/dashboard$/);
 });
+
+test("free_d10 describes the Free farmstand link, not a subdomain", () => {
+  const html = render("free_d10");
+  assert.match(html, /vendl\.app\/s\/your-business/);
+  assert.doesNotMatch(html, /your-business\.vendl\.app/);
+  assert.match(html, /publish when you.?re ready/i);
+});
+
+test("Social journey emails say coming soon (and SMS on free_d43)", () => {
+  assert.match(render("free_d38"), /coming soon/i);
+  assert.match(render("free_d43"), /coming soon/i);
+  assert.match(render("free_d43"), /SMS/i);
+  assert.match(render("pro_d23"), /coming soon/i);
+  assert.match(render("pro_d23"), /SMS/i);
+  assert.match(render("pro_d28"), /coming soon/i);
+});

@@ -5,6 +5,7 @@ import { recipient } from "@/lib/lifecycle-emails/cron-helpers";
 import { JONO_REPLY_TO, jonoFrom } from "@/lib/lifecycle-emails/html";
 import { doneForYouLive } from "./config";
 import { renderJourneyEmail } from "./render";
+import { journeySkipReason } from "./skip";
 import type { Adoption, JourneyEmail } from "./types";
 
 export const JOURNEY_OWNER_SELECT = {
@@ -24,12 +25,6 @@ function ownerCurrency(owner: JourneyOwner): string {
   return owner.stands[0]?.currency ?? (owner.country === "AU" ? "AUD" : "USD");
 }
 
-function skipReason(email: JourneyEmail, adoption: Adoption | null): string | null {
-  if (email.requiresDfy && !doneForYouLive()) return "dfy_off";
-  if (email.skipWhen && adoption?.[email.skipWhen]) return email.skipWhen;
-  return null;
-}
-
 async function claim(ownerId: string, emailKey: string, status: "sent" | "skipped"): Promise<boolean> {
   try {
     await prisma.lifecycleEmailSend.create({ data: { ownerId, emailKey, status } });
@@ -42,7 +37,7 @@ async function claim(ownerId: string, emailKey: string, status: "sent" | "skippe
 
 /**
  * Sends one journey email, or records it as skipped when the owner already uses the tool
- * (or Done-For-You is off). The row is claimed first so a stage is never sent twice.
+ * (or Done-For-You / Social is off). The row is claimed first so a stage is never sent twice.
  */
 export async function deliverJourneyEmail(
   owner: JourneyOwner,
@@ -50,7 +45,7 @@ export async function deliverJourneyEmail(
   adoption: Adoption | null,
 ): Promise<DeliveryResult> {
   const to = recipient(owner);
-  const reason = to ? skipReason(email, adoption) : "no_email";
+  const reason = to ? journeySkipReason(email, adoption) : "no_email";
   if (reason || !to) {
     return (await claim(owner.id, email.key, "skipped")) ? "skipped" : "duplicate";
   }

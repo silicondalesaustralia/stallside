@@ -1,32 +1,33 @@
-import '@/styles/tradiespost.css'
-import { ToastProvider } from '@/components/ui/Toast'
-import SocialComingSoon from '@/components/social/SocialComingSoon'
-import SocialSubnav from '@/components/social/SocialSubnav'
-import { TradiesPostSocialWorkspaceProvider } from '@/components/tradiespost/TradiesPostSocialWorkspaceProvider'
-import SocialCreditsPaywall from '@/components/social/credits/SocialCreditsPaywall'
-import SocialCreditStatus from '@/components/social/credits/SocialCreditStatus'
-import { socialKitEnabledFor } from '@/lib/beta-features'
-import { loadOwnerSocialAccess, withSavedCard } from '@/lib/socialCredits/creditsView'
-import { requireOwner } from '@/lib/session'
+import SocialComingSoon from "@/components/social/SocialComingSoon";
+import SocialSubnav from "@/components/social/SocialSubnav";
+import { ToastProvider } from "@/components/ui/Toast";
+import { TradiesPostSocialWorkspaceProvider } from "@/components/tradiespost/TradiesPostSocialWorkspaceProvider";
+import SocialCreditsPaywall from "@/components/social/credits/SocialCreditsPaywall";
+import SocialCreditStatus from "@/components/social/credits/SocialCreditStatus";
+import { socialAdminPreview } from "@/lib/beta-features";
+import { loadOwnerSocialAccess, withSavedCard } from "@/lib/socialCredits/creditsView";
+import { requireOwner } from "@/lib/session";
+import "@/styles/tradiespost.css";
 
-export const dynamic = 'force-dynamic'
+export const dynamic = "force-dynamic";
 
 /**
- * Social pages inside the Vendl dashboard (see lib/beta-features). Without the
- * Social kit the section opens with its tabs greyed out and a coming-soon page.
+ * Social is Coming soon for all owners until the new social partner setup ships.
+ * Admin preview emails can still open the live Social kit for setup/testing.
  */
 export default async function SocialLayout({ children }: { children: React.ReactNode }) {
-  const { owner, user, impersonator } = await requireOwner()
-  if (!socialKitEnabledFor(owner, user.email, impersonator?.email)) {
+  const { owner, user, impersonator } = await requireOwner();
+  if (!socialAdminPreview(user.email, impersonator?.email)) {
     return (
       <>
         <SocialSubnav disabled />
         <SocialComingSoon />
       </>
-    )
+    );
   }
-  const access = await loadOwnerSocialAccess(owner.id)
-  const paywall = access.canUseSocial ? null : await withSavedCard(access)
+
+  const access = await loadOwnerSocialAccess(owner.id);
+  const paywall = access.canUseSocial ? null : await withSavedCard(access);
   return (
     <ToastProvider>
       <TradiesPostSocialWorkspaceProvider>
@@ -38,5 +39,5 @@ export default async function SocialLayout({ children }: { children: React.React
         </div>
       </TradiesPostSocialWorkspaceProvider>
     </ToastProvider>
-  )
+  );
 }

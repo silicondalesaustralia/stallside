@@ -20,7 +20,7 @@ export const PRO_EMAILS_1: JourneyEmail[] = [
           "Work out what your products cost to make with production costing tools.",
           "Make more informed pricing decisions.",
           "Build a full website using Web Studio, with SEO tools and the option to connect your own domain.",
-          "Create social designs, videos and clips, and prepare posts in bulk.",
+          "Create social designs, videos and clips, and prepare posts in bulk (coming soon).",
           "Offer PayPal as an additional supported payment option.",
           "Remove Vendl's 2.5% transaction fee on eligible payments. Payment provider fees still apply.",
         ],

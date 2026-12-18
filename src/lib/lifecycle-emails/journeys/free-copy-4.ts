@@ -46,7 +46,7 @@ export const FREE_EMAILS_4: JourneyEmail[] = [
           "**Make more informed pricing decisions** using Vendl's pricing tools.",
           "**Build a full website** with Web Studio, using your Vendl subdomain or your own domain.",
           "**Work on your organic visibility** with website SEO tools.",
-          "**Create marketing content** with social designs, videos, clipping and bulk posting tools.",
+          "**Create marketing content** with social designs, videos, clipping and bulk posting tools (**coming soon**).",
           "**Offer PayPal** as an additional supported payment option.",
           "**Remove Vendl's 2.5% transaction fee** on eligible payments. Payment provider fees still apply.",
         ],

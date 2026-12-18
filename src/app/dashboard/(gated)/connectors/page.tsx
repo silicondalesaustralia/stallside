@@ -1,6 +1,6 @@
-import ConnectionsView from '@/components/tradiespost/connections/ConnectionsView'
-import { CONNECTORS_PATH } from '@/lib/socialHost/hostConfig'
+import { redirect } from "next/navigation";
 
+/** Connectors UI removed — Social integrations will ship via a new partner setup. */
 export default function ConnectorsPage() {
-  return <ConnectionsView integrationsPath={CONNECTORS_PATH} />
+  redirect("/dashboard/social");
 }
