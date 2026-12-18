@@ -10,7 +10,7 @@ const WEB_STUDIO_PREFIXES = [
   "/dashboard/website/puck-spike",
 ];
 
-/** The dashboard sidebar. `pro` links show a PRO chip to Free owners and open an upgrade card. */
+/** The dashboard sidebar. `pro` links show a Pro chip to Free owners and send them to Why Pro. */
 export const DASH_NAV_GROUPS: DashNavGroup[] = [
   { heading: null, links: [{ href: "/dashboard", label: "Overview" }] },
   {

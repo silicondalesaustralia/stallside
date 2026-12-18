@@ -1,6 +1,7 @@
 import Link from "next/link";
 import DashNavIcon from "@/components/DashNavIcon";
 import ProNavChip from "@/components/ProNavChip";
+import { WHY_PRO_PATH } from "@/components/dash-nav-links";
 
 /** One clickable sidebar link with its icon and optional alert badge. */
 export default function SidebarNavItem({
@@ -18,9 +19,10 @@ export default function SidebarNavItem({
   badge?: number;
   proLocked?: boolean;
 }) {
+  const destination = proLocked ? WHY_PRO_PATH : href;
   return (
     <Link
-      href={href}
+      href={destination}
       title={collapsed ? label : undefined}
       className={`flex items-center rounded-lg transition-colors duration-200 ${
         collapsed ? "justify-center px-2 py-2" : "gap-3 px-3 py-2"

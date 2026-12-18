@@ -2,7 +2,7 @@ import Link from "next/link";
 import { logout } from "@/app/login/actions";
 import { requireOwner } from "@/lib/session";
 import { cardPlanCents, isBillingCurrency, type BillingCurrency } from "@/lib/saas-pricing";
-import { listConfiguredProPlanPrices, isStripeProBillingConfigured } from "@/lib/stripe";
+import { isStripeProBillingConfigured } from "@/lib/stripe";
 import { listProAnnualCurrencies } from "@/lib/stripe-pro-annual";
 import {
   hasComplimentaryAccess,
@@ -62,7 +62,6 @@ export default async function BillingSettingsPage({
       ? 0
       : owner.monthlyFeeCents || cardPlanCents(billingCurrency);
   const showPlanForms = !freeForever && !isPaidPro;
-  const planCurrency = params.currency && isBillingCurrency(params.currency) ? params.currency : billingCurrency;
 
   return (
     <main className="flex w-full max-w-3xl flex-col gap-8">
@@ -73,7 +72,7 @@ export default async function BillingSettingsPage({
       </p>
       <div>
         <h1 className="text-3xl font-semibold tracking-tight">Vendl billing</h1>
-        <BillingPricingNotes />
+        <BillingPricingNotes currency={billingCurrency} />
       </div>
 
       <BillingNotices
@@ -116,8 +115,7 @@ export default async function BillingSettingsPage({
       {showPlanForms ? (
         <BillingPlanForms
           key={billingCurrency}
-          billingCurrency={planCurrency}
-          proPrices={listConfiguredProPlanPrices()}
+          billingCurrency={billingCurrency}
           annualCurrencies={listProAnnualCurrencies()}
           initialInterval={params.interval === "year" ? "year" : "month"}
           showPro

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import type { DashNavLink } from "@/components/dash-nav-links";
+import { WHY_PRO_PATH, type DashNavLink } from "@/components/dash-nav-links";
 import ProNavChip from "@/components/ProNavChip";
 
 /** One entry in the mobile "More" menu; a "Soon" entry is greyed with a tag. */
@@ -14,9 +14,10 @@ export default function MobileNavLinkItem({
   badge?: number;
   onNavigate: () => void;
 }) {
+  const destination = link.proLocked ? WHY_PRO_PATH : link.href;
   return (
     <Link
-      href={link.href}
+      href={destination}
       onClick={onNavigate}
       className="flex items-center justify-between rounded-lg px-2 py-2 text-sm text-[var(--ink-on-dark)] hover:bg-white/10"
     >

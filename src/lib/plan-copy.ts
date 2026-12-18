@@ -1,4 +1,5 @@
 import type { PaymentBrand } from "@/components/PaymentBrandIcon";
+import { squareEligibleBillingCurrency } from "@/lib/commerce/payment-rail";
 import { stripeCheckoutBrandsForCurrency } from "@/lib/payment-brand-assets";
 import type { BillingCurrency } from "@/lib/saas-pricing";
 import { sharedPlanFeatures } from "@/lib/shared-plan-features";
@@ -21,26 +22,43 @@ export function cardPaymentBrands(currency: BillingCurrency): PaymentBrand[] {
     : ["cash", ...stripeCheckoutBrandsForCurrency(currency)];
 }
 
+/** Card rails available on Free for this billing currency (Square only where eligible). */
+export function freeCardRailsLabel(currency: BillingCurrency): string {
+  return squareEligibleBillingCurrency(currency) ? "Stripe and Square" : "Stripe";
+}
+
+/** Card rails available on Pro for this billing currency. */
+export function proCardRailsLabel(currency: BillingCurrency): string {
+  return squareEligibleBillingCurrency(currency)
+    ? "Stripe, Square and PayPal"
+    : "Stripe and PayPal";
+}
+
 /** Free plan fee note (card / Tap & Go only). */
-export const FREE_PLAN_FEE_BLURB =
-  "A 2.5% Vendl fee applies to card, wallets and pay-later payments (Stripe and Square). Standard processing fees apply separately. Cash and local bank payments remain free.";
+export function freePlanFeeBlurb(currency: BillingCurrency = "AUD"): string {
+  const rails = freeCardRailsLabel(currency);
+  return `A 2.5% Vendl fee applies to card, wallets and pay-later payments (${rails}). Standard processing fees apply separately. Cash and local bank payments remain free.`;
+}
+
+/** @deprecated Prefer freePlanFeeBlurb(currency). Defaults to Australia. */
+export const FREE_PLAN_FEE_BLURB = freePlanFeeBlurb("AUD");
 
 /** Absorb vs pass-on - Free only (Pro has no Vendl fee). */
 export const FREE_PLAN_PASS_FEE_FEATURE =
   "Absorb the Vendl fee or pass it on to customers at checkout from Payments → Stripe (outside Australia, where card surcharges aren't allowed)";
 
 /** Free ($0/mo) blurb. */
-export function cashPlanBlurb(_currency?: BillingCurrency): string {
-  return "Everything you need to sell, with no monthly fee. A 2.5% Vendl fee applies to card, Tap & Go and pay-later (Stripe and Square); cash and local bank payments stay free. Outside Australia you can absorb or pass on that fee.";
+export function cashPlanBlurb(currency: BillingCurrency = "AUD"): string {
+  const rails = freeCardRailsLabel(currency);
+  return `Everything you need to sell, with no monthly fee. A 2.5% Vendl fee applies to card, Tap & Go and pay-later (${rails}); cash and local bank payments stay free. Outside Australia you can absorb or pass on that fee.`;
 }
 
 export function cashPlanExtraBlurb(_currency?: BillingCurrency): string | null {
   return "Local bank methods by region: PayID & PayTo (Australia), Pay by Bank (UK & Europe), Cash App (US).";
 }
 
-/** @deprecated Prefer FREE_PLAN_FEE_BLURB / STARTER_PLAN_BLURB. */
-export const FREE_TRIAL_BLURB =
-  "Free is $0/mo with everything you need to sell. Vendl fee 2.5% on card, Tap & Go, and pay-later (Stripe and Square). Upgrade to Pro anytime to remove that fee.";
+/** @deprecated Prefer freePlanFeeBlurb(currency) / STARTER_PLAN_BLURB. */
+export const FREE_TRIAL_BLURB = freePlanFeeBlurb("AUD");
 
 export const STARTER_PLAN_BLURB =
   "Everything you need to sell, with no monthly fee.";
@@ -55,25 +73,23 @@ export const CARD_PLAN_HARDWARE_BLURB =
   "No terminal. No hardware. No Vendl cut on card sales.";
 
 export const CARD_PLAN_BILLING_BLURB =
-  "Paid directly to your connected Stripe account. Standard Stripe processing fees still apply.";
+  "Paid directly to your connected payment account. Standard provider processing fees still apply.";
 
-/** Fee-focused bullets on the Free pricing card - region-agnostic. */
-const FREE_FEE_FEATURES = [
-  "Cash at the stand - customer self-confirms",
-  "Local bank methods by region: PayID & PayTo (Australia), Pay by Bank (UK & Europe), Cash App (US)",
-  "Tap & Go - card, Apple Pay and Google Pay",
-  "Pay-later payments where supported",
-  "2.5% Vendl fee on successful card, Tap & Go and pay-later payments (Stripe and Square)",
-  "Standard Stripe processing fees apply separately",
-  "Stripe payouts weekly (Mondays)",
-  FREE_PLAN_PASS_FEE_FEATURE,
-] as const;
-
-/** Free fee/payment bullets for pricing cards. */
+/** Free fee/payment bullets for pricing cards — Square only when that currency supports it. */
 export function starterPlanFeatures(
-  _currency?: BillingCurrency,
+  currency: BillingCurrency = "AUD",
 ): readonly string[] {
-  return FREE_FEE_FEATURES;
+  const rails = freeCardRailsLabel(currency);
+  return [
+    "Cash at the stand - customer self-confirms",
+    "Local bank methods by region: PayID & PayTo (Australia), Pay by Bank (UK & Europe), Cash App (US)",
+    "Tap & Go - card, Apple Pay and Google Pay",
+    "Pay-later payments where supported",
+    `2.5% Vendl fee on successful card, Tap & Go and pay-later payments (${rails})`,
+    "Standard processing fees apply separately",
+    "Stripe payouts weekly (Mondays)",
+    FREE_PLAN_PASS_FEE_FEATURE,
+  ];
 }
 
 /** @deprecated Prefer sharedPlanFeatures(currency). Default Australia. */

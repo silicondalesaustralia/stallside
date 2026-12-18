@@ -55,6 +55,9 @@ export default function BillingIntervalToggle({
           {formatMoney(yearly, currency)} / year · save {formatMoney(saving, currency)}
         </span>
       </label>
+      <p className="basis-full text-sm text-[var(--muted)]">
+        Not your currency? Set your billing region above.
+      </p>
     </fieldset>
   );
 }

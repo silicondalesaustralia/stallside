@@ -16,7 +16,7 @@ export type DashNavLink = {
   soonFeatures?: readonly string[];
   /** Vendl Pro feature. */
   pro?: boolean;
-  /** Set for Free owners on `pro` links: shows a PRO chip. */
+  /** Set for Free owners on `pro` links: shows a Pro chip and links to Why Pro. */
   proLocked?: boolean;
 };
 

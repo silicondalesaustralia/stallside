@@ -24,8 +24,8 @@ import { BILLING_PATH, OPENING_CARDS, WEBSITE_OPENING_CARD, formatProMoney, proC
 export default async function WhyProPage() {
   const { owner } = await requireOwner();
   const isPro = await ownerIdHasProAccess(owner.id);
-  // Social designs and AI video clips launch with Pro, so they're presented as included for every owner.
-  const socialReady = true;
+  // Social tools are Pro-included but still rolling out — keep Why Pro honest until live.
+  const socialReady = process.env.SOCIAL_SECTION_LIVE === "1";
   const currency = isBillingCurrency(owner.billingCurrency) ? owner.billingCurrency : "AUD";
   const monthlyCents = cardPlanCents(currency);
   const annualCents = listProAnnualCurrencies().includes(currency) ? annualPlanCents(currency) : null;

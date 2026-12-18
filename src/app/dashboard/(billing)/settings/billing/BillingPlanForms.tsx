@@ -1,14 +1,12 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import AutoRenewalDisclosure from "@/components/AutoRenewalDisclosure";
 import PlanFeatureBlock from "@/components/PlanFeatureBlock";
 import { formatMoney } from "@/lib/money";
 import {
-  BILLING_CURRENCIES,
   annualPlanCents,
   cardPlanCents,
-  isBillingCurrency,
   type BillingCurrency,
   type BillingInterval,
 } from "@/lib/saas-pricing";
@@ -20,19 +18,18 @@ type PriceRow = { currency: BillingCurrency };
 
 export default function BillingPlanForms({
   billingCurrency,
-  proPrices,
   annualCurrencies,
   initialInterval,
   showPro,
   proConfigured,
 }: {
   billingCurrency: BillingCurrency;
-  proPrices: PriceRow[];
   annualCurrencies: BillingCurrency[];
   initialInterval: BillingInterval;
   showPro: boolean;
   proConfigured: boolean;
-  /** @deprecated ignored - Cash is free forever */
+  /** @deprecated ignored — currency comes from billing region */
+  proPrices?: PriceRow[];
   cashPrices?: PriceRow[];
   cardPrices?: PriceRow[];
   showCash?: boolean;
@@ -40,17 +37,7 @@ export default function BillingPlanForms({
   cashConfigured?: boolean;
   cardConfigured?: boolean;
 }) {
-  const codes = useMemo(
-    () =>
-      proPrices.length
-        ? proPrices.map((p) => p.currency)
-        : [...BILLING_CURRENCIES],
-    [proPrices],
-  );
-
-  const [currency, setCurrency] = useState<BillingCurrency>(() =>
-    codes.includes(billingCurrency) ? billingCurrency : codes[0] ?? "AUD",
-  );
+  const currency = billingCurrency;
   const [interval, setBillingInterval] = useState<BillingInterval>(initialInterval);
   const annualAvailable = annualCurrencies.includes(currency);
   const yearly = annualAvailable && interval === "year";
@@ -62,10 +49,14 @@ export default function BillingPlanForms({
       <form
         action={startProPlanCheckout}
         onSubmit={() =>
-          trackProUpgrade("pro_upgrade_checkout_started", { interval: yearly ? "year" : "month", currency })
+          trackProUpgrade("pro_upgrade_checkout_started", {
+            interval: yearly ? "year" : "month",
+            currency,
+          })
         }
         className="space-y-3 rounded-2xl border-2 border-[var(--leaf)] bg-[var(--panel)] p-4"
       >
+        <input type="hidden" name="currency" value={currency} />
         <p className="text-sm font-semibold text-[var(--leaf)]">Vendl Pro</p>
         <p className="font-receipt text-2xl font-semibold text-[var(--marigold)]">
           {formatMoney(yearly ? annualPlanCents(currency) : cardPlanCents(currency), currency)}
@@ -73,8 +64,16 @@ export default function BillingPlanForms({
         </p>
         <PlanFeatureBlock plan="pro" currency={currency} />
         {annualAvailable ? (
-          <BillingIntervalToggle currency={currency} interval={interval} onChange={setBillingInterval} />
-        ) : null}
+          <BillingIntervalToggle
+            currency={currency}
+            interval={interval}
+            onChange={setBillingInterval}
+          />
+        ) : (
+          <p className="text-sm text-[var(--muted)]">
+            Not your currency? Set your billing region above.
+          </p>
+        )}
         <AutoRenewalDisclosure
           amountLabel={formatMoney(
             yearly ? annualPlanCents(currency) : cardPlanCents(currency),
@@ -84,24 +83,6 @@ export default function BillingPlanForms({
           cancelHint="Cancel anytime in Billing; Pro continues until the end of the paid period. Provider processing fees still apply."
         />
         <div className="flex flex-wrap items-end gap-3 pt-1">
-          <label className="flex flex-col gap-1 text-sm">
-            <span className="font-medium text-[var(--ink)]">Currency</span>
-            <select
-              name="currency"
-              value={currency}
-              onChange={(event) => {
-                const next = event.target.value;
-                if (isBillingCurrency(next)) setCurrency(next);
-              }}
-              className="rounded-lg border border-[var(--line)] bg-white px-3 py-2"
-            >
-              {codes.map((code) => (
-                <option key={code} value={code}>
-                  {code} · {formatMoney(cardPlanCents(code), code)}/mo
-                </option>
-              ))}
-            </select>
-          </label>
           <button
             type="submit"
             disabled={!proConfigured}

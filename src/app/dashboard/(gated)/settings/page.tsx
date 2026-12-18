@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { isPlatformAdminEmail, requireOwner } from "@/lib/session";
 import { logout } from "@/app/login/actions";
+import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { billingRegionDisplay } from "@/lib/saas-pricing";
 import { stallsideSubscriptionSummary } from "@/lib/stallside-subscription-summary";
 import BusinessNameForm from "./BusinessNameForm";
@@ -8,6 +9,7 @@ import DeleteAccountButton from "./DeleteAccountButton";
 
 export default async function SettingsPage() {
   const { user, owner } = await requireOwner();
+  const isPro = await ownerIdHasProAccess(owner.id);
   const subscriptionLine = stallsideSubscriptionSummary(owner, {
     email: user.email,
     role: user.role,
@@ -27,7 +29,7 @@ export default async function SettingsPage() {
       <section className="space-y-3 text-sm">
         <h2 className="text-lg font-semibold">Account</h2>
         <p>Signed in as {user.email}</p>
-        <BusinessNameForm businessName={owner.businessName} />
+        <BusinessNameForm businessName={owner.businessName} isPro={isPro} />
         {isPlatformAdminEmail(user.email) ? (
           <p>
             <Link href="/admin" className="text-[var(--leaf-dark)] underline">
