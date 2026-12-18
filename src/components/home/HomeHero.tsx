@@ -30,10 +30,9 @@ export default function HomeHero() {
         <p className="text-xs text-[var(--muted)]">Free selling tools. Website and production tools with Pro.</p>
       </div>
       <div className="relative ml-4 mt-2 pb-16 md:ml-0 md:pb-16 md:pl-8 md:pt-4">
-        <p className="mb-3 text-xs text-[var(--muted)]">Made by The Fletchers · Western Australia</p>
         <Image
           src="/gallery/fletchers-artisan-soaps.jpg"
-          alt="Fletcherbrook handmade goat’s milk soaps and farm shop display"
+          alt="Handmade goat’s milk soaps and farm shop display"
           width={819}
           height={1024}
           loading="eager"

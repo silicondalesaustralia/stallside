@@ -1,10 +1,14 @@
 "use client";
 
+import type { ReactNode } from "react";
 import DiscountOfferCta from "@/components/storefront/DiscountOfferCta";
 import { useStudioEditorChrome } from "@/components/studio/StudioEditorContext";
 import { discountCtaStripClass } from "@/lib/storefront/discount-cta-style";
 
-/** Header discount progress strip in the Studio canvas — always visible when enabled. */
+/**
+ * Header discount progress strip in the Studio canvas.
+ * Live offer → real message. No offer → dashed editor hint (not fake promo copy).
+ */
 export default function StudioDiscountHeaderStrip({
   standSlug,
   selected,
@@ -17,6 +21,35 @@ export default function StudioDiscountHeaderStrip({
   const { siteStyle = {} } = useStudioEditorChrome();
   if (siteStyle.discountCtaHeader === false) return null;
 
+  return (
+    <SelectableStrip selected={selected} onSelect={onSelect} ariaLabel="Discount progress message">
+      <DiscountOfferCta
+        standSlug={standSlug}
+        channel="website"
+        surface="header"
+        className={discountCtaStripClass("border-b border-[var(--line)]")}
+        fallback={
+          <div className="border-b border-dashed border-[var(--line)] bg-[var(--wash)]/40 px-4 py-2 text-center text-xs text-[var(--muted)]">
+            Discount progress strip — shows on the live site when an automatic offer applies.
+            <span className="mt-0.5 block opacity-80">Style it under Header → Discount CTAs.</span>
+          </div>
+        }
+      />
+    </SelectableStrip>
+  );
+}
+
+function SelectableStrip({
+  selected,
+  onSelect,
+  ariaLabel,
+  children,
+}: {
+  selected?: boolean;
+  onSelect?: () => void;
+  ariaLabel: string;
+  children: ReactNode;
+}) {
   return (
     <div
       role="button"
@@ -31,25 +64,10 @@ export default function StudioDiscountHeaderStrip({
           onSelect?.();
         }
       }}
-      className={`border-b border-[var(--line)] px-4 py-2.5 outline-none ${
-        selected ? "ring-2 ring-inset ring-[var(--leaf)]" : "hover:bg-[var(--wash)]/60"
-      }`}
-      aria-label="Discount progress message"
+      className={`outline-none ${selected ? "ring-2 ring-inset ring-[var(--leaf)]" : ""}`}
+      aria-label={ariaLabel}
     >
-      <DiscountOfferCta
-        standSlug={standSlug}
-        channel="website"
-        surface="header"
-        className={discountCtaStripClass()}
-        fallback={
-          <span className="block">
-            Unlock Spend $25 or more and get 10% OFF — sample
-            <span className="mt-0.5 block text-xs font-normal opacity-80">
-              Live wording comes from each automatic discount. Style and surfaces: Discount CTAs.
-            </span>
-          </span>
-        }
-      />
+      {children}
     </div>
   );
 }

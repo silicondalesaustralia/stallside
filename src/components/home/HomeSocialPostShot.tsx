@@ -9,7 +9,7 @@ export default function HomeSocialPostShot() {
     >
       <div className="flex items-center justify-between border-b border-[#eee] px-3 py-1.5 text-[9px] font-black text-[#111]">
         Ready to post
-        <span className="rounded-full bg-[#e8f5e9] px-2 py-0.5 text-[8px] font-bold text-[#2e7d32]">Instagram · Facebook</span>
+        <span className="rounded-full bg-[#e8f5e9] px-2 py-0.5 text-[8px] font-bold text-[#2e7d32]">IG · FB · YouTube · TikTok</span>
       </div>
       <div className="flex gap-2.5 p-3">
         <Image

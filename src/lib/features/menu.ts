@@ -35,7 +35,7 @@ export const FEATURE_MENU_COLUMNS: FeatureMenuColumn[] = [
     ],
   },
   {
-    heading: "Make & cost",
+    heading: "Production",
     items: [{ slug: "costing", label: "Recipes & costing" }],
   },
   {

@@ -25,7 +25,7 @@ export default function MakersLpWeekPlanShot() {
             <Image src={p.photo} alt="" width={64} height={64} sizes="32px" className="size-8 shrink-0 rounded object-cover" />
             <span className="min-w-0 flex-1">
               <span className="block truncate text-[9.5px] font-semibold text-[#222]">{p.title}</span>
-              <span className="block text-[8px] text-[#999]">Instagram · Facebook</span>
+              <span className="block text-[8px] text-[#999]">Instagram · TikTok · YouTube</span>
             </span>
             <span
               className={`shrink-0 rounded-full px-2 py-0.5 text-[7.5px] font-bold ${

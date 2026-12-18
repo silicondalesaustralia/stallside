@@ -6,28 +6,33 @@ import {
   FooterSocialIcon,
 } from "@/components/footer-socials";
 import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
+import { HOME_SKOOL_URL } from "@/lib/home-page-copy";
 
 const linkClass =
   "text-sm text-[var(--ink-on-dark)]/75 transition-colors hover:text-[var(--ink-on-dark)]";
 
-const PRODUCT = [
+type FooterLink = { href: string; label: string; external?: boolean };
+
+const PRODUCT: FooterLink[] = [
   { href: "/sell", label: "What you make" },
   { href: "/features", label: "Product Features" },
   { href: "/stall", label: "Stall" },
   { href: "/pre-orders", label: "Pre-orders" },
   { href: "/#pricing", label: "Pricing" },
   { href: "/login", label: "Login" },
-] as const;
+];
 
-const COMPANY = [
+const COMPANY: FooterLink[] = [
   { href: "/about", label: "About" },
   { href: "/testimonials-and-gallery", label: "Testimonials & gallery" },
   { href: "/featured-on", label: "Featured on" },
   { href: "/farms-stand-news", label: "News" },
   { href: "/guides", label: "Guides" },
+  { href: HOME_SKOOL_URL, label: "Join Our School", external: true },
+  { href: HOME_SKOOL_URL, label: "Knowledge Base", external: true },
   { href: "/contact", label: "Contact" },
   { href: "/contact?subject=feature-request", label: "Feature request" },
-] as const;
+];
 
 const LEGAL = [
   { href: "/terms", label: "Terms" },
@@ -52,18 +57,20 @@ function FooterColumn({
   );
 }
 
-function LinkList({
-  items,
-}: {
-  items: readonly { href: string; label: string }[];
-}) {
+function LinkList({ items }: { items: readonly FooterLink[] }) {
   return (
     <ul className="space-y-1.5">
       {items.map((link) => (
-        <li key={link.href}>
-          <Link href={link.href} className={linkClass}>
-            {link.label}
-          </Link>
+        <li key={`${link.label}:${link.href}`}>
+          {link.external ? (
+            <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              {link.label}
+            </a>
+          ) : (
+            <Link href={link.href} className={linkClass}>
+              {link.label}
+            </Link>
+          )}
         </li>
       ))}
     </ul>

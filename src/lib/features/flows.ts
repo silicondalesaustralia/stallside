@@ -147,7 +147,7 @@ export const FEATURE_FLOWS: Record<string, FeatureFlow> = {
       { label: "Generate design", detail: "Post or short clip" },
       { label: "Review", detail: "Captions and crop" },
       { label: "Schedule", detail: "Now or plan the week" },
-      { label: "Publish", detail: "Instagram, Facebook, GBP" },
+      { label: "Publish", detail: "Instagram, Facebook, YouTube, TikTok…" },
     ],
   },
   "restock-alerts": {

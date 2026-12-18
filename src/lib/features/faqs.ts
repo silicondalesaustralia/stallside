@@ -269,7 +269,7 @@ export const FEATURE_FAQS: Record<string, FeatureFaq[]> = {
     },
     {
       q: "Which platforms can I post to?",
-      a: "Branded posts for Instagram, Facebook and Google Business, with scheduling and a weekly planner.",
+      a: "Branded posts for Instagram, Facebook, Google Business, YouTube, Pinterest, TikTok and Twitter, with scheduling and a weekly planner.",
     },
     {
       q: "Can I make short video clips?",

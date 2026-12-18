@@ -51,6 +51,7 @@ export default function DiscountCtaSettings({ divided = true }: { divided?: bool
         label="Show in the header strip"
         checked={siteStyle.discountCtaHeader !== false}
         onChange={(v) => set("discountCtaHeader", v ? undefined : false)}
+        hint="On the live site this only appears when an automatic offer applies. The editor shows a dashed placeholder so you can find and style it."
       />
       <Check
         label="Show on the cart"

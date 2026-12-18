@@ -3,7 +3,7 @@ import { BellRing, CalendarClock, Clapperboard, ListFilter, Mail, Sparkles, type
 export type MakersLpMarketingPoint = { icon: LucideIcon; text: string };
 
 const SOCIAL_POINTS: MakersLpMarketingPoint[] = [
-  { icon: Sparkles, text: "Turn a product photo into a branded post for Instagram, Facebook and Google Business." },
+  { icon: Sparkles, text: "Turn a product photo into a branded post for Instagram, Facebook, Google Business, YouTube, Pinterest, TikTok and Twitter." },
   { icon: CalendarClock, text: "Post now, schedule it, or plan a whole week of posts at once and see them on your calendar." },
   { icon: Clapperboard, text: "Turn one longer video into short vertical clips with captions." },
 ];

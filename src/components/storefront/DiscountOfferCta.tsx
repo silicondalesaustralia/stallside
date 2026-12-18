@@ -20,7 +20,7 @@ export default function DiscountOfferCta({
   surface,
   enabled = true,
   className,
-  /** Shown in Studio when there is no live offer yet (so the strip stays visible). */
+  /** Studio-only: rendered as-is when there is no live offer (not wrapped in CTA chrome). */
   fallback = null,
 }: {
   standSlug: string;
@@ -70,15 +70,15 @@ export default function DiscountOfferCta({
   }, [standSlug, channel, surface, enabled, count]);
 
   if (!enabled) return null;
-  if (!cta && !fallback) return null;
+  if (!cta) return fallback;
 
   return (
     <div
       className={className ?? discountCtaBoxClass()}
       data-discount-cta={surface}
-      data-discount-met={cta?.met ? "1" : "0"}
+      data-discount-met={cta.met ? "1" : "0"}
     >
-      {cta ? cta.message : fallback}
+      {cta.message}
     </div>
   );
 }

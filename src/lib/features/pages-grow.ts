@@ -80,7 +80,7 @@ export const GROW_FEATURES: FeaturePage[] = [
       "Turn a product photo into branded posts, plan a week of content, and cut short vertical clips with captions.",
     headline: "One product. A post, a clip and a plan.",
     support:
-      "Create branded posts for Instagram, Facebook and Google Business. Schedule them, plan a week at once, or turn a longer video into short clips.",
+      "Create branded posts for Instagram, Facebook, Google Business, YouTube, Pinterest, TikTok and Twitter. Schedule them, plan a week at once, or turn a longer video into short clips.",
     visual: "social",
     bullets: [
       "Branded posts from a product photo",

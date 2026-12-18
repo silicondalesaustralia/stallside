@@ -37,10 +37,9 @@ export default function MakersLpHero() {
         </ul>
       </div>
       <div className="relative ml-5 pb-14 md:col-start-2 md:row-span-2 md:row-start-1 md:ml-0 md:self-center md:pb-[70px] md:pl-8">
-        <p className="mb-3 text-xs text-[var(--field)] md:text-[13px]">Made by The Fletchers · Western Australia</p>
         <Image
           src="/gallery/fletchers-artisan-soaps.jpg"
-          alt="Fletcherbrook handmade goat’s milk soaps and farm shop display"
+          alt="Handmade goat’s milk soaps and farm shop display"
           width={819}
           height={1024}
           loading="eager"

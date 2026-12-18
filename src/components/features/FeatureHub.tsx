@@ -25,7 +25,7 @@ export default function FeatureHub() {
           <p className={HOME_EYEBROW}>Product features</p>
           <h1 className={HOME_H2}>Everything in Vendl, by job.</h1>
           <p className="mt-5 max-w-[520px] text-[var(--muted)]">
-            Sell, get paid, run the books, grow customers and cost what you make — each with a look inside the dashboard.
+            Sell, get paid, run the books, grow customers, run production and build your site — each with a look inside the dashboard.
           </p>
           <Link href="/signup" className={`${HOME_BUTTON} mt-8`}>
             Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
