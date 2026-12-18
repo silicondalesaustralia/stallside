@@ -15,7 +15,7 @@ export default function FreeAccountOffer() {
         <p className="text-sm font-semibold text-[var(--leaf-dark)] sm:text-base">
           {HOME_PRODUCERS_COPY.freePriceLabel}
         </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-[1.75rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
+        <h2 className="mt-2 font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
           Get your next collection ready to sell.
         </h2>
         <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">

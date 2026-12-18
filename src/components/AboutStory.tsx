@@ -44,7 +44,7 @@ export default function AboutStory() {
       </section>
 
       <section className="space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)]">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)]">
           What we wanted
         </h2>
         <p>
@@ -65,7 +65,7 @@ export default function AboutStory() {
       </section>
 
       <section className="space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)]">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)]">
           Why it&apos;s for more than eggs
         </h2>
         <p>
@@ -86,7 +86,7 @@ export default function AboutStory() {
       </section>
 
       <section className="space-y-5">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)]">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)]">
           Still a small thing, built by people who use it
         </h2>
         <p>

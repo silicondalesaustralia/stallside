@@ -31,7 +31,7 @@ export default function TestimonialTile({
           <p key={paragraph.slice(0, 40)}>{paragraph}</p>
         ))}
       </div>
-      <footer className="mt-5 font-[family-name:var(--font-display)] text-lg font-bold">
+      <footer className="mt-5 font-[family-name:var(--font-display)] text-lg font-semibold">
         {item.name}
         <span
           className={`mt-0.5 block text-sm font-normal ${dark ? "text-[var(--ink-on-dark)]/70" : "text-[var(--muted)]"}`}

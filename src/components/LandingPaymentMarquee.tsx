@@ -27,7 +27,7 @@ function MarkChip({ mark }: { mark: LandingPaymentMark }) {
             className={showCashCaption ? "size-5" : iconClass}
           />
         ) : (
-          <span className="text-[0.65rem] font-bold tracking-tight text-[var(--ink)]">
+          <span className="text-[0.65rem] font-semibold tracking-tight text-[var(--ink)]">
             {mark.label}
           </span>
         )}

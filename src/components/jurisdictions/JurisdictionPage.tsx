@@ -56,7 +56,7 @@ export default function JurisdictionPage({
         {record.name}
       </p>
 
-      <h1 className="jurisdiction-title mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl sm:leading-tight">
+      <h1 className="jurisdiction-title mt-4 font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--field)] sm:text-4xl sm:leading-tight">
         {pageTitle(record)}
       </h1>
 

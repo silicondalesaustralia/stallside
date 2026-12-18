@@ -66,7 +66,7 @@ export default function NewsArticleView({
       </nav>
 
       <header className="mt-8">
-        <h1 className="post-title font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl sm:leading-tight">
+        <h1 className="post-title font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--field)] sm:text-4xl sm:leading-tight">
           {article.title}
         </h1>
         <p className="mt-4 text-sm text-[var(--muted)]">
@@ -111,14 +111,14 @@ export default function NewsArticleView({
         >
           <h2
             id="news-faq-heading"
-            className="font-[family-name:var(--font-display)] text-2xl font-bold text-[var(--field)]"
+            className="font-[family-name:var(--font-display)] text-2xl font-semibold text-[var(--field)]"
           >
             Frequently asked questions
           </h2>
           <dl className="mt-6 space-y-6">
             {article.faqs.map((faq) => (
               <div key={faq.question}>
-                <dt className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+                <dt className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
                   {faq.question}
                 </dt>
                 <dd className="mt-2 text-base leading-relaxed text-[var(--ink)]">

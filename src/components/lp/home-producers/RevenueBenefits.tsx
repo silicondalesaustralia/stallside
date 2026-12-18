@@ -26,7 +26,7 @@ export default function RevenueBenefits() {
     <section className="bg-[var(--wash)] px-5 py-14 sm:px-8 lg:py-20">
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
+          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
             You grow it. You make it.{" "}
             <span className="sm:block">Make buying the easy part.</span>
           </h2>
@@ -54,7 +54,7 @@ export default function RevenueBenefits() {
                 />
               </div>
               <div className="p-5 sm:p-6">
-                <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)]">
+                <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)]">
                   {b.title}
                 </h3>
                 <p className="mt-2 text-base leading-relaxed text-[var(--muted)]">

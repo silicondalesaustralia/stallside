@@ -23,7 +23,7 @@ export default function ProducerStories() {
           </p>
           <h2
             id="lp-testimonials-heading"
-            className="mt-2 font-[family-name:var(--font-display)] text-[1.75rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]"
+            className="mt-2 font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]"
           >
             Real producers. Growing businesses.
           </h2>
@@ -47,7 +47,7 @@ export default function ProducerStories() {
         </div>
 
         <div className="mt-12 flex flex-col items-center gap-3 text-center">
-          <p className="font-[family-name:var(--font-display)] text-xl font-bold text-[var(--field)] sm:text-2xl">
+          <p className="font-[family-name:var(--font-display)] text-xl font-semibold text-[var(--field)] sm:text-2xl">
             Ready to grow your home business?
           </p>
           <LpStartFreeLink

@@ -8,7 +8,7 @@ export default function FounderStory() {
           <BotanicalSprig className="h-56 w-auto text-[var(--ink-on-dark)]/60 lg:h-64" />
         </div>
         <div>
-          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-bold leading-[1.1] tracking-tight text-white sm:text-[2.25rem]">
+          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-white sm:text-[2.25rem]">
             It started with a customer asking us to put some aside.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--ink-on-dark)]/90 sm:text-lg">

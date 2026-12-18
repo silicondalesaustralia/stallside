@@ -47,7 +47,7 @@ export default function HowItWorksFlow() {
           className="absolute left-5 top-5 size-7 border-l-2 border-t-2 border-[var(--field)]/30 sm:left-7 sm:top-7"
           style={{ borderTopLeftRadius: 8 }}
         />
-        <h2 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[var(--field)] sm:text-4xl">
+        <h2 className="font-[family-name:var(--font-display)] text-3xl font-semibold tracking-tight text-[var(--field)] sm:text-4xl">
           How it works
         </h2>
 
@@ -82,7 +82,7 @@ export default function HowItWorksFlow() {
         </p>
 
         <div className="mt-10 border-t border-[var(--line)] pt-8">
-          <h3 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl">
+          <h3 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl">
             When you restock
           </h3>
           <p className="mt-2 max-w-2xl text-sm text-[var(--muted)] sm:text-base">

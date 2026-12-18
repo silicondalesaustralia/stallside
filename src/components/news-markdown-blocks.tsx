@@ -36,7 +36,7 @@ export function NewsMarkdownTable({
             {header.map((cell) => (
               <th
                 key={cell}
-                className="px-2 py-2 font-[family-name:var(--font-display)] font-bold text-[var(--field)]"
+                className="px-2 py-2 font-[family-name:var(--font-display)] font-semibold text-[var(--field)]"
               >
                 {renderInlineMarkdown(cell)}
               </th>

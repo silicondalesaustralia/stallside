@@ -5,6 +5,8 @@ import ImpersonationBanner from "@/components/ImpersonationBanner";
 import OwnerPushRegister from "@/components/OwnerPushRegisterLazy";
 import StripeSetupBanner from "@/components/StripeSetupBanner";
 import TrialDaysBadge from "@/components/TrialDaysBadge";
+import V2AnnouncementBanner from "@/components/V2AnnouncementBanner";
+import { redirectBetaOwnerToBetaApp } from "@/lib/beta-handoff";
 import { loadStripeSetupBanner } from "@/lib/load-stripe-setup-banner";
 import { requireOwner } from "@/lib/session";
 import { paidAccessDaysRemaining } from "@/lib/owner-trial";
@@ -22,6 +24,11 @@ export default async function DashboardLayout({
   children: React.ReactNode;
 }) {
   const { owner, user, impersonator } = await requireOwner();
+  await redirectBetaOwnerToBetaApp({
+    userId: user.id,
+    betaFeatures: owner.betaFeatures,
+    impersonated: Boolean(impersonator),
+  });
   const access = { email: user.email, role: user.role };
   const paidDays = paidAccessDaysRemaining(owner, access);
   const [{ businesses, selected }, appDevices] = await Promise.all([
@@ -68,6 +75,7 @@ export default async function DashboardLayout({
             adminEmail={impersonator.email}
           />
         ) : null}
+        <V2AnnouncementBanner />
         <div className="mx-auto w-full max-w-[86rem] flex-1 px-4 py-6 print:max-w-none print:px-0 print:py-0 md:px-6 md:py-8">
           {stripeSetupBanner ? (
             <StripeSetupBanner banner={stripeSetupBanner} ownerId={owner.id} />

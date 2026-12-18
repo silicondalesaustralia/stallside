@@ -21,7 +21,7 @@ export default function LpClosingCta({
       className="bg-[var(--field)] px-5 py-14 text-center text-[var(--ink-on-dark)] sm:px-6 sm:py-20"
     >
       <div className="mx-auto max-w-2xl">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight sm:text-4xl">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight sm:text-4xl">
           {headline}
         </h2>
         <p className="mt-3 text-base text-[var(--ink-on-dark)]/85 sm:text-lg">

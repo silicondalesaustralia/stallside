@@ -21,13 +21,13 @@ export default function ArticleSignupCta({ slug, placement }: { slug: string; pl
       className={`rounded-[var(--radius-md)] bg-[var(--field)] text-white ${placement === "mid" ? "my-10 p-5 sm:p-6" : "mt-14 p-6 sm:p-8"}`}
       aria-label="Get a free Vendl account"
     >
-      <p className={`font-[family-name:var(--font-display)] font-bold ${placement === "mid" ? "text-xl" : "text-2xl"}`}>
+      <p className={`font-[family-name:var(--font-display)] font-semibold ${placement === "mid" ? "text-xl" : "text-2xl"}`}>
         {copy.heading}
       </p>
       <p className="mt-2 text-base text-white/80">{copy.body}</p>
       <Link
         href={href}
-        className="mt-4 inline-flex items-center justify-center rounded-full bg-[var(--marigold)] px-5 py-3 text-sm font-bold text-[var(--field)] no-underline hover:brightness-95"
+        className="mt-4 inline-flex items-center justify-center rounded-full bg-[var(--marigold)] px-5 py-3 text-sm font-semibold text-[var(--field)] no-underline hover:brightness-95"
       >
         Get My Free Vendl Account
       </Link>

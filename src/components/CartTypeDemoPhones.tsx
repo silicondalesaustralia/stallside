@@ -27,7 +27,7 @@ function StandDemoHeader({
   return (
     <div className="flex flex-col items-center text-center">
       <BrandMark className="size-7" link={false} />
-      <p className="mt-1.5 text-[10px] font-bold leading-tight text-[var(--field)]">
+      <p className="mt-1.5 text-[10px] font-semibold leading-tight text-[var(--field)]">
         {standName}
       </p>
       <p className="mt-0.5 text-[8px] text-[var(--muted)]">{subtitle}</p>
@@ -71,12 +71,12 @@ function ProductCartScreen({ step }: { step: number }) {
       ) : null}
       {showCart && !showPay ? (
         <div className="mt-2 flex flex-1 flex-col gap-2">
-          <p className="text-[10px] font-bold">Your cart</p>
+          <p className="text-[10px] font-semibold">Your cart</p>
           <div className="rounded-md border border-[var(--line)] bg-[var(--panel)] px-2 py-1.5">
             Dozen eggs ×1
             <span className="float-right tabular-nums">$8.00</span>
           </div>
-          <p className="mt-auto text-right text-[11px] font-bold tabular-nums">
+          <p className="mt-auto text-right text-[11px] font-semibold tabular-nums">
             Total $8.00
           </p>
           <div className="rounded-full bg-[var(--leaf)] py-1.5 text-center font-semibold text-white">
@@ -86,7 +86,7 @@ function ProductCartScreen({ step }: { step: number }) {
       ) : null}
       {showPay ? (
         <div className="mt-2 flex flex-1 flex-col gap-1.5">
-          <p className="text-[10px] font-bold">How would you like to pay?</p>
+          <p className="text-[10px] font-semibold">How would you like to pay?</p>
           <div className="rounded-md bg-[var(--leaf)] px-2 py-2 font-semibold text-white">
             Pay cash
           </div>
@@ -94,7 +94,7 @@ function ProductCartScreen({ step }: { step: number }) {
             Card / Tap & Go
           </div>
           {step >= 4 ? (
-            <p className="mt-auto text-center text-[10px] font-bold text-[var(--leaf-dark)]">
+            <p className="mt-auto text-center text-[10px] font-semibold text-[var(--leaf-dark)]">
               Thank you
             </p>
           ) : null}
@@ -133,7 +133,7 @@ function ChoiceCartScreen({ step }: { step: number }) {
               <span>${(cents / 100).toFixed(2)}</span>
             </div>
           ))}
-          <p className="mt-auto text-[11px] font-bold tabular-nums">
+          <p className="mt-auto text-[11px] font-semibold tabular-nums">
             Total ${(total / 100).toFixed(2)}
           </p>
           <div
@@ -146,7 +146,7 @@ function ChoiceCartScreen({ step }: { step: number }) {
         </div>
       ) : (
         <div className="mt-2 flex flex-1 flex-col gap-1.5">
-          <p className="text-[11px] font-bold tabular-nums">Total $15.00</p>
+          <p className="text-[11px] font-semibold tabular-nums">Total $15.00</p>
           <div className="rounded-md bg-[var(--leaf)] px-2 py-2 font-semibold text-white">
             Pay cash
           </div>
@@ -154,7 +154,7 @@ function ChoiceCartScreen({ step }: { step: number }) {
             Card / Tap & Go
           </div>
           {step >= 4 ? (
-            <p className="mt-auto text-center text-[10px] font-bold text-[var(--leaf-dark)]">
+            <p className="mt-auto text-center text-[10px] font-semibold text-[var(--leaf-dark)]">
               Thank you · $15.00
             </p>
           ) : null}
@@ -177,7 +177,7 @@ function DemoColumn({
   return (
     <div className="flex flex-col items-center gap-3">
       <div className="text-center">
-        <h3 className="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight text-[var(--field)]">
+        <h3 className="font-[family-name:var(--font-display)] text-xl font-semibold tracking-tight text-[var(--field)]">
           {title}
         </h3>
         <p className="mt-1 max-w-[16rem] text-sm text-[var(--muted)]">{blurb}</p>

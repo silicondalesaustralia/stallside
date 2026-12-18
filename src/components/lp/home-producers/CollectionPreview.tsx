@@ -26,7 +26,7 @@ export default function CollectionPreview() {
     <section className="bg-[var(--panel)] px-5 py-14 sm:px-8 lg:py-20">
       <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-2 lg:gap-0">
         <div className="lg:pr-14">
-          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-bold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
+          <h2 className="font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
             See what to prepare.{" "}
             <span className="sm:block">Know who it is for.</span>
           </h2>
@@ -63,7 +63,7 @@ export default function CollectionPreview() {
                       </span>
                     </th>
                     <td className="rounded-r-[12px] p-2 pr-4 text-right">
-                      <span className="block font-[family-name:var(--font-display)] text-xl font-bold leading-none text-[var(--field)]">
+                      <span className="block font-[family-name:var(--font-display)] text-xl font-semibold leading-none text-[var(--field)]">
                         {row.qty}
                       </span>
                       <span className="text-xs text-[var(--muted)]">{row.unit}</span>
@@ -80,12 +80,12 @@ export default function CollectionPreview() {
             <li key={step.title} className="flex gap-4">
               <span
                 aria-hidden
-                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--wash)] font-[family-name:var(--font-display)] text-lg font-bold text-[var(--leaf-dark)]"
+                className="flex size-11 shrink-0 items-center justify-center rounded-full bg-[var(--wash)] font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--leaf-dark)]"
               >
                 {i + 1}
               </span>
               <div>
-                <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--field)]">
+                <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-[var(--field)]">
                   {step.title}
                 </h3>
                 <p className="mt-1 text-base leading-relaxed text-[var(--muted)]">

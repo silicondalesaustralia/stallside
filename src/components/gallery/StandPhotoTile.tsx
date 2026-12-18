@@ -37,7 +37,7 @@ export default function StandPhotoTile({
         />
       </div>
       <figcaption className="absolute inset-x-0 bottom-0 p-4 text-white">
-        <p className="font-[family-name:var(--font-display)] text-lg font-bold leading-tight">
+        <p className="font-[family-name:var(--font-display)] text-lg font-semibold leading-tight">
           {photo.displayName}
         </p>
         <p className="text-sm text-white/80">{photo.location}</p>

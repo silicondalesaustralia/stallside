@@ -33,7 +33,7 @@ export default function LpObjections({
   return (
     <section className="bg-[var(--wash)] px-5 py-12 sm:px-6 sm:py-16">
       <div className="mx-auto max-w-6xl">
-        <h2 className="font-[family-name:var(--font-display)] text-2xl font-bold tracking-tight text-[var(--field)] sm:text-3xl">
+        <h2 className="font-[family-name:var(--font-display)] text-2xl font-semibold tracking-tight text-[var(--field)] sm:text-3xl">
           {heading}
         </h2>
         <p className="mt-3 max-w-3xl text-base leading-relaxed text-[var(--muted)] sm:text-lg">
