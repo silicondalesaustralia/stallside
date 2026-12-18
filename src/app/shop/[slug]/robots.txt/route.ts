@@ -16,7 +16,14 @@ export async function GET(_req: Request, { params }: { params: Promise<{ slug: s
     const primaryCustomHostname = await loadPrimaryCustomHostname(ctx.storefront.id);
     const body = robotsTxt({
       allow: ["/"],
-      disallow: ["/studio-preview", "/craft-preview", "/puck-preview", "/*?draft=1"],
+      disallow: [
+        "/cart",
+        "/checkout",
+        "/studio-preview",
+        "/craft-preview",
+        "/puck-preview",
+        "/*?draft=1",
+      ],
       blockNoisyScrapers: true,
       sitemap: storefrontPublicUrl(slug, { path: "/sitemap.xml", primaryCustomHostname }),
     });
