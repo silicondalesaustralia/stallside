@@ -1,4 +1,4 @@
-import { freeCardRailsLabel, proCardRailsLabel } from "@/lib/plan-copy";
+import { freeCardRailsLabel, proCardRailsLabel } from "@/lib/billing-rails-copy";
 import type { BillingCurrency } from "@/lib/saas-pricing";
 
 export default function BillingPricingNotes({

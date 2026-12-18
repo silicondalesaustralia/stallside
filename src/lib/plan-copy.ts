@@ -1,5 +1,8 @@
 import type { PaymentBrand } from "@/components/PaymentBrandIcon";
-import { squareEligibleBillingCurrency } from "@/lib/commerce/payment-rail";
+import {
+  freeCardRailsLabel,
+  proCardRailsLabel,
+} from "@/lib/billing-rails-copy";
 import { stripeCheckoutBrandsForCurrency } from "@/lib/payment-brand-assets";
 import type { BillingCurrency } from "@/lib/saas-pricing";
 import { sharedPlanFeatures } from "@/lib/shared-plan-features";
@@ -12,6 +15,8 @@ export {
   SHARED_PAYMENT_FEATURES,
 } from "@/lib/shared-plan-features";
 
+export { freeCardRailsLabel, proCardRailsLabel } from "@/lib/billing-rails-copy";
+
 export function cashPaymentBrands(currency: BillingCurrency): PaymentBrand[] {
   return currency === "AUD" ? ["cash", "payid"] : ["cash"];
 }
@@ -20,18 +25,6 @@ export function cardPaymentBrands(currency: BillingCurrency): PaymentBrand[] {
   return currency === "AUD"
     ? ["cash", "payid", ...stripeCheckoutBrandsForCurrency("AUD")]
     : ["cash", ...stripeCheckoutBrandsForCurrency(currency)];
-}
-
-/** Card rails available on Free for this billing currency (Square only where eligible). */
-export function freeCardRailsLabel(currency: BillingCurrency): string {
-  return squareEligibleBillingCurrency(currency) ? "Stripe and Square" : "Stripe";
-}
-
-/** Card rails available on Pro for this billing currency. */
-export function proCardRailsLabel(currency: BillingCurrency): string {
-  return squareEligibleBillingCurrency(currency)
-    ? "Stripe, Square and PayPal"
-    : "Stripe and PayPal";
 }
 
 /** Free plan fee note (card / Tap & Go only). */

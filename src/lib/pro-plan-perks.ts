@@ -1,4 +1,4 @@
-import { squareEligibleBillingCurrency } from "@/lib/commerce/payment-rail";
+import { proCardRailsLabel } from "@/lib/billing-rails-copy";
 import type { BillingCurrency } from "@/lib/saas-pricing";
 
 const BASE_PRO_PERKS = [
@@ -14,12 +14,9 @@ const BASE_PRO_PERKS = [
 
 /** Short Pro perks for pricing cards; payment lines follow the billing currency. */
 export function proPlanPerks(currency: BillingCurrency): string[] {
-  const checkout = squareEligibleBillingCurrency(currency)
-    ? "Stripe, Square and PayPal checkout"
-    : "Stripe and PayPal checkout";
   return [
     "No Vendl fee on card, Tap & Go and pay-later payments",
-    checkout,
+    `${proCardRailsLabel(currency)} checkout`,
     ...BASE_PRO_PERKS,
   ];
 }
