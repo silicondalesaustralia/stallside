@@ -12,6 +12,7 @@ import {
 import { attributionFromFormData } from "@/lib/ad-attribution";
 import { referralIntentData } from "@/lib/affiliate/ref-cookie";
 import { isBillingCurrency } from "@/lib/saas-pricing";
+import { requireAgeConfirmed } from "@/lib/signup-age";
 import type { Prisma } from "@/generated/prisma/client";
 
 function normalizeEmail(raw: FormDataEntryValue | null) {
@@ -94,6 +95,7 @@ export async function verifyLoginCode(formData: FormData): Promise<
 
 /** Signup: name + email → Free account intent, then email code. */
 export async function requestSignup(formData: FormData) {
+  requireAgeConfirmed(formData);
   const email = normalizeEmail(formData.get("email"));
   const name = String(formData.get("name") ?? "").trim();
   if (!email || !email.includes("@")) {
@@ -149,6 +151,7 @@ function signupCompleteUrl(formData: FormData): string {
 
 /** Free for Life invite: name + email → claim invite, then email code. */
 export async function requestLifetimeSignup(formData: FormData) {
+  requireAgeConfirmed(formData);
   const email = normalizeEmail(formData.get("email"));
   const name = String(formData.get("name") ?? "").trim();
   const token = String(formData.get("inviteToken") ?? "").trim();

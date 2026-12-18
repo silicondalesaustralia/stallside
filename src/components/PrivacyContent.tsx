@@ -29,7 +29,7 @@ export default function PrivacyContent() {
           What we collect
         </h2>
         <ul className="list-disc space-y-2 pl-5 text-[var(--muted)]">
-          <li>Account email and session data for owner sign-in (magic link).</li>
+          <li>Account email, 18+ age confirmation at signup, and session data for owner sign-in.</li>
           <li>Business, stand, product, inventory, and order records you enter.</li>
           <li>Payment-related identifiers when you connect Stripe or PayPal (handled by those providers).</li>
           <li>Device and usage data needed to run the service (e.g. push notification tokens on the owner app).</li>

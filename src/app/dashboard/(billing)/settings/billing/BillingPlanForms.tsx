@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AutoRenewalDisclosure from "@/components/AutoRenewalDisclosure";
 import PlanFeatureBlock from "@/components/PlanFeatureBlock";
 import { formatMoney } from "@/lib/money";
 import {
@@ -74,6 +75,14 @@ export default function BillingPlanForms({
         {annualAvailable ? (
           <BillingIntervalToggle currency={currency} interval={interval} onChange={setBillingInterval} />
         ) : null}
+        <AutoRenewalDisclosure
+          amountLabel={formatMoney(
+            yearly ? annualPlanCents(currency) : cardPlanCents(currency),
+            currency,
+          )}
+          intervalLabel={yearly ? "year" : "month"}
+          cancelHint="Cancel anytime in Billing; Pro continues until the end of the paid period. Provider processing fees still apply."
+        />
         <div className="flex flex-wrap items-end gap-3 pt-1">
           <label className="flex flex-col gap-1 text-sm">
             <span className="font-medium text-[var(--ink)]">Currency</span>

@@ -1,5 +1,6 @@
 import { getFontPair } from "@/lib/website/brand-looks";
 import type { ElementFont } from "@/lib/website/sections/element-style";
+import { toSelfHostedFontHref } from "./self-hosted-font-href";
 import { siteFont } from "./site-fonts";
 import type { SiteStyle } from "./site-style";
 
@@ -23,7 +24,11 @@ export function siteFontSample(role: "heading" | "body", style: SiteStyle, fontP
   const pair = getFontPair(fontPairId);
   const family = (role === "heading" ? pair?.displayFamily : pair?.bodyFamily) ?? (role === "heading" ? "var(--font-display)" : "var(--font-body)");
   const name = firstFamilyName(family);
-  return { name: name ? `Template default (${name})` : "Template default", family, href: pair?.googleFontsHref || null };
+  return {
+    name: name ? `Template default (${name})` : "Template default",
+    family,
+    href: toSelfHostedFontHref(pair?.googleFontsHref) || null,
+  };
 }
 
 /** A section-level font choice (heading, text, sans, serif or mono), resolved to what it shows. */

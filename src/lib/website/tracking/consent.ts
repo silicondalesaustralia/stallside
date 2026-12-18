@@ -5,11 +5,15 @@ export const CONSENT_MAX_AGE_SECONDS = 60 * 60 * 24 * 180;
 
 export type ConsentChoice = "granted" | "denied";
 
-/** EU + EEA + UK + Switzerland: visitors who get the banner in "eu" mode. */
+/**
+ * Regions that get the banner in "eu" mode: EU/EEA/UK/CH plus the US
+ * (CIPA / state privacy laws — California and others).
+ */
 const CONSENT_COUNTRIES = new Set([
   "AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IE", "IT",
   "LV", "LT", "LU", "MT", "NL", "PL", "PT", "RO", "SK", "SI", "ES", "SE",
   "IS", "LI", "NO", "GB", "CH",
+  "US",
 ]);
 
 export function isConsentCountry(countryCode: string | null | undefined): boolean {
@@ -31,4 +35,9 @@ export function trackingAllowed(
   choice: ConsentChoice | null,
 ): boolean {
   return !consentRequired(mode, euVisitor) || choice === "granted";
+}
+
+/** Session replay (Hotjar/Clarity) always needs an explicit grant — never “mode off”. */
+export function replayAllowed(choice: ConsentChoice | null): boolean {
+  return choice === "granted";
 }

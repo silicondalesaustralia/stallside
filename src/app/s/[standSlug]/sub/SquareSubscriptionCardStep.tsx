@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useCallback, useState, useTransition } from "react";
+import AutoRenewalDisclosure from "@/components/AutoRenewalDisclosure";
 import PoweredByRail from "@/components/PoweredByRail";
 import { formatMoney } from "@/lib/money";
 import type { SquareSubscriptionSession } from "@/lib/square-subscriptions/enrol-start";
@@ -46,6 +47,11 @@ export default function SquareSubscriptionCardStep({
       <p className="text-base font-semibold">Pay {amount} now</p>
       <div id={CONTAINER_ID} className="min-h-[56px]" />
       {message ? <p className="text-[var(--warn)]">{message}</p> : null}
+      <AutoRenewalDisclosure
+        amountLabel={amount}
+        intervalLabel="billing period"
+        cancelHint="Skip, pause or cancel anytime from the link we email you. Your card is saved securely with Square."
+      />
       <button
         type="button"
         disabled={pending || !card}
@@ -88,10 +94,6 @@ export default function SquareSubscriptionCardStep({
       >
         {pending ? "Processing…" : `Subscribe and pay ${amount}`}
       </button>
-      <p className="text-xs text-[var(--muted)]">
-        Your card is saved securely with Square and charged automatically each period
-        until you cancel. Skip, pause or cancel anytime from the link we email you.
-      </p>
       <PoweredByRail rail="square" />
     </div>
   );

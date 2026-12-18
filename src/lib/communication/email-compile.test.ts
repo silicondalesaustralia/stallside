@@ -16,6 +16,7 @@ test("default document compiles with fluid 600 shell and footer", () => {
   assert.match(html, /width:100%/);
   assert.match(html, /Green Valley/);
   assert.match(html, /\{\{UNSUB_URL\}\}/);
+  assert.match(html, /Macclesfield/);
 });
 
 test("unsubHref replaces placeholder", () => {

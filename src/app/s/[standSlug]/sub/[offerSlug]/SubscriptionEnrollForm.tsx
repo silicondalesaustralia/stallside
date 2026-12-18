@@ -6,6 +6,7 @@ import SquareSubscriptionCardStep from "../SquareSubscriptionCardStep";
 import type { SquareSubscriptionSession } from "@/lib/square-subscriptions/enrol-start";
 import { formatMoney } from "@/lib/money";
 import { useSectionText } from "@/components/studio/SectionStyleContext";
+import AutoRenewalDisclosure from "@/components/AutoRenewalDisclosure";
 import {
   intervalLabel,
   type ShopperInterval,
@@ -162,6 +163,10 @@ export default function SubscriptionEnrollForm({
       {message ? (
         <p className="text-sm text-[var(--warn)]">{message}</p>
       ) : null}
+      <AutoRenewalDisclosure
+        amountLabel={formatMoney(priceCents, currency)}
+        intervalLabel={intervalLabel(interval).toLowerCase()}
+      />
       <button
         type="submit"
         disabled={pending}
@@ -169,9 +174,6 @@ export default function SubscriptionEnrollForm({
       >
         {pending ? "Starting…" : payLabel}
       </button>
-      <p className="text-xs text-[var(--muted)]">
-        You can manage your subscription from the link emailed after signup.
-      </p>
     </form>
   );
 }

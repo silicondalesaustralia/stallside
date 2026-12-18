@@ -1,4 +1,5 @@
 import { BRAND_FONT_PAIRS } from "@/lib/website/brand-fonts";
+import { toSelfHostedFontHref } from "@/lib/storefront/self-hosted-font-href";
 
 /** One Google font a seller can use for headings or body text, taken from the curated font pairs. */
 export type SiteFont = {
@@ -7,6 +8,7 @@ export type SiteFont = {
   kind: "Serif" | "Sans serif";
   /** CSS font-family value, with fallbacks. */
   family: string;
+  /** Same-origin CSS href (proxied; visitors do not contact Google). */
   href: string;
 };
 
@@ -20,12 +22,15 @@ function fontsOfPair(pair: (typeof BRAND_FONT_PAIRS)[number]): SiteFont[] {
       const spec = part.slice("family=".length);
       const name = decodeURIComponent(spec.split(":")[0] ?? "").replace(/\+/g, " ");
       const family = [pair.displayFamily, pair.bodyFamily].find((f) => f.includes(`"${name}"`)) ?? `"${name}", sans-serif`;
+      const href =
+        toSelfHostedFontHref(`https://fonts.googleapis.com/css2?family=${spec}&display=swap`) ??
+        `/api/site-fonts/css?family=${spec}&display=swap`;
       return {
         id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
         label: name,
         kind: /(^|[^-])serif/.test(family.replace(/sans-serif/g, "")) ? "Serif" : "Sans serif",
         family,
-        href: `https://fonts.googleapis.com/css2?family=${spec}&display=swap`,
+        href,
       } satisfies SiteFont;
     });
 }

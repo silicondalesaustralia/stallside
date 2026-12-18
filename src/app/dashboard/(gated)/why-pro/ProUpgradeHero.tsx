@@ -24,17 +24,22 @@ export default function ProUpgradeHero({ cards, monthlyPrice, checkoutHref }: Pr
           </li>
         ))}
       </ul>
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
-        <ProUpgradeLink href={checkoutHref} placement="hero" className={PRO_GOLD_CTA}>
-          Upgrade to Pro
-        </ProUpgradeLink>
-        <ContinueWithFreeLink placement="hero" onDark />
+      <div className="mt-6 space-y-3">
         <div>
           <p className="font-[family-name:var(--font-display)] text-2xl font-semibold">
             {monthlyPrice}
             <span className="text-sm font-semibold opacity-80"> / month</span>
           </p>
-          <p className="text-sm opacity-85">Cancel anytime · Provider processing fees still apply</p>
+          <p className="mt-1 max-w-xl text-sm opacity-85">
+            You will be charged {monthlyPrice} every month. Pro renews automatically until you cancel. Cancel anytime;
+            Pro continues until the end of the paid period. Provider processing fees still apply.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          <ProUpgradeLink href={checkoutHref} placement="hero" className={PRO_GOLD_CTA}>
+            Upgrade to Pro
+          </ProUpgradeLink>
+          <ContinueWithFreeLink placement="hero" onDark />
         </div>
       </div>
     </section>

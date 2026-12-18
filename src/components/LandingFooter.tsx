@@ -32,6 +32,7 @@ const COMPANY = [
 const LEGAL = [
   { href: "/terms", label: "Terms" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/dmca", label: "DMCA" },
 ] as const;
 
 function FooterColumn({

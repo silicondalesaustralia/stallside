@@ -1,6 +1,7 @@
 import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
 import { cleanEnvSecret } from "@/lib/env";
 import { appBaseUrl } from "@/lib/app-url";
+import { LEGAL_ADDRESS_LINE } from "@/lib/legal";
 import { LIFECYCLE_UNSUB_PLACEHOLDER } from "@/lib/lifecycle-emails/unsubscribe";
 
 export function escapeHtml(value: string): string {
@@ -50,7 +51,7 @@ export function emailShell(
         <a href="${siteUrl}" style="color:#2E7D3F;text-decoration:none">${siteUrl.replace(/^https?:\/\//, "")}</a>
       </p>
       <p style="font-size:12px;color:#56684F;margin:4px 0 0 0">
-        Adelaide Hills, South Australia<br>
+        ${LEGAL_ADDRESS_LINE}<br>
         <a href="${LIFECYCLE_UNSUB_PLACEHOLDER}" style="color:#56684F">Unsubscribe</a>
       </p>
     </div>

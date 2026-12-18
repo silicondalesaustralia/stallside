@@ -29,8 +29,8 @@ export const TAG_ITEMS: TagItem[] = [
   idItem("meta-domain", ["metaDomainVerification"], "Verify your domain with Meta"),
   idItem("pinterest-domain", ["pinterestDomainVerify"], "Claim your site on Pinterest"),
   idItem("google-tag-manager", ["gtmId"], "Run your own tag container"),
-  idItem("microsoft-clarity", ["clarityId"], "Heatmaps and session recordings"),
-  idItem("hotjar", ["hotjarId"], "Heatmaps and session recordings"),
+  idItem("microsoft-clarity", ["clarityId"], "Heatmaps and session recordings (needs cookie consent; inputs masked)"),
+  idItem("hotjar", ["hotjarId"], "Heatmaps and session recordings (needs cookie consent; inputs masked)"),
   idItem("google-ads", ["googleAdsId", "googleAdsPurchaseLabel"], "Remarketing and purchase conversions"),
   idItem("meta-pixel", ["metaPixelId"], "Facebook and Instagram ads, plus Conversions API", "meta"),
   idItem("tiktok-pixel", ["tiktokPixelId"], "TikTok ads, plus Events API", "tiktok"),
@@ -57,7 +57,11 @@ export function tagItemBySlug(slug: string): TagItem | undefined {
   return TAG_ITEMS.find((item) => item.slug === slug);
 }
 
-const CONSENT_LABELS = { eu: "EU, UK & Swiss visitors", all: "Every visitor", off: "Banner off" } as const;
+const CONSENT_LABELS = {
+  eu: "EU, UK, Swiss & US visitors",
+  all: "Every visitor",
+  off: "Banner off",
+} as const;
 
 /** Short value shown in the list, e.g. the pixel ID. */
 export function tagItemValue(item: TagItem, tracking: StorefrontTracking): string | null {

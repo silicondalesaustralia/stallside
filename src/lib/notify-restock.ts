@@ -1,5 +1,6 @@
 import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
 import { appBaseUrl } from "@/lib/app-url";
+import { emailPostalAddressHtml } from "@/lib/email-postal-footer";
 import { prisma } from "@/lib/prisma";
 import { mapPool } from "@/lib/map-pool";
 import { sendOwnerEmail } from "@/lib/notify-email";
@@ -43,9 +44,10 @@ export async function sendRestockNotifications(input: {
 <p><strong>${safeName}</strong> just restocked - come grab what’s back.</p>
 ${messageHtml}
 <p><a href="${standUrl}">Buy now</a></p>
-<p style="font-size:13px;color:#5a6b5c;margin-top:24px">
+<p style="font-size:13px;color:#5a6b5c;margin-top:24px;line-height:18px">
   You asked ${APP_NAME} to email you when this stand restocks.
-  <a href="${unsubUrl}">Unsubscribe</a>
+  <br>${emailPostalAddressHtml(input.standName)}
+  <br><a href="${unsubUrl}">Unsubscribe</a>
 </p>`;
 
     try {

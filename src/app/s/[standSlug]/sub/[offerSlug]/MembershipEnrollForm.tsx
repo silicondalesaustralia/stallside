@@ -12,9 +12,11 @@ import type { MembershipPlan } from "@/lib/subscription-offer";
 import MembershipDeliveryFields from "./MembershipDeliveryFields";
 import MembershipPlanPicker from "./MembershipPlanPicker";
 import MembershipUpfrontBenefits from "./MembershipUpfrontBenefits";
+import AutoRenewalDisclosure from "@/components/AutoRenewalDisclosure";
 import SectionCopy from "@/components/studio/SectionCopy";
 import SectionElement from "@/components/studio/SectionElement";
 import { useSectionText } from "@/components/studio/SectionStyleContext";
+import { formatMoney } from "@/lib/money";
 
 type PlanOption = { plan: MembershipPlan; priceCents: number };
 
@@ -161,6 +163,14 @@ export default function MembershipEnrollForm({
             currency,
           )}
         </p>
+      ) : null}
+      {selected && billingPlan && billingPlan !== "UPFRONT" ? (
+        <AutoRenewalDisclosure
+          className="mt-3 text-xs leading-relaxed text-[var(--m-muted)]"
+          amountLabel={formatMoney(selected.priceCents, currency)}
+          intervalLabel={billingPlan === "WEEKLY" ? "week" : "month"}
+          cancelHint="Cancel anytime from the manage link we email you; membership continues until the end of the paid period."
+        />
       ) : null}
       <button
         type="submit"

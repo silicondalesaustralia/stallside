@@ -64,16 +64,18 @@ export default function ProPricingDecision({ currency, monthlyCents, annualCents
           </li>
         ))}
       </ul>
-      <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+      <p className="mt-6 text-sm opacity-85">
+        You will be charged{" "}
+        {formatProMoney(yearly && annualCents != null ? annualCents : monthlyCents, currency)} every{" "}
+        {yearly ? "year" : "month"}. Pro renews automatically until you cancel. Cancel anytime; Pro continues until
+        the end of the paid period. Payment provider fees still apply.
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2">
         <ProUpgradeLink href={proCheckoutHref(currency, yearly ? "year" : "month")} placement="decision" className={PRO_GOLD_CTA}>
           Upgrade to Pro
         </ProUpgradeLink>
         <ContinueWithFreeLink placement="decision" onDark />
       </div>
-      <p className="mt-3 text-sm opacity-85">
-        Cancel anytime. Pro access continues until the end of the paid subscription period. Payment provider fees still
-        apply.
-      </p>
     </section>
   );
 }

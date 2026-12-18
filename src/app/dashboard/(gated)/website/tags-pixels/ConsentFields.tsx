@@ -12,12 +12,13 @@ export default function ConsentFields({
     <section>
       <p className="text-sm text-[var(--muted)]">
         Visitors who see the banner aren&apos;t tracked by ad pixels until they press Accept. Google tags use Consent
-        Mode v2, so they only send cookieless pings until then.
+        Mode v2, so they only send cookieless pings until then. Hotjar and Clarity never load without Accept, and they
+        mask form inputs.
       </p>
       <label className="mt-4 block text-sm">
         <span className="font-medium">Cookie banner</span>
         <select name="consentMode" defaultValue={consentMode} className={tagsInputClass.replace("font-mono ", "")}>
-          <option value="eu">EU, EEA, UK and Swiss visitors only (recommended)</option>
+          <option value="eu">EU, EEA, UK, Swiss and US visitors (recommended)</option>
           <option value="all">Every visitor</option>
           <option value="off">Off</option>
         </select>

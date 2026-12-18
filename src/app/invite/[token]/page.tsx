@@ -9,6 +9,7 @@ import {
   inviteHasSeats,
 } from "@/lib/lifetime-invite";
 import { requestLifetimeSignup } from "@/app/login/actions";
+import AgeConfirmField from "@/components/AgeConfirmField";
 
 const FEATURES = [
   "Cash and PayID (Australia only) at the stand",
@@ -121,6 +122,7 @@ export default async function LifetimeInvitePage({
             className="rounded-[var(--radius)] border border-[var(--line)] bg-white px-3 py-2.5 text-base outline-none ring-[var(--leaf)] focus:ring-2"
           />
         </label>
+        <AgeConfirmField />
         <button
           type="submit"
           className="rounded-[var(--radius-pill)] bg-[var(--leaf)] px-4 py-3 text-sm font-semibold text-white transition-colors hover:bg-[var(--leaf-dark)]"

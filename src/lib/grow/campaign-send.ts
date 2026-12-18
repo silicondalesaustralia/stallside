@@ -18,6 +18,7 @@ import { parseEmailDocument } from "@/lib/communication/email-document";
 import { loadProductViewsForDocument } from "@/lib/communication/resolve-catalog";
 import { withTrackedLinks } from "@/lib/communication/email-track";
 import { shopFullUrl } from "@/lib/storefront/paths";
+import { emailPostalAddressHtml } from "@/lib/email-postal-footer";
 
 function isCompiledEmailHtml(body: string): boolean {
   return (
@@ -132,9 +133,10 @@ export async function processCampaignSendBatch(limit = CAMPAIGN_SEND_BATCH) {
           <div>${bodyHtml}</div>
           ${ctaHtml}
           <hr style="border:none;border-top:1px solid #ddd;margin:28px 0"/>
-          <p style="font-size:12px;color:#666">
+          <p style="font-size:12px;color:#666;line-height:18px">
             You're receiving this because you shopped with ${escapeHtml(campaign.owner.businessName)} or opted in.
-            <a href="${unsub}">Unsubscribe</a>
+            <br>${emailPostalAddressHtml(campaign.owner.businessName)}
+            <br><a href="${unsub}">Unsubscribe</a>
           </p>
         </div>
       `;

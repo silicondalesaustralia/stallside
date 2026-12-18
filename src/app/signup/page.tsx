@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import AdAttributionFields from "@/components/AdAttributionFields";
+import AgeConfirmField from "@/components/AgeConfirmField";
 import BrandLockup from "@/components/BrandLockup";
 import { HOME_BUTTON, HOME_EYEBROW, HOME_HEADING_FONT } from "@/components/home/home-styles";
 import { APP_NAME } from "@/lib/constants";
@@ -61,6 +62,7 @@ export default async function SignupPage({
               className={INPUT_CLASS}
             />
           </label>
+          <AgeConfirmField />
           <button type="submit" className={`${HOME_BUTTON} mt-2 w-full`}>
             {wantsPro ? "Create account" : "Get Free Account"} <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </button>

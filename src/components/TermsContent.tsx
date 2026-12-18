@@ -102,7 +102,12 @@ export default function TermsContent() {
         <p className="text-[var(--muted)]">
           {APP_NAME}, its branding, and software remain ours (or our licensors&apos;). You keep
           ownership of content you upload (product names, images, stand details) and grant us a
-          licence to host and display it to operate the service.
+          licence to host and display it to operate the service. You must only upload content you
+          own or are licensed to use. Copyright complaints are handled under our{" "}
+          <a className="text-[var(--leaf-dark)] underline" href="/dmca">
+            DMCA / Copyright
+          </a>{" "}
+          policy.
         </p>
       </section>
 

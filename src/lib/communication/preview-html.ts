@@ -1,4 +1,5 @@
 import { campaignBodyToEmailHtml, escapeHtml } from "@/lib/grow/campaign-html";
+import { emailPostalAddressHtml } from "@/lib/email-postal-footer";
 
 export type CampaignPreviewInput = {
   businessName: string;
@@ -36,9 +37,10 @@ export function buildCampaignPreviewHtml(input: CampaignPreviewInput): string {
       <div>${bodyHtml || `<p style="color:#999">Your message will show here.</p>`}</div>
       ${ctaHtml}
       <hr style="border:none;border-top:1px solid #ddd;margin:28px 0"/>
-      <p style="font-size:12px;color:#666;margin:0">
+      <p style="font-size:12px;color:#666;margin:0;line-height:18px">
         You're receiving this because you shopped with ${escapeHtml(input.businessName || "this business")} or opted in.
-        <a href="#">Unsubscribe</a>
+        <br>${emailPostalAddressHtml(input.businessName || "Your business")}
+        <br><a href="#">Unsubscribe</a>
       </p>
     </div>
   `;

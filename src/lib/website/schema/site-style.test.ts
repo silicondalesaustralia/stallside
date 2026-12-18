@@ -13,7 +13,7 @@ describe("site fonts", () => {
     assert.ok(fraunces);
     assert.equal(fraunces.kind, "Serif");
     assert.match(fraunces.family, /"Fraunces"/);
-    assert.match(fraunces.href, /^https:\/\/fonts\.googleapis\.com\/css2\?family=Fraunces:/);
+    assert.match(fraunces.href, /^\/api\/site-fonts\/css\?family=Fraunces/);
     assert.equal(siteFont("outfit")?.kind, "Sans serif");
     assert.equal(new Set(SITE_FONTS.map((f) => f.id)).size, SITE_FONTS.length);
   });

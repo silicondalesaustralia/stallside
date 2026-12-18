@@ -1,6 +1,7 @@
 import { getFontPair } from "@/lib/website/brand-looks";
+import { selfHostedFontHrefs } from "@/lib/storefront/self-hosted-font-href";
 
-/** Loads Google Fonts stylesheets for the curated font pair and any site-wide font choices. */
+/** Loads curated font-pair + site fonts via same-origin proxy (no browser → Google). */
 export default function StorefrontFontLoader({
   fontPairId,
   extraHrefs = [],
@@ -8,8 +9,7 @@ export default function StorefrontFontLoader({
   fontPairId?: string | null;
   extraHrefs?: string[];
 }) {
-  const pairHref = getFontPair(fontPairId)?.googleFontsHref;
-  const hrefs = [pairHref, ...extraHrefs].filter((href, i, all): href is string => Boolean(href) && all.indexOf(href) === i);
+  const hrefs = selfHostedFontHrefs([getFontPair(fontPairId)?.googleFontsHref, ...extraHrefs]);
   return (
     <>
       {hrefs.map((href) => (

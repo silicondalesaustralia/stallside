@@ -1,4 +1,5 @@
 import { escapeHtml } from "@/lib/grow/campaign-html";
+import { emailPostalAddressHtml } from "@/lib/email-postal-footer";
 import { compileBlock, FONT, type CartView, type ProductView } from "./email-compile-blocks";
 import type { EmailDocument } from "./email-document";
 
@@ -21,7 +22,7 @@ export type CompileOptions = {
 };
 
 function defaultFooter(businessName: string): string {
-  return `<p style="margin:0 0 6px">Sent by ${escapeHtml(businessName)}.</p><p style="margin:0"><a href="${UNSUB_PLACEHOLDER}" style="color:#777">Unsubscribe</a></p>`;
+  return `<p style="margin:0 0 6px">Sent by ${escapeHtml(businessName)}.</p><p style="margin:0 0 6px;line-height:18px">${emailPostalAddressHtml(businessName)}</p><p style="margin:0"><a href="${UNSUB_PLACEHOLDER}" style="color:#777">Unsubscribe</a></p>`;
 }
 
 /** Compile an EmailDocument to email-safe HTML. Pure: no I/O. */

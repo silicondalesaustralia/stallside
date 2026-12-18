@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { normalizeTrackingId, normalizeTrackingIds } from "./normalize";
 import { extractStorefrontTracking, mergeStorefrontTrackingIntoRaw, trackingMatches } from "./config";
 import { parseCustomHeadCode } from "./custom-code";
-import { consentRequired, trackingAllowed } from "./consent";
+import { consentRequired, isConsentCountry, replayAllowed, trackingAllowed } from "./consent";
 import { pixelSnippets } from "./snippets-pixels";
 import { googleBootstrapSnippet } from "./snippets-google";
 import { enabledPrivacyProviders } from "./privacy-providers";
@@ -110,6 +110,10 @@ describe("consent", () => {
     assert.equal(trackingAllowed("eu", true, null), false);
     assert.equal(trackingAllowed("eu", true, "granted"), true);
     assert.equal(trackingAllowed("all", false, "denied"), false);
+    assert.equal(isConsentCountry("US"), true);
+    assert.equal(isConsentCountry("AU"), false);
+    assert.equal(replayAllowed(null), false);
+    assert.equal(replayAllowed("granted"), true);
   });
 
   it("Google bootstrap sets denied defaults before config", () => {
@@ -124,6 +128,13 @@ describe("snippets and privacy", () => {
     const snippets = pixelSnippets({ metaPixelId: "123456789012345", ga4Id: "G-ABCD1234" });
     assert.equal(snippets.length, 1);
     assert.ok(snippets[0].code.includes('fbq(\'init\',"123456789012345")'));
+  });
+
+  it("masks Clarity and Hotjar inputs", () => {
+    const clarity = pixelSnippets({ clarityId: "abcd1234ef" })[0]?.code ?? "";
+    const hotjar = pixelSnippets({ hotjarId: "1234567" })[0]?.code ?? "";
+    assert.match(clarity, /maskAllInputs/);
+    assert.match(hotjar, /maskAllInputs/);
   });
 
   it("lists cookie-setting providers once, not verification tags", () => {
