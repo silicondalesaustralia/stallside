@@ -23,11 +23,13 @@ export default function StandEditForm({
   stand,
   site,
   isPro,
+  canPublish = false,
   storeLink,
 }: {
   stand: StandFields;
   site: BusinessSiteUrl | null;
   isPro: boolean;
+  canPublish?: boolean;
   storeLink: StoreLink;
 }) {
   const router = useRouter();
@@ -73,7 +75,7 @@ export default function StandEditForm({
           className="rounded-lg border border-[var(--line)] bg-white px-3 py-2.5"
         />
       </label>
-      <StandSiteUrlField site={site} isPro={isPro} storeLink={storeLink} />
+      <StandSiteUrlField site={site} isPro={isPro} canPublish={canPublish} storeLink={storeLink} />
       <label className="flex flex-col gap-2 text-sm">
         <span className="font-medium">Suburb / location</span>
         <input

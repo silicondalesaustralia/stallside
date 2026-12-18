@@ -8,6 +8,7 @@ import {
 } from "@/lib/storefront/stand-public-url";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { websiteSectionEnabledFor } from "@/lib/website/access";
+import { standFarmstandUrl } from "@/lib/farmstand/resolve";
 import BusinessPageHeader from "./BusinessPageHeader";
 import BusinessSetupPrompt from "./BusinessSetupPrompt";
 import BusinessSetupTabs, {
@@ -49,10 +50,13 @@ export default async function StandDetailPage({
   });
   if (!stand) notFound();
 
-  const [isPro, storeSite] = await Promise.all([
+  const [isPro, storeSite, websiteOn, farmstandUrl] = await Promise.all([
     ownerIdHasProAccess(owner.id),
     storefrontPublicSiteForOwner(owner.id, owner.businessName || stand.name),
+    Promise.resolve(websiteSectionEnabledFor(owner.id)),
+    standFarmstandUrl(stand.slug, stand.cartMode),
   ]);
+  const canPublish = isPro && websiteOn;
   const url = storefrontPublicUrl(storeSite, "/");
   const { host, pathname } = new URL(url);
   const site: BusinessSiteUrl = {
@@ -61,20 +65,14 @@ export default async function StandDetailPage({
     customDomain: Boolean(storeSite.primaryCustomHostname),
     published: storeSite.published,
   };
+  const viewUrl = site.published ? site.url : farmstandUrl;
   return (
     <main className="flex flex-col gap-8">
       <SyncSelectedBusiness
         standId={stand.id}
         selectedId={selected?.id ?? null}
       />
-      <BusinessPageHeader
-        standId={stand.id}
-        name={stand.name}
-        publicUrl={site.url}
-        publicLabel={site.label}
-        isPublished={site.published}
-        canPublish={isPro && websiteSectionEnabledFor(owner.id)}
-      />
+      <BusinessPageHeader standId={stand.id} name={stand.name} publicUrl={viewUrl} />
 
       <BusinessSetupPrompt
         standId={stand.id}
@@ -83,7 +81,9 @@ export default async function StandDetailPage({
 
       <BusinessSetupTabs standId={stand.id} active={tab} />
 
-      {tab === "details" ? <StandEditForm stand={stand} site={site} isPro={isPro} storeLink={site} /> : null}
+      {tab === "details" ? (
+        <StandEditForm stand={stand} site={site} isPro={isPro} canPublish={canPublish} storeLink={site} />
+      ) : null}
       {tab === "details" ? (
         <StandSocialForm
           standId={stand.id}
