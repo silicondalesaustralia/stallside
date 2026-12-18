@@ -1,3 +1,4 @@
+import { HOME_SKOOL_URL } from "@/lib/home-page-copy";
 import type { JourneyEmail } from "./types";
 
 /** Pro onboarding emails 1-4 (approved copy). */
@@ -6,13 +7,15 @@ export const PRO_EMAILS_1: JourneyEmail[] = [
     key: "pro_d00",
     day: 0,
     subject: "Welcome to Vendl Pro! 🎉",
-    cta: { label: "Explore your Pro dashboard", path: "/dashboard" },
+    cta: { label: "Join the community on Skool", path: HOME_SKOOL_URL },
     body: [
       "Hi {name},",
       "Jono here from Vendl!",
       "First of all, thanks for upgrading to Vendl Pro.",
       "It means a lot to us that you've chosen Vendl to help with your business.",
       "We built Pro for makers who want a little more help with the business side of what they do, from understanding their costs and pricing products to building a website and creating marketing content.",
+      "**Tutorial videos and how-tos live in our Skool community.** Sign up once with the same email you use for Vendl.",
+      "You'll also join a community of producers sharing growth tips, advice and support, and it's the best place to reach our team.",
       "**You've now got access to a whole new set of tools to explore.**",
       "With Vendl Pro, you can:",
       {
@@ -29,7 +32,7 @@ export const PRO_EMAILS_1: JourneyEmail[] = [
       "**My suggestion? Start with one tool that could make the biggest difference to your business right now.**",
       { button: true },
       "There's no need to set everything up today. Over the coming weeks, I'll share a few practical ways to get more from your Pro subscription.",
-      "And if you ever need help, have a question or want to suggest something we could improve, just reply to this email.",
+      "And if you ever need help, have a question or want to suggest something we could improve, you can ask in Skool or just reply to this email.",
       "I'd love to hear from you.",
       "Happy making!",
     ],

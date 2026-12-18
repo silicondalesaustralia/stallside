@@ -22,6 +22,16 @@ test("bold markers and signature render", () => {
   assert.match(html, /Unsubscribe/);
 });
 
+test("first journey emails point people to Skool for tutorials and community", () => {
+  const free = render("free_d00");
+  assert.match(free, /Tutorial videos and how-tos/i);
+  assert.match(free, /skool\.com/i);
+  assert.match(free, /community of producers/i);
+  const pro = render("pro_d00");
+  assert.match(pro, /Tutorial videos and how-tos/i);
+  assert.match(pro, /skool\.com/i);
+});
+
 test("Done-For-You sentence only shows when live", () => {
   assert.doesNotMatch(render("pro_d00"), /Done-For-You/i);
   assert.match(render("pro_d00", { dfyLive: true }), /Done-For-You/i);

@@ -1,6 +1,7 @@
 import { loadStorefrontContext } from "@/lib/catalogue/storefront";
 import { productOnStandWhere } from "@/lib/catalogue/product-on-stand";
 import { loadPrimaryCustomHostname } from "@/lib/domains/resolve";
+import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
 import { businessPageProductWhere } from "@/lib/product-visibility";
 import { publicVariantsInclude } from "@/lib/product-variants/public-variant";
 import { prisma } from "@/lib/prisma";
@@ -10,10 +11,11 @@ import { storefrontPublicUrl } from "@/lib/tenancy/public-url";
 import { buildFeedCatalog, type FeedProductRow } from "./build-items";
 import type { FeedCatalog } from "./types";
 
-/** Live published catalogue as a feed, or null when the shop is not public. */
+/** Live published Pro catalogue as a feed, or null when the shop is not public or not Pro. */
 export async function loadProductFeedCatalog(slug: string): Promise<FeedCatalog | null> {
   const ctx = await loadStorefrontContext(slug);
   if (!ctx) return null;
+  if (!(await ownerIdHasProAccess(ctx.owner.id))) return null;
 
   const host = await loadPrimaryCustomHostname(ctx.storefront.id);
   const products = await prisma.product.findMany({

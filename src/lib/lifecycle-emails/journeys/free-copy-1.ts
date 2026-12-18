@@ -1,3 +1,4 @@
+import { HOME_SKOOL_URL } from "@/lib/home-page-copy";
 import type { JourneyEmail } from "./types";
 
 /** Free onboarding emails 1-5 (approved copy). */
@@ -6,17 +7,18 @@ export const FREE_EMAILS_1: JourneyEmail[] = [
     key: "free_d00",
     day: 0,
     subject: "A personal welcome to Vendl 👋",
-    cta: { label: "Let's get started", path: "/dashboard/get-started" },
+    cta: { label: "Join the community on Skool", path: HOME_SKOOL_URL },
     body: [
       "Hi {name},",
       "I'm Jono, Co-Founder of Vendl.",
       "I just wanted to personally say thanks for joining us!",
       "We created Vendl to make life a little easier for people who make and sell things.",
       "I know there's a lot that goes into running a small business beyond making your products, and our goal is to make that side of things simpler for you.",
-      "**The best place to start is by adding your first product.**",
-      "Don't worry about getting everything perfect straight away. You can take things one step at a time.",
+      "**Tutorial videos and how-tos live in our Skool community.** Sign up once with the same email you use for Vendl.",
+      "You'll also join a community of producers sharing growth tips, advice and support, and it's the best place to reach our team.",
+      "**In Vendl, the best place to start is by adding your first product.** Don't worry about getting everything perfect straight away. You can take things one step at a time.",
       { button: true },
-      "And if you ever have a question, need a hand or have an idea for something we could improve, just reply to this email. I'd love to hear from you.",
+      "And if you ever have a question, need a hand or have an idea for something we could improve, you can ask in Skool or just reply to this email. I'd love to hear from you.",
       "Thanks again for giving Vendl a go.",
       "Happy making!",
     ],

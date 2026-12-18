@@ -50,6 +50,11 @@ export const PRO_GATES = {
     eyebrow: "Import data",
     body: "Import products, customers, pages and subscriptions from Shopify, WooCommerce, Squarespace, Wix, Square or another Vendl business. Exporting your data stays free.",
   },
+  productFeeds: {
+    title: "Product Feeds",
+    eyebrow: "Google & ChatGPT feeds",
+    body: "Hosted catalogue feeds for Google Merchant Center and ChatGPT Business Hub, so shopping and AI listings stay in sync with your published Web Studio site.",
+  },
 } as const;
 
 export type ProGateKey = keyof typeof PRO_GATES;

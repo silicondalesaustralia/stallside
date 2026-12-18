@@ -32,7 +32,6 @@ function emailSection(journey: string, email: JourneyEmail): string {
   const flags = [
     email.skipWhen ? `skipWhen: ${email.skipWhen}` : null,
     email.requiresDfy ? "requiresDfy (LIFECYCLE_DFY_LIVE=1)" : null,
-    email.requiresSocial ? "requiresSocial (SOCIAL_SECTION_LIVE=1)" : null,
   ]
     .filter(Boolean)
     .join("; ");

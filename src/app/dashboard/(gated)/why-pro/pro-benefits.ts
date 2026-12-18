@@ -61,6 +61,10 @@ const MARKETING: ProBenefit[] = [
     pro: "Subdomain or custom domain after Publish",
   },
   included("Tags & Pixels", "Connect Google Analytics, Search Console, Google Ads, Meta, TikTok, Pinterest and more, with server-side purchase tracking, a cookie banner and an automatic privacy notice."),
+  included(
+    "Product feeds",
+    "Hosted Google Merchant Center and ChatGPT product feeds that stay in sync with your published website.",
+  ),
   {
     title: "Email marketing",
     body: "Send branded email campaigns and newsletters to saved lists, past buyers or one customer, with sent and click counts, and email your restock list when you're back in stock.",
