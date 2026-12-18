@@ -22,6 +22,7 @@ import {
   type WebStudioTabId,
 } from "@/lib/website/web-studio-nav";
 import WebStudioShell from "@/components/website/WebStudioShell";
+import WebStudioPublishBar from "@/components/website/WebStudioPublishBar";
 import DfyBuildCard from "@/components/website/DfyBuildCard";
 import WebStudioDetailsPanel from "@/components/website/WebStudioDetailsPanel";
 import WebsiteStandPicker from "@/components/website/WebsiteStandPicker";
@@ -120,11 +121,28 @@ export default async function WebStudioPage({
     useAssistant,
   });
 
+  const publishLocked = publishLockedForAssistant(owner.id, storefront)
+    ? { createHref: ASSISTANT_PATH, editorHref: studioEditorPath(storefront.slug) }
+    : undefined;
+  const liveUrl = storefrontFullUrl(storefront.slug);
+
   return (
     <main>
       {readiness.complete ? null : (
         <WebsiteReadinessChecklist items={readiness.items} readyToPublish={readiness.readyToPublish} />
       )}
+      <div className="mx-auto max-w-2xl pb-4">
+        <WebStudioPublishBar
+          isPublished={storefront.isPublished}
+          liveUrl={liveUrl}
+          readyToPublish={readiness.readyToPublish}
+          flash={{
+            published: sp.published === "1",
+            unpublished: sp.unpublished === "1",
+          }}
+          publishLocked={publishLocked}
+        />
+      </div>
       <WebStudioShell
         initialTab={initialTab}
         useAssistant={useAssistant}
@@ -138,20 +156,16 @@ export default async function WebStudioPage({
             businessEmail={owner.contactEmail}
             showPhone={draft.showPhone}
             isPublished={storefront.isPublished}
-            liveUrl={storefrontFullUrl(storefront.slug)}
+            liveUrl={liveUrl}
             flash={{
               saved: sp.saved === "1" && initialTab === "details",
-              published: sp.published === "1" && initialTab === "details",
-              unpublished: sp.unpublished === "1" && initialTab === "details",
+              published: false,
+              unpublished: false,
               restored: sp.restored === "1" && initialTab === "details",
               error: initialTab === "details" ? sp.error : undefined,
             }}
             history={<WebsitePublishHistory {...history} />}
-            publishLocked={
-              publishLockedForAssistant(owner.id, storefront)
-                ? { createHref: ASSISTANT_PATH, editorHref: studioEditorPath(storefront.slug) }
-                : undefined
-            }
+            publishLocked={publishLocked}
             searchProfile={
               <BusinessProfileCard
                 {...searchProfile}

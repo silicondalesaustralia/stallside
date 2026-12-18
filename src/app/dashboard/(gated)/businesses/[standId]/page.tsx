@@ -7,6 +7,7 @@ import {
   storefrontPublicUrl,
 } from "@/lib/storefront/stand-public-url";
 import { ownerIdHasProAccess } from "@/lib/owner-pro-access";
+import { websiteSectionEnabledFor } from "@/lib/website/access";
 import BusinessPageHeader from "./BusinessPageHeader";
 import BusinessSetupPrompt from "./BusinessSetupPrompt";
 import BusinessSetupTabs, {
@@ -71,6 +72,8 @@ export default async function StandDetailPage({
         name={stand.name}
         publicUrl={site.url}
         publicLabel={site.label}
+        isPublished={site.published}
+        canPublish={isPro && websiteSectionEnabledFor(owner.id)}
       />
 
       <BusinessSetupPrompt
