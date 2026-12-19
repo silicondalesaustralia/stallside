@@ -1,35 +1,29 @@
+import { HOME_EYEBROW, HOME_HEADING_FONT } from "@/components/home/home-styles";
 import LpStartFreeLink from "@/components/lp/LpStartFreeLink";
 import {
-  GOLD_CTA_CLASS,
   HOME_PRODUCERS_COPY,
   HOME_PRODUCERS_SIGNUP_HREF,
+  PRIMARY_CTA_CLASS,
 } from "@/lib/home-producers-lp";
 
 export default function FreeAccountOffer() {
   return (
-    <section
-      id="lp-final-cta"
-      className="bg-[var(--wash)] px-5 py-14 text-center sm:px-8 lg:py-20"
-    >
-      <div className="mx-auto max-w-2xl">
-        <p className="text-sm font-semibold text-[var(--leaf-dark)] sm:text-base">
-          {HOME_PRODUCERS_COPY.freePriceLabel}
-        </p>
-        <h2 className="mt-2 font-[family-name:var(--font-display)] text-[1.75rem] font-semibold leading-[1.1] tracking-tight text-[var(--field)] sm:text-[2.5rem]">
-          Get your next collection ready to sell.
-        </h2>
-        <p className="mt-3 text-base text-[var(--muted)] sm:text-lg">
-          Your shop, pre-orders, subscriptions and order tools. All included.
-        </p>
-        <div className="mt-8 flex flex-col items-center gap-3">
-          <LpStartFreeLink
-            placement="final"
-            label={HOME_PRODUCERS_COPY.ctaLabel}
-            href={HOME_PRODUCERS_SIGNUP_HREF}
-            className={GOLD_CTA_CLASS}
-          />
-        </div>
-      </div>
+    <section id="lp-final-cta" className="bg-[#f1efe8] px-6 pb-16 pt-12 text-center md:pb-20 md:pt-16">
+      <p className={HOME_EYEBROW}>{HOME_PRODUCERS_COPY.freePriceLabel}</p>
+      <h2
+        className={`${HOME_HEADING_FONT} mb-4 text-[40px] leading-[1.08] text-[var(--field)] md:text-[56px]`}
+      >
+        Get your next collection ready to sell.
+      </h2>
+      <p className="mx-auto mb-8 max-w-xl text-base text-[var(--muted)]">
+        Your shop, pre-orders, subscriptions and order tools. All included.
+      </p>
+      <LpStartFreeLink
+        placement="final"
+        label={HOME_PRODUCERS_COPY.ctaLabel}
+        href={HOME_PRODUCERS_SIGNUP_HREF}
+        className={PRIMARY_CTA_CLASS}
+      />
     </section>
   );
 }

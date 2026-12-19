@@ -7,16 +7,17 @@ import FreeAccountOffer from "@/components/lp/home-producers/FreeAccountOffer";
 import HomeProducerHero from "@/components/lp/home-producers/HomeProducerHero";
 import ProducerProof from "@/components/lp/home-producers/ProducerProof";
 import ProducerStories from "@/components/lp/home-producers/ProducerStories";
+import ProUpgradeStrip from "@/components/lp/home-producers/ProUpgradeStrip";
 import RevenueBenefits from "@/components/lp/home-producers/RevenueBenefits";
 import WhyVendlSection from "@/components/lp/home-producers/WhyVendlSection";
 import LpCtaClickTracker from "@/components/lp/LpCtaClickTracker";
 import LpCtaParamScript from "@/components/lp/LpCtaParamScript";
 import LpMobileStickyCta from "@/components/lp/LpMobileStickyCta";
 import {
-  GOLD_CTA_COMPACT_CLASS,
   HOME_PRODUCERS_COPY,
   HOME_PRODUCERS_LP_PATH,
   HOME_PRODUCERS_SIGNUP_HREF,
+  PRIMARY_CTA_COMPACT_CLASS,
 } from "@/lib/home-producers-lp";
 import { DEFAULT_OG_IMAGE } from "@/lib/og-image";
 
@@ -41,7 +42,7 @@ export const metadata: Metadata = {
 
 export default function HomeProducersLpPage() {
   return (
-    <main className="flex min-h-full flex-1 flex-col overflow-x-clip bg-[var(--wash)] pb-20 md:pb-0">
+    <main className="flex min-h-full flex-1 flex-col overflow-x-clip bg-[#faf9f5] text-[var(--field)] pb-20 md:pb-0">
       <HomeProducerHero />
       <ProducerProof />
       <RevenueBenefits />
@@ -49,6 +50,7 @@ export default function HomeProducersLpPage() {
       <WhyVendlSection />
       <ProducerStories />
       <FeaturesIncluded />
+      <ProUpgradeStrip />
       <FounderStory />
       <FreeAccountOffer />
       <CampaignFooter />
@@ -57,7 +59,7 @@ export default function HomeProducersLpPage() {
         priceLabel={HOME_PRODUCERS_COPY.freePriceLabel}
         ctaLabel={HOME_PRODUCERS_COPY.ctaLabel}
         signupHref={HOME_PRODUCERS_SIGNUP_HREF}
-        ctaClassName={GOLD_CTA_COMPACT_CLASS}
+        ctaClassName={PRIMARY_CTA_COMPACT_CLASS}
       />
       <LpCtaParamScript />
       <LpCtaClickTracker campaign="home_producers" />
