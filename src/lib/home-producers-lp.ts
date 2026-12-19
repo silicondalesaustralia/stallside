@@ -26,7 +26,7 @@ export const PRIMARY_CTA_COMPACT_CLASS = HOME_BUTTON_SMALL;
 
 export const OUTLINE_CTA_CLASS = HOME_BUTTON_OUTLINE;
 
-/** @deprecated Prefer PRIMARY_CTA_CLASS — kept for any lingering imports. */
+/** @deprecated Prefer PRIMARY_CTA_CLASS - kept for any lingering imports. */
 export const GOLD_CTA_CLASS = PRIMARY_CTA_CLASS;
 
 /** @deprecated Prefer PRIMARY_CTA_COMPACT_CLASS */

@@ -36,7 +36,7 @@ const FEATURES = [
   },
   {
     title: "QR stall & gate checkout",
-    body: "Put one QR code on your honesty box, farm gate or market table. Customers scan and pay on their phone — stock updates automatically.",
+    body: "Put one QR code on your honesty box, farm gate or market table. Customers scan and pay on their phone - stock updates automatically.",
   },
   {
     title: "Free Skool maker community",

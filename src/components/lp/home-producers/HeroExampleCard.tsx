@@ -45,7 +45,7 @@ export default function HeroExampleCard() {
         >
           <path d="M6 2a1 1 0 0 1 1 1v1h6V3a1 1 0 1 1 2 0v1h1a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h1V3a1 1 0 0 1 1-1Zm10 7H4v7h12V9Z" />
         </svg>
-        Collect Saturday, 9–11 am
+        Collect Saturday, 9-11 am
       </p>
     </figure>
   );
