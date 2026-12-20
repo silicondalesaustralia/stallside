@@ -15,18 +15,20 @@ const description =
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: guidesIndexPath() },
-  openGraph: {
-    title: `${title} · ${APP_NAME}`,
-    description,
-    url: guidesIndexPath(),
-    type: "website",
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  const meta = await marketingMetadata("/guides", { title, description });
+  return {
+    ...meta,
+    openGraph: {
+      title: `${title} · ${APP_NAME}`,
+      description,
+      url: guidesIndexPath(),
+      type: "website",
+      images: [DEFAULT_OG_IMAGE],
+    },
+  };
+}
 
 export default async function GuidesPage() {
   const guides = await getAllGuides();

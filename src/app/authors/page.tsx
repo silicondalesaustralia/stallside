@@ -13,11 +13,10 @@ const description = "The people who research, write and review Vendl's guides an
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: authorsIndexPath() },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  return marketingMetadata("/authors", { title, description });
+}
 
 export default async function AuthorsPage() {
   const authors = await getActiveAuthors();

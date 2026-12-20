@@ -15,11 +15,10 @@ import { marketingPageGraphSchema } from "@/lib/schema";
 const title = "Contact";
 const description = `Contact ${APP_NAME} with questions about QR checkout for farm stands, pricing, or your account.`;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/contact" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  return marketingMetadata("/contact", { title, description });
+}
 
 export default async function ContactPage({
   searchParams,

@@ -11,11 +11,10 @@ const title = "Editorial policy";
 const description =
   "How Vendl chooses, researches, fact-checks, reviews and updates its guides and news for home producers and small sellers.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: editorialPolicyPath() },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  return marketingMetadata(editorialPolicyPath(), { title, description });
+}
 
 export default function EditorialPolicyPage() {
   return (

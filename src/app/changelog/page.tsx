@@ -12,11 +12,10 @@ import { marketingPageGraphSchema } from "@/lib/schema";
 const title = "Changelog";
 const description = `What is new in ${APP_NAME} — customer-facing releases, not every commit.`;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/changelog" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  return marketingMetadata("/changelog", { title, description });
+}
 
 export default function ChangelogPage() {
   return (

@@ -9,11 +9,10 @@ import { marketingPageGraphSchema } from "@/lib/schema";
 const title = "Featured on";
 const description = `Places where ${APP_NAME} has been listed and featured.`;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/featured-on" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  return marketingMetadata("/featured-on", { title, description });
+}
 
 export default function FeaturedOnPage() {
   return (

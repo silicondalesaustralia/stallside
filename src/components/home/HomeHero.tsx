@@ -3,31 +3,36 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import HomeHeroCostNote from "@/components/home/HomeHeroCostNote";
 import { HOME_BUTTON, HOME_EYEBROW, HOME_HEADING_FONT, HOME_WRAP } from "@/components/home/home-styles";
+import { DEFAULT_HOME_COPY, headingLines, type HomeCopy } from "@/lib/marketing-cms/copy";
 
-export default function HomeHero() {
+export default function HomeHero({ copy = DEFAULT_HOME_COPY }: { copy?: HomeCopy }) {
+  const titleLines = headingLines(copy.heroTitle);
   return (
     <section className={`${HOME_WRAP} grid items-center gap-8 pb-12 pt-8 md:grid-cols-2 md:gap-12 md:pb-24 md:pt-12`}>
       <div>
-        <p className={HOME_EYEBROW}>For people who make things</p>
+        <p className={HOME_EYEBROW}>{copy.heroEyebrow}</p>
         <h1 className={`${HOME_HEADING_FONT} mb-6 text-[48px] leading-[1.02] text-[var(--field)] sm:text-[clamp(48px,5vw,72px)]`}>
-          Make it.
+          {titleLines.map((line, index) => (
+            <span key={`${line}-${index}`}>
+              {index > 0 ? <br /> : null}
+              {line}
+            </span>
+          ))}
           <br />
-          Sell it.
-          <br />
-          <span className="text-[var(--leaf)]">Know what you earn.</span>
+          <span className="text-[var(--leaf)]">{copy.heroAccent}</span>
         </h1>
         <p className="max-w-[400px] text-[17px] leading-relaxed text-[var(--muted)] sm:text-lg">
-          Your online shop, product costs, stock and orders in one place. Built for makers and home producers.
+          {copy.heroSupport}
         </p>
         <p className="mt-3 max-w-[440px] text-[15px] leading-relaxed text-[var(--muted)]">
-          Paying too much for Shopify, Wix or Square? Vendl gives makers more for less.
+          {copy.heroNote}
         </p>
         <div className="mb-4 mt-8 flex flex-wrap items-center gap-4 sm:gap-6">
           <Link href="/signup" className={HOME_BUTTON}>
-            Start free <ArrowUpRight aria-hidden className="size-4 shrink-0" />
+            {copy.heroCta} <ArrowUpRight aria-hidden className="size-4 shrink-0" />
           </Link>
         </div>
-        <p className="text-xs text-[var(--muted)]">Free selling tools. Website and production tools with Pro.</p>
+        <p className="text-xs text-[var(--muted)]">{copy.heroFootnote}</p>
       </div>
       <div className="relative ml-4 mt-2 pb-16 md:ml-0 md:pb-16 md:pl-8 md:pt-4">
         <Image

@@ -17,24 +17,23 @@ import HomeSelling from "@/components/home/HomeSelling";
 import HomeStands from "@/components/home/HomeStands";
 import HomeSwitch from "@/components/home/HomeSwitch";
 import { APP_SEO_DESCRIPTION, APP_SEO_TITLE } from "@/lib/constants";
-import { HOME_FAQS } from "@/lib/home-faqs";
+import { loadHomeCopy, marketingMetadata } from "@/lib/marketing-cms/load";
 import { homeGraphSchema } from "@/lib/schema";
 
-export const metadata: Metadata = {
-  title: { absolute: APP_SEO_TITLE },
-  description: APP_SEO_DESCRIPTION,
-  alternates: { canonical: "/" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  return marketingMetadata("/", { title: APP_SEO_TITLE, description: APP_SEO_DESCRIPTION });
+}
 
-export default function HomePage() {
+export default async function HomePage() {
   const showSocial = true;
+  const copy = await loadHomeCopy();
 
   return (
     <div className="relative flex min-h-full flex-1 flex-col bg-[#faf9f5] text-[var(--field)]">
-      <JsonLd data={homeGraphSchema(HOME_FAQS)} />
+      <JsonLd data={homeGraphSchema(copy.faqs)} />
       <HomeHeader />
       <main>
-        <HomeHero />
+        <HomeHero copy={copy} />
         <HomeAudienceStrip />
         <HomePlatform showSocial={showSocial} />
         <HomeProduction />
@@ -46,8 +45,8 @@ export default function HomePage() {
         <HomeSwitch />
         <HomeCommunity />
         <HomePricing showSocial={showSocial} />
-        <HomeFaq />
-        <HomeFinalCta />
+        <HomeFaq copy={copy} />
+        <HomeFinalCta copy={copy} />
       </main>
       <LandingFooter />
     </div>

@@ -30,6 +30,9 @@ import {
   activeCustomDomainSelect,
   standBelongsInPlatformSitemap,
 } from "@/lib/seo/sitemap-stands";
+import { listPublishedCustomPages, loadMarketingPage } from "@/lib/marketing-cms/load";
+import { loadPlatformSeo } from "@/lib/marketing-cms/seo-settings";
+import { SYSTEM_MARKETING_PAGES } from "@/lib/marketing-cms/defaults";
 
 /** Refresh storefront URLs hourly so new stands/products show up for crawlers. */
 export const revalidate = 3600;
@@ -185,5 +188,38 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     console.error("Sitemap stand query failed", error);
   }
 
-  return entries;
+  const [customPages, seo, systemPages] = await Promise.all([
+    listPublishedCustomPages(),
+    loadPlatformSeo(),
+    Promise.all(SYSTEM_MARKETING_PAGES.map((page) => loadMarketingPage(page.path))),
+  ]);
+
+  for (const page of customPages) {
+    if (page.noindex) continue;
+    entries.push({
+      url: `${SITE_URL}${page.path}`,
+      lastModified: page.updatedAt,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    });
+  }
+
+  for (const path of seo.sitemapExtraPaths) {
+    entries.push({
+      url: `${SITE_URL}${path === "/" ? "" : path}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    });
+  }
+
+  const excluded = new Set(seo.sitemapExcludePaths);
+  for (const page of systemPages) {
+    if (page?.noindex) excluded.add(page.path);
+  }
+
+  return entries.filter((entry) => {
+    const path = entry.url.replace(SITE_URL, "") || "/";
+    return !excluded.has(path);
+  });
 }

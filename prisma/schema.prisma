@@ -283,6 +283,7 @@ model User {
   owner            Owner?
   standMemberships StandMember[]
   mobileSessions   MobileSession[]
+  adminMcpTokens   AdminMcpToken[]
   createdAt        DateTime      @default(now())
   updatedAt        DateTime      @updatedAt
 }
@@ -4364,4 +4365,57 @@ model MediaLibraryAsset {
   createdAt   DateTime @default(now())
 
   @@index([ownerId, createdAt])
+}
+
+enum MarketingPageKind {
+  SYSTEM
+  CUSTOM
+}
+
+enum MarketingPageStatus {
+  DRAFT
+  PUBLISHED
+}
+
+/// Super-admin MCP bearer token. Only the SHA-256 hash is stored.
+model AdminMcpToken {
+  id              String    @id @default(cuid())
+  name            String
+  tokenHash       String    @unique
+  createdByUserId String
+  createdBy       User      @relation(fields: [createdByUserId], references: [id], onDelete: Cascade)
+  createdAt       DateTime  @default(now())
+  lastUsedAt      DateTime?
+  revokedAt       DateTime?
+
+  @@index([createdByUserId])
+  @@index([revokedAt])
+}
+
+/// Editable Vendl marketing page. Empty fields fall back to the coded page.
+model MarketingPage {
+  id             String              @id @default(cuid())
+  path           String              @unique
+  kind           MarketingPageKind   @default(SYSTEM)
+  title          String              @default("")
+  seoTitle       String              @default("")
+  seoDescription String              @default("")
+  copy           Json                @default("{}")
+  bodyHtml       String              @default("")
+  status         MarketingPageStatus @default(PUBLISHED)
+  noindex        Boolean             @default(false)
+  createdAt      DateTime            @default(now())
+  updatedAt      DateTime            @updatedAt
+
+  @@index([kind, status])
+}
+
+/// Singleton platform robots.txt and sitemap extras for the marketing host.
+model PlatformSeoSettings {
+  id                  String   @id @default("default")
+  robotsAllow         String[] @default(["/"])
+  robotsDisallow      String[] @default([])
+  sitemapExtraPaths   String[] @default([])
+  sitemapExcludePaths String[] @default([])
+  updatedAt           DateTime @updatedAt
 }
