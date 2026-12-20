@@ -12,18 +12,20 @@ const title = "Farm Stand News";
 const description =
   "News, guides, and updates for farm stand and honesty stall owners from Vendl.";
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/farms-stand-news" },
-  openGraph: {
-    title: `${title} · ${APP_NAME}`,
-    description,
-    url: "/farms-stand-news",
-    type: "website",
-    images: [DEFAULT_OG_IMAGE],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  const meta = await marketingMetadata("/farms-stand-news", { title, description });
+  return {
+    ...meta,
+    openGraph: {
+      title: `${title} · ${APP_NAME}`,
+      description,
+      url: "/farms-stand-news",
+      type: "website",
+      images: [DEFAULT_OG_IMAGE],
+    },
+  };
+}
 
 export const revalidate = 3600;
 

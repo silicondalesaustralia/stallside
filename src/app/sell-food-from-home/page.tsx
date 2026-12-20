@@ -25,12 +25,11 @@ function publishedJurisdictions() {
     .sort((a, b) => a.name.localeCompare(b.name));
 }
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: AU_HUB_PATH },
-  robots: { index: true, follow: true },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  const meta = await marketingMetadata(AU_HUB_PATH, { title, description });
+  return { ...meta, robots: meta.robots ?? { index: true, follow: true } };
+}
 
 export default function SellFoodFromHomeIndexPage() {
   const published = publishedJurisdictions();

@@ -19,15 +19,18 @@ const published = loadAllUsJurisdictionRecords()
   .filter(isPageIndexable)
   .sort((a, b) => a.name.localeCompare(b.name));
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: US_HUB_PATH },
-  robots:
-    published.length > 0
-      ? { index: true, follow: true }
-      : { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  const meta = await marketingMetadata(US_HUB_PATH, { title, description });
+  return {
+    ...meta,
+    robots:
+      meta.robots ??
+      (published.length > 0
+        ? { index: true, follow: true }
+        : { index: false, follow: false }),
+  };
+}
 
 function gateLabel(type: string): string {
   if (type === "none") return "No permit";

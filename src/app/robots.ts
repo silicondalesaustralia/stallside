@@ -4,6 +4,7 @@ import { SITE_URL } from "@/lib/legal";
 import { NOISY_SCRAPER_USER_AGENTS } from "@/lib/seo/noisy-scrapers";
 import { isIndexableMarketingHost } from "@/lib/seo/platform-indexing";
 import { publicHostnameFromHeaders } from "@/lib/tenancy/request-hostname";
+import { loadPlatformSeo } from "@/lib/marketing-cms/seo-settings";
 
 /** Only vendl.app serves marketing robots + sitemap. Seller hosts use /shop/[slug]/robots.txt. */
 export default async function robots(): Promise<MetadataRoute.Robots> {
@@ -15,24 +16,13 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     };
   }
 
+  const seo = await loadPlatformSeo();
   return {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
-        disallow: [
-          "/dashboard",
-          "/admin",
-          "/api",
-          "/login",
-          "/onboarding",
-          "/checkout",
-          "/s/*/cart",
-          "/studio-preview",
-          "/craft-preview",
-          "/puck-preview",
-          "/*?draft=1",
-        ],
+        allow: seo.robotsAllow,
+        disallow: seo.robotsDisallow,
       },
       {
         userAgent: [...NOISY_SCRAPER_USER_AGENTS],

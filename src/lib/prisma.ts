@@ -16,6 +16,9 @@ const schemaFingerprint = [
   ...Object.keys(Prisma.StandScalarFieldEnum),
   ...Object.keys(Prisma.OwnerScalarFieldEnum),
   ...Object.keys(Prisma.OrderScalarFieldEnum),
+  ...Object.keys(Prisma.AdminMcpTokenScalarFieldEnum),
+  ...Object.keys(Prisma.MarketingPageScalarFieldEnum),
+  ...Object.keys(Prisma.PlatformSeoSettingsScalarFieldEnum),
 ]
   .sort()
   .join(",");

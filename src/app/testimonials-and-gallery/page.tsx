@@ -15,11 +15,10 @@ import { testimonials } from "@/lib/testimonials";
 const title = "Testimonials & gallery";
 const description = `Real roadside stands running ${APP_NAME}, and what their owners say about setting up and selling.`;
 
-export const metadata: Metadata = {
-  title,
-  description,
-  alternates: { canonical: "/testimonials-and-gallery" },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const { marketingMetadata } = await import("@/lib/marketing-cms/load");
+  return marketingMetadata("/testimonials-and-gallery", { title, description });
+}
 
 export default async function TestimonialsAndGalleryPage() {
   const photos = await prisma.galleryStand.findMany({
