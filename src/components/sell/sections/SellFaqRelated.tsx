@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { SellMarket } from "@/lib/sell";
+import { guidesForNiche } from "@/lib/sell/niche-links";
 
 export default function SellFaqRelated({
   market,
@@ -21,6 +22,18 @@ export default function SellFaqRelated({
             </details>
           ))}
         </div>
+        {guidesForNiche(market.slug).length > 0 ? (
+          <div className="space-top">
+            <h3>Guides for this product.</h3>
+            <div className="related">
+              {guidesForNiche(market.slug).map((guide) => (
+                <Link key={guide.href} href={guide.href} className="inline-flex items-center gap-1.5">
+                  {guide.label} <ArrowRight aria-hidden className="size-3.5 shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </div>
+        ) : null}
         <h3 className="space-top">Explore more of what you make.</h3>
         <div className="related">
           {related.map((item) => (

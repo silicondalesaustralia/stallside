@@ -7,6 +7,7 @@ import {
 } from "@/components/footer-socials";
 import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
 import { HOME_SKOOL_URL } from "@/lib/home-page-copy";
+import { FOOTER_SELL_NICHES } from "@/lib/sell/niche-links";
 
 const linkClass =
   "text-sm text-[var(--ink-on-dark)]/75 transition-colors hover:text-[var(--ink-on-dark)]";
@@ -103,10 +104,13 @@ export default function LandingFooter() {
 
         <nav
           aria-label="Footer"
-          className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5"
         >
           <FooterColumn title="Product">
             <LinkList items={PRODUCT} />
+          </FooterColumn>
+          <FooterColumn title="Sell your…">
+            <LinkList items={FOOTER_SELL_NICHES} />
           </FooterColumn>
           <FooterColumn title="Company">
             <LinkList items={COMPANY} />

@@ -12,6 +12,7 @@ import {
   cardPlanCents,
   detectBrowserBillingCurrency,
   isBillingCurrency,
+  SERVER_BILLING_CURRENCY,
   type BillingCurrency,
 } from "@/lib/saas-pricing";
 
@@ -37,7 +38,7 @@ function savedCurrency(): BillingCurrency {
 
 export default function HomePricing({ showSocial }: { showSocial: boolean }) {
   const [picked, setPicked] = useState<BillingCurrency | null>(null);
-  const detected = useSyncExternalStore(noSubscription, savedCurrency, () => "AUD" as const);
+  const detected = useSyncExternalStore(noSubscription, savedCurrency, () => SERVER_BILLING_CURRENCY);
   const currency = picked ?? detected;
   const [featuresPlan, setFeaturesPlan] = useState<"free" | "pro" | null>(null);
 

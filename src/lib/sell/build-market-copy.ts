@@ -73,10 +73,28 @@ export function heroBody(
   return `Give your ${seed.label.toLowerCase()} a place to sell. Manage products and orders, then use Vendl Pro to cost ${seed.exampleProduct.toLowerCase()} with materials, labour and packaging.`;
 }
 
+const TITLE_SMALL_WORDS = new Set(["and", "or", "of", "the", "a", "an", "for"]);
+
+/** Title-case a product label for the search title. Keeps 3D, T-shirts and Macramé. */
+export function titleCaseProductName(label: string): string {
+  return label
+    .split(/(\s+|[-/])/)
+    .map((part, index) => {
+      if (!part || /^\s+$/.test(part) || part === "-" || part === "/") return part;
+      if (/^3d$/i.test(part)) return "3D";
+      if (part.toLowerCase() === "macramé") return "Macramé";
+      const lower = part.toLowerCase();
+      if (index > 0 && TITLE_SMALL_WORDS.has(lower)) return lower;
+      return part.charAt(0).toUpperCase() + part.slice(1);
+    })
+    .join("")
+    .replace(/\bT-Shirts\b/g, "T-shirts");
+}
+
 export function seoTitle(seed: Pick<MarketSeed, "slug" | "label">): string {
   return (
     SEO_TITLE[seed.slug] ??
-    `Sell ${seed.label} Online — Tools for Makers | Vendl`
+    `Sell ${titleCaseProductName(seed.label)} Online — Tools for Makers | Vendl`
   );
 }
 

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import FeaturePageView from "@/components/features/FeaturePageView";
 import { featureStaticParams, getFeature } from "@/lib/features";
 import { SITE_URL } from "@/lib/legal";
+import { brandedTitle } from "@/lib/seo/branded-title";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!feature) return { title: "Product Features" };
   const url = `${SITE_URL}/features/${feature.slug}`;
   return {
-    title: feature.metaTitle,
+    title: brandedTitle(feature.metaTitle),
     description: feature.metaDescription,
     alternates: { canonical: url },
     openGraph: {

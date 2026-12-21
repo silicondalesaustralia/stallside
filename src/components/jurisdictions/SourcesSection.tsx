@@ -1,5 +1,6 @@
 import type { JurisdictionRecord } from "@/lib/jurisdictions/types";
 import { Prose, ProseFollow, SectionH2 } from "@/components/jurisdictions/section-chrome";
+import { sourceLabel } from "@/lib/jurisdictions/source-label";
 
 export default function SourcesSection({ record }: { record: JurisdictionRecord }) {
   return (
@@ -13,14 +14,13 @@ export default function SourcesSection({ record }: { record: JurisdictionRecord 
       <ul className="mt-2 list-disc space-y-2 pl-5 text-sm text-[var(--field)] leading-relaxed">
         {record.sources.map((s) => (
           <li key={`${s.field}-${s.url}`}>
-            <span className="text-[var(--muted)]">{s.field}: </span>
             <a
               href={s.url}
               className="underline underline-offset-2 break-all"
               rel="noopener noreferrer"
               target="_blank"
             >
-              {s.url}
+              {sourceLabel(record, s)}
             </a>
             <span className="text-[var(--muted)]"> (retrieved {s.retrieved})</span>
           </li>

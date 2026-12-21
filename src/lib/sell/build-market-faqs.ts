@@ -68,7 +68,7 @@ export function nicheFaqs(seed: MarketSeed): Faq[] {
       ),
       faq(
         "What order details can customers select?",
-        "Offer verified size, colour or finish options. Do not promise file-upload or proof workflows Vendl does not provide.",
+        "Offer verified size, colour or finish options.",
       ),
     ],
     unique: [
@@ -88,7 +88,7 @@ export function nicheFaqs(seed: MarketSeed): Faq[] {
     personalized: [
       faq(
         "What choices can customers submit?",
-        "Use product options and order details for names, sizes or themes you support. Do not invent a design-approval portal.",
+        "Use product options and order details for names, sizes or themes you support.",
       ),
       faq(
         "How do I price setup plus units?",

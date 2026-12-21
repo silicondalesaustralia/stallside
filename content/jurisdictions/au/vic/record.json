@@ -28,7 +28,7 @@
     "portal_url": "https://foodtrader.vic.gov.au/",
     "fee": "not_published",
     "fee_currency": "AUD",
-    "fee_notes": "Fees are set by councils. Community class-4 temporary notification: councils do not charge (community guidance). Do not publish a statewide fee.",
+    "fee_notes": "Fees are set by councils. Community class-4 temporary notification: councils do not charge (community guidance).",
     "timing": "before operating; contact local EHO early",
     "per_site": true,
     "transferable": "not_published",

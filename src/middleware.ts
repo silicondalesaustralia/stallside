@@ -14,6 +14,7 @@ import { requestPublicHostname } from "@/lib/tenancy/request-hostname";
 import { legacyStorefrontRedirect } from "@/lib/tenancy/legacy-redirects";
 import { resolveCustomDomainSlug } from "@/lib/domains/middleware-lookup";
 import { resolveFarmstandOnSellerHost } from "@/lib/tenancy/farmstand-routing";
+import { isNoindexStagingHost } from "@/lib/seo/staging-noindex";
 
 const STALLSIDE_HOSTS = new Set(["stallside.app", "www.stallside.app"]);
 
@@ -150,6 +151,14 @@ async function applyTenantRewrite(
 }
 
 export async function middleware(request: NextRequest) {
+  const response = await routeRequest(request);
+  if (isNoindexStagingHost(requestPublicHostname(request))) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+  return response;
+}
+
+async function routeRequest(request: NextRequest) {
   const hostHeader = requestPublicHostname(request);
   const host = hostHeader;
   const pathname = request.nextUrl.pathname;

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import SellMarketPage from "@/components/sell/SellMarketPage";
 import { getAllMarkets, getMarket } from "@/lib/sell";
 import { SITE_URL } from "@/lib/legal";
+import { brandedTitle } from "@/lib/seo/branded-title";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!market) return { title: "Sell" };
   const url = `${SITE_URL}/sell/${market.slug}`;
   return {
-    title: market.seo.title,
+    title: brandedTitle(market.seo.title),
     description: market.seo.description,
     alternates: { canonical: url },
     openGraph: {

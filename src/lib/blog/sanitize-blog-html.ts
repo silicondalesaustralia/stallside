@@ -33,12 +33,35 @@ const VOID_TAGS = new Set(["br", "hr", "img"]);
 
 export const BLOG_HTML_MAX_LENGTH = 200_000;
 
+function codePoint(code: number, fallback: string): string {
+  if (!Number.isInteger(code) || code < 1 || code > 0x10ffff) return fallback;
+  return String.fromCodePoint(code);
+}
+
+function decodeEntities(value: string): string {
+  let current = value;
+  for (let i = 0; i < 8; i++) {
+    const next = current
+      .replace(/&quot;/gi, '"')
+      .replace(/&#0*39;|&apos;/gi, "'")
+      .replace(/&lt;/gi, "<")
+      .replace(/&gt;/gi, ">")
+      .replace(/&nbsp;/gi, " ")
+      .replace(/&#x([0-9a-f]+);/gi, (full, hex: string) => codePoint(parseInt(hex, 16), full))
+      .replace(/&#(\d+);/g, (full, dec: string) => codePoint(Number(dec), full))
+      .replace(/&amp;/gi, "&");
+    if (next === current) return current;
+    current = next;
+  }
+  return current;
+}
+
 function attrValue(attrs: string, name: string): string | null {
   const match = attrs.match(
     new RegExp(`\\s${name}\\s*=\\s*("([^"]*)"|'([^']*)')`, "i"),
   );
   if (!match) return null;
-  return (match[2] ?? match[3] ?? "").trim();
+  return decodeEntities((match[2] ?? match[3] ?? "").trim());
 }
 
 function escapeAttr(value: string) {
@@ -113,7 +136,10 @@ export function sanitizeBlogHtml(raw: string): string {
     return `<${name}>`;
   });
 
-  return out.replace(/&(?!(amp|lt|gt|quot|apos|nbsp|#\d+|#x[\da-f]+);)/gi, "&amp;").trim();
+  return out
+    .replace(/&(?!(amp|lt|gt|quot|apos|nbsp|#\d+|#x[\da-f]+);)/gi, "&amp;")
+    .replace(/&amp;(?:amp;)+/gi, "&amp;")
+    .trim();
 }
 
 /** Plain-text word count for schema + admin display. */

@@ -26,6 +26,7 @@ import {
   loadJurisdictionCouncils,
 } from "@/lib/jurisdictions";
 import { getPublishedMarkets } from "@/lib/sell";
+import { getAllFeatures } from "@/lib/features";
 import {
   activeCustomDomainSelect,
   standBelongsInPlatformSitemap,
@@ -42,6 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const marketing = [
     "",
     "/sell",
+    "/features",
     "/stall",
     "/pre-orders",
     "/pre-orders/bakers",
@@ -70,6 +72,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     changeFrequency: path === "" || path === "/sell" ? "weekly" : "monthly",
     priority: path === "" ? 1 : path === "/sell" ? 0.8 : 0.6,
   }));
+
+  for (const feature of getAllFeatures()) {
+    entries.push({
+      url: `${SITE_URL}/features/${feature.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.6,
+    });
+  }
 
   for (const market of getPublishedMarkets()) {
     entries.push({
@@ -204,9 +215,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     });
   }
 
+  const seen = new Set(entries.map((entry) => entry.url));
   for (const path of seo.sitemapExtraPaths) {
+    const url = `${SITE_URL}${path === "/" ? "" : path}`;
+    if (seen.has(url)) continue;
+    seen.add(url);
     entries.push({
-      url: `${SITE_URL}${path === "/" ? "" : path}`,
+      url,
       lastModified,
       changeFrequency: "monthly",
       priority: 0.5,

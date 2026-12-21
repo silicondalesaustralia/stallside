@@ -61,7 +61,7 @@ export default function SellCostingDemo({ market }: { market: SellMarket }) {
         reset();
       }}
     >
-      <p className="fine">Try the example · USD</p>
+      <p className="fine">Try the example</p>
       <div className="calc-fields">
         {inputs.map((input) => (
           <label key={input.id} htmlFor={input.id}>

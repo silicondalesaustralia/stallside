@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { prisma } from "@/lib/prisma";
 import { SYSTEM_MARKETING_PAGES } from "@/lib/marketing-cms/defaults";
 import { parseHomeCopy, type HomeCopy } from "@/lib/marketing-cms/copy";
+import { brandedTitle } from "@/lib/seo/branded-title";
 
 export type ResolvedMarketingPage = {
   path: string;
@@ -62,7 +63,7 @@ export async function marketingMetadata(
   const title = page?.seoTitle || fallback.title;
   const description = page?.seoDescription || fallback.description;
   return {
-    title: path === "/" ? { absolute: title } : title,
+    title: path === "/" ? { absolute: title } : brandedTitle(title),
     description,
     alternates: { canonical: path },
     robots: page?.noindex ? { index: false, follow: false } : undefined,

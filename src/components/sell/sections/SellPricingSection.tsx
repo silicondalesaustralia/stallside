@@ -9,6 +9,7 @@ import {
   cardPlanCents,
   detectBrowserBillingCurrency,
   isBillingCurrency,
+  SERVER_BILLING_CURRENCY,
   type BillingCurrency,
 } from "@/lib/saas-pricing";
 
@@ -40,7 +41,7 @@ export default function SellPricingSection({
   signupHref?: string;
 }) {
   const [picked, setPicked] = useState<BillingCurrency | null>(null);
-  const detected = useSyncExternalStore(noSubscription, savedCurrency, () => "USD" as const);
+  const detected = useSyncExternalStore(noSubscription, savedCurrency, () => SERVER_BILLING_CURRENCY);
   const currency = picked ?? detected;
   const freePerks = homeFreePerks(true).slice(0, 3);
   const proPerks = homeProPerks(true).slice(0, 3);

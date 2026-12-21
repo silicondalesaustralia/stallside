@@ -29,9 +29,6 @@ export function whoYouNotify(record: JurisdictionRecord): string {
 
 export function feeValue(record: JurisdictionRecord): string {
   if (record.gate.fee === 0) return "Nil";
-  if (record.gate.fee_notes && record.gate.fee === "not_published") {
-    return record.gate.fee_notes;
-  }
   return formatFee(record);
 }
 

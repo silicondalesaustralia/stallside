@@ -20,6 +20,29 @@ export default function HowToNotify({ record }: { record: JurisdictionRecord }) 
       ? `US$${n.toLocaleString("en-US")}`
       : formatMoneyAud(n);
 
+  const stepLabel = isNone
+    ? "Confirm you fit the exemption"
+    : record.code === "qld"
+      ? "Apply for a licence if your activity needs one"
+      : record.gate.type === "licence" || record.gate.type === "permit"
+        ? "Apply if your activity needs a licence"
+        : "Apply or notify";
+
+  const formHint = isNone
+    ? `Stay within the published ${record.name} cottage food conditions, including any sales cap and approved foods list.`
+    : record.gate.portal_url
+      ? "Use the statewide portal linked in the sources section."
+      : record.gate.form_url
+        ? "Use the form linked in the sources section."
+        : "Your council or regulator can provide the current form.";
+
+  const stepBody =
+    record.code === "qld"
+      ? "Apply for a food business licence with your local council if your activity is licensable: manufacture, retail sale of unpackaged food by a non-non-profit, or non-profit meals on 12 or more days a year (Food Act 2006 (Qld), s 48). Your council can provide the current form. Fees are set by each council."
+      : isNone
+        ? formHint
+        : `${record.gate.mechanism} ${formHint} Fee: ${formatFee(record)}.`;
+
   return (
     <section className="mt-12">
       <SectionH2>{title}</SectionH2>
@@ -39,21 +62,8 @@ export default function HowToNotify({ record }: { record: JurisdictionRecord }) 
           </ProseFollow>
         </li>
         <li>
-          <strong className="font-semibold">
-            {isNone
-              ? "Confirm you fit the exemption"
-              : `Complete the ${record.gate.mechanism.split(".")[0] || "required form"}`}
-          </strong>
-          <ProseFollow>
-            {isNone
-              ? `Stay within the published ${record.name} cottage food conditions, including any sales cap and approved foods list.`
-              : record.gate.portal_url
-                ? "Use the statewide portal linked in the sources section."
-                : record.gate.form_url
-                  ? "Use the form linked in the sources section."
-                  : "Your council or regulator can provide the current form."}{" "}
-            Fee: {formatFee(record)}.
-          </ProseFollow>
+          <strong className="font-semibold">{stepLabel}</strong>
+          <ProseFollow>{stepBody}</ProseFollow>
         </li>
         {record.gate.timing && record.gate.timing !== "not_applicable" ? (
           <li>

@@ -82,13 +82,21 @@ export function isPageRenderable(record: JurisdictionRecord): boolean {
   );
 }
 
+/** Drop writer instructions that were stored beside public fee notes. */
+export function publicFeeNotes(notes: string): string {
+  return notes
+    .replace(/\s*Do not publish a statewide fee\.?/gi, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
 export function formatFee(record: JurisdictionRecord): string {
   const { fee, fee_currency, fee_notes } = record.gate;
   if (fee === 0) {
     return fee_currency === "AUD" ? "A$0 (nil)" : "Nil";
   }
   if (fee === "not_published") {
-    return fee_notes || "Not published by the regulator";
+    return publicFeeNotes(fee_notes) || "Not published by the regulator";
   }
   if (typeof fee === "number") {
     const code =

@@ -8,6 +8,7 @@ import ArticleAuthorBox from "@/components/blog/ArticleAuthorBox";
 import ArticleShareButtons from "@/components/blog/ArticleShareButtons";
 import ArticleBylineAuthor from "@/components/blog/ArticleBylineAuthor";
 import ArticleSignupCta from "@/components/blog/ArticleSignupCta";
+import GuideNicheLink from "@/components/blog/GuideNicheLink";
 
 function formatPublishedDate(iso: string) {
   const date = new Date(iso);
@@ -103,6 +104,7 @@ export default function NewsArticleView({
       <div className="prose-marketing mt-10 text-base leading-relaxed sm:text-lg [&_h2]:scroll-mt-6">
         <Content />
       </div>
+      <GuideNicheLink slug={article.slug} />
 
       {article.faqs?.length ? (
         <section

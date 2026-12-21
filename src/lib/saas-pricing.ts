@@ -130,3 +130,5 @@ export function detectBrowserBillingCurrency(): BillingCurrency {
 }
 
 export const BILLING_CURRENCY_STORAGE_KEY = "stallside_billing_currency";
+/** Server render and first paint. The browser may switch after hydration. */
+export const SERVER_BILLING_CURRENCY: BillingCurrency = "AUD";

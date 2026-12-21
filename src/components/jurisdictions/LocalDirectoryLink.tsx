@@ -20,8 +20,7 @@ export default function LocalDirectoryLink({
       {prompt} See the{" "}
       <Link href={href} className="font-semibold underline underline-offset-2">
         {label}
-      </Link>
-      .
+      </Link>.
     </p>
   );
 }

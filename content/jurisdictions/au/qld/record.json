@@ -28,7 +28,7 @@
     "portal_url": "",
     "fee": "not_published",
     "fee_currency": "AUD",
-    "fee_notes": "Fees are set by each local government. Do not publish a statewide fee.",
+    "fee_notes": "Fees are set by each local council. Check with your council.",
     "timing": "before carrying on a licensable food business",
     "per_site": true,
     "transferable": "not_published",

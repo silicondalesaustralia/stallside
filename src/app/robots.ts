@@ -3,6 +3,7 @@ import { headers } from "next/headers";
 import { SITE_URL } from "@/lib/legal";
 import { NOISY_SCRAPER_USER_AGENTS } from "@/lib/seo/noisy-scrapers";
 import { isIndexableMarketingHost } from "@/lib/seo/platform-indexing";
+import { isCrawlableStagingHost } from "@/lib/seo/staging-noindex";
 import { publicHostnameFromHeaders } from "@/lib/tenancy/request-hostname";
 import { loadPlatformSeo } from "@/lib/marketing-cms/seo-settings";
 
@@ -10,7 +11,7 @@ import { loadPlatformSeo } from "@/lib/marketing-cms/seo-settings";
 export default async function robots(): Promise<MetadataRoute.Robots> {
   const host = publicHostnameFromHeaders(await headers());
 
-  if (!isIndexableMarketingHost(host)) {
+  if (!isIndexableMarketingHost(host) && !isCrawlableStagingHost(host)) {
     return {
       rules: { userAgent: "*", disallow: "/" },
     };
