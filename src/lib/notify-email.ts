@@ -2,6 +2,7 @@ import { APP_DOMAIN, APP_NAME } from "@/lib/constants";
 import { LEGAL_EMAIL } from "@/lib/legal";
 import { cleanEnvSecret } from "@/lib/env";
 import { filterEmailsForActiveOwners } from "@/lib/owner-deleted";
+import { isUndeliverableEmail } from "@/lib/undeliverable-email";
 import {
   LIFECYCLE_UNSUB_PLACEHOLDER,
   sendWithLifecycleUnsub,
@@ -61,13 +62,20 @@ export async function sendOwnerEmail(
   const requested = (Array.isArray(to) ? to : [to])
     .map((email) => email.trim())
     .filter(Boolean);
+  const deliverable = requested.filter((email) => !isUndeliverableEmail(email));
+  if (deliverable.length !== requested.length) {
+    console.warn(`[${APP_NAME}] email skipped undeliverable recipient`, {
+      kind: options?.kind,
+      subject,
+    });
+  }
   // OTP must still reach soft-closed owners so they can sign in.
   const recipients =
     options?.kind === "otp"
-      ? requested
-      : await filterEmailsForActiveOwners(requested);
+      ? deliverable
+      : await filterEmailsForActiveOwners(deliverable);
   if (!recipients.length) {
-    console.warn(`[${APP_NAME}] email skipped: every recipient belongs to a closed account`, { kind: options?.kind, subject });
+    console.warn(`[${APP_NAME}] email skipped: no deliverable recipient`, { kind: options?.kind, subject });
     return;
   }
   if (html.includes(LIFECYCLE_UNSUB_PLACEHOLDER)) {
@@ -152,6 +160,12 @@ export async function sendOwnerEmail(
     resendId = payload.id ?? null;
   } catch {
     /* ignore parse errors */
+  }
+  if (!resendId) {
+    console.error(`[${APP_NAME}] email sent without a Resend id; delivery webhooks cannot match`, {
+      kind: options?.kind,
+      subject,
+    });
   }
 
   console.info(`[${APP_NAME}] email sent`, { to: recipients, subject, resendId });

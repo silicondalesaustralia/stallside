@@ -1,36 +1,45 @@
 import { prisma } from "@/lib/prisma";
-import { journeysSince } from "./config";
+import { recipient } from "@/lib/lifecycle-emails/cron-helpers";
 import { FREE_WELCOME_KEY, PRO_WELCOME_KEY, journeyEmail } from "./catalog";
 import { JOURNEY_OWNER_SELECT, deliverJourneyEmail, type JourneyOwner } from "./send";
-
-function inJourneyScope(owner: { createdAt: Date }): boolean {
-  const since = journeysSince();
-  // Fail closed: no SINCE means nobody is in the v2 journeys (avoids blasting old accounts).
-  return Boolean(since && owner.createdAt >= since);
-}
 
 async function loadOwner(ownerId: string) {
   return prisma.owner.findUnique({
     where: { id: ownerId },
-    select: { ...JOURNEY_OWNER_SELECT, deletedAt: true, trialWelcomeSentAt: true, proOnboardingStartedAt: true },
+    select: {
+      ...JOURNEY_OWNER_SELECT,
+      deletedAt: true,
+      trialWelcomeSentAt: true,
+      proOnboardingStartedAt: true,
+      lifecycleEmailsOptOutAt: true,
+      _count: { select: { products: true } },
+    },
+  });
+}
+
+async function markTrialWelcome(ownerId: string) {
+  await prisma.owner.update({
+    where: { id: ownerId },
+    data: { trialWelcomeSentAt: new Date() },
   });
 }
 
 /**
- * Free journey Day 0 welcome. Returns false when the owner is outside the journeys
- * (created before LIFECYCLE_JOURNEYS_V2_SINCE) so the caller can send the legacy welcome.
+ * Free journey Day 0 welcome. Always handled here so signup never falls back
+ * to the retired lifecycle_welcome email.
  */
 export async function sendFreeJourneyWelcome(ownerId: string): Promise<boolean> {
   const owner = await loadOwner(ownerId);
   if (!owner || owner.deletedAt) return true;
-  if (!inJourneyScope(owner)) return false;
   if (owner.trialWelcomeSentAt) return true;
+  if (owner.lifecycleEmailsOptOutAt || !recipient(owner) || owner._count.products > 0) {
+    await markTrialWelcome(ownerId);
+    return true;
+  }
   const email = journeyEmail(FREE_WELCOME_KEY);
   if (!email) throw new Error(`Missing journey email ${FREE_WELCOME_KEY}`);
   const result = await deliverJourneyEmail(owner, email, null);
-  if (result !== "failed") {
-    await prisma.owner.update({ where: { id: ownerId }, data: { trialWelcomeSentAt: new Date() } });
-  }
+  if (result !== "failed") await markTrialWelcome(ownerId);
   return true;
 }
 
@@ -52,11 +61,11 @@ export async function startProOnboarding(owner: JourneyOwner, now = new Date()):
   }
 }
 
-/** Pro journey start for upgrade hooks. Returns false when the owner is outside the journeys. */
+/** Pro journey start for upgrade hooks. Always handled so the legacy Pro welcome stays retired. */
 export async function startProJourneyById(ownerId: string): Promise<boolean> {
   const owner = await loadOwner(ownerId);
-  if (!owner || owner.deletedAt) return true;
-  if (!inJourneyScope(owner)) return false;
+  if (!owner || owner.deletedAt || owner.lifecycleEmailsOptOutAt) return true;
+  if (!recipient(owner)) return true;
   if (!owner.proOnboardingStartedAt) await startProOnboarding(owner);
   return true;
 }

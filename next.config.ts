@@ -36,6 +36,7 @@ const nextConfig: NextConfig = {
     "/api/social/tiktok-media/[postId]/[index]": SHARP_LINUX_NFT,
     "/api/social/bundled-font/[file]": SOCIAL_FONTS_NFT,
     "/dashboard/data": SHARP_LINUX_NFT,
+    "/llms.txt": ["./public/llms.txt"],
   },
   // Default Server Action body limit is 1 MB; uploads need headroom for multipart.
   experimental: {
@@ -122,6 +123,13 @@ const nextConfig: NextConfig = {
       ...(process.env.VENDL_BETA_APP === "1"
         ? [{ source: "/:path*", headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }] }]
         : []),
+      {
+        source: "/llms.txt",
+        headers: [
+          { key: "Content-Type", value: "text/plain; charset=utf-8" },
+          { key: "Cache-Control", value: "public, max-age=3600" },
+        ],
+      },
       {
         source: "/lp/missed-sales",
         headers: [

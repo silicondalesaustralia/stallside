@@ -1,6 +1,6 @@
 /**
- * Lifecycle journeys v2 (Free 60-day, inactive recovery, Pro 45-day) replace the legacy welcome,
- * Pro welcome and Day 3 note when LIFECYCLE_JOURNEYS_V2=1. Off by default.
+ * Lifecycle journeys v2 (Free 60-day, inactive recovery, Pro 45-day) replace the Day 3 note
+ * when LIFECYCLE_JOURNEYS_V2=1. Day-0 welcomes always use the journey templates.
  *
  * Also requires LIFECYCLE_JOURNEYS_V2_SINCE (ISO date). Without a cutoff, every existing owner
  * would match by account age and get catch-up journey mail — fail closed until SINCE is set.
