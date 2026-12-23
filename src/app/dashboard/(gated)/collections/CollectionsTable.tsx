@@ -67,11 +67,7 @@ export default function CollectionsTable({
             </td>
             <td className={cellClass(COLUMNS[7])}>
               {calendarHref ? (
-                <Link
-                  href={calendarHref}
-                  className="underline"
-                  onClick={(e) => e.stopPropagation()}
-                >
+                <Link href={calendarHref} className="underline">
                   Open chip
                 </Link>
               ) : (
