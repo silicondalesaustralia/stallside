@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { isUndeliverableEmail } from "@/lib/undeliverable-email";
 import {
   CommerceProvider,
   ExternalConnectionStatus,
@@ -22,7 +23,7 @@ export function recipient(owner: {
   user: { email: string | null; name: string | null } | null;
 }) {
   const to = (owner.user?.email || owner.contactEmail || "").trim();
-  if (!to.includes("@")) return null;
+  if (!to.includes("@") || isUndeliverableEmail(to)) return null;
   return {
     to,
     name: owner.user?.name || owner.businessName,

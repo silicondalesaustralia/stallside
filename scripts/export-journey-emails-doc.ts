@@ -19,16 +19,22 @@ const base = appBaseUrl();
 function blockPlain(block: Block): string {
   if (typeof block === "string") return block;
   if ("button" in block) return "[CTA button]";
+  if ("extraButtons" in block) return "[Extra CTA buttons]";
   if ("dfy" in block) return block.dfy.map(blockPlain).join("\n");
   const prefix = block.ordered ? "1. " : "• ";
   return block.list.map((item) => `${prefix}${item}`).join("\n");
 }
 
 function emailSection(journey: string, email: JourneyEmail): string {
+  const href = (path: string) =>
+    /^https?:\/\//.test(path) ? path : `${base}${path}`;
   const cta =
     email.cta == null
       ? "Reply to email"
-      : `${email.cta.label} → ${/^https?:\/\//.test(email.cta.path) ? email.cta.path : `${base}${email.cta.path}`}`;
+      : [
+          `${email.cta.label} → ${href(email.cta.path)}`,
+          ...(email.extraCtas ?? []).map((extra) => `${extra.label} → ${href(extra.path)}`),
+        ].join("; ");
   const flags = [
     email.skipWhen ? `skipWhen: ${email.skipWhen}` : null,
     email.requiresDfy ? "requiresDfy (LIFECYCLE_DFY_LIVE=1)" : null,

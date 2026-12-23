@@ -12,6 +12,7 @@
  */
 import "dotenv/config";
 import { prisma } from "../src/lib/prisma";
+import { isUndeliverableEmail } from "../src/lib/undeliverable-email";
 import {
   FEATURE_ANNOUNCE_SUBJECT,
   sendFeatureAnnounce,
@@ -25,7 +26,7 @@ function recipientFromOwner(owner: {
   user: { email: string | null; name: string | null } | null;
 }) {
   const to = (owner.user?.email || owner.contactEmail || "").trim().toLowerCase();
-  if (!to.includes("@")) return null;
+  if (!to.includes("@") || isUndeliverableEmail(to)) return null;
   return {
     to,
     name: owner.user?.name || owner.businessName || "there",
