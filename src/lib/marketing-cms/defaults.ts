@@ -19,7 +19,7 @@ export const SYSTEM_MARKETING_PAGES: MarketingPageDefault[] = [
   {
     path: "/sell",
     title: "Sell",
-    seoTitle: "Sell What You Make Online — Tools for Makers | Vendl",
+    seoTitle: "Sell What You Make Online — Tools for Makers",
     seoDescription:
       "Make products from ingredients, materials or parts? Explore Vendl for 120 maker businesses, with tools for selling, costing, orders and marketing.",
   },

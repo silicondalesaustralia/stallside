@@ -27,14 +27,12 @@ const H1_OVERRIDES: Record<string, string> = {
 };
 
 const SEO_TITLE: Record<string, string> = {
-  candles: "Sell Candles Online — A Website for Candle Makers | Vendl",
-  cookies: "Sell Cookies Online — Tools for Bakers | Vendl",
-  crochet: "Sell Crochet Online — Tools for Makers | Vendl",
-  pottery: "Sell Pottery Online — A Shop for Ceramic Artists | Vendl",
-  "3d-printed-products":
-    "Sell 3D Prints Online — Tools for Makers | Vendl",
-  "wooden-signs":
-    "Sell Personalised Signs Online — Tools for Makers | Vendl",
+  candles: "Sell Candles Online — A Website for Candle Makers",
+  cookies: "Sell Cookies Online — Tools for Bakers",
+  crochet: "Sell Crochet Online — Tools for Makers",
+  pottery: "Sell Pottery Online — A Shop for Ceramic Artists",
+  "3d-printed-products": "Sell 3D Prints Online — Tools for Makers",
+  "wooden-signs": "Sell Personalised Signs Online — Tools for Makers",
 };
 
 const STOREFRONT_H2: Record<string, string> = {
@@ -76,7 +74,7 @@ export function heroBody(
 export function seoTitle(seed: Pick<MarketSeed, "slug" | "label">): string {
   return (
     SEO_TITLE[seed.slug] ??
-    `Sell ${seed.label} Online — Tools for Makers | Vendl`
+    `Sell ${seed.label} Online — Tools for Makers`
   );
 }
 

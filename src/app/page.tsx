@@ -13,6 +13,7 @@ import HomePlatform from "@/components/home/HomePlatform";
 import HomePricing from "@/components/home/HomePricing";
 import HomeProduction from "@/components/home/HomeProduction";
 import HomePayments from "@/components/home/HomePayments";
+import HomeSellNiches from "@/components/home/HomeSellNiches";
 import HomeSelling from "@/components/home/HomeSelling";
 import HomeStands from "@/components/home/HomeStands";
 import HomeSwitch from "@/components/home/HomeSwitch";
@@ -35,6 +36,7 @@ export default async function HomePage() {
       <main>
         <HomeHero copy={copy} />
         <HomeAudienceStrip />
+        <HomeSellNiches />
         <HomePlatform showSocial={showSocial} />
         <HomeProduction />
         <HomeSelling showSocial={showSocial} />

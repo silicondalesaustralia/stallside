@@ -3,6 +3,8 @@ import { notFound, permanentRedirect } from "next/navigation";
 import JsonLd from "@/components/JsonLd";
 import MarketingPageShell from "@/components/MarketingPageShell";
 import ArticleLayout from "@/components/blog/ArticleLayout";
+import GuideSellCallout from "@/components/blog/GuideSellCallout";
+import { sellLinkForGuide } from "@/lib/sell/related-guides";
 import { SITE_URL } from "@/lib/legal";
 import { DEFAULT_OG_IMAGE } from "@/lib/og-image";
 import { newsArticleGraphSchema, newsArticlePath } from "@/lib/farms-stand-news";
@@ -59,10 +61,13 @@ export default async function GuidePage({ params }: PageProps) {
     notFound();
   }
 
+  const sellLink = sellLinkForGuide(guide.slug);
+
   return (
     <MarketingPageShell>
       <JsonLd data={newsArticleGraphSchema(guide)} />
       <ArticleLayout article={guide} />
+      {sellLink ? <GuideSellCallout link={sellLink} /> : null}
     </MarketingPageShell>
   );
 }

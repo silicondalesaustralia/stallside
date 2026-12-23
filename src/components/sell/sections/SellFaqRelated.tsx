@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { SellMarket } from "@/lib/sell";
+import { liveGuidesForSellSlug } from "@/lib/sell/related-guides";
 
-export default function SellFaqRelated({
+export default async function SellFaqRelated({
   market,
   related,
 }: {
   market: SellMarket;
   related: SellMarket[];
 }) {
+  const guides = await liveGuidesForSellSlug(market.slug);
+
   return (
     <section className="section">
       <div className="wrap">
@@ -21,6 +24,18 @@ export default function SellFaqRelated({
             </details>
           ))}
         </div>
+        {guides.length > 0 ? (
+          <>
+            <h3 className="space-top">Related guides.</h3>
+            <div className="related">
+              {guides.map((guide) => (
+                <Link key={guide.href} href={guide.href} className="inline-flex items-center gap-1.5">
+                  {guide.title} <ArrowRight aria-hidden className="size-3.5 shrink-0" />
+                </Link>
+              ))}
+            </div>
+          </>
+        ) : null}
         <h3 className="space-top">Explore more of what you make.</h3>
         <div className="related">
           {related.map((item) => (

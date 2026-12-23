@@ -29,3 +29,4 @@ export {
   validateYield,
 } from "./calculator";
 export { buildSellHubGraph, buildSellMarketGraph } from "./schema";
+export { sellDocumentTitle, sellSocialTitle } from "./page-title";

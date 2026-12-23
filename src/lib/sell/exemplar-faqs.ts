@@ -45,7 +45,7 @@ export const COOKIE_FAQS: Faq[] = [
 export const SIGN_FAQS: Faq[] = [
   faq(
     "What choices can customers submit?",
-    "Use product options and order details for names, sizes or themes you support. Do not invent a design-approval portal.",
+    "Use product options and order details for names, sizes or themes you support. Customers can add notes so you can confirm the details before you start.",
   ),
   faq(
     "How do I price setup plus each sign?",
