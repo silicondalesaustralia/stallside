@@ -1,0 +1,57 @@
+# Vendl
+
+> Vendl is an online shop and business toolkit for makers, home producers, growers and farm shops. It puts the online shop, product costs, stock and orders in one place. Free includes a shop link and selling tools; Pro adds a website, custom domain connection and production costing tools.
+
+Vendl is built by two Australian producers. Prices below are as shown on https://vendl.app (checked 21 December 2026):
+- Free: A$0/month. Includes a shop link, products, stock and orders, pre-orders, subscriptions and memberships, QR checkout for stands and markets, and 25 emails a month. A 2.5% Vendl fee applies to card, Tap & Go and pay-later payments; cash and local bank payments have no Vendl fee.
+- Pro: A$19.99 / US$14.99 / £11.99 / €14.99 a month. Adds a website and custom domain connection, production, costing and pricing tools, 1,000 campaign emails a month, and has no Vendl transaction fee.
+- Payment processing fees apply separately on both plans. Domain purchases cost extra.
+
+## Product
+
+- [Vendl home](https://vendl.app/): overview, pricing for Free and Pro, and sign-up.
+- [Product features](https://vendl.app/features): all product features.
+- [Online shop](https://vendl.app/features/online-shop): shop link with logo, colours, products, categories and variants, included on Free.
+- [Pre-orders feature](https://vendl.app/features/pre-orders): pre-orders with order windows, deposits and collection days.
+- [Subscriptions and memberships](https://vendl.app/features/subscriptions): weekly, fortnightly or monthly boxes and memberships.
+- [Stall and QR checkout](https://vendl.app/features/stall-checkout): QR code checkout for stands and market tables.
+- [Payments and fees](https://vendl.app/features/payments): connect Stripe or Square (PayPal on Pro); cards, wallets, PayID, cash and pay-later.
+- [Recipes and costing](https://vendl.app/features/costing): batch costing from materials, packaging, labour and overheads.
+- [Web Studio](https://vendl.app/features/website): website builder with pages, blog and custom domain on Pro.
+
+## What you can sell
+
+- [What you make](https://vendl.app/sell): hub for 120 maker business types.
+- [Sell spice blends](https://vendl.app/sell/spice-blends)
+- [Sell 3D printed products](https://vendl.app/sell/3d-printed-products)
+- [Sell cakes](https://vendl.app/sell/cakes)
+- [Sell candles](https://vendl.app/sell/candles)
+- [Sell dog treats](https://vendl.app/sell/dog-treats)
+
+## Use cases
+
+- [Pre-orders](https://vendl.app/pre-orders): pre-orders with deposits, order windows and make lists; shop included.
+- [Stall checkout](https://vendl.app/stall): unattended stall and farm stand checkout by QR, with cash, PayID or card.
+
+## Guides and rules
+
+- [Guides](https://vendl.app/guides): guides for home producers, farm stands and small online sellers.
+- [How to price cupcakes](https://vendl.app/guides/how-to-price-cupcakes)
+- [How to price 3D printed items](https://vendl.app/guides/price-3d-printed-items)
+- [Sell food from home in Australia](https://vendl.app/sell-food-from-home): state and territory rules for home-based food businesses.
+- [Cottage food laws in the United States](https://vendl.app/cottage-food-laws)
+
+## Company
+
+- [About](https://vendl.app/about)
+- [Testimonials and gallery](https://vendl.app/testimonials-and-gallery)
+- [Changelog](https://vendl.app/changelog)
+- [Contact](https://vendl.app/contact)
+- [Editorial policy](https://vendl.app/editorial-policy)
+
+## Optional
+
+- [Farm Stand News](https://vendl.app/farms-stand-news)
+- [Featured on](https://vendl.app/featured-on)
+- [Terms](https://vendl.app/terms)
+- [Privacy](https://vendl.app/privacy)

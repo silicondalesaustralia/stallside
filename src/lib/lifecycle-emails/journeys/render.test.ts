@@ -22,19 +22,29 @@ test("bold markers and signature render", () => {
   assert.match(html, /Unsubscribe/);
 });
 
-test("first journey emails point people to Skool for tutorials and community", () => {
-  const free = render("free_d00");
-  assert.match(free, /Tutorial videos and how-tos/i);
-  assert.match(free, /skool\.com/i);
-  assert.match(free, /community of producers/i);
-  const pro = render("pro_d00");
-  assert.match(pro, /Tutorial videos and how-tos/i);
-  assert.match(pro, /skool\.com/i);
+test("Day-0 welcomes use one Add your first product button and no Skool CTA", () => {
+  for (const key of ["free_d00", "pro_d00"] as const) {
+    const html = render(key);
+    assert.match(html, /Add your first product/);
+    assert.match(html, /\/dashboard\/products\/new/);
+    assert.doesNotMatch(html, /skool\.com/i);
+    assert.doesNotMatch(html, /beta\.vendl\.app/i);
+    assert.doesNotMatch(html, /Connect Square/i);
+    assert.doesNotMatch(html, /I'm in/i);
+  }
+});
+
+test("Day 3 Free email includes a tracked Skool join button", () => {
+  const html = render("free_d03");
+  assert.match(html, /Join the community on Skool/);
+  assert.match(html, /skool\.com/i);
+  assert.match(html, /Set up your payment options/);
+  assert.doesNotMatch(html, /I'm in/i);
 });
 
 test("Done-For-You sentence only shows when live", () => {
-  assert.doesNotMatch(render("pro_d00"), /Done-For-You/i);
-  assert.match(render("pro_d00", { dfyLive: true }), /Done-For-You/i);
+  assert.doesNotMatch(render("pro_d12"), /don't have time to build one/i);
+  assert.match(render("pro_d12", { dfyLive: true }), /don't have time to build one/i);
 });
 
 test("names are escaped", () => {

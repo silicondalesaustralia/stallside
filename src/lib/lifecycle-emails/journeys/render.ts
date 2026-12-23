@@ -29,6 +29,11 @@ export function ctaHref(path: string): string {
 function renderBlock(block: Block, email: JourneyEmail, input: RenderInput): string {
   if (typeof block === "string") return `<p>${inline(block, input)}</p>`;
   if ("button" in block) return email.cta ? ctaButton(ctaHref(email.cta.path), email.cta.label) : "";
+  if ("extraButtons" in block) {
+    return (email.extraCtas ?? [])
+      .map((cta) => ctaButton(ctaHref(cta.path), cta.label))
+      .join("");
+  }
   if ("dfy" in block) return input.dfyLive ? block.dfy.map((b) => renderBlock(b, email, input)).join("") : "";
   const tag = block.ordered ? "ol" : "ul";
   const items = block.list.map((item) => `<li style="margin:4px 0">${inline(item, input)}</li>`).join("");

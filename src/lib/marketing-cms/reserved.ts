@@ -50,6 +50,7 @@ const RESERVED_EXACT = new Set([
   "/cottage-food-laws",
   "/robots.txt",
   "/sitemap.xml",
+  "/llms.txt",
 ]);
 
 export function normalizeMarketingPath(raw: string): string {
