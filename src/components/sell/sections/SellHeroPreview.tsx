@@ -2,13 +2,17 @@ import Image from "next/image";
 import type { SellMarket } from "@/lib/sell";
 import { EXEMPLAR_SAMPLES } from "@/lib/sell/exemplar-samples";
 import { marketHeroImage } from "@/lib/sell/category-assets";
+import { getNewDemoStore } from "@/lib/sell/new-markets";
 
 export default function SellHeroPreview({ market }: { market: SellMarket }) {
-  const samples = EXEMPLAR_SAMPLES[market.slug] ?? [
-    market.example.productName,
-    market.example.productName,
-    market.example.productName,
-  ];
+  const newStore = getNewDemoStore(market.slug);
+  const samples = newStore
+    ? newStore.products.map((product) => `${product.name} · ${product.size}`)
+    : (EXEMPLAR_SAMPLES[market.slug] ?? [
+        market.example.productName,
+        market.example.productName,
+        market.example.productName,
+      ]);
   const img = marketHeroImage(market.slug, market.categoryId);
 
   return (

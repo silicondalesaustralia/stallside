@@ -1,0 +1,3252 @@
+{
+  "cut-flowers": {
+    "heroHeading": "Sell this week's cut flowers online. Take bouquet orders before you harvest.",
+    "heroBody": "Open a harvest-week shop for mixed bouquets, list stem counts and collection windows, then cost stems, foliage, wrap and arranging time before you set a price.",
+    "seoTitle": "Sell Cut flowers Online \u2014 Tools for Makers",
+    "seoDescription": "Sell cut flowers with Vendl. Create a shop, cost bouquet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your cut flowers collection its own shop",
+    "storefrontBody": "Show seasonal mixed bouquet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell this week's cut flowers online.",
+    "operationsBody": "Cut flowers sell on a harvest clock. Use order windows, stem counts and collection notes rather than open-ended stock.",
+    "steps": [
+      {
+        "title": "List the week's stems",
+        "description": "Publish bouquets with stem count, palette and a harvest date.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open a short order window",
+        "description": "Take pre-orders until the cut-off, then close the listing.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Harvest and condition",
+        "description": "Cut, condition and sleeve against the paid order list.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer collection or local drop",
+        "description": "State pickup times; ship only if you can keep stems cool.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Cost the next flush",
+        "description": "Recalculate when stem yield or wrap costs change.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I sell flowers that are only ready this week?",
+        "answer": "Open a pre-order with a harvest date and cut-off. Close it when the bucket count is spoken for.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I sell single stems or bouquets?",
+        "answer": "Bouquets are easier to cost and pack. List stem counts so buyers know the scale.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I offer farm pickup?",
+        "answer": "Yes. Put collection times on the product and mark orders ready when bouquets are sleeved.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a mixed bouquet?",
+        "answer": "Add stem, foliage, wrap and arranging labour, divide by saleable bouquets, then add packaging.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bouquet example. Yield is a count of saleable bouquets, not a dollar cost."
+  },
+  "dried-flowers": {
+    "heroHeading": "Sell dried flowers online. Keep bunches, wreath fillers and gift stems easy to order.",
+    "heroBody": "Dried florals keep longer than fresh cuts. List bunch sizes, hang-dry notes and shipping-safe packing, then cost stems, binding and packing time.",
+    "seoTitle": "Sell Dried flowers Online \u2014 Tools for Makers",
+    "seoDescription": "Sell dried flowers with Vendl. Create a shop, cost bunch batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your dried flowers collection its own shop",
+    "storefrontBody": "Show dried strawflower bunch with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell dried flowers online.",
+    "operationsBody": "Dried flowers are a shelf-stable batch product. Track bunch counts and note natural colour variation.",
+    "steps": [
+      {
+        "title": "Sort by variety and grade",
+        "description": "Separate filler, focal and dyed stems before you list.",
+        "featureId": "products"
+      },
+      {
+        "title": "Photograph true colour",
+        "description": "Dried colour shifts; show the bunch buyers will receive.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Set bunch quantities",
+        "description": "Stock counts work well because dried stems hold.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack crush-safe",
+        "description": "Sleeve heads and state that stems can shed a little in transit.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock after the next dry-down",
+        "description": "Open a new batch when the next hang is ready.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How long do dried flowers last?",
+        "answer": "Kept dry and out of direct sun, many bunches last months. Say that on the product page.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I ship dried bouquets?",
+        "answer": "Yes, with a crush-safe sleeve. Tell buyers some shedding is normal.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do I need a harvest window?",
+        "answer": "Usually no. Dried stock can stay listed until the bunch count runs out.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How should I price a bunch?",
+        "answer": "Cost dried stems, binding and packing labour, then add the mailer.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bunch example. Yield is a count of saleable bunches, not a dollar cost."
+  },
+  "houseplants": {
+    "heroHeading": "Sell houseplants online. Show pot size, care notes and what is actually rooted.",
+    "heroBody": "List each plant with pot size and light notes. Use stock counts for identical liners, or quantity one for a specimen plant.",
+    "seoTitle": "Sell Houseplants Online \u2014 Tools for Makers",
+    "seoDescription": "Sell houseplants with Vendl. Create a shop, cost plant batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your houseplants collection its own shop",
+    "storefrontBody": "Show rooted pothos in nursery pot with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell houseplants online.",
+    "operationsBody": "Houseplant shops mix repeatable liners with one-off specimens. Keep pot size and care notes on the listing.",
+    "steps": [
+      {
+        "title": "Photograph the actual plant",
+        "description": "Buyers want the pot, leaf count and any marks, not a stock photo.",
+        "featureId": "products"
+      },
+      {
+        "title": "State pot size and care",
+        "description": "Include nursery-pot diameter and a short light/water note.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Choose stock or one-off",
+        "description": "Identical rooted cuttings can share a quantity; specimen plants should be unique.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack for transit or pickup",
+        "description": "Sleeve the pot and say whether you ship or offer collection.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Update availability after watering rounds",
+        "description": "Mark sold plants out so a unique specimen cannot oversell.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell plants for local pickup only?",
+        "answer": "Yes. Limit fulfilment to collection if shipping live plants is not practical.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I list a one-off specimen?",
+        "answer": "Set stock to one and add photos of that exact plant.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What should a plant listing include?",
+        "answer": "Pot size, rooted or cutting status, light needs and how you hand over the plant.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a rooted cutting?",
+        "answer": "Add liner, pot, mix and potting labour, then packaging.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this plant example. Yield is a count of saleable plants, not a dollar cost."
+  },
+  "succulents": {
+    "heroHeading": "Sell succulents online. Price small pots, mixed trays and gift plants clearly.",
+    "heroBody": "Succulents suit batch potting. List pot size, variety or mixed tray, and whether plants are established.",
+    "seoTitle": "Sell Succulents Online \u2014 Tools for Makers",
+    "seoDescription": "Sell succulents with Vendl. Create a shop, cost plant batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your succulents collection its own shop",
+    "storefrontBody": "Show assorted succulent 6 cm pot with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell succulents online.",
+    "operationsBody": "Succulent sales work as a potted batch: count saleable plants, then list pot size and variety.",
+    "steps": [
+      {
+        "title": "Pot a consistent batch",
+        "description": "Use the same pot size so costing and photos stay comparable.",
+        "featureId": "products"
+      },
+      {
+        "title": "Label variety or mixed tray",
+        "description": "Say if the buyer chooses a variety or receives an assortment.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Set quantities after potting",
+        "description": "Count saleable plants after any that fail to establish.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack dry",
+        "description": "Water lightly before a hold, then pack so mix stays in the pot.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Offer pickup for mixed trays",
+        "description": "Trays travel less well than single pots.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell mixed succulent trays?",
+        "answer": "Yes. State the pot count and that varieties may vary.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should plants be rooted before sale?",
+        "answer": "List only plants that are established in the sale pot.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I stop overselling a tray?",
+        "answer": "Set the available quantity to the trays you actually potted.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a 6 cm succulent?",
+        "answer": "Add liner, pot, mix and potting labour, divide by saleable plants, then add the sleeve.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this plant example. Yield is a count of saleable plants, not a dollar cost."
+  },
+  "heirloom-seeds": {
+    "heroHeading": "Sell heirloom seeds online. Packets, variety notes and germination details in one shop.",
+    "heroBody": "Seed sellers need clear variety names, packet counts and sowing notes. Cost seed, packets, labelling and packing time.",
+    "seoTitle": "Sell Heirloom seeds Online \u2014 Tools for Makers",
+    "seoDescription": "Sell heirloom seeds with Vendl. Create a shop, cost packet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your heirloom seeds collection its own shop",
+    "storefrontBody": "Show tomato seed packet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell heirloom seeds online.",
+    "operationsBody": "Seed sales are packet inventory. Keep variety names, counts and lot notes consistent.",
+    "steps": [
+      {
+        "title": "Name the variety clearly",
+        "description": "Use the cultivar name, year saved if you track it, and packet seed count.",
+        "featureId": "products"
+      },
+      {
+        "title": "Add sowing notes",
+        "description": "Include sow depth, spacing and whether the variety is open-pollinated.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Pack dry and labelled",
+        "description": "Keep packets sealed and labelled before you list stock.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Set packet quantities",
+        "description": "Count filled packets, not the bulk seed jar.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock after the next clean-and-pack",
+        "description": "Open a new lot when the next harvest is packed.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What belongs on a seed listing?",
+        "answer": "Variety name, packet count, sowing notes and any lot or year you record.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell mixed seed collections?",
+        "answer": "Yes, if the listing names every variety in the collection.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle germination questions?",
+        "answer": "Share the sowing notes you use, and only quote a germination rate you have tested.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a packet?",
+        "answer": "Cost seed, packet, label and packing labour, then divide by saleable packets.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this packet example. Yield is a count of saleable packets, not a dollar cost."
+  },
+  "microgreens": {
+    "heroHeading": "Sell microgreens online. Take punnet orders for the next cut.",
+    "heroBody": "Microgreens are a short-cycle crop. Open orders against the next harvest, list cut day, and cost seed, trays and harvest labour.",
+    "seoTitle": "Sell Microgreens Online \u2014 Tools for Makers",
+    "seoDescription": "Sell microgreens with Vendl. Create a shop, cost punnet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your microgreens collection its own shop",
+    "storefrontBody": "Show pea shoot punnet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell microgreens online.",
+    "operationsBody": "Microgreens sell best as pre-orders tied to a cut day, not as long-lived stock.",
+    "steps": [
+      {
+        "title": "Plan trays for the cut day",
+        "description": "Sow only what you can harvest and pack.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open orders before harvest",
+        "description": "Take pre-orders with a cut-off the day before packing.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Harvest and pack cold",
+        "description": "Cut, weigh and punnet against the order list.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer a short collection window",
+        "description": "Microgreens wilt; keep pickup close to harvest.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Reset trays for the next cycle",
+        "description": "Close sold-out punnets and open the next sow.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How far ahead should I take microgreen orders?",
+        "answer": "Open the window after sowing and close it before harvest so you pack to the list.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can restaurants order recurring punnets?",
+        "answer": "Yes. Use a repeat order or subscription only if you can harvest that volume each cycle.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What should the listing say?",
+        "answer": "Variety, punnet weight, cut day and collection or delivery notes.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a punnet?",
+        "answer": "Add seed, medium, trays and harvest labour, divide by saleable punnets, then add packaging.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this punnet example. Yield is a count of saleable punnets, not a dollar cost."
+  },
+  "gourmet-mushrooms": {
+    "heroHeading": "Sell gourmet mushrooms online. List flush dates, punnet weights and pickup times.",
+    "heroBody": "Mushrooms fruit in flushes. Take orders against the next harvest, keep punnets cold, and cost substrate, spawn and harvest labour.",
+    "seoTitle": "Sell Gourmet mushrooms Online \u2014 Tools for Makers",
+    "seoDescription": "Sell gourmet mushrooms with Vendl. Create a shop, cost punnet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your gourmet mushrooms collection its own shop",
+    "storefrontBody": "Show oyster mushroom punnet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell gourmet mushrooms online.",
+    "operationsBody": "Gourmet mushrooms are a flush product. Sell against harvest weight and a short collection window.",
+    "steps": [
+      {
+        "title": "Watch the flush, then open orders",
+        "description": "List only when you can estimate saleable punnets.",
+        "featureId": "products"
+      },
+      {
+        "title": "Publish weight and harvest day",
+        "description": "Buyers need punnet weight and when it will be cut.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Harvest and chill",
+        "description": "Pack against paid orders and keep punnets cold.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer a short pickup window",
+        "description": "Same-day or next-morning collection keeps quality.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close the listing after the flush",
+        "description": "Do not leave a fruiting flush on open-ended stock.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I take mushroom orders before the flush?",
+        "answer": "Take pre-orders only if you can estimate yield; otherwise open sales when pins are reliable.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I sell by punnet or weight?",
+        "answer": "A stated punnet weight is easier for packing and costing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I ship fresh mushrooms?",
+        "answer": "Only if you can keep them cold in transit. Many growers start with pickup.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a punnet?",
+        "answer": "Add substrate, spawn, fruiting supplies and harvest labour, then packaging.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this punnet example. Yield is a count of saleable punnets, not a dollar cost."
+  },
+  "honey": {
+    "heroHeading": "Sell honey online. Jar sizes, floral notes and batch labels in one shop.",
+    "heroBody": "Honey is a labelled jar product. List floral source, jar weight and batch, then cost honey, jars and filling labour.",
+    "seoTitle": "Sell Honey Online \u2014 Tools for Makers",
+    "seoDescription": "Sell honey with Vendl. Create a shop, cost jar batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your honey collection its own shop",
+    "storefrontBody": "Show wildflower honey jar with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell honey online.",
+    "operationsBody": "Honey shops run on labelled jars. Keep batch, weight and floral notes consistent.",
+    "steps": [
+      {
+        "title": "Jar a single batch",
+        "description": "Fill, lid and label one floral batch before listing.",
+        "featureId": "products"
+      },
+      {
+        "title": "State weight and source",
+        "description": "Put net weight and floral notes on the product.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Set jar quantities",
+        "description": "Count filled jars, including any you hold back as samples.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack glass safely",
+        "description": "Use a divider or wrap so jars do not knock in transit.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Open the next batch separately",
+        "description": "A new floral source should be a new listing or option.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What should a honey listing include?",
+        "answer": "Net weight, floral notes, batch or harvest period, and storage advice.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell comb and jars together?",
+        "answer": "Yes, as separate products so costing and packing stay clear.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle crystallised honey?",
+        "answer": "Say that crystallising is natural and how to gently warm the jar.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a jar?",
+        "answer": "Add honey, jar, lid and filling labour, divide by saleable jars, then add the label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this jar example. Yield is a count of saleable jars, not a dollar cost."
+  },
+  "farm-eggs": {
+    "heroHeading": "Sell farm eggs online. Take dozen orders for collection day.",
+    "heroBody": "Egg sales work as a weekly collection list. Set dozen quantities, pickup times and any size notes, then cost feed, cartons and packing time.",
+    "seoTitle": "Sell Farm eggs Online \u2014 Tools for Makers",
+    "seoDescription": "Sell farm eggs with Vendl. Create a shop, cost dozen batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your farm eggs collection its own shop",
+    "storefrontBody": "Show dozen mixed farm eggs with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell farm eggs online.",
+    "operationsBody": "Farm eggs are a weekly collection product. Use dozen counts and a pickup window.",
+    "steps": [
+      {
+        "title": "Count the week's dozens",
+        "description": "List only the cartons you expect to pack.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open collection orders",
+        "description": "Take orders until the cut-off for collection day.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Pack and label cartons",
+        "description": "Pack against the paid list and keep eggs cool.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Run a pickup window",
+        "description": "State the collection place and time on the product.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when dozens are gone",
+        "description": "Stop sales when the carton count is reached.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell eggs for pickup only?",
+        "answer": "Yes. Many farm stands start with collection and add delivery later if they can keep eggs cool.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I sell by the half-dozen?",
+        "answer": "Offer the pack sizes you actually carton.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle a short week?",
+        "answer": "Lower the available dozens or close the window early.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a dozen?",
+        "answer": "Allocate feed, carton and packing labour, then add the carton cost if it is not already in the batch.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this dozen example. Yield is a count of saleable dozens, not a dollar cost."
+  },
+  "fresh-herbs": {
+    "heroHeading": "Sell fresh herbs online. Bunches, pots and weekly collection lists.",
+    "heroBody": "Herb bunches wilt quickly. Take orders for a harvest day, list bunch size, and cost seed, growing space and cutting labour.",
+    "seoTitle": "Sell Fresh herbs Online \u2014 Tools for Makers",
+    "seoDescription": "Sell fresh herbs with Vendl. Create a shop, cost bunch batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your fresh herbs collection its own shop",
+    "storefrontBody": "Show basil bunch with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell fresh herbs online.",
+    "operationsBody": "Fresh herbs need a harvest day and a short pickup window. Keep bunches and pots as separate listings.",
+    "steps": [
+      {
+        "title": "Choose bunch or pot",
+        "description": "List cut bunches and living pots as separate products.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open a harvest-day window",
+        "description": "Take orders until the cut-off for that pick.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Cut and band bunches",
+        "description": "Harvest against the order list and keep bunches cool.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer pickup the same day",
+        "description": "Same-day collection keeps leaves fresh.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Relist after the next flush",
+        "description": "Open the next window when plants recover.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell living herb pots?",
+        "answer": "Yes. Give pot size and care notes, and pack differently from cut bunches.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I sell mixed herb boxes?",
+        "answer": "Name the herbs included and the harvest day.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What if the basil is slow?",
+        "answer": "Lower quantities or move the harvest day before you take more orders.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bunch?",
+        "answer": "Add seed or cuttings, growing allocation and harvest labour, then the sleeve.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bunch example. Yield is a count of saleable bunches, not a dollar cost."
+  },
+  "salad-greens": {
+    "heroHeading": "Sell salad greens online. Washed bags, harvest days and collection lists.",
+    "heroBody": "Salad mix is a wash-and-pack crop. Take orders for a harvest day, state bag weight, and cost seed, beds and wash labour.",
+    "seoTitle": "Sell Salad greens Online \u2014 Tools for Makers",
+    "seoDescription": "Sell salad greens with Vendl. Create a shop, cost bag batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your salad greens collection its own shop",
+    "storefrontBody": "Show washed salad mix bag with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell salad greens online.",
+    "operationsBody": "Salad greens sell as weighed bags tied to a wash day, not as open-ended produce stock.",
+    "steps": [
+      {
+        "title": "Set bag weight",
+        "description": "Pick one bag size so washing and costing stay consistent.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open orders before wash day",
+        "description": "Close the window in time to harvest and wash.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Wash, dry and bag",
+        "description": "Pack against the paid list and keep bags cold.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Run a short collection window",
+        "description": "Greens wilt; keep pickup close to packing.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Reset after the next cut",
+        "description": "Open the next harvest when the bed is ready.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should salad mix be washed before sale?",
+        "answer": "Say clearly whether bags are washed and ready, or unwashed bunches.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I offer a weekly greens bag?",
+        "answer": "Yes, if you can harvest that mix each week.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle a weather delay?",
+        "answer": "Move the collection day and message buyers before you pack.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bag?",
+        "answer": "Add seed, bed allocation and harvest/wash labour, divide by saleable bags, then add the bag.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bag example. Yield is a count of saleable bags, not a dollar cost."
+  },
+  "tomatoes": {
+    "heroHeading": "Sell tomatoes online. Punnets, mixed boxes and harvest-week orders.",
+    "heroBody": "Tomato season is short. List punnet weight, variety notes and collection day, then cost plants, feed and picking labour.",
+    "seoTitle": "Sell Tomatoes Online \u2014 Tools for Makers",
+    "seoDescription": "Sell tomatoes with Vendl. Create a shop, cost punnet batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your tomatoes collection its own shop",
+    "storefrontBody": "Show mixed tomato punnet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell tomatoes online.",
+    "operationsBody": "Tomatoes sell in harvest weeks. Use punnet weights, grade notes and a collection day.",
+    "steps": [
+      {
+        "title": "Pick a sale unit",
+        "description": "Punnets or weighed boxes are easier than loose fruit.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open harvest-week orders",
+        "description": "Take orders while fruit is colouring, then close at the cut-off.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Pick and grade",
+        "description": "Pack saleable fruit only; keep seconds for a separate listing if you sell them.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer collection while fruit is firm",
+        "description": "State pickup times and whether fruit is ripe or firm.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when the flush ends",
+        "description": "Do not leave last week's tomatoes on sale.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell mixed heirloom boxes?",
+        "answer": "Yes. Say that colour and shape vary and give an approximate weight.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I take orders before fruit is ripe?",
+        "answer": "Pre-orders work if you can still change quantities after a weather check.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I sell cherry vs slicing tomatoes?",
+        "answer": "Use separate products or options so prices and pack sizes stay clear.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a punnet?",
+        "answer": "Allocate plants, feed and picking labour, divide by saleable punnets, then add the punnet.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this punnet example. Yield is a count of saleable punnets, not a dollar cost."
+  },
+  "berries": {
+    "heroHeading": "Sell berries online. Punnet orders for pick-your-day or packed fruit.",
+    "heroBody": "Berries bruise easily. Take punnet orders for a harvest morning, keep fruit cold, and cost beds, punnets and picking labour.",
+    "seoTitle": "Sell Berries Online \u2014 Tools for Makers",
+    "seoDescription": "Sell berries with Vendl. Create a shop, cost punnet batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your berries collection its own shop",
+    "storefrontBody": "Show strawberry punnet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell berries online.",
+    "operationsBody": "Berry sales are a harvest-morning product. Use punnet counts and same-day collection.",
+    "steps": [
+      {
+        "title": "Decide packed or pick-your-own",
+        "description": "Packed punnets and booked picking slots are different products.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open a short harvest window",
+        "description": "Berries do not wait; close orders the evening before.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Pick and chill",
+        "description": "Pack saleable fruit and keep punnets cold.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer same-day collection",
+        "description": "Same-day pickup is the usual first fulfilment.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when the row is finished",
+        "description": "Stop sales when punnet counts are gone.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell frozen berries later?",
+        "answer": "Yes, as a separate product with its own packing and price.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle rain on pick day?",
+        "answer": "Move collection and message buyers before they travel.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should punnets be a set weight?",
+        "answer": "A stated weight keeps costing and buyer expectations aligned.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a punnet?",
+        "answer": "Allocate bed costs, punnets and picking labour, then add the lid and label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this punnet example. Yield is a count of saleable punnets, not a dollar cost."
+  },
+  "pumpkins": {
+    "heroHeading": "Sell pumpkins online. Pie fruit, carving fruit and collection weekends.",
+    "heroBody": "Pumpkins store after curing. List size grades, collection weekends and whether fruit is for eating or carving.",
+    "seoTitle": "Sell Pumpkins Online \u2014 Tools for Makers",
+    "seoDescription": "Sell pumpkins with Vendl. Create a shop, cost pumpkin batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your pumpkins collection its own shop",
+    "storefrontBody": "Show pie pumpkin with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell pumpkins online.",
+    "operationsBody": "Pumpkins can be listed after curing. Grade by size and use, then sell against collection weekends.",
+    "steps": [
+      {
+        "title": "Cure, then grade",
+        "description": "List only cured fruit, grouped by size or use.",
+        "featureId": "products"
+      },
+      {
+        "title": "Separate pie and carving fruit",
+        "description": "Buyers need to know if a pumpkin is for cooking.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Open collection weekends",
+        "description": "Take orders for the weekends you will staff the stand.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Hold reserved fruit",
+        "description": "Set quantities to the graded pile, not the whole paddock.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when grades sell out",
+        "description": "Update counts after each collection weekend.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I take pumpkin orders before harvest?",
+        "answer": "Pre-orders work if you can still grade after curing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How should I price carving vs pie pumpkins?",
+        "answer": "Use separate products; carving fruit and eating fruit are different buys.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do I need to ship pumpkins?",
+        "answer": "Many stands start with collection because fruit is bulky.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a pumpkin?",
+        "answer": "Allocate seed, bed and curing labour across saleable fruit, then add the label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this pumpkin example. Yield is a count of saleable pumpkins, not a dollar cost."
+  },
+  "garlic": {
+    "heroHeading": "Sell garlic online. Cured bulbs, seed garlic and kitchen packs.",
+    "heroBody": "Garlic is a cured batch crop. Separate eating bulbs from seed garlic, list pack size, and cost growing, curing and packing labour.",
+    "seoTitle": "Sell Garlic Online \u2014 Tools for Makers",
+    "seoDescription": "Sell garlic with Vendl. Create a shop, cost pack batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your garlic collection its own shop",
+    "storefrontBody": "Show cured garlic bulb trio with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell garlic online.",
+    "operationsBody": "Garlic shops separate kitchen packs from seed garlic and sell cured, counted packs.",
+    "steps": [
+      {
+        "title": "Cure and trim",
+        "description": "List only cured, trimmed bulbs.",
+        "featureId": "products"
+      },
+      {
+        "title": "Split eating and seed garlic",
+        "description": "Seed garlic needs variety and bulb-size notes.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Pack consistent counts",
+        "description": "Trios or weighed bags are easier than mixed piles.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Set pack quantities",
+        "description": "Count finished packs after curing losses.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Hold seed garlic for planting season",
+        "description": "Open seed listings when growers actually plant.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell seed garlic and eating garlic together?",
+        "answer": "List them separately. Seed buyers need variety and bulb size.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How long does cured garlic keep?",
+        "answer": "Give a realistic storage note for your climate and cure.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I sell singles or packs?",
+        "answer": "Packs are easier to cost and post.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a pack?",
+        "answer": "Allocate growing and curing labour, divide by saleable packs, then add the bag and label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this pack example. Yield is a count of saleable packs, not a dollar cost."
+  },
+  "seedlings": {
+    "heroHeading": "Sell seedlings online. Punnets, variety labels and planting-week collection.",
+    "heroBody": "Seedlings have a short sale window. List variety, cell count and collection week, then cost seed, mix, punnets and pricking-out labour.",
+    "seoTitle": "Sell Seedlings Online \u2014 Tools for Makers",
+    "seoDescription": "Sell seedlings with Vendl. Create a shop, cost punnet batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your seedlings collection its own shop",
+    "storefrontBody": "Show tomato seedling punnet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell seedlings online.",
+    "operationsBody": "Seedling sales are timed to planting week. Label varieties and keep collection close to handover.",
+    "steps": [
+      {
+        "title": "Label every punnet",
+        "description": "Variety and sow date prevent mix-ups at collection.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open planting-week orders",
+        "description": "Take orders for the week plants are ready to go out.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Harden off before handover",
+        "description": "Say if plants are hardened and ready for the garden.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer collection while plants are compact",
+        "description": "Seedlings suffer if they sit in a hot car.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when punnets are spoken for",
+        "description": "Do not oversell a tray you have not pricked out.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell mixed seedling trays?",
+        "answer": "Yes, if the listing names the varieties and cell count.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What if a variety fails?",
+        "answer": "Offer a substitute or refund before collection; do not swap silently.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I ship seedlings?",
+        "answer": "Many growers start with collection because plants travel poorly.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a punnet?",
+        "answer": "Add seed, mix, punnet and pricking-out labour, then the sleeve.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this punnet example. Yield is a count of saleable punnets, not a dollar cost."
+  },
+  "hanging-baskets": {
+    "heroHeading": "Sell hanging baskets online. Seasonal plantings, collection days and care notes.",
+    "heroBody": "Baskets are bulky and seasonal. List diameter, plant mix and collection day, then cost plants, baskets and planting labour.",
+    "seoTitle": "Sell Hanging baskets Online \u2014 Tools for Makers",
+    "seoDescription": "Sell hanging baskets with Vendl. Create a shop, cost basket batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your hanging baskets collection its own shop",
+    "storefrontBody": "Show seasonal hanging basket with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell hanging baskets online.",
+    "operationsBody": "Hanging baskets sell as finished seasonal plantings with collection days and care notes.",
+    "steps": [
+      {
+        "title": "Plant a consistent size",
+        "description": "Use one basket diameter so photos and prices match.",
+        "featureId": "products"
+      },
+      {
+        "title": "Name the plant mix",
+        "description": "Say if buyers choose a colour theme or receive the seasonal mix.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Open collection-day orders",
+        "description": "Baskets are awkward to store once planted.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Add watering notes",
+        "description": "Give a short aftercare note for the first week.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when baskets are reserved",
+        "description": "Set quantity to finished baskets, not empty liners.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I take basket orders before planting?",
+        "answer": "Pre-orders work if you plant to the paid list.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do baskets ship well?",
+        "answer": "Most sellers start with collection because baskets are bulky and wet.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What should the listing include?",
+        "answer": "Diameter, plant mix, collection day and watering notes.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a basket?",
+        "answer": "Add plants, basket, liner, mix and planting labour, then the carry sleeve.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this basket example. Yield is a count of saleable baskets, not a dollar cost."
+  },
+  "orchard-fruit": {
+    "heroHeading": "Sell orchard fruit online. Bags, mixed boxes and harvest-week collection.",
+    "heroBody": "Orchard fruit sells in harvest weeks. List variety, bag weight and collection day, then cost orchard allocation, bags and picking labour.",
+    "seoTitle": "Sell Orchard fruit Online \u2014 Tools for Makers",
+    "seoDescription": "Sell orchard fruit with Vendl. Create a shop, cost bag batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your orchard fruit collection its own shop",
+    "storefrontBody": "Show eating apple bag with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell orchard fruit online.",
+    "operationsBody": "Orchard fruit is a harvest-week bag or box. Grade, weigh and sell against collection days.",
+    "steps": [
+      {
+        "title": "Pick and grade",
+        "description": "List saleable fruit only, by variety or mixed bag.",
+        "featureId": "products"
+      },
+      {
+        "title": "Set bag weight",
+        "description": "A stated weight keeps costing and packing consistent.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Open harvest-week orders",
+        "description": "Take orders while fruit is ready, then close at the cut-off.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer collection from the orchard or stand",
+        "description": "State pickup times and whether fruit is eating-ripe.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when bags are packed",
+        "description": "Update quantities after each pick.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell mixed orchard boxes?",
+        "answer": "Yes. Name the fruit and give an approximate weight.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should seconds be listed separately?",
+        "answer": "Yes, with a clear grade note and a different price.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle a short crop?",
+        "answer": "Lower bag quantities rather than substituting varieties without saying so.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bag?",
+        "answer": "Allocate orchard costs and picking labour, divide by saleable bags, then add the bag.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bag example. Yield is a count of saleable bags, not a dollar cost."
+  },
+  "vegetable-boxes": {
+    "heroHeading": "Sell vegetable boxes online. Weekly contents, collection points and cut-offs.",
+    "heroBody": "A veg box is a mixed harvest product. Publish the week's contents, take orders to a cut-off, and cost produce, packing and box labour.",
+    "seoTitle": "Sell Vegetable boxes Online \u2014 Tools for Makers",
+    "seoDescription": "Sell vegetable boxes with Vendl. Create a shop, cost box batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your vegetable boxes collection its own shop",
+    "storefrontBody": "Show weekly mixed vegetable box with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell vegetable boxes online.",
+    "operationsBody": "Vegetable boxes are a weekly mixed product. Contents, cut-off and collection point matter more than a static catalogue.",
+    "steps": [
+      {
+        "title": "Draft the week's contents",
+        "description": "List the vegetables you can actually pack that week.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open orders to a cut-off",
+        "description": "Close in time to harvest and pack.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Pack to the paid list",
+        "description": "Keep substitutions visible if a crop fails.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer collection points or a drop",
+        "description": "State where and when boxes can be collected.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Reset for the next week",
+        "description": "Publish a new contents list rather than leaving last week's box live.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can box contents change each week?",
+        "answer": "Yes. Publish the week\u2019s list and say that contents follow the harvest.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do subscriptions fit?",
+        "answer": "Use a repeat box only if you can pack that volume each week.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What if a crop fails?",
+        "answer": "Substitute a similar vegetable and say so on the collection note.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a box?",
+        "answer": "Add the week's produce, packing and labour, divide by saleable boxes, then add the liner.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this box example. Yield is a count of saleable boxes, not a dollar cost."
+  },
+  "flower-bouquets": {
+    "heroHeading": "Sell flower bouquets online. Hand-tied styles, order cut-offs and collection slots.",
+    "heroBody": "Bouquet florists sell designed work, not just stems. List style, size and collection slot, then cost focal stems, foliage, wrap and tying time.",
+    "seoTitle": "Sell Flower bouquets Online \u2014 Tools for Makers",
+    "seoDescription": "Sell flower bouquets with Vendl. Create a shop, cost bouquet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your flower bouquets collection its own shop",
+    "storefrontBody": "Show hand-tied seasonal bouquet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell flower bouquets online.",
+    "operationsBody": "Bouquet shops sell designed sizes with cut-offs and handover slots. Cost each size on its own.",
+    "steps": [
+      {
+        "title": "Define bouquet sizes",
+        "description": "Petite, hand-tied and statement sizes keep pricing clear.",
+        "featureId": "products"
+      },
+      {
+        "title": "Take orders to a cut-off",
+        "description": "Close in time to condition stems and tie.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Collect a delivery or pickup slot",
+        "description": "Bouquets need a handover time, not an open basket.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Photograph the style, not a promise of identical stems",
+        "description": "Seasonal flowers change; show the style and palette.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Cost each size separately",
+        "description": "A statement bouquet is not a scaled-up petite.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can customers choose exact flowers?",
+        "answer": "Offer the choices you can source that week, or sell a seasonal palette.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do I need delivery slots?",
+        "answer": "Collection slots are enough to start; add delivery only if you can keep bouquets cool.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How far ahead can people order?",
+        "answer": "Take orders as far ahead as you can still source stems.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bouquet?",
+        "answer": "Add focal stems, foliage, wrap and tying labour, then packaging.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bouquet example. Yield is a count of saleable bouquets, not a dollar cost."
+  },
+  "zines": {
+    "heroHeading": "Sell zines online. Small print runs, issue numbers and mail-ready copies.",
+    "heroBody": "Zines are short-run print. List issue, page count and print method, then cost paper, print, binding and packing labour.",
+    "seoTitle": "Sell Zines Online \u2014 Tools for Makers",
+    "seoDescription": "Sell zines with Vendl. Create a shop, cost zine batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your zines collection its own shop",
+    "storefrontBody": "Show risograph photo zine with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell zines online.",
+    "operationsBody": "Zine shops sell counted print runs. Issue number, page count and packing notes belong on the listing.",
+    "steps": [
+      {
+        "title": "Finish the issue",
+        "description": "Lock page count, cover and print method before you list.",
+        "featureId": "products"
+      },
+      {
+        "title": "Print a counted run",
+        "description": "Stock the copies you actually printed, minus proofs.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Photograph the real print",
+        "description": "Show paper, binding and any colour shift.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack flat",
+        "description": "Use a sleeve so corners survive the post.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Open the next issue separately",
+        "description": "Keep issue numbers as distinct products.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I take pre-orders before printing?",
+        "answer": "Yes, if you can still print to the paid count.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should digital and print zines share a listing?",
+        "answer": "No. Print stock and digital files are different products.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I sell back issues?",
+        "answer": "Keep each issue as its own product with its remaining count.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a zine?",
+        "answer": "Add paper, print, binding and packing labour, divide by saleable copies, then add the mailer.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this zine example. Yield is a count of saleable zines, not a dollar cost."
+  },
+  "comics": {
+    "heroHeading": "Sell comics online. Issues, collected editions and bagged copies.",
+    "heroBody": "Indie comics need issue numbers, print counts and protective packing. Cost the print run, bags and packing labour.",
+    "seoTitle": "Sell Comics Online \u2014 Tools for Makers",
+    "seoDescription": "Sell comics with Vendl. Create a shop, cost comic batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your comics collection its own shop",
+    "storefrontBody": "Show independent comic issue with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell comics online.",
+    "operationsBody": "Comic shops sell numbered issues and collected editions as separate products with counted stock.",
+    "steps": [
+      {
+        "title": "List by issue",
+        "description": "Give issue number, page count and whether the copy is bagged.",
+        "featureId": "products"
+      },
+      {
+        "title": "Count the print run",
+        "description": "Stock finished copies, not the printer's estimate.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Offer collected editions separately",
+        "description": "A trade paperback is a different product from a single issue.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack with a board",
+        "description": "Comics need a stiff mailer.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock reprints as a new batch",
+        "description": "Note if a reprint differs from the first print.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell digital comics too?",
+        "answer": "Yes, as a separate product from printed copies.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle variants?",
+        "answer": "Use options or separate products for cover variants.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do I need to bag every comic?",
+        "answer": "Say whether copies ship bagged and boarded.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost an issue?",
+        "answer": "Allocate the print run, bags and packing labour, then add the mailer.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this comic example. Yield is a count of saleable comics, not a dollar cost."
+  },
+  "photography-prints": {
+    "heroHeading": "Sell photography prints online. Sizes, editions and signed copies.",
+    "heroBody": "Photo prints sell by size and edition. List paper, dimensions and whether a print is signed, then cost paper, ink and finishing labour.",
+    "seoTitle": "Sell Photography prints Online \u2014 Tools for Makers",
+    "seoDescription": "Sell photography prints with Vendl. Create a shop, cost print batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your photography prints collection its own shop",
+    "storefrontBody": "Show signed photographic print with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell photography prints online.",
+    "operationsBody": "Photography print shops sell sized, finished prints with clear paper notes and rigid packing.",
+    "steps": [
+      {
+        "title": "Define sizes",
+        "description": "Keep each size as an option or product with its own price.",
+        "featureId": "products"
+      },
+      {
+        "title": "State paper and finish",
+        "description": "Matte, lustre and fibre papers are different products to buyers.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Number limited editions",
+        "description": "If you edition a print, show the remaining count.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack rigid",
+        "description": "Prints need a stiff mailer, not a folded envelope.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Update stock after a signing session",
+        "description": "Signed copies can be a separate listing.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell open editions and limited editions?",
+        "answer": "Yes. Keep edition notes and remaining counts on the listing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should framed prints be separate?",
+        "answer": "Yes. Framing changes cost, packing and price.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I show colour accurately?",
+        "answer": "Photograph the print in even light and name the paper.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a print?",
+        "answer": "Add paper, ink, finishing and packing labour, then the rigid mailer.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this print example. Yield is a count of saleable prints, not a dollar cost."
+  },
+  "calligraphy": {
+    "heroHeading": "Sell calligraphy online. Place cards, quotes and commissioned lettering.",
+    "heroBody": "Calligraphy is often personalised. Collect the text you can letter, state lead time, and cost paper, ink and writing time.",
+    "seoTitle": "Sell Calligraphy Online \u2014 Tools for Makers",
+    "seoDescription": "Sell calligraphy with Vendl. Create a shop, cost set batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your calligraphy collection its own shop",
+    "storefrontBody": "Show custom name place card set with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell calligraphy online.",
+    "operationsBody": "Calligraphy shops take personalised text, state lead times and cost writing labour.",
+    "steps": [
+      {
+        "title": "Define what text you accept",
+        "description": "Limit character counts and scripts you actually offer.",
+        "featureId": "products"
+      },
+      {
+        "title": "Collect names or quotes at order",
+        "description": "Use product options and order notes.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "State lead time",
+        "description": "Lettering is slower than printing; publish a realistic turnaround.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack flat and rigid",
+        "description": "Finished pieces crease easily.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Cost setup plus pieces",
+        "description": "Charge for the writing time, not only the card stock.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What text can customers submit?",
+        "answer": "Only the scripts, lengths and languages you offer.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a set of place cards?",
+        "answer": "Cost paper, ink and writing time per set, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell ready-made quotes?",
+        "answer": "Yes, as stock products separate from commissions.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How are proofs handled?",
+        "answer": "Say whether you send a photo proof before finishing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this set example. Yield is a count of saleable sets, not a dollar cost."
+  },
+  "handmade-journals": {
+    "heroHeading": "Sell handmade journals online. Bindings, paper choices and made-to-order books.",
+    "heroBody": "Handmade journals are labour pieces. List binding style, page count and cover, then cost paper, cover materials and binding time.",
+    "seoTitle": "Sell Handmade journals Online \u2014 Tools for Makers",
+    "seoDescription": "Sell handmade journals with Vendl. Create a shop, cost journal batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your handmade journals collection its own shop",
+    "storefrontBody": "Show coptic-bound journal with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell handmade journals online.",
+    "operationsBody": "Journal makers sell bound books with clear binding, paper and lead-time notes.",
+    "steps": [
+      {
+        "title": "Name the binding",
+        "description": "Coptic, long-stitch and case binding are different products.",
+        "featureId": "products"
+      },
+      {
+        "title": "State page count and paper",
+        "description": "Buyers compare journals by pages and paper weight.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Choose stock or made-to-order",
+        "description": "Finished books can sit in stock; custom covers need a lead time.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Photograph the spine and open spread",
+        "description": "Show the binding, not only the cover.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack the corners",
+        "description": "Journals need corner protection in the post.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I offer custom covers?",
+        "answer": "Yes, with a lead time and the cover options you actually stock.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a one-off binding?",
+        "answer": "Cost paper, cover and binding hours for that journal.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should refills be a separate product?",
+        "answer": "Yes, if you sell refill inserts.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a journal?",
+        "answer": "Add paper, cover materials and binding labour, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this journal example. Yield is a count of saleable journals, not a dollar cost."
+  },
+  "washi-tape": {
+    "heroHeading": "Sell washi tape online. Rolls, sets and illustrated repeats.",
+    "heroBody": "Washi tape sells as rolls or sets. List width, length and design, then cost printed stock, cores and packing labour.",
+    "seoTitle": "Sell Washi tape Online \u2014 Tools for Makers",
+    "seoDescription": "Sell washi tape with Vendl. Create a shop, cost roll batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your washi tape collection its own shop",
+    "storefrontBody": "Show illustrated washi tape roll with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell washi tape online.",
+    "operationsBody": "Washi tape shops sell labelled rolls and sets with width, length and design notes.",
+    "steps": [
+      {
+        "title": "State width and length",
+        "description": "Buyers compare rolls by millimetres and metres.",
+        "featureId": "products"
+      },
+      {
+        "title": "Sell singles or sets",
+        "description": "A themed set is a different product from one roll.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Photograph the repeat",
+        "description": "Show the pattern repeat, not only the roll face.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Stock finished rolls",
+        "description": "Count labelled rolls ready to post.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack so rolls do not crush",
+        "description": "A sleeve keeps the edge clean.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell sample strips?",
+        "answer": "Yes, as a low-price product separate from full rolls.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I list a set?",
+        "answer": "Name every design in the set.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do rolls need a core size note?",
+        "answer": "Width and length matter more; add core size if buyers rewind.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a roll?",
+        "answer": "Add printed stock, core, label and packing labour, then the sleeve.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this roll example. Yield is a count of saleable rolls, not a dollar cost."
+  },
+  "wax-seals": {
+    "heroHeading": "Sell wax seals online. Stamps, wax beads and invitation finishing.",
+    "heroBody": "Wax seal shops sell stamps and wax. Keep those products separate, list motif and size, and cost the stamp head, handle and finishing labour.",
+    "seoTitle": "Sell Wax seals Online \u2014 Tools for Makers",
+    "seoDescription": "Sell wax seals with Vendl. Create a shop, cost stamp batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your wax seals collection its own shop",
+    "storefrontBody": "Show custom wax seal stamp with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell wax seals online.",
+    "operationsBody": "Wax seal sellers list stamps and wax separately, with impression photos and packing notes.",
+    "steps": [
+      {
+        "title": "Separate stamps and wax",
+        "description": "A stamp is not the same product as a bag of beads.",
+        "featureId": "products"
+      },
+      {
+        "title": "Show the impression",
+        "description": "Photograph a finished seal, not only the metal head.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Offer custom motifs with a lead time",
+        "description": "Personalised stamps need artwork approval notes.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack the stamp face",
+        "description": "Protect the engraved face in a pouch.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock wax by colour",
+        "description": "Wax beads sell by colour and weight.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell a stamp and wax as a kit?",
+        "answer": "Yes, as a bundle with both items named.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do custom stamps work?",
+        "answer": "Collect the motif, state lead time and show a proof if you offer one.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What wax quantity should I list?",
+        "answer": "Give bead weight or stick count.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a stamp?",
+        "answer": "Add head, handle and finishing labour, then the box.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this stamp example. Yield is a count of saleable stamps, not a dollar cost."
+  },
+  "embroidered-patches": {
+    "heroHeading": "Sell embroidered patches online. Merrowed edges, iron-on backs and small runs.",
+    "heroBody": "Patches sell by size, backing and run. List dimensions and attachment, then cost blanks, thread, backing and finishing labour.",
+    "seoTitle": "Sell Embroidered patches Online \u2014 Tools for Makers",
+    "seoDescription": "Sell embroidered patches with Vendl. Create a shop, cost patch batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your embroidered patches collection its own shop",
+    "storefrontBody": "Show embroidered logo patch with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell embroidered patches online.",
+    "operationsBody": "Patch shops sell finished embroidered pieces with size, backing and run notes.",
+    "steps": [
+      {
+        "title": "State size and backing",
+        "description": "Iron-on, sew-on and velcro are different products.",
+        "featureId": "products"
+      },
+      {
+        "title": "Show stitch coverage",
+        "description": "A photo of the real patch beats a flat mockup.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Count finished patches",
+        "description": "Stock only finished, inspected patches.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer custom runs with a minimum",
+        "description": "Say the minimum quantity for a custom design.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack on a card",
+        "description": "A backing card keeps the patch flat.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I take custom patch orders?",
+        "answer": "Yes, with a minimum, lead time and the artwork you can stitch.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I sell leftover stock from a run?",
+        "answer": "List remaining patches with the original design.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should iron-on and sew-on share a price?",
+        "answer": "Only if the backing cost is the same; otherwise use options.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a patch?",
+        "answer": "Add blanks, thread, backing and finishing labour, then the card.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this patch example. Yield is a count of saleable patches, not a dollar cost."
+  },
+  "beef-jerky": {
+    "heroHeading": "Sell beef jerky online. Flavours, bag weights and batch dates.",
+    "heroBody": "Jerky is a weighed, labelled bag. List flavour, net weight and batch, then cost meat, marinade and drying labour.",
+    "seoTitle": "Sell Beef jerky Online \u2014 Tools for Makers",
+    "seoDescription": "Sell beef jerky with Vendl. Create a shop, cost bag batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your beef jerky collection its own shop",
+    "storefrontBody": "Show original beef jerky bag with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell beef jerky online.",
+    "operationsBody": "Jerky shops sell labelled bags from a dried batch. Weight, flavour and storage notes matter.",
+    "steps": [
+      {
+        "title": "Dry a counted batch",
+        "description": "Weigh saleable jerky after drying loss.",
+        "featureId": "products"
+      },
+      {
+        "title": "Label flavour and weight",
+        "description": "Each bag needs flavour, net weight and batch.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Set bag quantities",
+        "description": "Count packed bags, not wet meat weight.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack moisture-safe",
+        "description": "Use a sealed bag and say how to store it.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Open the next flavour separately",
+        "description": "Keep flavours as options or products.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What belongs on a jerky listing?",
+        "answer": "Flavour, net weight, ingredients and storage.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell mixed flavour packs?",
+        "answer": "Yes, if every flavour in the pack is named.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle a short dry?",
+        "answer": "Lower bag counts rather than packing underweight bags.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bag?",
+        "answer": "Add meat, marinade and drying labour, divide by saleable bags, then add the bag.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bag example. Yield is a count of saleable bags, not a dollar cost."
+  },
+  "salsa": {
+    "heroHeading": "Sell salsa online. Jar sizes, heat levels and batch labels.",
+    "heroBody": "Salsa is a jarred batch. List heat, jar weight and whether it needs refrigeration, then cost produce, jars and cooking labour.",
+    "seoTitle": "Sell Salsa Online \u2014 Tools for Makers",
+    "seoDescription": "Sell salsa with Vendl. Create a shop, cost jar batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your salsa collection its own shop",
+    "storefrontBody": "Show roasted tomato salsa jar with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell salsa online.",
+    "operationsBody": "Salsa shops sell labelled jars with heat, weight and storage notes.",
+    "steps": [
+      {
+        "title": "Cook and jar one batch",
+        "description": "Fill, lid and label before listing.",
+        "featureId": "products"
+      },
+      {
+        "title": "State heat and storage",
+        "description": "Mild, hot and fridge vs shelf notes belong on the product.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Count filled jars",
+        "description": "Stock saleable jars after any failed seals.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack glass safely",
+        "description": "Use dividers for shipping.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Open the next batch as a restock",
+        "description": "Keep batch dates consistent.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does salsa need refrigeration?",
+        "answer": "Say what is true for your recipe and process.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell mixed heat packs?",
+        "answer": "Yes, if each jar's heat is labelled.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle seasonal tomatoes?",
+        "answer": "Note when a batch uses a particular harvest.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a jar?",
+        "answer": "Add produce, jar, lid and cooking labour, then the label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this jar example. Yield is a count of saleable jars, not a dollar cost."
+  },
+  "maple-syrup": {
+    "heroHeading": "Sell maple syrup online. Grades, bottle sizes and seasonal batches.",
+    "heroBody": "Maple syrup sells by grade and bottle size. List volume, grade and season, then cost syrup, bottles and filling labour.",
+    "seoTitle": "Sell Maple syrup Online \u2014 Tools for Makers",
+    "seoDescription": "Sell maple syrup with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your maple syrup collection its own shop",
+    "storefrontBody": "Show amber maple syrup bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell maple syrup online.",
+    "operationsBody": "Maple syrup shops sell graded, labelled bottles from a seasonal batch.",
+    "steps": [
+      {
+        "title": "Bottle one grade at a time",
+        "description": "Keep grades as separate products or options.",
+        "featureId": "products"
+      },
+      {
+        "title": "State volume",
+        "description": "Use millilitres or fluid ounces consistently.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Count filled bottles",
+        "description": "Stock sealed, labelled bottles.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack glass or tins safely",
+        "description": "Syrup bottles need padding.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Open the next season separately",
+        "description": "A new season can be a new batch note.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How should I describe grade?",
+        "answer": "Use the grade name you actually packed.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell gift tins?",
+        "answer": "Yes, as a separate product with its own packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Does syrup need refrigeration after opening?",
+        "answer": "Give the storage note that matches your label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bottle?",
+        "answer": "Add syrup, bottle, cap and filling labour, then the label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bottle example. Yield is a count of saleable bottles, not a dollar cost."
+  },
+  "kimchi": {
+    "heroHeading": "Sell kimchi online. Ferment dates, jar sizes and fridge-ready batches.",
+    "heroBody": "Kimchi is a live ferment. List jar weight, ferment date and fridge notes, then cost vegetables, jars and packing labour.",
+    "seoTitle": "Sell Kimchi Online \u2014 Tools for Makers",
+    "seoDescription": "Sell kimchi with Vendl. Create a shop, cost jar batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your kimchi collection its own shop",
+    "storefrontBody": "Show napa kimchi jar with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell kimchi online.",
+    "operationsBody": "Kimchi shops sell dated, refrigerated jars from a finished ferment.",
+    "steps": [
+      {
+        "title": "Ferment a counted batch",
+        "description": "Jar only what has finished the ferment you intend to sell.",
+        "featureId": "products"
+      },
+      {
+        "title": "Date every jar",
+        "description": "Buyers need pack or ferment date.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Keep jars cold",
+        "description": "Say that kimchi ships or collects cold if that is your process.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Count saleable jars",
+        "description": "Exclude jars that did not ferment cleanly.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Open the next ferment separately",
+        "description": "A new batch can taste different; say so.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Does kimchi need to stay cold?",
+        "answer": "Yes for most fresh ferments. Put that on the listing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell vegan kimchi?",
+        "answer": "Yes, with the ingredient list that matches the jar.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle a lively ferment in transit?",
+        "answer": "Use a lid that can vent or sell collection-only.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a jar?",
+        "answer": "Add vegetables, seasoning, jar and packing labour, then the label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this jar example. Yield is a count of saleable jars, not a dollar cost."
+  },
+  "bagels": {
+    "heroHeading": "Sell bagels online. Pre-order packs, bake days and collection times.",
+    "heroBody": "Bagels are a bake-day product. Take pack orders to a cut-off, list flavours, and cost dough, toppings and bake labour.",
+    "seoTitle": "Sell Bagels Online \u2014 Tools for Makers",
+    "seoDescription": "Sell bagels with Vendl. Create a shop, cost pack batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your bagels collection its own shop",
+    "storefrontBody": "Show sesame bagel four-pack with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell bagels online.",
+    "operationsBody": "Bagel shops take bake-day pre-orders for counted packs and same-day collection.",
+    "steps": [
+      {
+        "title": "Set pack size",
+        "description": "Four-packs or six-packs keep orders simple.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open bake-day pre-orders",
+        "description": "Close in time to mix, boil and bake.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "List toppings",
+        "description": "Plain, sesame and seeded can be options.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Bake and pack",
+        "description": "Pack against the paid list.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Collect the same day",
+        "description": "Bagels are best on bake day.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell frozen bagels?",
+        "answer": "Yes, as a separate product with storage notes.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I limit bake-day capacity?",
+        "answer": "Set pack quantities to what the oven can finish.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should cream cheese be a separate product?",
+        "answer": "Yes, if you sell it.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a pack?",
+        "answer": "Add dough, toppings and bake labour, divide by packs, then add the bag.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this pack example. Yield is a count of saleable packs, not a dollar cost."
+  },
+  "pretzels": {
+    "heroHeading": "Sell pretzels online. Soft packs, bake days and market collection.",
+    "heroBody": "Pretzels sell as bake-day packs. List pack size, salt style and collection time, then cost dough, finish and bake labour.",
+    "seoTitle": "Sell Pretzels Online \u2014 Tools for Makers",
+    "seoDescription": "Sell pretzels with Vendl. Create a shop, cost pack batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your pretzels collection its own shop",
+    "storefrontBody": "Show soft pretzel four-pack with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell pretzels online.",
+    "operationsBody": "Pretzel shops sell counted bake-day packs with finish and collection notes.",
+    "steps": [
+      {
+        "title": "Choose soft or shelf-stable",
+        "description": "Soft pretzels and hard pretzels need different listings.",
+        "featureId": "products"
+      },
+      {
+        "title": "Open bake-day orders",
+        "description": "Take packs to a cut-off.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Finish with salt or seeds",
+        "description": "Name the finish on the product.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack warm or cooled as you intend",
+        "description": "Say if pretzels are for same-day eating.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Close when packs are gone",
+        "description": "Match quantity to oven capacity.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell pretzel kits?",
+        "answer": "Yes, as a separate product from baked packs.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I sell at markets and online?",
+        "answer": "Use the same pack product and QR checkout at the stall.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do soft pretzels ship well?",
+        "answer": "Same-day collection is the usual start.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a pack?",
+        "answer": "Add dough, finish and bake labour, then the bag.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this pack example. Yield is a count of saleable packs, not a dollar cost."
+  },
+  "cold-brew": {
+    "heroHeading": "Sell cold brew online. Bottles, concentrate and collection days.",
+    "heroBody": "Cold brew is a bottled batch. List volume, strength and fridge notes, then cost coffee, bottles and brew labour.",
+    "seoTitle": "Sell Cold brew Online \u2014 Tools for Makers",
+    "seoDescription": "Sell cold brew with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your cold brew collection its own shop",
+    "storefrontBody": "Show cold brew bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell cold brew online.",
+    "operationsBody": "Cold brew shops sell labelled, refrigerated bottles from a counted brew.",
+    "steps": [
+      {
+        "title": "Brew and bottle one batch",
+        "description": "Label volume and whether it is concentrate.",
+        "featureId": "products"
+      },
+      {
+        "title": "Keep bottles cold",
+        "description": "Say fridge storage on the listing.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Count sealed bottles",
+        "description": "Stock only sealed bottles.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Offer collection while cold",
+        "description": "A short pickup window keeps quality.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock the next brew separately",
+        "description": "A new brew is a new batch.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Is this concentrate or ready to drink?",
+        "answer": "Say which, and give a dilution note for concentrate.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell growlers?",
+        "answer": "Yes, as a separate size with its own price.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How long does a bottle keep?",
+        "answer": "Give the fridge life you actually use.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bottle?",
+        "answer": "Add coffee, bottle, cap and brew labour, then the label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bottle example. Yield is a count of saleable bottles, not a dollar cost."
+  },
+  "dog-cakes": {
+    "heroHeading": "Sell dog cakes online. Birthday sizes, pickup dates and ingredient notes.",
+    "heroBody": "Dog cakes are occasion bakes. List size, flavour and pickup date, then cost dog-safe ingredients, icing and bake labour.",
+    "seoTitle": "Sell Dog cakes Online \u2014 Tools for Makers",
+    "seoDescription": "Sell dog cakes with Vendl. Create a shop, cost cake batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your dog cakes collection its own shop",
+    "storefrontBody": "Show peanut butter dog birthday cake with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell dog cakes online.",
+    "operationsBody": "Dog cake shops take dated occasion orders with size, flavour and ingredient notes.",
+    "steps": [
+      {
+        "title": "Define sizes",
+        "description": "Small and large cakes keep pricing clear.",
+        "featureId": "products"
+      },
+      {
+        "title": "Take orders to a pickup date",
+        "description": "Occasion cakes need a date, not open stock.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Collect the pet name if you pipe it",
+        "description": "Use order notes for short names.",
+        "featureId": "stock"
+      },
+      {
+        "title": "List ingredients",
+        "description": "Buyers need to know what is in the cake.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack for collection",
+        "description": "A cake box and pickup time finish the order.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can customers order a name on the cake?",
+        "answer": "Yes, if you offer piping and set a character limit.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How far ahead should orders close?",
+        "answer": "Close in time to bake and decorate for the pickup date.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I list ingredients?",
+        "answer": "Yes. Pet owners need the ingredient list.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a dog cake?",
+        "answer": "Add ingredients, icing and bake/decorate labour, then the box.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this cake example. Yield is a count of saleable cakes, not a dollar cost."
+  },
+  "beard-oil": {
+    "heroHeading": "Sell beard oil online. Scents, bottle sizes and restock batches.",
+    "heroBody": "Beard oil is a filled bottle. List scent, volume and ingredients, then cost oils, fragrance and filling labour.",
+    "seoTitle": "Sell Beard oil Online \u2014 Tools for Makers",
+    "seoDescription": "Sell beard oil with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your beard oil collection its own shop",
+    "storefrontBody": "Show cedar beard oil bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell beard oil online.",
+    "operationsBody": "Beard oil shops sell labelled bottles with scent, volume and ingredient notes.",
+    "steps": [
+      {
+        "title": "Blend and fill one batch",
+        "description": "Fill, cap and label before listing.",
+        "featureId": "products"
+      },
+      {
+        "title": "Name the scent",
+        "description": "Keep scents as options or products.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "List ingredients",
+        "description": "Buyers compare oils by the ingredient list.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Count filled bottles",
+        "description": "Stock labelled bottles only.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock by scent",
+        "description": "A new blend is a new batch.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What should the listing include?",
+        "answer": "Volume, scent, ingredients and how to use the oil.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell unscented oil?",
+        "answer": "Yes, as its own product.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I handle scent options?",
+        "answer": "Use options if bottle size and price stay the same.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bottle?",
+        "answer": "Add oils, fragrance and filling labour, then the bottle and label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bottle example. Yield is a count of saleable bottles, not a dollar cost."
+  },
+  "essential-oils": {
+    "heroHeading": "Sell essential oils online. Single oils, blends and bottle sizes.",
+    "heroBody": "Essential oil shops sell labelled bottles. List botanical name, volume and whether the oil is diluted, then cost oil, bottles and filling labour.",
+    "seoTitle": "Sell Essential oils Online \u2014 Tools for Makers",
+    "seoDescription": "Sell essential oils with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your essential oils collection its own shop",
+    "storefrontBody": "Show lavender essential oil bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell essential oils online.",
+    "operationsBody": "Essential oil shops sell labelled bottles with botanical name, volume and dilution notes.",
+    "steps": [
+      {
+        "title": "Name the botanical",
+        "description": "Use the common and botanical name.",
+        "featureId": "products"
+      },
+      {
+        "title": "State dilution",
+        "description": "Say if the bottle is neat oil or a blend in a carrier.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Fill and label",
+        "description": "Include volume and batch.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Count filled bottles",
+        "description": "Stock sealed bottles.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Keep blends as separate products",
+        "description": "A blend is not the same as a single oil.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should blends and single oils share a listing?",
+        "answer": "No. Keep them separate so ingredients stay clear.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What volume should I sell?",
+        "answer": "The bottle sizes you actually fill.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do I need a usage note?",
+        "answer": "A short, honest usage note helps. Keep claims to how the oil is used, not medical outcomes.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bottle?",
+        "answer": "Add oil, bottle, dropper and filling labour, then the carton.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bottle example. Yield is a count of saleable bottles, not a dollar cost."
+  },
+  "natural-deodorant": {
+    "heroHeading": "Sell natural deodorant online. Balms, scents and refill notes.",
+    "heroBody": "Deodorant balm is a filled tub. List scent, size and ingredients, then cost butters, powders and filling labour.",
+    "seoTitle": "Sell Natural deodorant Online \u2014 Tools for Makers",
+    "seoDescription": "Sell natural deodorant with Vendl. Create a shop, cost tub batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your natural deodorant collection its own shop",
+    "storefrontBody": "Show bicarb-free deodorant balm with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell natural deodorant online.",
+    "operationsBody": "Deodorant shops sell labelled tubs with scent, size and ingredient notes.",
+    "steps": [
+      {
+        "title": "Fill a counted batch",
+        "description": "Pour, cool and label before listing.",
+        "featureId": "products"
+      },
+      {
+        "title": "State bicarb or bicarb-free",
+        "description": "Buyers search for that difference.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Name the scent",
+        "description": "Keep scents as options.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Count labelled tubs",
+        "description": "Stock finished tubs.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Offer refills separately",
+        "description": "A refill pouch is a different product.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Should I say bicarb-free?",
+        "answer": "Yes, if that is true of the formula.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell unscented balm?",
+        "answer": "Yes, as its own product.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How should tubs be stored?",
+        "answer": "Give a heat note if the balm softens.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a tub?",
+        "answer": "Add butters, powders, scent and filling labour, then the tub and label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this tub example. Yield is a count of saleable tubs, not a dollar cost."
+  },
+  "beeswax-wraps": {
+    "heroHeading": "Sell beeswax wraps online. Sizes, sets and care notes.",
+    "heroBody": "Wraps sell as sized sets. List dimensions, fabric and care, then cost cloth, wax and coating labour.",
+    "seoTitle": "Sell Beeswax wraps Online \u2014 Tools for Makers",
+    "seoDescription": "Sell beeswax wraps with Vendl. Create a shop, cost pack batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your beeswax wraps collection its own shop",
+    "storefrontBody": "Show beeswax wrap three-pack with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell beeswax wraps online.",
+    "operationsBody": "Beeswax wrap shops sell cured, sized wraps with care notes.",
+    "steps": [
+      {
+        "title": "Cut consistent sizes",
+        "description": "Small, medium and large keep sets comparable.",
+        "featureId": "products"
+      },
+      {
+        "title": "Coat and cure",
+        "description": "List only wraps that have cured.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Sell singles or sets",
+        "description": "A three-pack is a different product from one wrap.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Add care notes",
+        "description": "Say how to wash and refresh the wrap.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack flat",
+        "description": "A sleeve keeps the wrap clean.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What sizes belong in a set?",
+        "answer": "Name each wrap size in the pack.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How should buyers wash wraps?",
+        "answer": "Give the care method you recommend.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell vegan wax wraps?",
+        "answer": "Yes, as a separate product if the coating is different.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a pack?",
+        "answer": "Add cloth, wax, coating labour, then the sleeve.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this pack example. Yield is a count of saleable packs, not a dollar cost."
+  },
+  "incense": {
+    "heroHeading": "Sell incense online. Sticks, cones and scent batches.",
+    "heroBody": "Incense sells as counted packs. List scent, stick count and burn notes, then cost botanicals, sticks and rolling labour.",
+    "seoTitle": "Sell Incense Online \u2014 Tools for Makers",
+    "seoDescription": "Sell incense with Vendl. Create a shop, cost pack batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your incense collection its own shop",
+    "storefrontBody": "Show sandalwood incense sticks with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell incense online.",
+    "operationsBody": "Incense shops sell dried, counted packs with scent and packing notes.",
+    "steps": [
+      {
+        "title": "Dry a counted batch",
+        "description": "Pack only fully dried sticks or cones.",
+        "featureId": "products"
+      },
+      {
+        "title": "State count and scent",
+        "description": "Buyers compare packs by stick count.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Add a burn note",
+        "description": "Say indoor use and a typical burn time if you have measured it.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack so sticks do not snap",
+        "description": "A rigid sleeve helps.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock by scent",
+        "description": "Each scent is its own batch.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Sticks or cones?",
+        "answer": "List them as separate products.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell sample packs?",
+        "answer": "Yes, with a smaller count.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I store incense?",
+        "answer": "Give a dry-storage note.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a pack?",
+        "answer": "Add botanicals, sticks and rolling labour, then the sleeve.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this pack example. Yield is a count of saleable packs, not a dollar cost."
+  },
+  "body-oil": {
+    "heroHeading": "Sell body oil online. Dry oils, scents and bottle sizes.",
+    "heroBody": "Body oil is a filled bottle. List volume, scent and ingredients, then cost oils, fragrance and filling labour.",
+    "seoTitle": "Sell Body oil Online \u2014 Tools for Makers",
+    "seoDescription": "Sell body oil with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your body oil collection its own shop",
+    "storefrontBody": "Show dry body oil bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell body oil online.",
+    "operationsBody": "Body oil shops sell labelled bottles with volume, scent and ingredient notes.",
+    "steps": [
+      {
+        "title": "Blend and fill",
+        "description": "Cap and label before listing.",
+        "featureId": "products"
+      },
+      {
+        "title": "State dry oil vs bath oil",
+        "description": "Those are different uses and products.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Name the scent",
+        "description": "Keep scents as options.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Count filled bottles",
+        "description": "Stock labelled bottles.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock by scent",
+        "description": "A new blend is a new batch.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a dry body oil?",
+        "answer": "Say how the oil absorbs if that is the product you sell.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I sell unscented oil?",
+        "answer": "Yes, as its own product.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How should bottles be packed?",
+        "answer": "Cap tightly and pad glass.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bottle?",
+        "answer": "Add oils, scent and filling labour, then the bottle and label.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bottle example. Yield is a count of saleable bottles, not a dollar cost."
+  },
+  "woodturned-bowls": {
+    "heroHeading": "Sell woodturned bowls online. One-off grain, finish notes and food-safe pieces.",
+    "heroBody": "Turned bowls are often unique. Photograph the actual piece, list diameter and finish, and cost the blank, finish and turning time.",
+    "seoTitle": "Sell Woodturned bowls Online \u2014 Tools for Makers",
+    "seoDescription": "Sell woodturned bowls with Vendl. Create a shop, cost bowl batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your woodturned bowls collection its own shop",
+    "storefrontBody": "Show food-safe serving bowl with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell woodturned bowls online.",
+    "operationsBody": "Woodturning shops sell unique bowls with photos of the actual piece, size and finish.",
+    "steps": [
+      {
+        "title": "Photograph the actual bowl",
+        "description": "Grain and figure vary; show the piece for sale.",
+        "featureId": "products"
+      },
+      {
+        "title": "State diameter and finish",
+        "description": "Include food-safe finish notes only if that is true.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Set stock to one",
+        "description": "A unique bowl should sell once.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack the rim",
+        "description": "Bowls chip; pad the rim and foot.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Relist after the next turning session",
+        "description": "New pieces are new listings.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can two bowls share a listing?",
+        "answer": "Only if they are a matched pair. Otherwise list each piece.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a one-off bowl?",
+        "answer": "Cost the blank, finish and turning hours for that bowl.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I ship bowls?",
+        "answer": "Yes, with rim protection, or offer collection.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a bowl?",
+        "answer": "Add blank, finish and labour, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this bowl example. Yield is a count of saleable bowls, not a dollar cost."
+  },
+  "birdhouses": {
+    "heroHeading": "Sell birdhouses online. Nest boxes, hanging styles and outdoor finishes.",
+    "heroBody": "Birdhouses are outdoor wooden goods. List entrance size, timber and finish, then cost timber, hardware and making labour.",
+    "seoTitle": "Sell Birdhouses Online \u2014 Tools for Makers",
+    "seoDescription": "Sell birdhouses with Vendl. Create a shop, cost birdhouse batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your birdhouses collection its own shop",
+    "storefrontBody": "Show cedar nest box with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell birdhouses online.",
+    "operationsBody": "Birdhouse shops sell finished outdoor boxes with entrance size, timber and packing notes.",
+    "steps": [
+      {
+        "title": "State entrance size",
+        "description": "Buyers choose boxes for different birds.",
+        "featureId": "products"
+      },
+      {
+        "title": "Name timber and finish",
+        "description": "Outdoor finish notes belong on the listing.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Stock finished boxes",
+        "description": "Count completed birdhouses.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack the roof and perch",
+        "description": "Those parts snap in transit.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Restock after the next build batch",
+        "description": "A new batch can be a restock of the same design.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell painted and natural boxes?",
+        "answer": "Yes, as options or separate products.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do birdhouses ship assembled?",
+        "answer": "Say whether the roof is fixed or packed flat.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a nest box?",
+        "answer": "Cost timber, hardware, finish and making time.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a birdhouse?",
+        "answer": "Add timber, hardware, finish and labour, then the carton.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this birdhouse example. Yield is a count of saleable birdhouses, not a dollar cost."
+  },
+  "planter-boxes": {
+    "heroHeading": "Sell planter boxes online. Sizes, liners and collection for bulky pieces.",
+    "heroBody": "Planter boxes are bulky. List dimensions, timber and whether a liner is included, then cost timber, fixings and making labour.",
+    "seoTitle": "Sell Planter boxes Online \u2014 Tools for Makers",
+    "seoDescription": "Sell planter boxes with Vendl. Create a shop, cost planter batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your planter boxes collection its own shop",
+    "storefrontBody": "Show cedar herb planter with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell planter boxes online.",
+    "operationsBody": "Planter box shops sell sized wooden planters with liner notes and a realistic fulfilment method.",
+    "steps": [
+      {
+        "title": "Publish dimensions",
+        "description": "Length, width and depth prevent returns.",
+        "featureId": "products"
+      },
+      {
+        "title": "Say if a liner is included",
+        "description": "Liners change both use and cost.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Choose collection or freight",
+        "description": "Large boxes may be collection-first.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Stock finished planters",
+        "description": "Count completed boxes.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack corners",
+        "description": "Protect corners for freight or car collection.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell a set of herb planters?",
+        "answer": "Yes, with each planter's size named.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do I need to offer shipping?",
+        "answer": "Collection is enough to start for bulky boxes.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should painted planters be separate?",
+        "answer": "Yes, if finish changes price or lead time.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a planter?",
+        "answer": "Add timber, liner, fixings and labour, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this planter example. Yield is a count of saleable planters, not a dollar cost."
+  },
+  "woven-wall-hangings": {
+    "heroHeading": "Sell woven wall hangings online. One-off fibre pieces with size and hanging notes.",
+    "heroBody": "Woven hangings are slow, unique pieces. Photograph the actual work, list dimensions, and cost yarn, dowel and weaving time.",
+    "seoTitle": "Sell Woven wall hangings Online \u2014 Tools for Makers",
+    "seoDescription": "Sell woven wall hangings with Vendl. Create a shop, cost hanging batches and manage orders. Free is $0/month; Pro is $14.99/month.",
+    "storefrontHeading": "Give your woven wall hangings collection its own shop",
+    "storefrontBody": "Show handwoven wall hanging with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell woven wall hangings online.",
+    "operationsBody": "Fibre artists sell unique hangings with size, photos of the actual piece and careful packing.",
+    "steps": [
+      {
+        "title": "Photograph the finished hanging",
+        "description": "Show scale on a wall if you can.",
+        "featureId": "products"
+      },
+      {
+        "title": "State width and drop",
+        "description": "Buyers need size before they buy fibre art.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Set stock to one",
+        "description": "Unique hangings should not oversell.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Pack without crushing the weave",
+        "description": "A tube or flat pack depends on the piece.",
+        "featureId": "orders"
+      },
+      {
+        "title": "List the next weaving separately",
+        "description": "Each hanging is its own product.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I take commissions?",
+        "answer": "Yes, with a lead time and the sizes you weave.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a hanging?",
+        "answer": "Cost yarn, dowel and weaving hours.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should I include a hanging dowel?",
+        "answer": "Say whether the dowel is included.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a hanging?",
+        "answer": "Add yarn, dowel and labour, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this hanging example. Yield is a count of saleable hangings, not a dollar cost."
+  },
+  "scarves": {
+    "heroHeading": "Sell scarves online. Fibre, length and finished pieces or made-to-order colours.",
+    "heroBody": "Scarves are wearable labour pieces. List fibre, length and care, then cost yarn or cloth and making time.",
+    "seoTitle": "Sell Scarves Online \u2014 Tools for Makers",
+    "seoDescription": "Sell scarves with Vendl. Create a shop, cost scarf batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your scarves collection its own shop",
+    "storefrontBody": "Show wool winter scarf with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell scarves online.",
+    "operationsBody": "Scarf makers sell finished pieces with fibre, length and care notes.",
+    "steps": [
+      {
+        "title": "State fibre and length",
+        "description": "Wool, cotton and silk scarves are different products.",
+        "featureId": "products"
+      },
+      {
+        "title": "Photograph drape and fringe",
+        "description": "Show how the scarf actually hangs.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Choose stock or made-to-order",
+        "description": "Finished scarves can sit in stock.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Add care notes",
+        "description": "Fibre care belongs on the listing.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack clean and dry",
+        "description": "A mailer is enough for most scarves.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I offer custom colours?",
+        "answer": "Yes, with a lead time and the colours you can make.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a woven scarf?",
+        "answer": "Cost fibre and making hours.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should kids' scarves be separate?",
+        "answer": "Yes, if length and price differ.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a scarf?",
+        "answer": "Add fibre, finishing and labour, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this scarf example. Yield is a count of saleable scarves, not a dollar cost."
+  },
+  "blankets": {
+    "heroHeading": "Sell blankets online. Throws, fibre notes and made-to-order sizes.",
+    "heroBody": "Blankets are large labour pieces. List size, fibre and care, then cost yarn or cloth and making time.",
+    "seoTitle": "Sell Blankets Online \u2014 Tools for Makers",
+    "seoDescription": "Sell blankets with Vendl. Create a shop, cost blanket batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your blankets collection its own shop",
+    "storefrontBody": "Show wool throw blanket with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell blankets online.",
+    "operationsBody": "Blanket makers sell sized fibre pieces with care notes and realistic packing.",
+    "steps": [
+      {
+        "title": "State finished size",
+        "description": "Throw, lap and bed sizes need different prices.",
+        "featureId": "products"
+      },
+      {
+        "title": "Name the fibre",
+        "description": "Buyers compare blankets by fibre and weight.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Choose stock or commission",
+        "description": "A custom size needs a lead time.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Photograph texture",
+        "description": "Show the stitch or weave close up.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack bulky goods",
+        "description": "A storage bag or carton depends on size.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I take custom size orders?",
+        "answer": "Yes, with a lead time and a price for that size.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I price a throw?",
+        "answer": "Cost fibre and making hours for that size.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Do blankets ship?",
+        "answer": "Yes, packed to the finished size.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a blanket?",
+        "answer": "Add fibre, finishing and labour, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this blanket example. Yield is a count of saleable blankets, not a dollar cost."
+  },
+  "dog-clothes": {
+    "heroHeading": "Sell dog clothes online. Coat sizes, chest measurements and weather fabrics.",
+    "heroBody": "Dog clothes sell by size. Publish a measurement chart, list fabric, and cost cloth, hardware and sewing time.",
+    "seoTitle": "Sell Dog clothes Online \u2014 Tools for Makers",
+    "seoDescription": "Sell dog clothes with Vendl. Create a shop, cost coat batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your dog clothes collection its own shop",
+    "storefrontBody": "Show waxed dog coat with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell dog clothes online.",
+    "operationsBody": "Dog clothing shops sell sized garments with a measurement chart and fabric notes.",
+    "steps": [
+      {
+        "title": "Publish measurements",
+        "description": "Chest, neck and back length prevent wrong-size orders.",
+        "featureId": "products"
+      },
+      {
+        "title": "Name the fabric",
+        "description": "Rain coats and knit jumpers are different products.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Offer sizes as options",
+        "description": "Keep size charts on the product.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Stock finished sizes or make to order",
+        "description": "Say which you do.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack by size",
+        "description": "Label the size on the garment and mailer.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How should customers choose a size?",
+        "answer": "Point them to chest and back measurements, not breed names alone.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Can I make coats to order?",
+        "answer": "Yes, with a lead time.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should bandanas and coats share a listing?",
+        "answer": "No. They are different products.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a coat?",
+        "answer": "Add fabric, hardware and sewing labour, then the mailer.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this coat example. Yield is a count of saleable coats, not a dollar cost."
+  },
+  "table-linens": {
+    "heroHeading": "Sell table linens online. Napkin sets, runners and made-to-measure cloths.",
+    "heroBody": "Table linens sell as sets or sized cloths. List fabric, dimensions and care, then cost linen and sewing labour.",
+    "seoTitle": "Sell Table linens Online \u2014 Tools for Makers",
+    "seoDescription": "Sell table linens with Vendl. Create a shop, cost set batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
+    "storefrontHeading": "Give your table linens collection its own shop",
+    "storefrontBody": "Show linen napkin set with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
+    "operationsHeading": "Sell table linens online.",
+    "operationsBody": "Linen shops sell counted sets and sized cloths with fabric and care notes.",
+    "steps": [
+      {
+        "title": "Define the set",
+        "description": "A napkin set should name the count and size.",
+        "featureId": "products"
+      },
+      {
+        "title": "State fabric and care",
+        "description": "Linen and cotton care notes differ.",
+        "featureId": "pre-orders"
+      },
+      {
+        "title": "Offer made-to-measure cloths separately",
+        "description": "Custom sizes need a lead time.",
+        "featureId": "stock"
+      },
+      {
+        "title": "Stock finished sets",
+        "description": "Count completed sets.",
+        "featureId": "orders"
+      },
+      {
+        "title": "Pack folded and clean",
+        "description": "A wrap keeps linens presentable.",
+        "featureId": "calculator"
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can I sell custom tablecloths?",
+        "answer": "Yes, with measurements and a lead time.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How many napkins are in a set?",
+        "answer": "Name the count on the listing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "Should runners and napkins share a product?",
+        "answer": "No. Keep them separate.",
+        "evidenceIds": []
+      },
+      {
+        "question": "How do I cost a set?",
+        "answer": "Add linen, thread and sewing labour, then packing.",
+        "evidenceIds": []
+      },
+      {
+        "question": "What does Vendl cost, including transaction fees?",
+        "answer": "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
+        "evidenceIds": []
+      }
+    ],
+    "calculatorIntro": "Add materials, labour and packaging for this set example. Yield is a count of saleable sets, not a dollar cost."
+  }
+}

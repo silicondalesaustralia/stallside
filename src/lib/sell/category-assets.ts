@@ -9,6 +9,7 @@ export const CATEGORY_IMAGES: Record<string, string> = {
   "home-workshop": "/sell/assets/pottery.jpg",
   "art-custom": "/sell/assets/art-prints.jpg",
   "pets-toys": "/sell/assets/dog-treats.jpg",
+  "growers-farm": "/sell/assets/food.jpg",
 };
 
 /** One dedicated hero per market slug (files in /public/sell/assets). */

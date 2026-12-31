@@ -77,11 +77,16 @@ export function SellOperationsSection({ market }: { market: SellMarket }) {
           <p className="sub">{market.operations.body}</p>
           <ul className="feature-list">
             {market.operations.steps.map((step) => (
-              <li key={step.featureId}>{step.title}</li>
+              <li key={step.featureId}>
+                {step.title}
+                {market.operations.steps.length > 3 ? (
+                  <span className="fine"> {step.description}</span>
+                ) : null}
+              </li>
             ))}
           </ul>
         </div>
-        <SellDashboardTabs />
+        <SellDashboardTabs market={market} />
       </div>
     </section>
   );

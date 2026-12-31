@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import type { SellMarket } from "@/lib/sell";
+import { getNewDemoStore } from "@/lib/sell/new-markets";
 
 const TAB_DATA = {
   products: {
@@ -32,9 +34,44 @@ const TAB_DATA = {
 type TabId = keyof typeof TAB_DATA;
 const TAB_IDS = Object.keys(TAB_DATA) as TabId[];
 
-export default function SellDashboardTabs() {
+function money(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(value);
+}
+
+export default function SellDashboardTabs({ market }: { market?: SellMarket }) {
   const [active, setActive] = useState<TabId>("products");
-  const data = TAB_DATA[active];
+  const newStore = market ? getNewDemoStore(market.slug) : undefined;
+  const data = newStore
+    ? {
+        products: {
+          headers: ["Product", "Size", "Price"] as const,
+          rows: newStore.products.map((p) => [
+            p.name,
+            p.size,
+            money(p.price),
+          ]),
+        },
+        orders: {
+          headers: ["Order", "Items", "Status"] as const,
+          rows: [
+            ["Example #1042", `2 ${newStore.orderItemLabel}`, "Ready to ship"],
+            ["Example #1043", `1 ${market?.calculator.saleUnit ?? "item"}`, "Preparing"],
+            ["Example #1044", `3 ${newStore.orderItemLabel}`, "Paid"],
+          ],
+        },
+        stock: {
+          headers: ["Product", "Available", "Stock status"] as const,
+          rows: newStore.products.map((p) => [
+            p.name,
+            String(p.stock),
+            "In stock",
+          ]),
+        },
+      }[active]
+    : TAB_DATA[active];
 
   function onKey(e: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number | undefined;

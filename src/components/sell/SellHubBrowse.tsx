@@ -5,7 +5,7 @@ import Link from "next/link";
 import { ArrowRight, Search } from "lucide-react";
 import SellCategoryCards from "@/components/sell/SellCategoryCards";
 import SellDirectory from "@/components/sell/SellDirectory";
-import { SELL_CATEGORIES, searchMarkets } from "@/lib/sell";
+import { SELL_CATEGORIES, getPublishedMarkets, searchMarkets } from "@/lib/sell";
 
 export default function SellHubBrowse() {
   const [query, setQuery] = useState("");
@@ -108,7 +108,7 @@ export default function SellHubBrowse() {
           <SellCategoryCards />
           <div className="center space-top">
             <a className="btn outline" href="#directory">
-              Browse all 120 businesses A–Z <ArrowRight aria-hidden className="size-4 shrink-0" />
+              Browse all {getPublishedMarkets().length} businesses A–Z <ArrowRight aria-hidden className="size-4 shrink-0" />
             </a>
           </div>
           <SellDirectory />

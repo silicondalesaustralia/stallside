@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const meta = await marketingMetadata("/sell", {
     title: FALLBACK_TITLE,
     description:
-      "Make products from ingredients, materials or parts? Explore Vendl for 120 maker businesses, with tools for selling, costing, orders and marketing.",
+      "Make products from ingredients, materials or parts? Explore Vendl for 170 maker businesses, with tools for selling, costing, orders and marketing.",
   });
   const title = sellDocumentTitle(
     typeof meta.title === "string" ? meta.title : FALLBACK_TITLE,

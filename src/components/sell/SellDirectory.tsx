@@ -1,12 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { SELL_CATEGORIES, getMarketsByCategory } from "@/lib/sell";
+import {
+  SELL_CATEGORIES,
+  getMarketsByCategory,
+  getPublishedMarkets,
+} from "@/lib/sell";
 
 export default function SellDirectory() {
+  const count = getPublishedMarkets().length;
   return (
     <details className="directory" id="directory">
-      <summary>All 120 maker businesses</summary>
+      <summary>All {count} maker businesses</summary>
       <div className="directory-grid">
         {SELL_CATEGORIES.map((category) => {
           const markets = getMarketsByCategory(category.id);

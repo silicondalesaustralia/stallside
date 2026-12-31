@@ -19,6 +19,11 @@ import {
   EXEMPLAR_BATCH_VALUES,
   EXEMPLAR_STORE_LABEL,
 } from "./exemplar-defaults";
+import {
+  buildNewCalculatorInputs,
+  getNewCalculator,
+  getNewMarketCopy,
+} from "./new-markets";
 
 function slugify(label: string): string {
   return label
@@ -61,6 +66,9 @@ export function buildMarket(seed: MarketSeed): SellMarket {
     ? seed.scope.split(";")[1]!.trim()
     : "";
   const marketing = marketingCopy(seed);
+  const extra = getNewMarketCopy(seed.slug);
+  const newCalc = getNewCalculator(seed.slug);
+  const newInputs = buildNewCalculatorInputs(seed.slug);
 
   return {
     slug: seed.slug,
@@ -71,8 +79,8 @@ export function buildMarket(seed: MarketSeed): SellMarket {
     status: "published",
     scope: seed.scope,
     seo: {
-      title: seoTitle(seed),
-      description: seoDescription(seed),
+      title: extra?.seoTitle ?? seoTitle(seed),
+      description: extra?.seoDescription ?? seoDescription(seed),
       primaryIntent: `sell ${labelLower} online`,
       exclusions: [
         "consumer buy intent",
@@ -81,8 +89,8 @@ export function buildMarket(seed: MarketSeed): SellMarket {
       ].filter(Boolean),
     },
     hero: {
-      heading: heroHeading(seed),
-      body: heroBody(seed),
+      heading: extra?.heroHeading ?? heroHeading(seed),
+      body: extra?.heroBody ?? heroBody(seed),
       imageId: `sell-${seed.slug}-hero`,
       imageAlt: `${seed.label} maker storefront example`,
     },
@@ -92,27 +100,35 @@ export function buildMarket(seed: MarketSeed): SellMarket {
       isFictional: true,
     },
     calculator: {
-      saleUnit: seed.saleUnit,
-      outputLabel: `Cost per ${seed.saleUnit}`,
+      saleUnit: newCalc?.saleUnit ?? seed.saleUnit,
+      outputLabel: `Cost per ${newCalc?.saleUnit ?? seed.saleUnit}`,
       currencyPresetId: seed.currencyPresetId,
-      inputs: buildInputs(seed),
-      saleableYield: seed.saleableYield,
+      inputs: newInputs ?? buildInputs(seed),
+      saleableYield: newCalc?.saleableYield ?? seed.saleableYield,
       unitsPerPack: seed.slug === "cookies" ? 6 : 1,
       assumptions: [
-        "Illustrative demo only — not a formulation or typical-profit claim.",
-        calculatorIntro(seed),
+        extra
+          ? "Example figures only — not a formulation or typical-profit claim."
+          : "Illustrative demo only — not a formulation or typical-profit claim.",
+        extra?.calculatorIntro ?? calculatorIntro(seed),
         "Packaging is added per saleable unit after batch cost.",
       ],
     },
     storefront: {
-      heading: storefrontHeading(seed),
-      body: storefrontBody(seed),
+      heading: extra?.storefrontHeading ?? storefrontHeading(seed),
+      body: extra?.storefrontBody ?? storefrontBody(seed),
       previewId: `sell-${seed.slug}-store`,
     },
-    operations: operations(seed, product),
+    operations: extra
+      ? {
+          heading: extra.operationsHeading,
+          body: extra.operationsBody,
+          steps: extra.steps,
+        }
+      : operations(seed, product),
     sellingModes: sellingModes(seed),
     marketing,
-    faqs: [...nicheFaqs(seed), ...SHARED_FAQS],
+    faqs: extra ? extra.faqs : [...nicheFaqs(seed), ...SHARED_FAQS],
     relatedSlugs: seed.relatedSlugs,
     resourceLinks: resourceLinks(),
     evidence: [],
