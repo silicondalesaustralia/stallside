@@ -65,10 +65,13 @@ export type SellMarket = {
   };
   calculator: {
     saleUnit: string;
+    saleUnitPlural: string;
     outputLabel: string;
     currencyPresetId: string;
     inputs: CalculatorInput[];
     saleableYield: number;
+    examplePrice: number;
+    exampleBatchLabel: string;
     unitsPerPack: number;
     assumptions: string[];
   };

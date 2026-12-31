@@ -1,0 +1,2822 @@
+{
+  "3d-printed-products": {
+    "saleUnit": "planter",
+    "saleUnitPlural": "planters",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "aprons": {
+    "saleUnit": "apron",
+    "saleUnitPlural": "aprons",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "art-prints": {
+    "saleUnit": "print",
+    "saleUnitPlural": "prints",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "baby-clothes": {
+    "saleUnit": "romper",
+    "saleUnitPlural": "rompers",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "baked-goods": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "barbecue-sauce": {
+    "saleUnit": "bottle",
+    "saleUnitPlural": "bottles",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "bath-bombs": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 18.0,
+    "batchLines": [
+      {
+        "label": "Bicarb, citric acid & oils",
+        "value": 14.0
+      },
+      {
+        "label": "Fragrance, mica & botanicals",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Shrink-wrap & gift box",
+    "packagingPerUnit": 1.4,
+    "source": "audit-csv"
+  },
+  "bath-salts": {
+    "saleUnit": "pouch",
+    "saleUnitPlural": "pouches",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "beaded-jewelry": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "body-butter": {
+    "saleUnit": "tub",
+    "saleUnitPlural": "tubs",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "body-scrubs": {
+    "saleUnit": "jar",
+    "saleUnitPlural": "jars",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "bookmarks": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "bracelets": {
+    "saleUnit": "bracelet",
+    "saleUnitPlural": "bracelets",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "bread": {
+    "saleUnit": "loaf",
+    "saleUnitPlural": "loaves",
+    "saleableYield": 8,
+    "examplePrice": 10.0,
+    "batchLines": [
+      {
+        "label": "Flour",
+        "value": 10.0
+      },
+      {
+        "label": "Yeast & salt",
+        "value": 1.2
+      },
+      {
+        "label": "Oven energy",
+        "value": 2.4
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Bags & labels",
+    "packagingPerUnit": 0.5,
+    "source": "audit-csv"
+  },
+  "brownies": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "cake-pops": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 18.0,
+    "batchLines": [
+      {
+        "label": "Cake, frosting & coating",
+        "value": 12.0
+      },
+      {
+        "label": "Sticks & decorations",
+        "value": 4.5
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Stand box",
+    "packagingPerUnit": 1.4,
+    "source": "audit-csv-adjusted"
+  },
+  "cakes": {
+    "saleUnit": "cake",
+    "saleUnitPlural": "cakes",
+    "saleableYield": 1,
+    "examplePrice": 95.0,
+    "batchLines": [
+      {
+        "label": "Cake layers, filling & frosting",
+        "value": 16.5
+      },
+      {
+        "label": "Board & dowels",
+        "value": 3.25
+      },
+      {
+        "label": "Labour (120 min @ $25/hr)",
+        "value": 50.0
+      }
+    ],
+    "packagingLabel": "Cake box",
+    "packagingPerUnit": 3.5,
+    "source": "audit-csv-adjusted"
+  },
+  "candles": {
+    "saleUnit": "candle",
+    "saleUnitPlural": "candles",
+    "saleableYield": 12,
+    "examplePrice": 18.0,
+    "batchLines": [
+      {
+        "label": "Wax",
+        "value": 16.0
+      },
+      {
+        "label": "Fragrance",
+        "value": 7.5
+      },
+      {
+        "label": "Wicks",
+        "value": 2.4
+      },
+      {
+        "label": "Jars & lids",
+        "value": 18.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Wrap & label",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv-adjusted"
+  },
+  "candy": {
+    "saleUnit": "bag",
+    "saleUnitPlural": "bags",
+    "saleableYield": 20,
+    "examplePrice": 7.5,
+    "batchLines": [
+      {
+        "label": "Sugar, butter & flavourings",
+        "value": 14.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      },
+      {
+        "label": "Utilities",
+        "value": 2.0
+      }
+    ],
+    "packagingLabel": "Packaging bags & labels",
+    "packagingPerUnit": 0.45,
+    "source": "audit-csv"
+  },
+  "ceramic-planters": {
+    "saleUnit": "planter",
+    "saleUnitPlural": "planters",
+    "saleableYield": 6,
+    "examplePrice": 36.0,
+    "batchLines": [
+      {
+        "label": "Clay",
+        "value": 16.0
+      },
+      {
+        "label": "Glaze",
+        "value": 7.5
+      },
+      {
+        "label": "Kiln firing",
+        "value": 12.0
+      },
+      {
+        "label": "Labour (150 min @ $25/hr)",
+        "value": 62.5
+      }
+    ],
+    "packagingLabel": "Protective box",
+    "packagingPerUnit": 2.8,
+    "source": "audit-csv-adjusted"
+  },
+  "cheesecakes": {
+    "saleUnit": "cake",
+    "saleUnitPlural": "cakes",
+    "saleableYield": 2,
+    "examplePrice": 36.0,
+    "batchLines": [
+      {
+        "label": "Crust, cheese & dairy",
+        "value": 14.0
+      },
+      {
+        "label": "Toppings",
+        "value": 4.5
+      },
+      {
+        "label": "Oven energy",
+        "value": 1.6
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Chilled box & liner",
+    "packagingPerUnit": 2.4,
+    "source": "audit-csv-adjusted"
+  },
+  "chocolates": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 10,
+    "examplePrice": 18.0,
+    "batchLines": [
+      {
+        "label": "Couverture chocolate",
+        "value": 16.0
+      },
+      {
+        "label": "Fillings & inclusions",
+        "value": 7.5
+      },
+      {
+        "label": "Labour (80 min @ $25/hr)",
+        "value": 33.33
+      }
+    ],
+    "packagingLabel": "Insert & gift box",
+    "packagingPerUnit": 1.85,
+    "source": "audit-csv-adjusted"
+  },
+  "christmas-ornaments": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "chutney": {
+    "saleUnit": "jar",
+    "saleUnitPlural": "jars",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "cinnamon-rolls": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "coasters": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "coffee": {
+    "saleUnit": "bag",
+    "saleUnitPlural": "bags",
+    "saleableYield": 10,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Green coffee",
+        "value": 28.0
+      },
+      {
+        "label": "Roast energy",
+        "value": 3.5
+      },
+      {
+        "label": "Valve bags",
+        "value": 6.5
+      },
+      {
+        "label": "Labour (55 min @ $25/hr)",
+        "value": 22.92
+      }
+    ],
+    "packagingLabel": "Label",
+    "packagingPerUnit": 0.2,
+    "source": "audit-csv-adjusted"
+  },
+  "concrete-homewares": {
+    "saleUnit": "vessel",
+    "saleUnitPlural": "vessels",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "cookies": {
+    "saleUnit": "bag",
+    "saleUnitPlural": "bags",
+    "saleableYield": 8,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Flour, butter, sugar & eggs",
+        "value": 9.5
+      },
+      {
+        "label": "Chocolate & inclusions",
+        "value": 5.5
+      },
+      {
+        "label": "Oven energy",
+        "value": 1.6
+      },
+      {
+        "label": "Labour (70 min @ $25/hr)",
+        "value": 29.17
+      }
+    ],
+    "packagingLabel": "Bag & label",
+    "packagingPerUnit": 0.55,
+    "source": "audit-csv-adjusted"
+  },
+  "costumes": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "crackers": {
+    "saleUnit": "pack",
+    "saleUnitPlural": "packs",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "craft-kits": {
+    "saleUnit": "kit",
+    "saleUnitPlural": "kits",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "crochet": {
+    "saleUnit": "piece",
+    "saleUnitPlural": "pieces",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "cupcakes": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 4,
+    "examplePrice": 26.0,
+    "batchLines": [
+      {
+        "label": "Sponge ingredients",
+        "value": 9.0
+      },
+      {
+        "label": "Buttercream & colouring",
+        "value": 7.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Liners & 6-pack box",
+    "packagingPerUnit": 1.25,
+    "source": "audit-csv"
+  },
+  "cushion-covers": {
+    "saleUnit": "pair",
+    "saleUnitPlural": "pairs",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "cutting-boards": {
+    "saleUnit": "board",
+    "saleUnitPlural": "boards",
+    "saleableYield": 4,
+    "examplePrice": 42.0,
+    "batchLines": [
+      {
+        "label": "Timber",
+        "value": 28.0
+      },
+      {
+        "label": "Oil & finish",
+        "value": 6.0
+      },
+      {
+        "label": "Labour (140 min @ $25/hr)",
+        "value": 58.33
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 2.4,
+    "source": "audit-csv-adjusted"
+  },
+  "dog-collars": {
+    "saleUnit": "collar",
+    "saleUnitPlural": "collars",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "dog-leashes": {
+    "saleUnit": "leash",
+    "saleUnitPlural": "leashes",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "dog-treats": {
+    "saleUnit": "bag",
+    "saleUnitPlural": "bags",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "donuts": {
+    "saleUnit": "dozen",
+    "saleUnitPlural": "dozens",
+    "saleableYield": 4,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Dough, frying oil & glaze",
+        "value": 11.0
+      },
+      {
+        "label": "Fryer energy",
+        "value": 2.2
+      },
+      {
+        "label": "Labour (70 min @ $25/hr)",
+        "value": 29.17
+      }
+    ],
+    "packagingLabel": "Dozen box",
+    "packagingPerUnit": 0.95,
+    "source": "audit-csv-adjusted"
+  },
+  "dried-fruit": {
+    "saleUnit": "pouch",
+    "saleUnitPlural": "pouches",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "earrings": {
+    "saleUnit": "pair",
+    "saleUnitPlural": "pairs",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "embroidered-products": {
+    "saleUnit": "item",
+    "saleUnitPlural": "items",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "enamel-pins": {
+    "saleUnit": "pin",
+    "saleUnitPlural": "pins",
+    "saleableYield": 50,
+    "examplePrice": 14.0,
+    "batchLines": [
+      {
+        "label": "Production run",
+        "value": 180.0
+      },
+      {
+        "label": "Backing cards",
+        "value": 18.0
+      },
+      {
+        "label": "Labour (60 min @ $25/hr)",
+        "value": 25.0
+      }
+    ],
+    "packagingLabel": "Sleeve & mailer share",
+    "packagingPerUnit": 0.45,
+    "source": "audit-csv-adjusted"
+  },
+  "fishing-lures": {
+    "saleUnit": "lure",
+    "saleUnitPlural": "lures",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "fudge": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "granola": {
+    "saleUnit": "pouch",
+    "saleUnitPlural": "pouches",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "greeting-cards": {
+    "saleUnit": "pack",
+    "saleUnitPlural": "packs",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "hair-accessories": {
+    "saleUnit": "piece",
+    "saleUnitPlural": "pieces",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "handmade-bags": {
+    "saleUnit": "bag",
+    "saleUnitPlural": "bags",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "handmade-clothing": {
+    "saleUnit": "garment",
+    "saleUnitPlural": "garments",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "handmade-dolls": {
+    "saleUnit": "doll",
+    "saleUnitPlural": "dolls",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "handmade-furniture": {
+    "saleUnit": "table",
+    "saleUnitPlural": "tables",
+    "saleableYield": 1,
+    "examplePrice": 420.0,
+    "batchLines": [
+      {
+        "label": "Timber",
+        "value": 95.0
+      },
+      {
+        "label": "Hardware & finish",
+        "value": 28.0
+      },
+      {
+        "label": "Labour (8 hr @ $25/hr)",
+        "value": 200.0
+      }
+    ],
+    "packagingLabel": "Blanket wrap & freight prep",
+    "packagingPerUnit": 18.0,
+    "source": "audit-csv-adjusted"
+  },
+  "handmade-hats": {
+    "saleUnit": "hat",
+    "saleUnitPlural": "hats",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "handmade-jewelry": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "handmade-mugs": {
+    "saleUnit": "mug",
+    "saleUnitPlural": "mugs",
+    "saleableYield": 8,
+    "examplePrice": 34.0,
+    "batchLines": [
+      {
+        "label": "Clay",
+        "value": 14.0
+      },
+      {
+        "label": "Glaze",
+        "value": 8.0
+      },
+      {
+        "label": "Kiln firing",
+        "value": 12.0
+      },
+      {
+        "label": "Labour (160 min @ $25/hr)",
+        "value": 66.67
+      }
+    ],
+    "packagingLabel": "Protective box",
+    "packagingPerUnit": 2.4,
+    "source": "audit-csv-adjusted"
+  },
+  "hot-sauce": {
+    "saleUnit": "bottle",
+    "saleUnitPlural": "bottles",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "jam": {
+    "saleUnit": "jar",
+    "saleUnitPlural": "jars",
+    "saleableYield": 10,
+    "examplePrice": 11.0,
+    "batchLines": [
+      {
+        "label": "Fruit",
+        "value": 15.0
+      },
+      {
+        "label": "Sugar & pectin",
+        "value": 4.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Jars, lids & labels",
+    "packagingPerUnit": 1.1,
+    "source": "audit-csv"
+  },
+  "jesmonite-products": {
+    "saleUnit": "tray",
+    "saleUnitPlural": "trays",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "keychains": {
+    "saleUnit": "keyring",
+    "saleUnitPlural": "keyrings",
+    "saleableYield": 12,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Blanks & charms",
+        "value": 14.0
+      },
+      {
+        "label": "Rings & findings",
+        "value": 4.8
+      },
+      {
+        "label": "Labour (70 min @ $25/hr)",
+        "value": 29.17
+      }
+    ],
+    "packagingLabel": "Card & sleeve",
+    "packagingPerUnit": 0.35,
+    "source": "audit-csv-adjusted"
+  },
+  "knitwear": {
+    "saleUnit": "hat",
+    "saleUnitPlural": "hats",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "kombucha": {
+    "saleUnit": "bottle",
+    "saleUnitPlural": "bottles",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "laser-cut-products": {
+    "saleUnit": "organiser",
+    "saleUnitPlural": "organisers",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "leather-belts": {
+    "saleUnit": "belt",
+    "saleUnitPlural": "belts",
+    "saleableYield": 4,
+    "examplePrice": 58.0,
+    "batchLines": [
+      {
+        "label": "Leather strap",
+        "value": 32.0
+      },
+      {
+        "label": "Buckles & keepers",
+        "value": 14.0
+      },
+      {
+        "label": "Labour (120 min @ $25/hr)",
+        "value": 50.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.6,
+    "source": "audit-csv-adjusted"
+  },
+  "leather-wallets": {
+    "saleUnit": "wallet",
+    "saleUnitPlural": "wallets",
+    "saleableYield": 4,
+    "examplePrice": 68.0,
+    "batchLines": [
+      {
+        "label": "Leather",
+        "value": 36.0
+      },
+      {
+        "label": "Thread, edges & hardware",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Dust bag & mailer",
+    "packagingPerUnit": 1.8,
+    "source": "audit-csv-adjusted"
+  },
+  "lip-balm": {
+    "saleUnit": "tube",
+    "saleUnitPlural": "tubes",
+    "saleableYield": 24,
+    "examplePrice": 6.5,
+    "batchLines": [
+      {
+        "label": "Wax, butters & oils",
+        "value": 9.5
+      },
+      {
+        "label": "Flavour or scent",
+        "value": 3.0
+      },
+      {
+        "label": "Tubes",
+        "value": 7.2
+      },
+      {
+        "label": "Labour (50 min @ $25/hr)",
+        "value": 20.83
+      }
+    ],
+    "packagingLabel": "Label",
+    "packagingPerUnit": 0.12,
+    "source": "audit-csv-adjusted"
+  },
+  "lip-gloss": {
+    "saleUnit": "tube",
+    "saleUnitPlural": "tubes",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "lotions": {
+    "saleUnit": "bottle",
+    "saleUnitPlural": "bottles",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "macarons": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Almond flour, sugar & egg whites",
+        "value": 14.0
+      },
+      {
+        "label": "Filling",
+        "value": 6.5
+      },
+      {
+        "label": "Labour (110 min @ $25/hr)",
+        "value": 45.83
+      }
+    ],
+    "packagingLabel": "Insert & gift box",
+    "packagingPerUnit": 1.6,
+    "source": "audit-csv-adjusted"
+  },
+  "macrame": {
+    "saleUnit": "hanger",
+    "saleUnitPlural": "hangers",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "marshmallows": {
+    "saleUnit": "bag",
+    "saleUnitPlural": "bags",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "miniatures": {
+    "saleUnit": "piece",
+    "saleUnitPlural": "pieces",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "muffins": {
+    "saleUnit": "pack",
+    "saleUnitPlural": "packs",
+    "saleableYield": 6,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Flour, eggs, butter & dairy",
+        "value": 11.5
+      },
+      {
+        "label": "Fruit/chocolate inclusions",
+        "value": 6.5
+      },
+      {
+        "label": "Oven energy",
+        "value": 1.8
+      },
+      {
+        "label": "Labour (60 min @ $25/hr)",
+        "value": 25.0
+      }
+    ],
+    "packagingLabel": "Liners & 4-pack box",
+    "packagingPerUnit": 0.9,
+    "source": "audit-csv"
+  },
+  "necklaces": {
+    "saleUnit": "necklace",
+    "saleUnitPlural": "necklaces",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "notebooks": {
+    "saleUnit": "notebook",
+    "saleUnitPlural": "notebooks",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "nut-butter": {
+    "saleUnit": "jar",
+    "saleUnitPlural": "jars",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "paintings": {
+    "saleUnit": "painting",
+    "saleUnitPlural": "paintings",
+    "saleableYield": 1,
+    "examplePrice": 240.0,
+    "batchLines": [
+      {
+        "label": "Canvas & stretcher",
+        "value": 18.0
+      },
+      {
+        "label": "Paint & mediums",
+        "value": 14.0
+      },
+      {
+        "label": "Labour (6 hr @ $25/hr)",
+        "value": 150.0
+      }
+    ],
+    "packagingLabel": "Corner protectors & carton",
+    "packagingPerUnit": 8.5,
+    "source": "audit-csv-adjusted"
+  },
+  "pasta": {
+    "saleUnit": "pack",
+    "saleUnitPlural": "packs",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "pastries": {
+    "saleUnit": "box",
+    "saleUnitPlural": "boxes",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "perfume": {
+    "saleUnit": "bottle",
+    "saleUnitPlural": "bottles",
+    "saleableYield": 12,
+    "examplePrice": 32.0,
+    "batchLines": [
+      {
+        "label": "Fragrance oils",
+        "value": 18.0
+      },
+      {
+        "label": "Alcohol or carrier",
+        "value": 6.5
+      },
+      {
+        "label": "Bottles & sprayers",
+        "value": 14.0
+      },
+      {
+        "label": "Labour (70 min @ $25/hr)",
+        "value": 29.17
+      }
+    ],
+    "packagingLabel": "Carton & label",
+    "packagingPerUnit": 0.85,
+    "source": "audit-csv-adjusted"
+  },
+  "personalized-tumblers": {
+    "saleUnit": "tumbler",
+    "saleUnitPlural": "tumblers",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "pet-bandanas": {
+    "saleUnit": "bandana",
+    "saleUnitPlural": "bandanas",
+    "saleableYield": 10,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Fabric",
+        "value": 12.0
+      },
+      {
+        "label": "Thread & snaps",
+        "value": 3.5
+      },
+      {
+        "label": "Labour (80 min @ $25/hr)",
+        "value": 33.33
+      }
+    ],
+    "packagingLabel": "Sleeve & mailer",
+    "packagingPerUnit": 0.7,
+    "source": "audit-csv-adjusted"
+  },
+  "pet-beds": {
+    "saleUnit": "bed",
+    "saleUnitPlural": "beds",
+    "saleableYield": 2,
+    "examplePrice": 58.0,
+    "batchLines": [
+      {
+        "label": "Fabric",
+        "value": 18.0
+      },
+      {
+        "label": "Fill & zip",
+        "value": 12.0
+      },
+      {
+        "label": "Labour (120 min @ $25/hr)",
+        "value": 50.0
+      }
+    ],
+    "packagingLabel": "Bulky mailer",
+    "packagingPerUnit": 4.5,
+    "source": "audit-csv-adjusted"
+  },
+  "pet-toys": {
+    "saleUnit": "toy",
+    "saleUnitPlural": "toys",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "pickles": {
+    "saleUnit": "jar",
+    "saleUnitPlural": "jars",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "picture-frames": {
+    "saleUnit": "frame",
+    "saleUnitPlural": "frames",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "pies": {
+    "saleUnit": "pie",
+    "saleUnitPlural": "pies",
+    "saleableYield": 4,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Pastry & butter",
+        "value": 8.5
+      },
+      {
+        "label": "Filling",
+        "value": 9.0
+      },
+      {
+        "label": "Oven energy",
+        "value": 1.8
+      },
+      {
+        "label": "Labour (80 min @ $25/hr)",
+        "value": 33.33
+      }
+    ],
+    "packagingLabel": "Pie box",
+    "packagingPerUnit": 1.1,
+    "source": "audit-csv-adjusted"
+  },
+  "planners": {
+    "saleUnit": "planner",
+    "saleUnitPlural": "planners",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "playdough": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "polymer-clay-jewelry": {
+    "saleUnit": "pair",
+    "saleUnitPlural": "pairs",
+    "saleableYield": 10,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Polymer clay & pigments",
+        "value": 10.0
+      },
+      {
+        "label": "Hypoallergenic posts & jump rings",
+        "value": 9.0
+      },
+      {
+        "label": "Labour (120 min @ $25/hr)",
+        "value": 50.0
+      }
+    ],
+    "packagingLabel": "Backing card & mailer",
+    "packagingPerUnit": 0.7,
+    "source": "audit-csv"
+  },
+  "popcorn": {
+    "saleUnit": "bag",
+    "saleUnitPlural": "bags",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "pottery": {
+    "saleUnit": "piece",
+    "saleUnitPlural": "pieces",
+    "saleableYield": 6,
+    "examplePrice": 48.0,
+    "batchLines": [
+      {
+        "label": "Clay",
+        "value": 18.0
+      },
+      {
+        "label": "Glaze",
+        "value": 9.0
+      },
+      {
+        "label": "Kiln firing",
+        "value": 14.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Protective box",
+    "packagingPerUnit": 3.5,
+    "source": "audit-csv-adjusted"
+  },
+  "prepared-meals": {
+    "saleUnit": "meal",
+    "saleUnitPlural": "meals",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "press-on-nails": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 28.0,
+    "batchLines": [
+      {
+        "label": "Tips & gel",
+        "value": 14.0
+      },
+      {
+        "label": "Pigment, charms & finishes",
+        "value": 9.0
+      },
+      {
+        "label": "Labour (120 min @ $25/hr)",
+        "value": 50.0
+      }
+    ],
+    "packagingLabel": "Prep kit & box",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv-adjusted"
+  },
+  "quilts": {
+    "saleUnit": "quilt",
+    "saleUnitPlural": "quilts",
+    "saleableYield": 1,
+    "examplePrice": 395.0,
+    "batchLines": [
+      {
+        "label": "Top fabric",
+        "value": 42.0
+      },
+      {
+        "label": "Backing & batting",
+        "value": 28.0
+      },
+      {
+        "label": "Thread",
+        "value": 6.0
+      },
+      {
+        "label": "Labour (10 hr @ $25/hr)",
+        "value": 250.0
+      }
+    ],
+    "packagingLabel": "Storage bag & mailer",
+    "packagingPerUnit": 6.5,
+    "source": "audit-csv-adjusted"
+  },
+  "reed-diffusers": {
+    "saleUnit": "diffuser",
+    "saleUnitPlural": "diffusers",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "resin-products": {
+    "saleUnit": "piece",
+    "saleUnitPlural": "pieces",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "rings": {
+    "saleUnit": "ring",
+    "saleUnitPlural": "rings",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "room-sprays": {
+    "saleUnit": "bottle",
+    "saleUnitPlural": "bottles",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base & fragrance",
+        "value": 11.0
+      },
+      {
+        "label": "Bottles & sprayers",
+        "value": 10.8
+      },
+      {
+        "label": "Labour (45 min @ $25/hr)",
+        "value": 18.75
+      }
+    ],
+    "packagingLabel": "Label",
+    "packagingPerUnit": 0.25,
+    "source": "audit-csv-adjusted"
+  },
+  "rubber-stamps": {
+    "saleUnit": "stamp",
+    "saleUnitPlural": "stamps",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "scrunchies": {
+    "saleUnit": "bundle",
+    "saleUnitPlural": "bundles",
+    "saleableYield": 10,
+    "examplePrice": 24.0,
+    "batchLines": [
+      {
+        "label": "Raw materials & findings",
+        "value": 22.0
+      },
+      {
+        "label": "Consumables",
+        "value": 3.0
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Card & pouch",
+    "packagingPerUnit": 0.8,
+    "source": "audit-csv"
+  },
+  "sculptures": {
+    "saleUnit": "sculpture",
+    "saleUnitPlural": "sculptures",
+    "saleableYield": 1,
+    "examplePrice": 220.0,
+    "batchLines": [
+      {
+        "label": "Clay, stone or mixed media",
+        "value": 28.0
+      },
+      {
+        "label": "Armature & finish",
+        "value": 12.0
+      },
+      {
+        "label": "Labour (5 hr @ $25/hr)",
+        "value": 125.0
+      }
+    ],
+    "packagingLabel": "Crate & padding",
+    "packagingPerUnit": 12.0,
+    "source": "audit-csv-adjusted"
+  },
+  "shampoo-bars": {
+    "saleUnit": "bar",
+    "saleUnitPlural": "bars",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "slime": {
+    "saleUnit": "tub",
+    "saleUnitPlural": "tubs",
+    "saleableYield": 12,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Glue & activator",
+        "value": 11.0
+      },
+      {
+        "label": "Scent, pigment & charms",
+        "value": 7.5
+      },
+      {
+        "label": "Labour (60 min @ $25/hr)",
+        "value": 25.0
+      }
+    ],
+    "packagingLabel": "Tubs & labels",
+    "packagingPerUnit": 0.85,
+    "source": "audit-csv"
+  },
+  "soap": {
+    "saleUnit": "bar",
+    "saleUnitPlural": "bars",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "soft-toys": {
+    "saleUnit": "toy",
+    "saleUnitPlural": "toys",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "sourdough": {
+    "saleUnit": "loaf",
+    "saleUnitPlural": "loaves",
+    "saleableYield": 6,
+    "examplePrice": 11.0,
+    "batchLines": [
+      {
+        "label": "Flour",
+        "value": 8.4
+      },
+      {
+        "label": "Salt",
+        "value": 0.4
+      },
+      {
+        "label": "Oven energy",
+        "value": 2.1
+      },
+      {
+        "label": "Labour (100 min @ $25/hr)",
+        "value": 41.67
+      }
+    ],
+    "packagingLabel": "Bags & labels",
+    "packagingPerUnit": 0.5,
+    "source": "audit-csv-adjusted"
+  },
+  "spice-blends": {
+    "saleUnit": "jar",
+    "saleUnitPlural": "jars",
+    "saleableYield": 12,
+    "examplePrice": 9.5,
+    "batchLines": [
+      {
+        "label": "Spices",
+        "value": 14.0
+      },
+      {
+        "label": "Jars & lids",
+        "value": 8.4
+      },
+      {
+        "label": "Labour (40 min @ $25/hr)",
+        "value": 16.67
+      }
+    ],
+    "packagingLabel": "Label",
+    "packagingPerUnit": 0.2,
+    "source": "audit-csv-adjusted"
+  },
+  "stained-glass": {
+    "saleUnit": "piece",
+    "saleUnitPlural": "pieces",
+    "saleableYield": 1,
+    "examplePrice": 125.0,
+    "batchLines": [
+      {
+        "label": "Glass",
+        "value": 18.0
+      },
+      {
+        "label": "Foil or lead & solder",
+        "value": 9.5
+      },
+      {
+        "label": "Labour (150 min @ $25/hr)",
+        "value": 62.5
+      }
+    ],
+    "packagingLabel": "Rigid mailer & padding",
+    "packagingPerUnit": 6.0,
+    "source": "audit-csv-adjusted"
+  },
+  "stickers": {
+    "saleUnit": "pack",
+    "saleUnitPlural": "packs",
+    "saleableYield": 20,
+    "examplePrice": 8.0,
+    "batchLines": [
+      {
+        "label": "Vinyl & laminate",
+        "value": 18.0
+      },
+      {
+        "label": "Ink & cutting",
+        "value": 9.0
+      },
+      {
+        "label": "Labour (70 min @ $25/hr)",
+        "value": 29.17
+      }
+    ],
+    "packagingLabel": "Sleeve",
+    "packagingPerUnit": 0.25,
+    "source": "audit-csv-adjusted"
+  },
+  "t-shirts": {
+    "saleUnit": "shirt",
+    "saleUnitPlural": "shirts",
+    "saleableYield": 12,
+    "examplePrice": 28.0,
+    "batchLines": [
+      {
+        "label": "Blank shirts",
+        "value": 48.0
+      },
+      {
+        "label": "Ink, film or vinyl",
+        "value": 14.0
+      },
+      {
+        "label": "Labour (80 min @ $25/hr)",
+        "value": 33.33
+      }
+    ],
+    "packagingLabel": "Mailer",
+    "packagingPerUnit": 1.15,
+    "source": "audit-csv-adjusted"
+  },
+  "tea": {
+    "saleUnit": "pouch",
+    "saleUnitPlural": "pouches",
+    "saleableYield": 10,
+    "examplePrice": 12.0,
+    "batchLines": [
+      {
+        "label": "Ingredients",
+        "value": 16.0
+      },
+      {
+        "label": "Utilities & consumables",
+        "value": 2.5
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Packaging & label",
+    "packagingPerUnit": 0.75,
+    "source": "audit-csv"
+  },
+  "tote-bags": {
+    "saleUnit": "tote",
+    "saleUnitPlural": "totes",
+    "saleableYield": 4,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Fabric/yarn & hardware",
+        "value": 32.0
+      },
+      {
+        "label": "Thread & notions",
+        "value": 4.0
+      },
+      {
+        "label": "Labour (180 min @ $25/hr)",
+        "value": 75.0
+      }
+    ],
+    "packagingLabel": "Wrap & mailer",
+    "packagingPerUnit": 1.5,
+    "source": "audit-csv"
+  },
+  "tufted-rugs": {
+    "saleUnit": "rug",
+    "saleUnitPlural": "rugs",
+    "saleableYield": 1,
+    "examplePrice": 185.0,
+    "batchLines": [
+      {
+        "label": "Yarn",
+        "value": 32.0
+      },
+      {
+        "label": "Backing & adhesive",
+        "value": 14.0
+      },
+      {
+        "label": "Labour (4 hr @ $25/hr)",
+        "value": 100.0
+      }
+    ],
+    "packagingLabel": "Rolled wrap",
+    "packagingPerUnit": 5.5,
+    "source": "audit-csv-adjusted"
+  },
+  "wax-melts": {
+    "saleUnit": "clamshell",
+    "saleUnitPlural": "clamshells",
+    "saleableYield": 12,
+    "examplePrice": 16.0,
+    "batchLines": [
+      {
+        "label": "Base materials & oils",
+        "value": 18.0
+      },
+      {
+        "label": "Fragrance & colourants",
+        "value": 8.0
+      },
+      {
+        "label": "Labour (75 min @ $25/hr)",
+        "value": 31.25
+      }
+    ],
+    "packagingLabel": "Vessel, lid & label",
+    "packagingPerUnit": 1.35,
+    "source": "audit-csv"
+  },
+  "wedding-invitations": {
+    "saleUnit": "suite",
+    "saleUnitPlural": "suites",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "wooden-products": {
+    "saleUnit": "piece",
+    "saleUnitPlural": "pieces",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "wooden-signs": {
+    "saleUnit": "sign",
+    "saleUnitPlural": "signs",
+    "saleableYield": 1,
+    "examplePrice": 55.0,
+    "batchLines": [
+      {
+        "label": "Wood blank",
+        "value": 9.0
+      },
+      {
+        "label": "Lettering & finish",
+        "value": 6.5
+      },
+      {
+        "label": "Labour (70 min @ $25/hr)",
+        "value": 29.17
+      }
+    ],
+    "packagingLabel": "Protective wrap",
+    "packagingPerUnit": 2.2,
+    "source": "audit-csv-adjusted"
+  },
+  "wooden-toys": {
+    "saleUnit": "set",
+    "saleUnitPlural": "sets",
+    "saleableYield": 8,
+    "examplePrice": 22.0,
+    "batchLines": [
+      {
+        "label": "Materials & supplies",
+        "value": 24.0
+      },
+      {
+        "label": "Finishing & consumables",
+        "value": 5.0
+      },
+      {
+        "label": "Labour (90 min @ $25/hr)",
+        "value": 37.5
+      }
+    ],
+    "packagingLabel": "Protective packaging",
+    "packagingPerUnit": 1.2,
+    "source": "audit-csv"
+  },
+  "wreaths": {
+    "saleUnit": "wreath",
+    "saleUnitPlural": "wreaths",
+    "saleableYield": 4,
+    "examplePrice": 48.0,
+    "batchLines": [
+      {
+        "label": "Bases",
+        "value": 12.0
+      },
+      {
+        "label": "Foliage & decorations",
+        "value": 28.0
+      },
+      {
+        "label": "Labour (120 min @ $25/hr)",
+        "value": 50.0
+      }
+    ],
+    "packagingLabel": "Wreath box",
+    "packagingPerUnit": 4.5,
+    "source": "audit-csv-adjusted"
+  }
+}

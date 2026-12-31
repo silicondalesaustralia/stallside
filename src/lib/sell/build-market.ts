@@ -15,10 +15,11 @@ import {
   storefrontBody,
   marketingCopy,
 } from "./build-market-sections";
+import { EXEMPLAR_STORE_LABEL } from "./exemplar-defaults";
 import {
-  EXEMPLAR_BATCH_VALUES,
-  EXEMPLAR_STORE_LABEL,
-} from "./exemplar-defaults";
+  exampleBatchLabel,
+  getCalculatorExample,
+} from "./calculator-examples";
 
 function slugify(label: string): string {
   return label
@@ -27,18 +28,13 @@ function slugify(label: string): string {
     .replace(/^-|-$/g, "");
 }
 
-function buildInputs(seed: MarketSeed): CalculatorInput[] {
-  const defaults = [18, 12, 8, 6, 15, 5, 4, 3];
-  const mapped = EXEMPLAR_BATCH_VALUES[seed.slug];
-  const values = mapped
-    ? seed.inputLabels.map((label) => mapped[slugify(label)] ?? 5)
-    : seed.inputLabels.map((_, i) => defaults[i] ?? 4);
-
-  const batchInputs: CalculatorInput[] = seed.inputLabels.map((label, i) => ({
-    id: slugify(label),
-    label,
+function buildInputs(slug: string): CalculatorInput[] {
+  const example = getCalculatorExample(slug);
+  const batchInputs: CalculatorInput[] = example.batchLines.map((line) => ({
+    id: slugify(line.label),
+    label: line.label,
     unit: "USD",
-    value: values[i] ?? 5,
+    value: line.value,
     scope: "batch",
   }));
 
@@ -46,9 +42,9 @@ function buildInputs(seed: MarketSeed): CalculatorInput[] {
     ...batchInputs,
     {
       id: "packaging-per-unit",
-      label: "Packaging per unit",
+      label: example.packagingLabel,
       unit: "USD",
-      value: seed.packagingPerUnit,
+      value: example.packagingPerUnit,
       scope: "unit",
     },
   ];
@@ -61,6 +57,7 @@ export function buildMarket(seed: MarketSeed): SellMarket {
     ? seed.scope.split(";")[1]!.trim()
     : "";
   const marketing = marketingCopy(seed);
+  const exampleCalc = getCalculatorExample(seed.slug);
 
   return {
     slug: seed.slug,
@@ -92,16 +89,24 @@ export function buildMarket(seed: MarketSeed): SellMarket {
       isFictional: true,
     },
     calculator: {
-      saleUnit: seed.saleUnit,
-      outputLabel: `Cost per ${seed.saleUnit}`,
+      saleUnit: exampleCalc.saleUnit,
+      saleUnitPlural: exampleCalc.saleUnitPlural,
+      outputLabel: `Cost per ${exampleCalc.saleUnit}`,
       currencyPresetId: seed.currencyPresetId,
-      inputs: buildInputs(seed),
-      saleableYield: seed.saleableYield,
+      inputs: buildInputs(seed.slug),
+      saleableYield: exampleCalc.saleableYield,
+      examplePrice: exampleCalc.examplePrice,
+      exampleBatchLabel: exampleBatchLabel(exampleCalc),
       unitsPerPack: seed.slug === "cookies" ? 6 : 1,
       assumptions: [
-        "Illustrative demo only — not a formulation or typical-profit claim.",
-        calculatorIntro(seed),
-        "Packaging is added per saleable unit after batch cost.",
+        "Example figures only — not a formulation or typical-profit claim.",
+        calculatorIntro({
+          slug: seed.slug,
+          label: seed.label,
+          saleUnit: exampleCalc.saleUnit,
+          variant: seed.variant,
+        }),
+        "Yield is a count of saleable units, not a dollar cost. Packaging is added per saleable unit after batch cost, including labour.",
       ],
     },
     storefront: {
