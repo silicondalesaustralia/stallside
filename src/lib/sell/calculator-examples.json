@@ -301,29 +301,25 @@
   "bread": {
     "saleUnit": "loaf",
     "saleUnitPlural": "loaves",
-    "saleableYield": 8,
-    "examplePrice": 10.0,
+    "saleableYield": 10,
+    "examplePrice": 8.0,
     "batchLines": [
       {
-        "label": "Flour",
+        "label": "Ingredients",
         "value": 10.0
       },
       {
-        "label": "Yeast & salt",
-        "value": 1.2
+        "label": "Energy",
+        "value": 4.0
       },
       {
-        "label": "Oven energy",
-        "value": 2.4
-      },
-      {
-        "label": "Labour (90 min @ $25/hr)",
-        "value": 37.5
+        "label": "Labour (90 min @ $20/hr)",
+        "value": 30.0
       }
     ],
     "packagingLabel": "Bags & labels",
-    "packagingPerUnit": 0.5,
-    "source": "audit-csv"
+    "packagingPerUnit": 0.4,
+    "source": "audit-csv-adjusted"
   },
   "brownies": {
     "saleUnit": "box",
@@ -428,25 +424,25 @@
   "candy": {
     "saleUnit": "bag",
     "saleUnitPlural": "bags",
-    "saleableYield": 20,
-    "examplePrice": 7.5,
+    "saleableYield": 10,
+    "examplePrice": 10.0,
     "batchLines": [
       {
-        "label": "Sugar, butter & flavourings",
+        "label": "Butter, cream & sugar",
         "value": 14.0
       },
       {
-        "label": "Labour (75 min @ $25/hr)",
-        "value": 31.25
+        "label": "Energy",
+        "value": 1.0
       },
       {
-        "label": "Utilities",
-        "value": 2.0
+        "label": "Labour (90 min @ $20/hr)",
+        "value": 30.0
       }
     ],
-    "packagingLabel": "Packaging bags & labels",
-    "packagingPerUnit": 0.45,
-    "source": "audit-csv"
+    "packagingLabel": "Wrappers, bags & labels",
+    "packagingPerUnit": 1.0,
+    "source": "audit-csv-adjusted"
   },
   "ceramic-planters": {
     "saleUnit": "planter",

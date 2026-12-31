@@ -54,9 +54,10 @@ describe("new sell markets", () => {
     const bread = getMarket("bread");
     assert.ok(bread);
     assert.equal(isNewMarket("bread"), false);
-    assert.equal(bread?.calculator.inputs[0]?.label, "Flour");
+    assert.equal(bread?.calculator.inputs[0]?.label, "Ingredients");
     assert.equal(bread?.calculator.inputs[0]?.value, 10);
-    assert.equal(bread?.calculator.examplePrice, 10);
+    assert.equal(bread?.calculator.examplePrice, 8);
+    assert.equal(bread?.calculator.saleableYield, 10);
     assert.equal(bread?.calculator.saleUnitPlural, "loaves");
   });
 
