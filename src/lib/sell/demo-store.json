@@ -1,0 +1,2762 @@
+{
+  "baked-goods": {
+    "products": [
+      {
+        "name": "Weekend bakery box",
+        "size": "mixed",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Morning pastry box",
+        "size": "4-piece",
+        "price": 10.0,
+        "stock": 28
+      },
+      {
+        "name": "Savoury bake box",
+        "size": "mixed",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "cookies": {
+    "products": [
+      {
+        "name": "Brown butter gift bag",
+        "size": "6-pack",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus shortbread bag",
+        "size": "6-pack",
+        "price": 11.0,
+        "stock": 28
+      },
+      {
+        "name": "Double choc gift bag",
+        "size": "6-pack",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "cakes": {
+    "products": [
+      {
+        "name": "Vanilla celebration cake",
+        "size": "8 in",
+        "price": 95.0,
+        "stock": 36
+      },
+      {
+        "name": "Chocolate layer cake",
+        "size": "8 in",
+        "price": 101.0,
+        "stock": 28
+      },
+      {
+        "name": "Lemon drizzle cake",
+        "size": "6 in",
+        "price": 83.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "cakes"
+  },
+  "cupcakes": {
+    "products": [
+      {
+        "name": "Vanilla buttercream box",
+        "size": "6-pack",
+        "price": 26.0,
+        "stock": 36
+      },
+      {
+        "name": "Chocolate cupcake box",
+        "size": "6-pack",
+        "price": 27.0,
+        "stock": 28
+      },
+      {
+        "name": "Seasonal fruit box",
+        "size": "6-pack",
+        "price": 28.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "bread": {
+    "products": [
+      {
+        "name": "Country white loaf",
+        "size": "800 g",
+        "price": 10.0,
+        "stock": 36
+      },
+      {
+        "name": "Seeded wholemeal loaf",
+        "size": "800 g",
+        "price": 11.0,
+        "stock": 28
+      },
+      {
+        "name": "Olive loaf",
+        "size": "750 g",
+        "price": 12.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "loaves"
+  },
+  "sourdough": {
+    "products": [
+      {
+        "name": "Country sourdough",
+        "size": "800 g",
+        "price": 11.0,
+        "stock": 36
+      },
+      {
+        "name": "Seeded sourdough",
+        "size": "800 g",
+        "price": 12.0,
+        "stock": 28
+      },
+      {
+        "name": "Olive sourdough",
+        "size": "750 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "loaves"
+  },
+  "brownies": {
+    "products": [
+      {
+        "name": "Classic brownie box",
+        "size": "4-piece",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Salted caramel box",
+        "size": "4-piece",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Walnut brownie box",
+        "size": "4-piece",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "donuts": {
+    "products": [
+      {
+        "name": "Glazed dozen",
+        "size": "12",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Jam-filled dozen",
+        "size": "12",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Cinnamon sugar dozen",
+        "size": "12",
+        "price": 23.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "dozens"
+  },
+  "macarons": {
+    "products": [
+      {
+        "name": "Classic macaron box",
+        "size": "12",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Chocolate ganache box",
+        "size": "12",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Seasonal flavour box",
+        "size": "12",
+        "price": 25.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "pies": {
+    "products": [
+      {
+        "name": "Apple pie",
+        "size": "9 in",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Chicken pot pie",
+        "size": "9 in",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Berry pie",
+        "size": "9 in",
+        "price": 25.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pies"
+  },
+  "pastries": {
+    "products": [
+      {
+        "name": "Butter croissant box",
+        "size": "4-piece",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Pain au chocolat box",
+        "size": "4-piece",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Fruit danish box",
+        "size": "4-piece",
+        "price": 14.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "cinnamon-rolls": {
+    "products": [
+      {
+        "name": "Classic four-pack",
+        "size": "4",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Pecan four-pack",
+        "size": "4",
+        "price": 14.0,
+        "stock": 28
+      },
+      {
+        "name": "Iced four-pack",
+        "size": "4",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "cheesecakes": {
+    "products": [
+      {
+        "name": "Vanilla cheesecake",
+        "size": "8 in",
+        "price": 36.0,
+        "stock": 36
+      },
+      {
+        "name": "Berry cheesecake",
+        "size": "8 in",
+        "price": 39.0,
+        "stock": 28
+      },
+      {
+        "name": "Basque cheesecake",
+        "size": "7 in",
+        "price": 38.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "cakes"
+  },
+  "muffins": {
+    "products": [
+      {
+        "name": "Blueberry 4-pack",
+        "size": "4",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Banana choc 4-pack",
+        "size": "4",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Breakfast bran 4-pack",
+        "size": "4",
+        "price": 15.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "cake-pops": {
+    "products": [
+      {
+        "name": "Birthday cake-pop set",
+        "size": "6",
+        "price": 18.0,
+        "stock": 36
+      },
+      {
+        "name": "Chocolate sprinkle set",
+        "size": "6",
+        "price": 19.0,
+        "stock": 28
+      },
+      {
+        "name": "Seasonal cake-pop set",
+        "size": "6",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "chocolates": {
+    "products": [
+      {
+        "name": "Dark ganache box",
+        "size": "12",
+        "price": 18.0,
+        "stock": 36
+      },
+      {
+        "name": "Salted caramel box",
+        "size": "12",
+        "price": 20.0,
+        "stock": 28
+      },
+      {
+        "name": "Fruit-and-nut box",
+        "size": "12",
+        "price": 19.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "candy": {
+    "products": [
+      {
+        "name": "Fruit sweet bag",
+        "size": "150 g",
+        "price": 7.5,
+        "stock": 36
+      },
+      {
+        "name": "Caramel bag",
+        "size": "150 g",
+        "price": 8.0,
+        "stock": 28
+      },
+      {
+        "name": "Sour mix bag",
+        "size": "150 g",
+        "price": 8.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "fudge": {
+    "products": [
+      {
+        "name": "Vanilla fudge box",
+        "size": "250 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Chocolate fudge box",
+        "size": "250 g",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Salted fudge box",
+        "size": "250 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "marshmallows": {
+    "products": [
+      {
+        "name": "Vanilla marshmallow bag",
+        "size": "12",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Toasted coconut bag",
+        "size": "12",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Hot chocolate bag",
+        "size": "12",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "jam": {
+    "products": [
+      {
+        "name": "Strawberry jam",
+        "size": "250 g",
+        "price": 11.0,
+        "stock": 36
+      },
+      {
+        "name": "Raspberry jam",
+        "size": "250 g",
+        "price": 12.0,
+        "stock": 28
+      },
+      {
+        "name": "Apricot jam",
+        "size": "250 g",
+        "price": 12.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "chutney": {
+    "products": [
+      {
+        "name": "Tomato chutney",
+        "size": "250 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Mango chutney",
+        "size": "250 g",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Onion chutney",
+        "size": "250 g",
+        "price": 12.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "pickles": {
+    "products": [
+      {
+        "name": "Dill cucumber jar",
+        "size": "300 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Bread-and-butter jar",
+        "size": "300 g",
+        "price": 12.0,
+        "stock": 28
+      },
+      {
+        "name": "Chilli pickle jar",
+        "size": "300 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "hot-sauce": {
+    "products": [
+      {
+        "name": "Everyday hot sauce",
+        "size": "150 ml",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Smoky chipotle sauce",
+        "size": "150 ml",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Extra-hot sauce",
+        "size": "150 ml",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "barbecue-sauce": {
+    "products": [
+      {
+        "name": "Classic barbecue sauce",
+        "size": "250 ml",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Honey barbecue sauce",
+        "size": "250 ml",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Spicy barbecue sauce",
+        "size": "250 ml",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "spice-blends": {
+    "products": [
+      {
+        "name": "Everyday seasoning",
+        "size": "60 g",
+        "price": 9.5,
+        "stock": 36
+      },
+      {
+        "name": "Roast rub",
+        "size": "60 g",
+        "price": 10.5,
+        "stock": 28
+      },
+      {
+        "name": "Chilli blend",
+        "size": "60 g",
+        "price": 10.5,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "tea": {
+    "products": [
+      {
+        "name": "Breakfast tea pouch",
+        "size": "50 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Mint herbal pouch",
+        "size": "40 g",
+        "price": 12.0,
+        "stock": 28
+      },
+      {
+        "name": "Chai blend pouch",
+        "size": "50 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pouches"
+  },
+  "coffee": {
+    "products": [
+      {
+        "name": "House espresso bag",
+        "size": "250 g",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Filter roast bag",
+        "size": "250 g",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Decaf bag",
+        "size": "250 g",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "granola": {
+    "products": [
+      {
+        "name": "Honey almond pouch",
+        "size": "400 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Berry granola pouch",
+        "size": "400 g",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Chocolate granola pouch",
+        "size": "400 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pouches"
+  },
+  "nut-butter": {
+    "products": [
+      {
+        "name": "Peanut butter jar",
+        "size": "300 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Almond butter jar",
+        "size": "250 g",
+        "price": 15.0,
+        "stock": 28
+      },
+      {
+        "name": "Chocolate hazelnut jar",
+        "size": "250 g",
+        "price": 14.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "popcorn": {
+    "products": [
+      {
+        "name": "Sea salt bag",
+        "size": "80 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Caramel bag",
+        "size": "80 g",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Chilli lime bag",
+        "size": "80 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "pasta": {
+    "products": [
+      {
+        "name": "Egg tagliatelle pack",
+        "size": "400 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Spinach fettuccine",
+        "size": "400 g",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Herb ravioli pack",
+        "size": "300 g",
+        "price": 15.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "crackers": {
+    "products": [
+      {
+        "name": "Sea salt cracker pack",
+        "size": "150 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Seeded cracker pack",
+        "size": "150 g",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Cheese cracker pack",
+        "size": "150 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "dried-fruit": {
+    "products": [
+      {
+        "name": "Dried mango pouch",
+        "size": "120 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Dried apple pouch",
+        "size": "120 g",
+        "price": 12.0,
+        "stock": 28
+      },
+      {
+        "name": "Berry mix pouch",
+        "size": "100 g",
+        "price": 14.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pouches"
+  },
+  "kombucha": {
+    "products": [
+      {
+        "name": "Ginger kombucha",
+        "size": "330 ml",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Berry kombucha",
+        "size": "330 ml",
+        "price": 12.0,
+        "stock": 28
+      },
+      {
+        "name": "Citrus kombucha",
+        "size": "330 ml",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "prepared-meals": {
+    "products": [
+      {
+        "name": "Roast vegetable meal",
+        "size": "1 serve",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Chicken grain bowl",
+        "size": "1 serve",
+        "price": 14.0,
+        "stock": 28
+      },
+      {
+        "name": "Lentil stew meal",
+        "size": "1 serve",
+        "price": 12.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "meals"
+  },
+  "soap": {
+    "products": [
+      {
+        "name": "Oat milk bar",
+        "size": "110 g",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus bar",
+        "size": "110 g",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Charcoal bar",
+        "size": "110 g",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bars"
+  },
+  "candles": {
+    "products": [
+      {
+        "name": "Cedar fig candle",
+        "size": "8 oz",
+        "price": 18.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus grove candle",
+        "size": "8 oz",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Smoke cedar candle",
+        "size": "12 oz",
+        "price": 22.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "candles"
+  },
+  "wax-melts": {
+    "products": [
+      {
+        "name": "Cedar melt clamshell",
+        "size": "6 cubes",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus melt clamshell",
+        "size": "6 cubes",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Floral melt clamshell",
+        "size": "6 cubes",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "clamshells"
+  },
+  "bath-bombs": {
+    "products": [
+      {
+        "name": "Lavender 3-pack",
+        "size": "3",
+        "price": 18.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus 3-pack",
+        "size": "3",
+        "price": 18.0,
+        "stock": 28
+      },
+      {
+        "name": "Floral gift set",
+        "size": "3",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "bath-salts": {
+    "products": [
+      {
+        "name": "Lavender bath pouch",
+        "size": "250 g",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus bath pouch",
+        "size": "250 g",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Mineral soak pouch",
+        "size": "250 g",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pouches"
+  },
+  "body-butter": {
+    "products": [
+      {
+        "name": "Shea body butter",
+        "size": "120 ml",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Cocoa body butter",
+        "size": "120 ml",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Citrus body butter",
+        "size": "120 ml",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "tubs"
+  },
+  "body-scrubs": {
+    "products": [
+      {
+        "name": "Sugar scrub jar",
+        "size": "200 g",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Coffee scrub jar",
+        "size": "200 g",
+        "price": 17.0,
+        "stock": 28
+      },
+      {
+        "name": "Salt scrub jar",
+        "size": "200 g",
+        "price": 16.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "lip-balm": {
+    "products": [
+      {
+        "name": "Mint lip balm",
+        "size": "1 tube",
+        "price": 6.5,
+        "stock": 36
+      },
+      {
+        "name": "Citrus lip balm",
+        "size": "1 tube",
+        "price": 6.5,
+        "stock": 28
+      },
+      {
+        "name": "Unscented lip balm",
+        "size": "1 tube",
+        "price": 6.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "tubes"
+  },
+  "lip-gloss": {
+    "products": [
+      {
+        "name": "Clear gloss tube",
+        "size": "1",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Rose gloss tube",
+        "size": "1",
+        "price": 17.0,
+        "stock": 28
+      },
+      {
+        "name": "Berry gloss tube",
+        "size": "1",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "tubes"
+  },
+  "shampoo-bars": {
+    "products": [
+      {
+        "name": "Everyday shampoo bar",
+        "size": "70 g",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus shampoo bar",
+        "size": "70 g",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Herb shampoo bar",
+        "size": "70 g",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bars"
+  },
+  "lotions": {
+    "products": [
+      {
+        "name": "Daily lotion bottle",
+        "size": "200 ml",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus lotion bottle",
+        "size": "200 ml",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Night lotion bottle",
+        "size": "200 ml",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "perfume": {
+    "products": [
+      {
+        "name": "Citrus eau de parfum",
+        "size": "30 ml",
+        "price": 32.0,
+        "stock": 36
+      },
+      {
+        "name": "Wood eau de parfum",
+        "size": "30 ml",
+        "price": 34.0,
+        "stock": 28
+      },
+      {
+        "name": "Floral eau de parfum",
+        "size": "30 ml",
+        "price": 34.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "reed-diffusers": {
+    "products": [
+      {
+        "name": "Cedar diffuser",
+        "size": "100 ml",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus diffuser",
+        "size": "100 ml",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Linen diffuser",
+        "size": "100 ml",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "diffusers"
+  },
+  "room-sprays": {
+    "products": [
+      {
+        "name": "Linen room spray",
+        "size": "100 ml",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Citrus room spray",
+        "size": "100 ml",
+        "price": 16.0,
+        "stock": 28
+      },
+      {
+        "name": "Cedar room spray",
+        "size": "100 ml",
+        "price": 17.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "press-on-nails": {
+    "products": [
+      {
+        "name": "Nude press-on set",
+        "size": "24 tips",
+        "price": 28.0,
+        "stock": 36
+      },
+      {
+        "name": "French press-on set",
+        "size": "24 tips",
+        "price": 30.0,
+        "stock": 28
+      },
+      {
+        "name": "Art press-on set",
+        "size": "24 tips",
+        "price": 32.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "handmade-jewelry": {
+    "products": [
+      {
+        "name": "Everyday pendant set",
+        "size": "1",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Hoop and stud set",
+        "size": "1",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Gift jewellery set",
+        "size": "1",
+        "price": 28.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "earrings": {
+    "products": [
+      {
+        "name": "Stud earring pair",
+        "size": "1 pair",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Hoop earring pair",
+        "size": "1 pair",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Drop earring pair",
+        "size": "1 pair",
+        "price": 28.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pairs"
+  },
+  "bracelets": {
+    "products": [
+      {
+        "name": "Beaded bracelet",
+        "size": "1",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Chain bracelet",
+        "size": "1",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Cuff bracelet",
+        "size": "1",
+        "price": 30.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bracelets"
+  },
+  "necklaces": {
+    "products": [
+      {
+        "name": "Everyday chain",
+        "size": "45 cm",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Pendant necklace",
+        "size": "45 cm",
+        "price": 28.0,
+        "stock": 28
+      },
+      {
+        "name": "Layered necklace",
+        "size": "45 cm",
+        "price": 30.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "necklaces"
+  },
+  "rings": {
+    "products": [
+      {
+        "name": "Stacking ring",
+        "size": "1",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Signet ring",
+        "size": "1",
+        "price": 30.0,
+        "stock": 28
+      },
+      {
+        "name": "Stone ring",
+        "size": "1",
+        "price": 32.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "rings"
+  },
+  "polymer-clay-jewelry": {
+    "products": [
+      {
+        "name": "Terrazzo earring pair",
+        "size": "1 pair",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Marble stud pair",
+        "size": "1 pair",
+        "price": 20.0,
+        "stock": 28
+      },
+      {
+        "name": "Arch drop pair",
+        "size": "1 pair",
+        "price": 24.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pairs"
+  },
+  "beaded-jewelry": {
+    "products": [
+      {
+        "name": "Seed-bead bracelet",
+        "size": "1",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Beaded earring pair",
+        "size": "1 pair",
+        "price": 22.0,
+        "stock": 28
+      },
+      {
+        "name": "Beaded necklace",
+        "size": "1",
+        "price": 30.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "hair-accessories": {
+    "products": [
+      {
+        "name": "Linen hair bow",
+        "size": "1",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Knot headband",
+        "size": "1",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Clip set",
+        "size": "2",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pieces"
+  },
+  "scrunchies": {
+    "products": [
+      {
+        "name": "Linen scrunchie bundle",
+        "size": "3",
+        "price": 24.0,
+        "stock": 36
+      },
+      {
+        "name": "Silk scrunchie bundle",
+        "size": "3",
+        "price": 28.0,
+        "stock": 28
+      },
+      {
+        "name": "Everyday scrunchie bundle",
+        "size": "3",
+        "price": 22.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bundles"
+  },
+  "enamel-pins": {
+    "products": [
+      {
+        "name": "Maker pin",
+        "size": "1",
+        "price": 14.0,
+        "stock": 36
+      },
+      {
+        "name": "Motif pin",
+        "size": "1",
+        "price": 14.0,
+        "stock": 28
+      },
+      {
+        "name": "Limited colour pin",
+        "size": "1",
+        "price": 16.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pins"
+  },
+  "keychains": {
+    "products": [
+      {
+        "name": "Enamel keyring",
+        "size": "1",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Leather keyring",
+        "size": "1",
+        "price": 14.0,
+        "stock": 28
+      },
+      {
+        "name": "Acrylic keyring",
+        "size": "1",
+        "price": 11.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "keyrings"
+  },
+  "leather-belts": {
+    "products": [
+      {
+        "name": "Tan everyday belt",
+        "size": "32 mm",
+        "price": 58.0,
+        "stock": 36
+      },
+      {
+        "name": "Black dress belt",
+        "size": "30 mm",
+        "price": 62.0,
+        "stock": 28
+      },
+      {
+        "name": "Work belt",
+        "size": "38 mm",
+        "price": 64.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "belts"
+  },
+  "handmade-clothing": {
+    "products": [
+      {
+        "name": "Linen shirt",
+        "size": "M",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Wrap dress",
+        "size": "M",
+        "price": 73.0,
+        "stock": 28
+      },
+      {
+        "name": "Everyday trousers",
+        "size": "M",
+        "price": 67.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "garments"
+  },
+  "t-shirts": {
+    "products": [
+      {
+        "name": "Logo tee",
+        "size": "M",
+        "price": 28.0,
+        "stock": 36
+      },
+      {
+        "name": "Heavyweight tee",
+        "size": "L",
+        "price": 32.0,
+        "stock": 28
+      },
+      {
+        "name": "Pocket tee",
+        "size": "M",
+        "price": 30.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "shirts"
+  },
+  "embroidered-products": {
+    "products": [
+      {
+        "name": "Embroidered tee",
+        "size": "M",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Embroidered cap",
+        "size": "1",
+        "price": 47.0,
+        "stock": 28
+      },
+      {
+        "name": "Embroidered tote",
+        "size": "1",
+        "price": 51.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "items"
+  },
+  "handmade-bags": {
+    "products": [
+      {
+        "name": "Market tote",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Crossbody bag",
+        "size": "1",
+        "price": 67.0,
+        "stock": 28
+      },
+      {
+        "name": "Zip pouch",
+        "size": "1",
+        "price": 37.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "tote-bags": {
+    "products": [
+      {
+        "name": "Canvas market tote",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Printed tote",
+        "size": "1",
+        "price": 59.0,
+        "stock": 28
+      },
+      {
+        "name": "Heavy shopper tote",
+        "size": "1",
+        "price": 61.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "totes"
+  },
+  "leather-wallets": {
+    "products": [
+      {
+        "name": "Card wallet",
+        "size": "1",
+        "price": 68.0,
+        "stock": 36
+      },
+      {
+        "name": "Bifold wallet",
+        "size": "1",
+        "price": 76.0,
+        "stock": 28
+      },
+      {
+        "name": "Zip coin wallet",
+        "size": "1",
+        "price": 72.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "wallets"
+  },
+  "baby-clothes": {
+    "products": [
+      {
+        "name": "Everyday romper",
+        "size": "6-12 m",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Knit romper",
+        "size": "6-12 m",
+        "price": 59.0,
+        "stock": 28
+      },
+      {
+        "name": "Occasion romper",
+        "size": "6-12 m",
+        "price": 61.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "rompers"
+  },
+  "aprons": {
+    "products": [
+      {
+        "name": "Linen work apron",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Cross-back apron",
+        "size": "1",
+        "price": 59.0,
+        "stock": 28
+      },
+      {
+        "name": "Half apron",
+        "size": "1",
+        "price": 47.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "aprons"
+  },
+  "costumes": {
+    "products": [
+      {
+        "name": "Cape costume set",
+        "size": "child",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Tunic costume set",
+        "size": "child",
+        "price": 61.0,
+        "stock": 28
+      },
+      {
+        "name": "Accessory costume set",
+        "size": "child",
+        "price": 47.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "crochet": {
+    "products": [
+      {
+        "name": "Market bag",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Adult beanie",
+        "size": "1",
+        "price": 47.0,
+        "stock": 28
+      },
+      {
+        "name": "Baby booties",
+        "size": "1 pair",
+        "price": 37.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pieces"
+  },
+  "knitwear": {
+    "products": [
+      {
+        "name": "Everyday beanie",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Knit scarf",
+        "size": "1",
+        "price": 63.0,
+        "stock": 28
+      },
+      {
+        "name": "Knit cowl",
+        "size": "1",
+        "price": 59.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "hats"
+  },
+  "quilts": {
+    "products": [
+      {
+        "name": "Throw quilt",
+        "size": "50x60 in",
+        "price": 395.0,
+        "stock": 36
+      },
+      {
+        "name": "Baby quilt",
+        "size": "36x46 in",
+        "price": 315.0,
+        "stock": 28
+      },
+      {
+        "name": "Lap quilt",
+        "size": "45x55 in",
+        "price": 355.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "quilts"
+  },
+  "tufted-rugs": {
+    "products": [
+      {
+        "name": "Accent rug",
+        "size": "60x90 cm",
+        "price": 185.0,
+        "stock": 36
+      },
+      {
+        "name": "Round rug",
+        "size": "80 cm",
+        "price": 205.0,
+        "stock": 28
+      },
+      {
+        "name": "Runner rug",
+        "size": "60x140 cm",
+        "price": 220.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "rugs"
+  },
+  "macrame": {
+    "products": [
+      {
+        "name": "Plant hanger",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Wall hanging",
+        "size": "1",
+        "price": 73.0,
+        "stock": 28
+      },
+      {
+        "name": "Small hanger",
+        "size": "1",
+        "price": 43.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "hangers"
+  },
+  "cushion-covers": {
+    "products": [
+      {
+        "name": "Linen cushion pair",
+        "size": "45 cm",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Print cushion pair",
+        "size": "45 cm",
+        "price": 59.0,
+        "stock": 28
+      },
+      {
+        "name": "Velvet cushion pair",
+        "size": "45 cm",
+        "price": 63.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pairs"
+  },
+  "handmade-hats": {
+    "products": [
+      {
+        "name": "Wool brim hat",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Sun hat",
+        "size": "1",
+        "price": 49.0,
+        "stock": 28
+      },
+      {
+        "name": "Beanie hat",
+        "size": "1",
+        "price": 43.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "hats"
+  },
+  "pottery": {
+    "products": [
+      {
+        "name": "Speckled mug",
+        "size": "1",
+        "price": 40.0,
+        "stock": 36
+      },
+      {
+        "name": "Bud vase",
+        "size": "1",
+        "price": 48.0,
+        "stock": 28
+      },
+      {
+        "name": "Serving bowl",
+        "size": "1",
+        "price": 60.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pieces"
+  },
+  "handmade-mugs": {
+    "products": [
+      {
+        "name": "Speckled mug",
+        "size": "300 ml",
+        "price": 34.0,
+        "stock": 36
+      },
+      {
+        "name": "Straight mug",
+        "size": "280 ml",
+        "price": 32.0,
+        "stock": 28
+      },
+      {
+        "name": "Handled cup",
+        "size": "250 ml",
+        "price": 30.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "mugs"
+  },
+  "ceramic-planters": {
+    "products": [
+      {
+        "name": "Small planter",
+        "size": "12 cm",
+        "price": 36.0,
+        "stock": 36
+      },
+      {
+        "name": "Medium planter",
+        "size": "16 cm",
+        "price": 42.0,
+        "stock": 28
+      },
+      {
+        "name": "Hanging planter",
+        "size": "14 cm",
+        "price": 40.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "planters"
+  },
+  "wooden-products": {
+    "products": [
+      {
+        "name": "Serving board",
+        "size": "1",
+        "price": 30.0,
+        "stock": 36
+      },
+      {
+        "name": "Utensil set",
+        "size": "3",
+        "price": 22.0,
+        "stock": 28
+      },
+      {
+        "name": "Catch-all tray",
+        "size": "1",
+        "price": 18.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pieces"
+  },
+  "cutting-boards": {
+    "products": [
+      {
+        "name": "Everyday board",
+        "size": "30 cm",
+        "price": 42.0,
+        "stock": 36
+      },
+      {
+        "name": "Serving board",
+        "size": "40 cm",
+        "price": 50.0,
+        "stock": 28
+      },
+      {
+        "name": "Small prep board",
+        "size": "22 cm",
+        "price": 34.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "boards"
+  },
+  "handmade-furniture": {
+    "products": [
+      {
+        "name": "Side table",
+        "size": "1",
+        "price": 420.0,
+        "stock": 36
+      },
+      {
+        "name": "Bench",
+        "size": "1",
+        "price": 500.0,
+        "stock": 28
+      },
+      {
+        "name": "Stool",
+        "size": "1",
+        "price": 330.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "tables"
+  },
+  "wooden-toys": {
+    "products": [
+      {
+        "name": "Stacking set",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Push toy",
+        "size": "1",
+        "price": 18.0,
+        "stock": 28
+      },
+      {
+        "name": "Block set",
+        "size": "12",
+        "price": 24.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "picture-frames": {
+    "products": [
+      {
+        "name": "Oak frame",
+        "size": "8x10",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Walnut frame",
+        "size": "8x10",
+        "price": 28.0,
+        "stock": 28
+      },
+      {
+        "name": "Small desk frame",
+        "size": "5x7",
+        "price": 16.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "frames"
+  },
+  "wooden-signs": {
+    "products": [
+      {
+        "name": "Workshop sign",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Welcome sign",
+        "size": "1",
+        "price": 63.0,
+        "stock": 28
+      },
+      {
+        "name": "Name sign",
+        "size": "1",
+        "price": 59.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "signs"
+  },
+  "coasters": {
+    "products": [
+      {
+        "name": "Oak coaster set",
+        "size": "4",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Resin coaster set",
+        "size": "4",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Cork coaster set",
+        "size": "4",
+        "price": 18.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "resin-products": {
+    "products": [
+      {
+        "name": "Resin tray",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Resin coaster set",
+        "size": "4",
+        "price": 18.0,
+        "stock": 28
+      },
+      {
+        "name": "Resin dish",
+        "size": "1",
+        "price": 16.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pieces"
+  },
+  "jesmonite-products": {
+    "products": [
+      {
+        "name": "Jesmonite tray",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Jesmonite dish",
+        "size": "1",
+        "price": 18.0,
+        "stock": 28
+      },
+      {
+        "name": "Jesmonite planter",
+        "size": "1",
+        "price": 28.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "trays"
+  },
+  "concrete-homewares": {
+    "products": [
+      {
+        "name": "Concrete tray",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Concrete planter",
+        "size": "1",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Concrete candle vessel",
+        "size": "1",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "vessels"
+  },
+  "stained-glass": {
+    "products": [
+      {
+        "name": "Suncatcher panel",
+        "size": "1",
+        "price": 125.0,
+        "stock": 36
+      },
+      {
+        "name": "Small window panel",
+        "size": "1",
+        "price": 160.0,
+        "stock": 28
+      },
+      {
+        "name": "Geometric panel",
+        "size": "1",
+        "price": 143.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pieces"
+  },
+  "wreaths": {
+    "products": [
+      {
+        "name": "Everyday wreath",
+        "size": "40 cm",
+        "price": 48.0,
+        "stock": 36
+      },
+      {
+        "name": "Seasonal wreath",
+        "size": "45 cm",
+        "price": 56.0,
+        "stock": 28
+      },
+      {
+        "name": "Dried wreath",
+        "size": "40 cm",
+        "price": 52.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "wreaths"
+  },
+  "christmas-ornaments": {
+    "products": [
+      {
+        "name": "Ceramic ornament set",
+        "size": "3",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Wood ornament set",
+        "size": "3",
+        "price": 20.0,
+        "stock": 28
+      },
+      {
+        "name": "Glass ornament set",
+        "size": "3",
+        "price": 26.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "paintings": {
+    "products": [
+      {
+        "name": "Small original",
+        "size": "30x40 cm",
+        "price": 240.0,
+        "stock": 36
+      },
+      {
+        "name": "Study painting",
+        "size": "20x25 cm",
+        "price": 180.0,
+        "stock": 28
+      },
+      {
+        "name": "Larger original",
+        "size": "50x60 cm",
+        "price": 320.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "paintings"
+  },
+  "art-prints": {
+    "products": [
+      {
+        "name": "A4 art print",
+        "size": "A4",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "A3 art print",
+        "size": "A3",
+        "price": 30.0,
+        "stock": 28
+      },
+      {
+        "name": "Mini print set",
+        "size": "3",
+        "price": 18.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "prints"
+  },
+  "sculptures": {
+    "products": [
+      {
+        "name": "Small sculpture",
+        "size": "1",
+        "price": 220.0,
+        "stock": 36
+      },
+      {
+        "name": "Table sculpture",
+        "size": "1",
+        "price": 260.0,
+        "stock": 28
+      },
+      {
+        "name": "Study sculpture",
+        "size": "1",
+        "price": 170.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sculptures"
+  },
+  "greeting-cards": {
+    "products": [
+      {
+        "name": "Everyday card pack",
+        "size": "6",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Occasion card pack",
+        "size": "6",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Blank card pack",
+        "size": "8",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "wedding-invitations": {
+    "products": [
+      {
+        "name": "Classic invite suite",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Foil invite suite",
+        "size": "1",
+        "price": 28.0,
+        "stock": 28
+      },
+      {
+        "name": "Minimal invite suite",
+        "size": "1",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "suites"
+  },
+  "stickers": {
+    "products": [
+      {
+        "name": "Motif sticker pack",
+        "size": "8",
+        "price": 8.0,
+        "stock": 36
+      },
+      {
+        "name": "Logo sticker pack",
+        "size": "10",
+        "price": 9.0,
+        "stock": 28
+      },
+      {
+        "name": "Clear sticker pack",
+        "size": "6",
+        "price": 8.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "notebooks": {
+    "products": [
+      {
+        "name": "Everyday notebook",
+        "size": "A5",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Cloth notebook",
+        "size": "A5",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Pocket notebook",
+        "size": "A6",
+        "price": 18.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "notebooks"
+  },
+  "planners": {
+    "products": [
+      {
+        "name": "Weekly planner",
+        "size": "A5",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Daily planner",
+        "size": "A5",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Undated planner",
+        "size": "A5",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "planners"
+  },
+  "rubber-stamps": {
+    "products": [
+      {
+        "name": "Logo stamp",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Motif stamp",
+        "size": "1",
+        "price": 22.0,
+        "stock": 28
+      },
+      {
+        "name": "Address stamp",
+        "size": "1",
+        "price": 24.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "stamps"
+  },
+  "bookmarks": {
+    "products": [
+      {
+        "name": "Leather bookmark",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Pressed-flower bookmark",
+        "size": "1",
+        "price": 20.0,
+        "stock": 28
+      },
+      {
+        "name": "Tassel bookmark set",
+        "size": "3",
+        "price": 26.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "personalized-tumblers": {
+    "products": [
+      {
+        "name": "Name tumbler",
+        "size": "600 ml",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Logo tumbler",
+        "size": "600 ml",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Gift tumbler",
+        "size": "600 ml",
+        "price": 26.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "tumblers"
+  },
+  "laser-cut-products": {
+    "products": [
+      {
+        "name": "Desk organiser",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Earring display",
+        "size": "1",
+        "price": 18.0,
+        "stock": 28
+      },
+      {
+        "name": "Coaster set",
+        "size": "4",
+        "price": 16.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "organisers"
+  },
+  "3d-printed-products": {
+    "products": [
+      {
+        "name": "Planter small",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Planter medium",
+        "size": "1",
+        "price": 28.0,
+        "stock": 28
+      },
+      {
+        "name": "Desk tray",
+        "size": "1",
+        "price": 20.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "planters"
+  },
+  "craft-kits": {
+    "products": [
+      {
+        "name": "Starter craft kit",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Weekend craft kit",
+        "size": "1",
+        "price": 28.0,
+        "stock": 28
+      },
+      {
+        "name": "Gift craft kit",
+        "size": "1",
+        "price": 26.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "kits"
+  },
+  "dog-treats": {
+    "products": [
+      {
+        "name": "Training treat bag",
+        "size": "150 g",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Biscuit treat bag",
+        "size": "150 g",
+        "price": 13.0,
+        "stock": 28
+      },
+      {
+        "name": "Soft chew bag",
+        "size": "120 g",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "dog-collars": {
+    "products": [
+      {
+        "name": "Everyday collar",
+        "size": "M",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Padded collar",
+        "size": "M",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Leather collar",
+        "size": "M",
+        "price": 30.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "collars"
+  },
+  "dog-leashes": {
+    "products": [
+      {
+        "name": "Everyday leash",
+        "size": "1.2 m",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Rope leash",
+        "size": "1.5 m",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Hands-free leash",
+        "size": "1.8 m",
+        "price": 28.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "leashes"
+  },
+  "pet-bandanas": {
+    "products": [
+      {
+        "name": "Everyday bandana",
+        "size": "M",
+        "price": 16.0,
+        "stock": 36
+      },
+      {
+        "name": "Occasion bandana",
+        "size": "M",
+        "price": 18.0,
+        "stock": 28
+      },
+      {
+        "name": "Reversible bandana",
+        "size": "M",
+        "price": 19.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "bandanas"
+  },
+  "pet-beds": {
+    "products": [
+      {
+        "name": "Round pet bed",
+        "size": "M",
+        "price": 58.0,
+        "stock": 36
+      },
+      {
+        "name": "Bolster pet bed",
+        "size": "M",
+        "price": 66.0,
+        "stock": 28
+      },
+      {
+        "name": "Travel pet bed",
+        "size": "S",
+        "price": 48.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "beds"
+  },
+  "pet-toys": {
+    "products": [
+      {
+        "name": "Rope toy",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Tug toy",
+        "size": "1",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Puzzle toy",
+        "size": "1",
+        "price": 26.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "toys"
+  },
+  "soft-toys": {
+    "products": [
+      {
+        "name": "Everyday soft toy",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Mini soft toy",
+        "size": "1",
+        "price": 43.0,
+        "stock": 28
+      },
+      {
+        "name": "Gift soft toy",
+        "size": "1",
+        "price": 63.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "toys"
+  },
+  "handmade-dolls": {
+    "products": [
+      {
+        "name": "Cloth doll",
+        "size": "1",
+        "price": 55.0,
+        "stock": 36
+      },
+      {
+        "name": "Mini doll",
+        "size": "1",
+        "price": 43.0,
+        "stock": 28
+      },
+      {
+        "name": "Dressed doll",
+        "size": "1",
+        "price": 65.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "dolls"
+  },
+  "slime": {
+    "products": [
+      {
+        "name": "Butter slime tub",
+        "size": "6 oz",
+        "price": 12.0,
+        "stock": 36
+      },
+      {
+        "name": "Clear slime tub",
+        "size": "6 oz",
+        "price": 11.0,
+        "stock": 28
+      },
+      {
+        "name": "Crunchy slime tub",
+        "size": "6 oz",
+        "price": 13.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "tubs"
+  },
+  "playdough": {
+    "products": [
+      {
+        "name": "Primary dough set",
+        "size": "4 tubs",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Pastel dough set",
+        "size": "4 tubs",
+        "price": 22.0,
+        "stock": 28
+      },
+      {
+        "name": "Scented dough set",
+        "size": "4 tubs",
+        "price": 24.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "miniatures": {
+    "products": [
+      {
+        "name": "Painted miniature",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Terrain piece",
+        "size": "1",
+        "price": 26.0,
+        "stock": 28
+      },
+      {
+        "name": "Miniature set",
+        "size": "3",
+        "price": 34.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "pieces"
+  },
+  "fishing-lures": {
+    "products": [
+      {
+        "name": "Spinner lure",
+        "size": "1",
+        "price": 22.0,
+        "stock": 36
+      },
+      {
+        "name": "Crankbait lure",
+        "size": "1",
+        "price": 24.0,
+        "stock": 28
+      },
+      {
+        "name": "Soft plastic pack",
+        "size": "3",
+        "price": 18.0,
+        "stock": 14
+      }
+    ],
+    "orderItemLabel": "lures"
+  }
+}

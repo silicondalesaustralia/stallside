@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { SellMarket } from "@/lib/sell";
 import {
   calculateCosts,
@@ -34,15 +34,14 @@ export default function SellCostingDemo({ market }: { market: SellMarket }) {
   const priceOk = Number.isFinite(price) && price > 0;
   const valid = !yieldError && priceOk && Number.isInteger(yieldQty);
 
-  const result = useMemo(() => {
-    if (!valid) return null;
-    return calculateCosts({
-      batchCost,
-      saleableYield: yieldQty,
-      packagingPerUnit: packaging,
-      price,
-    });
-  }, [valid, batchCost, yieldQty, packaging, price]);
+  const result = valid
+    ? calculateCosts({
+        batchCost,
+        saleableYield: yieldQty,
+        packagingPerUnit: packaging,
+        price,
+      })
+    : null;
 
   function reset() {
     setValues(Object.fromEntries(defaults.map((i) => [i.id, i.value])));

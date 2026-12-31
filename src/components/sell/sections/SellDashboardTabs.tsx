@@ -1,40 +1,35 @@
 "use client";
 
 import { useState, type KeyboardEvent } from "react";
+import type { SellMarket } from "@/lib/sell";
+import { formatDemoPrice, getDemoStore } from "@/lib/sell/demo-store";
 
-const TAB_DATA = {
-  products: {
-    headers: ["Product", "Size", "Price"],
-    rows: [
-      ["Forest Amber", "250 g", "$18.00"],
-      ["Vanilla Grove", "250 g", "$16.00"],
-      ["Cedar & Fig", "250 g", "$20.00"],
-    ],
-  },
-  orders: {
-    headers: ["Order", "Items", "Status"],
-    rows: [
-      ["Example #1042", "2 candles", "Ready to ship"],
-      ["Example #1043", "1 candle", "Preparing"],
-      ["Example #1044", "3 candles", "Paid"],
-    ],
-  },
-  stock: {
-    headers: ["Product", "Available", "Stock status"],
-    rows: [
-      ["Forest Amber", "36", "In stock"],
-      ["Vanilla Grove", "28", "In stock"],
-      ["Cedar & Fig", "14", "In stock"],
-    ],
-  },
-} as const;
+type TabId = "products" | "orders" | "stock";
+const TAB_IDS: TabId[] = ["products", "orders", "stock"];
 
-type TabId = keyof typeof TAB_DATA;
-const TAB_IDS = Object.keys(TAB_DATA) as TabId[];
-
-export default function SellDashboardTabs() {
+export default function SellDashboardTabs({ market }: { market: SellMarket }) {
+  const store = getDemoStore(market.slug);
   const [active, setActive] = useState<TabId>("products");
-  const data = TAB_DATA[active];
+  const products = store.products;
+  const unit = store.orderItemLabel;
+  const data = {
+    products: {
+      headers: ["Product", "Size", "Price"],
+      rows: products.map((p) => [p.name, p.size, formatDemoPrice(p.price)]),
+    },
+    orders: {
+      headers: ["Order", "Items", "Status"],
+      rows: [
+        ["Example #1042", `2 ${unit}`, "Ready to ship"],
+        ["Example #1043", `1 ${market.calculator.saleUnit}`, "Preparing"],
+        ["Example #1044", `3 ${unit}`, "Paid"],
+      ],
+    },
+    stock: {
+      headers: ["Product", "Available", "Stock status"],
+      rows: products.map((p) => [p.name, String(p.stock), "In stock"]),
+    },
+  }[active];
 
   function onKey(e: KeyboardEvent<HTMLButtonElement>, index: number) {
     let next: number | undefined;
@@ -74,11 +69,7 @@ export default function SellDashboardTabs() {
             </button>
           ))}
         </div>
-        <div
-          id="dashboard-panel"
-          role="tabpanel"
-          aria-labelledby={`tab-${active}`}
-        >
+        <div id="dashboard-panel" role="tabpanel" aria-labelledby={`tab-${active}`}>
           <table>
             <thead>
               <tr>

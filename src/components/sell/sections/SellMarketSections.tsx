@@ -81,7 +81,7 @@ export function SellOperationsSection({ market }: { market: SellMarket }) {
             ))}
           </ul>
         </div>
-        <SellDashboardTabs />
+        <SellDashboardTabs market={market} />
       </div>
     </section>
   );
