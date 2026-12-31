@@ -2,7 +2,7 @@
   "cut-flowers": {
     "heroHeading": "Sell this week's cut flowers online. Take bouquet orders before you harvest.",
     "heroBody": "Open a harvest-week shop for mixed bouquets, list stem counts and collection windows, then cost stems, foliage, wrap and arranging time before you set a price.",
-    "seoTitle": "Sell Cut flowers Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Cut Flowers Online \u2014 Tools for Makers",
     "seoDescription": "Sell cut flowers with Vendl. Create a shop, cost bouquet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your cut flowers collection its own shop",
     "storefrontBody": "Show seasonal mixed bouquet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -67,7 +67,7 @@
   "dried-flowers": {
     "heroHeading": "Sell dried flowers online. Keep bunches, wreath fillers and gift stems easy to order.",
     "heroBody": "Dried florals keep longer than fresh cuts. List bunch sizes, hang-dry notes and shipping-safe packing, then cost stems, binding and packing time.",
-    "seoTitle": "Sell Dried flowers Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Dried Flowers Online \u2014 Tools for Makers",
     "seoDescription": "Sell dried flowers with Vendl. Create a shop, cost bunch batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your dried flowers collection its own shop",
     "storefrontBody": "Show dried strawflower bunch with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -262,7 +262,7 @@
   "heirloom-seeds": {
     "heroHeading": "Sell heirloom seeds online. Packets, variety notes and germination details in one shop.",
     "heroBody": "Seed sellers need clear variety names, packet counts and sowing notes. Cost seed, packets, labelling and packing time.",
-    "seoTitle": "Sell Heirloom seeds Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Heirloom Seeds Online \u2014 Tools for Makers",
     "seoDescription": "Sell heirloom seeds with Vendl. Create a shop, cost packet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your heirloom seeds collection its own shop",
     "storefrontBody": "Show tomato seed packet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -392,7 +392,7 @@
   "gourmet-mushrooms": {
     "heroHeading": "Sell gourmet mushrooms online. List flush dates, punnet weights and pickup times.",
     "heroBody": "Mushrooms fruit in flushes. Take orders against the next harvest, keep punnets cold, and cost substrate, spawn and harvest labour.",
-    "seoTitle": "Sell Gourmet mushrooms Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Gourmet Mushrooms Online \u2014 Tools for Makers",
     "seoDescription": "Sell gourmet mushrooms with Vendl. Create a shop, cost punnet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your gourmet mushrooms collection its own shop",
     "storefrontBody": "Show oyster mushroom punnet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -522,7 +522,7 @@
   "farm-eggs": {
     "heroHeading": "Sell farm eggs online. Take dozen orders for collection day.",
     "heroBody": "Egg sales work as a weekly collection list. Set dozen quantities, pickup times and any size notes, then cost feed, cartons and packing time.",
-    "seoTitle": "Sell Farm eggs Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Farm Eggs Online \u2014 Tools for Makers",
     "seoDescription": "Sell farm eggs with Vendl. Create a shop, cost dozen batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your farm eggs collection its own shop",
     "storefrontBody": "Show dozen mixed farm eggs with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -587,7 +587,7 @@
   "fresh-herbs": {
     "heroHeading": "Sell fresh herbs online. Bunches, pots and weekly collection lists.",
     "heroBody": "Herb bunches wilt quickly. Take orders for a harvest day, list bunch size, and cost seed, growing space and cutting labour.",
-    "seoTitle": "Sell Fresh herbs Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Fresh Herbs Online \u2014 Tools for Makers",
     "seoDescription": "Sell fresh herbs with Vendl. Create a shop, cost bunch batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your fresh herbs collection its own shop",
     "storefrontBody": "Show basil bunch with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -652,7 +652,7 @@
   "salad-greens": {
     "heroHeading": "Sell salad greens online. Washed bags, harvest days and collection lists.",
     "heroBody": "Salad mix is a wash-and-pack crop. Take orders for a harvest day, state bag weight, and cost seed, beds and wash labour.",
-    "seoTitle": "Sell Salad greens Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Salad Greens Online \u2014 Tools for Makers",
     "seoDescription": "Sell salad greens with Vendl. Create a shop, cost bag batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your salad greens collection its own shop",
     "storefrontBody": "Show washed salad mix bag with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -871,7 +871,7 @@
       },
       {
         "title": "Hold reserved fruit",
-        "description": "Set quantities to the graded pile, not the whole paddock.",
+        "description": "Set quantities to the graded pile, not the whole field.",
         "featureId": "orders"
       },
       {
@@ -1042,7 +1042,7 @@
   "hanging-baskets": {
     "heroHeading": "Sell hanging baskets online. Seasonal plantings, collection days and care notes.",
     "heroBody": "Baskets are bulky and seasonal. List diameter, plant mix and collection day, then cost plants, baskets and planting labour.",
-    "seoTitle": "Sell Hanging baskets Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Hanging Baskets Online \u2014 Tools for Makers",
     "seoDescription": "Sell hanging baskets with Vendl. Create a shop, cost basket batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your hanging baskets collection its own shop",
     "storefrontBody": "Show seasonal hanging basket with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1107,7 +1107,7 @@
   "orchard-fruit": {
     "heroHeading": "Sell orchard fruit online. Bags, mixed boxes and harvest-week collection.",
     "heroBody": "Orchard fruit sells in harvest weeks. List variety, bag weight and collection day, then cost orchard allocation, bags and picking labour.",
-    "seoTitle": "Sell Orchard fruit Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Orchard Fruit Online \u2014 Tools for Makers",
     "seoDescription": "Sell orchard fruit with Vendl. Create a shop, cost bag batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your orchard fruit collection its own shop",
     "storefrontBody": "Show eating apple bag with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1172,7 +1172,7 @@
   "vegetable-boxes": {
     "heroHeading": "Sell vegetable boxes online. Weekly contents, collection points and cut-offs.",
     "heroBody": "A veg box is a mixed harvest product. Publish the week's contents, take orders to a cut-off, and cost produce, packing and box labour.",
-    "seoTitle": "Sell Vegetable boxes Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Vegetable Boxes Online \u2014 Tools for Makers",
     "seoDescription": "Sell vegetable boxes with Vendl. Create a shop, cost box batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your vegetable boxes collection its own shop",
     "storefrontBody": "Show weekly mixed vegetable box with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1237,7 +1237,7 @@
   "flower-bouquets": {
     "heroHeading": "Sell flower bouquets online. Hand-tied styles, order cut-offs and collection slots.",
     "heroBody": "Bouquet florists sell designed work, not just stems. List style, size and collection slot, then cost focal stems, foliage, wrap and tying time.",
-    "seoTitle": "Sell Flower bouquets Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Flower Bouquets Online \u2014 Tools for Makers",
     "seoDescription": "Sell flower bouquets with Vendl. Create a shop, cost bouquet batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your flower bouquets collection its own shop",
     "storefrontBody": "Show hand-tied seasonal bouquet with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1432,7 +1432,7 @@
   "photography-prints": {
     "heroHeading": "Sell photography prints online. Sizes, editions and signed copies.",
     "heroBody": "Photo prints sell by size and edition. List paper, dimensions and whether a print is signed, then cost paper, ink and finishing labour.",
-    "seoTitle": "Sell Photography prints Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Photography Prints Online \u2014 Tools for Makers",
     "seoDescription": "Sell photography prints with Vendl. Create a shop, cost print batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your photography prints collection its own shop",
     "storefrontBody": "Show signed photographic print with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1562,7 +1562,7 @@
   "handmade-journals": {
     "heroHeading": "Sell handmade journals online. Bindings, paper choices and made-to-order books.",
     "heroBody": "Handmade journals are labour pieces. List binding style, page count and cover, then cost paper, cover materials and binding time.",
-    "seoTitle": "Sell Handmade journals Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Handmade Journals Online \u2014 Tools for Makers",
     "seoDescription": "Sell handmade journals with Vendl. Create a shop, cost journal batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your handmade journals collection its own shop",
     "storefrontBody": "Show coptic-bound journal with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1627,7 +1627,7 @@
   "washi-tape": {
     "heroHeading": "Sell washi tape online. Rolls, sets and illustrated repeats.",
     "heroBody": "Washi tape sells as rolls or sets. List width, length and design, then cost printed stock, cores and packing labour.",
-    "seoTitle": "Sell Washi tape Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Washi Tape Online \u2014 Tools for Makers",
     "seoDescription": "Sell washi tape with Vendl. Create a shop, cost roll batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your washi tape collection its own shop",
     "storefrontBody": "Show illustrated washi tape roll with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1692,7 +1692,7 @@
   "wax-seals": {
     "heroHeading": "Sell wax seals online. Stamps, wax beads and invitation finishing.",
     "heroBody": "Wax seal shops sell stamps and wax. Keep those products separate, list motif and size, and cost the stamp head, handle and finishing labour.",
-    "seoTitle": "Sell Wax seals Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Wax Seals Online \u2014 Tools for Makers",
     "seoDescription": "Sell wax seals with Vendl. Create a shop, cost stamp batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your wax seals collection its own shop",
     "storefrontBody": "Show custom wax seal stamp with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1757,7 +1757,7 @@
   "embroidered-patches": {
     "heroHeading": "Sell embroidered patches online. Merrowed edges, iron-on backs and small runs.",
     "heroBody": "Patches sell by size, backing and run. List dimensions and attachment, then cost blanks, thread, backing and finishing labour.",
-    "seoTitle": "Sell Embroidered patches Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Embroidered Patches Online \u2014 Tools for Makers",
     "seoDescription": "Sell embroidered patches with Vendl. Create a shop, cost patch batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your embroidered patches collection its own shop",
     "storefrontBody": "Show embroidered logo patch with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1822,7 +1822,7 @@
   "beef-jerky": {
     "heroHeading": "Sell beef jerky online. Flavours, bag weights and batch dates.",
     "heroBody": "Jerky is a weighed, labelled bag. List flavour, net weight and batch, then cost meat, marinade and drying labour.",
-    "seoTitle": "Sell Beef jerky Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Beef Jerky Online \u2014 Tools for Makers",
     "seoDescription": "Sell beef jerky with Vendl. Create a shop, cost bag batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your beef jerky collection its own shop",
     "storefrontBody": "Show original beef jerky bag with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -1952,7 +1952,7 @@
   "maple-syrup": {
     "heroHeading": "Sell maple syrup online. Grades, bottle sizes and seasonal batches.",
     "heroBody": "Maple syrup sells by grade and bottle size. List volume, grade and season, then cost syrup, bottles and filling labour.",
-    "seoTitle": "Sell Maple syrup Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Maple Syrup Online \u2014 Tools for Makers",
     "seoDescription": "Sell maple syrup with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your maple syrup collection its own shop",
     "storefrontBody": "Show amber maple syrup bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2212,7 +2212,7 @@
   "cold-brew": {
     "heroHeading": "Sell cold brew online. Bottles, concentrate and collection days.",
     "heroBody": "Cold brew is a bottled batch. List volume, strength and fridge notes, then cost coffee, bottles and brew labour.",
-    "seoTitle": "Sell Cold brew Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Cold Brew Online \u2014 Tools for Makers",
     "seoDescription": "Sell cold brew with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your cold brew collection its own shop",
     "storefrontBody": "Show cold brew bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2277,7 +2277,7 @@
   "dog-cakes": {
     "heroHeading": "Sell dog cakes online. Birthday sizes, pickup dates and ingredient notes.",
     "heroBody": "Dog cakes are occasion bakes. List size, flavour and pickup date, then cost dog-safe ingredients, icing and bake labour.",
-    "seoTitle": "Sell Dog cakes Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Dog Cakes Online \u2014 Tools for Makers",
     "seoDescription": "Sell dog cakes with Vendl. Create a shop, cost cake batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your dog cakes collection its own shop",
     "storefrontBody": "Show peanut butter dog birthday cake with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2342,7 +2342,7 @@
   "beard-oil": {
     "heroHeading": "Sell beard oil online. Scents, bottle sizes and restock batches.",
     "heroBody": "Beard oil is a filled bottle. List scent, volume and ingredients, then cost oils, fragrance and filling labour.",
-    "seoTitle": "Sell Beard oil Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Beard Oil Online \u2014 Tools for Makers",
     "seoDescription": "Sell beard oil with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your beard oil collection its own shop",
     "storefrontBody": "Show cedar beard oil bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2407,7 +2407,7 @@
   "essential-oils": {
     "heroHeading": "Sell essential oils online. Single oils, blends and bottle sizes.",
     "heroBody": "Essential oil shops sell labelled bottles. List botanical name, volume and whether the oil is diluted, then cost oil, bottles and filling labour.",
-    "seoTitle": "Sell Essential oils Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Essential Oils Online \u2014 Tools for Makers",
     "seoDescription": "Sell essential oils with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your essential oils collection its own shop",
     "storefrontBody": "Show lavender essential oil bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2472,7 +2472,7 @@
   "natural-deodorant": {
     "heroHeading": "Sell natural deodorant online. Balms, scents and refill notes.",
     "heroBody": "Deodorant balm is a filled tub. List scent, size and ingredients, then cost butters, powders and filling labour.",
-    "seoTitle": "Sell Natural deodorant Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Natural Deodorant Online \u2014 Tools for Makers",
     "seoDescription": "Sell natural deodorant with Vendl. Create a shop, cost tub batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your natural deodorant collection its own shop",
     "storefrontBody": "Show bicarb-free deodorant balm with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2537,7 +2537,7 @@
   "beeswax-wraps": {
     "heroHeading": "Sell beeswax wraps online. Sizes, sets and care notes.",
     "heroBody": "Wraps sell as sized sets. List dimensions, fabric and care, then cost cloth, wax and coating labour.",
-    "seoTitle": "Sell Beeswax wraps Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Beeswax Wraps Online \u2014 Tools for Makers",
     "seoDescription": "Sell beeswax wraps with Vendl. Create a shop, cost pack batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your beeswax wraps collection its own shop",
     "storefrontBody": "Show beeswax wrap three-pack with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2667,7 +2667,7 @@
   "body-oil": {
     "heroHeading": "Sell body oil online. Dry oils, scents and bottle sizes.",
     "heroBody": "Body oil is a filled bottle. List volume, scent and ingredients, then cost oils, fragrance and filling labour.",
-    "seoTitle": "Sell Body oil Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Body Oil Online \u2014 Tools for Makers",
     "seoDescription": "Sell body oil with Vendl. Create a shop, cost bottle batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your body oil collection its own shop",
     "storefrontBody": "Show dry body oil bottle with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2732,7 +2732,7 @@
   "woodturned-bowls": {
     "heroHeading": "Sell woodturned bowls online. One-off grain, finish notes and food-safe pieces.",
     "heroBody": "Turned bowls are often unique. Photograph the actual piece, list diameter and finish, and cost the blank, finish and turning time.",
-    "seoTitle": "Sell Woodturned bowls Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Woodturned Bowls Online \u2014 Tools for Makers",
     "seoDescription": "Sell woodturned bowls with Vendl. Create a shop, cost bowl batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your woodturned bowls collection its own shop",
     "storefrontBody": "Show food-safe serving bowl with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2862,7 +2862,7 @@
   "planter-boxes": {
     "heroHeading": "Sell planter boxes online. Sizes, liners and collection for bulky pieces.",
     "heroBody": "Planter boxes are bulky. List dimensions, timber and whether a liner is included, then cost timber, fixings and making labour.",
-    "seoTitle": "Sell Planter boxes Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Planter Boxes Online \u2014 Tools for Makers",
     "seoDescription": "Sell planter boxes with Vendl. Create a shop, cost planter batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your planter boxes collection its own shop",
     "storefrontBody": "Show cedar herb planter with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -2927,7 +2927,7 @@
   "woven-wall-hangings": {
     "heroHeading": "Sell woven wall hangings online. One-off fibre pieces with size and hanging notes.",
     "heroBody": "Woven hangings are slow, unique pieces. Photograph the actual work, list dimensions, and cost yarn, dowel and weaving time.",
-    "seoTitle": "Sell Woven wall hangings Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Woven Wall Hangings Online \u2014 Tools for Makers",
     "seoDescription": "Sell woven wall hangings with Vendl. Create a shop, cost hanging batches and manage orders. Free is $0/month; Pro is $14.99/month.",
     "storefrontHeading": "Give your woven wall hangings collection its own shop",
     "storefrontBody": "Show handwoven wall hanging with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -3122,7 +3122,7 @@
   "dog-clothes": {
     "heroHeading": "Sell dog clothes online. Coat sizes, chest measurements and weather fabrics.",
     "heroBody": "Dog clothes sell by size. Publish a measurement chart, list fabric, and cost cloth, hardware and sewing time.",
-    "seoTitle": "Sell Dog clothes Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Dog Clothes Online \u2014 Tools for Makers",
     "seoDescription": "Sell dog clothes with Vendl. Create a shop, cost coat batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your dog clothes collection its own shop",
     "storefrontBody": "Show waxed dog coat with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",
@@ -3187,7 +3187,7 @@
   "table-linens": {
     "heroHeading": "Sell table linens online. Napkin sets, runners and made-to-measure cloths.",
     "heroBody": "Table linens sell as sets or sized cloths. List fabric, dimensions and care, then cost linen and sewing labour.",
-    "seoTitle": "Sell Table linens Online \u2014 Tools for Makers",
+    "seoTitle": "Sell Table Linens Online \u2014 Tools for Makers",
     "seoDescription": "Sell table linens with Vendl. Create a shop, cost set batches and manage orders. Free is $0/month; Pro is $14.99/month. Start with a free shop link.",
     "storefrontHeading": "Give your table linens collection its own shop",
     "storefrontBody": "Show linen napkin set with the options you sell. Free includes a shop link; Pro adds a website and custom domain.",

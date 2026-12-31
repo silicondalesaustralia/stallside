@@ -1,3 +1,5 @@
+import { NEW_SELL_TO_GUIDE_SLUGS } from "./sell-guide-map-new";
+
 /** Explicit /sell slug → live /guides slugs. Unpublished guides are skipped at render. */
 export const SELL_TO_GUIDE_SLUGS: Record<string, readonly string[]> = {
   soap: ["starting-soap-business", "price-handmade-soap"],
@@ -15,6 +17,7 @@ export const SELL_TO_GUIDE_SLUGS: Record<string, readonly string[]> = {
   cookies: ["christmas-bake-pre-orders", "how-to-price-cupcakes"],
   jam: ["selling-homemade-food-first-order-checklist"],
   sourdough: ["christmas-bake-pre-orders", "selling-homemade-food-first-order-checklist"],
+  ...NEW_SELL_TO_GUIDE_SLUGS,
 };
 
 /** Guide slug → /sell slug. Empty string means the /sell hub. */

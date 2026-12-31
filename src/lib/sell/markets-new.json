@@ -126,7 +126,7 @@
     "relatedSlugs": [
       "seedlings",
       "fresh-herbs",
-      "garlic"
+      "tomatoes"
     ]
   },
   {
@@ -178,7 +178,7 @@
     "relatedSlugs": [
       "microgreens",
       "vegetable-boxes",
-      "fresh-herbs"
+      "salad-greens"
     ]
   },
   {
@@ -220,7 +220,6 @@
     "saleUnit": "dozen",
     "inputLabels": [
       "Feed allocation",
-      "Cartons",
       "Labour (45 min @ $25/hr)"
     ],
     "saleableYield": 15,
@@ -256,7 +255,7 @@
     "relatedSlugs": [
       "microgreens",
       "salad-greens",
-      "cut-flowers"
+      "seedlings"
     ]
   },
   {
@@ -308,7 +307,7 @@
     "relatedSlugs": [
       "vegetable-boxes",
       "salad-greens",
-      "garlic"
+      "salsa"
     ]
   },
   {
@@ -360,7 +359,7 @@
     "relatedSlugs": [
       "vegetable-boxes",
       "orchard-fruit",
-      "garlic"
+      "tomatoes"
     ]
   },
   {
@@ -595,7 +594,7 @@
     "relatedSlugs": [
       "art-prints",
       "picture-frames",
-      "calligraphy"
+      "greeting-cards"
     ]
   },
   {
@@ -620,8 +619,8 @@
     "scope": "Calligraphy shops take personalised text, state lead times and cost writing labour.",
     "relatedSlugs": [
       "wedding-invitations",
-      "photography-prints",
-      "wax-seals"
+      "wax-seals",
+      "greeting-cards"
     ]
   },
   {
@@ -647,7 +646,7 @@
     "relatedSlugs": [
       "notebooks",
       "zines",
-      "cut-flowers"
+      "calligraphy"
     ]
   },
   {
@@ -749,9 +748,9 @@
     "currencyPresetId": "USD",
     "scope": "Jerky shops sell labelled bags from a dried batch. Weight, flavour and storage notes matter.",
     "relatedSlugs": [
-      "dog-treats",
       "dried-fruit",
-      "spice-blends"
+      "spice-blends",
+      "salsa"
     ]
   },
   {
@@ -1037,7 +1036,7 @@
     "relatedSlugs": [
       "honey",
       "tote-bags",
-      "coasters"
+      "table-linens"
     ]
   },
   {
@@ -1141,7 +1140,7 @@
     "relatedSlugs": [
       "wooden-products",
       "planter-boxes",
-      "wooden-toys"
+      "cutting-boards"
     ]
   },
   {
@@ -1297,7 +1296,7 @@
     "relatedSlugs": [
       "aprons",
       "cushion-covers",
-      "tote-bags"
+      "beeswax-wraps"
     ]
   }
 ]

@@ -3,7 +3,9 @@ import { describe, it } from "node:test";
 import { unitCost, sumScopedInputs } from "./calculator";
 import { getMarket, getPublishedMarkets } from "./markets";
 import { getNewCalculator, getNewDemoStore, isNewMarket } from "./new-markets";
+import { SELL_TO_GUIDE_SLUGS } from "./sell-guide-map";
 import marketsNew from "./markets-new.json";
+import newCopy from "./new-market-copy.json";
 
 describe("new sell markets", () => {
   it("adds 50 unique published pages with labour, unique copy and demo products", () => {
@@ -56,5 +58,50 @@ describe("new sell markets", () => {
     assert.equal(bread?.calculator.inputs[0]?.value, 10);
     assert.equal(bread?.calculator.examplePrice, 10);
     assert.equal(bread?.calculator.saleUnitPlural, "loaves");
+  });
+
+  it("uses title-case SEO titles, guide links, and sane related pages", () => {
+    const verifiedGuides = new Set([
+      "best-website-builder-florist",
+      "selling-homemade-food-first-order-checklist",
+      "recipe-cost-product-profit",
+      "weekly-produce-bake-box-subscriptions",
+      "start-dog-treat-business",
+      "starting-soap-business",
+      "track-raw-materials-batch-costs",
+      "etsy-or-own-website",
+      "etsy-alternatives-for-handmade-sellers",
+      "price-crochet-items",
+      "custom-order-deposits-pickup",
+    ]);
+    for (const seed of marketsNew as Array<{
+      slug: string;
+      relatedSlugs: string[];
+    }>) {
+      const market = getMarket(seed.slug);
+      assert.ok(market, seed.slug);
+      assert.match(
+        market!.seo.title,
+        /^Sell (?:[A-Z0-9][\w'/-]*(?: [A-Z0-9][\w'/-]*)*) Online — Tools for Makers$/,
+        market!.seo.title,
+      );
+      const guides = SELL_TO_GUIDE_SLUGS[seed.slug] ?? [];
+      assert.ok(guides.length > 0, `${seed.slug} missing guide links`);
+      for (const guide of guides) {
+        assert.ok(verifiedGuides.has(guide), `${seed.slug} -> ${guide}`);
+      }
+      assert.equal(seed.relatedSlugs.includes("cut-flowers") && seed.slug === "handmade-journals", false);
+      assert.equal(seed.relatedSlugs.includes(seed.slug), false, seed.slug);
+    }
+    const journals = getMarket("handmade-journals");
+    assert.deepEqual(journals?.relatedSlugs, ["notebooks", "zines", "calligraphy"]);
+    const eggs = getNewCalculator("farm-eggs");
+    assert.equal(
+      eggs?.batchLines.some((line) => /carton/i.test(line.label)),
+      false,
+    );
+    assert.match(eggs?.packagingLabel ?? "", /carton/i);
+    const copyBlob = JSON.stringify(newCopy);
+    assert.equal(copyBlob.includes("paddock"), false);
   });
 });
