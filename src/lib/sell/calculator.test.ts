@@ -1,25 +1,88 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { contribution, contributionRate, unitCost } from "./calculator";
+import { getCalculatorExample } from "./calculator-examples";
+import { getPublishedMarkets } from "./markets";
+import { sumScopedInputs } from "./calculator";
+
+const NON_COST_LABEL =
+  /\b(yield|saleable volume|saleable jars|batch yield|batter yield|filled weight|usable grams|failed units)\b/i;
 
 describe("sell calculator", () => {
-  it("matches the candle blueprint example", () => {
-    const cost = unitCost(68, 12, 0.8);
-    assert.equal(cost, 6.47);
-    const contrib = contribution(18, cost);
-    assert.equal(contrib, 11.53);
-    assert.equal(contributionRate(18, contrib), 64.1);
+  it("matches the bread example figures", () => {
+    const example = getCalculatorExample("bread");
+    const batch = example.batchLines.reduce((sum, line) => sum + line.value, 0);
+    const cost = unitCost(batch, example.saleableYield, example.packagingPerUnit);
+    assert.equal(cost, 6.89);
+    const contrib = contribution(example.examplePrice, cost);
+    assert.equal(contrib, 3.11);
+    assert.equal(contributionRate(example.examplePrice, contrib), 31.1);
   });
 
-  it("matches the cookie pack example", () => {
-    assert.equal(unitCost(48, 8, 0.5), 6.5);
+  it("matches candy, slime, muffins and polymer-clay jewellery examples", () => {
+    const expected: Record<string, number> = {
+      candy: 2.81,
+      slime: 4.48,
+      muffins: 8.37,
+      "polymer-clay-jewelry": 7.6,
+    };
+    for (const [slug, cost] of Object.entries(expected)) {
+      const example = getCalculatorExample(slug);
+      const batch = example.batchLines.reduce((sum, line) => sum + line.value, 0);
+      assert.equal(
+        unitCost(batch, example.saleableYield, example.packagingPerUnit),
+        cost,
+        slug,
+      );
+    }
   });
 
-  it("matches crochet one-piece labour example", () => {
-    assert.equal(unitCost(39, 1, 1), 40);
+  it("rounds half-cent unit costs away from zero", () => {
+    assert.equal(unitCost(43.5, 12, 0.85), 4.48);
   });
 
   it("rejects non-positive yield", () => {
     assert.throws(() => unitCost(10, 0, 1), /greater than zero/i);
+  });
+});
+
+describe("sell calculator examples", () => {
+  it("gives every published market labour, separated yield, and selling price above cost", () => {
+    const markets = getPublishedMarkets();
+    assert.equal(markets.length, 170);
+    for (const market of markets) {
+      const labels = market.calculator.inputs.map((input) => input.label);
+      assert.ok(
+        labels.some((label) => /labour/i.test(label)),
+        `${market.slug} missing labour`,
+      );
+      for (const label of labels) {
+        assert.equal(
+          NON_COST_LABEL.test(label),
+          false,
+          `${market.slug} treats non-cost label as dollars: ${label}`,
+        );
+      }
+      assert.ok(market.calculator.saleableYield >= 1, market.slug);
+      assert.equal(
+        ["loafs", "boxs", "pouchs", "leashs"].includes(
+          market.calculator.saleUnitPlural,
+        ),
+        false,
+        market.slug,
+      );
+      const batch = sumScopedInputs(market.calculator.inputs, "batch");
+      const packaging = sumScopedInputs(market.calculator.inputs, "unit");
+      const cost = unitCost(batch, market.calculator.saleableYield, packaging);
+      assert.ok(
+        market.calculator.examplePrice > cost,
+        `${market.slug} price ${market.calculator.examplePrice} <= cost ${cost}`,
+      );
+      assert.equal(
+        /saleable .+ s$/i.test(`Saleable ${market.calculator.saleUnitPlural}`),
+        false,
+        market.slug,
+      );
+    }
   });
 });

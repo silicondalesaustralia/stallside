@@ -48,10 +48,13 @@ describe("new sell markets", () => {
     }
   });
 
-  it("leaves an existing bread page on the original dummy calculator path", () => {
+  it("keeps original pages on PR 1 realistic calculator figures", () => {
     const bread = getMarket("bread");
     assert.ok(bread);
     assert.equal(isNewMarket("bread"), false);
-    assert.equal(bread?.calculator.inputs[0]?.value, 18);
+    assert.equal(bread?.calculator.inputs[0]?.label, "Flour");
+    assert.equal(bread?.calculator.inputs[0]?.value, 10);
+    assert.equal(bread?.calculator.examplePrice, 10);
+    assert.equal(bread?.calculator.saleUnitPlural, "loaves");
   });
 });

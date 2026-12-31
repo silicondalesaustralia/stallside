@@ -19,7 +19,7 @@ export function validateYield(saleableYield: number): string | null {
 }
 
 export function roundMoney(value: number): number {
-  return Math.round(value * 100) / 100;
+  return Math.round((value + 1e-8) * 100) / 100;
 }
 
 export function unitCost(

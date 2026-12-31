@@ -1,14 +1,3 @@
-/** Storefront sample product chips for §15 prototype markets. */
-
-export const EXEMPLAR_SAMPLES: Record<string, string[]> = {
-  candles: ["Cedar & fig · 8 oz", "Citrus grove · 4 oz", "Smoke & cedar · 12 oz"],
-  cookies: ["Brown butter · 6-pack", "Citrus shortbread · 6-pack", "Double choc · 6-pack"],
-  crochet: ["Market bag", "Beanie · adult", "Baby booties"],
-  pottery: ["Speckled mug", "Bud vase", "Serving bowl"],
-  "3d-printed-products": ["Planter · small", "Planter · medium", "Desk tray"],
-  "wooden-signs": ["Workshop sign", "Welcome sign", "Kids’ room name"],
-};
-
 export const MIGRATE_HEADING: Record<string, string> = {
   candles: "Starting fresh or moving an existing candle shop?",
   cookies: "Starting fresh or moving an existing cookie business?",
