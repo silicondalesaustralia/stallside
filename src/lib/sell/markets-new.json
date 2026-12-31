@@ -1,0 +1,1302 @@
+[
+  {
+    "slug": "cut-flowers",
+    "label": "Cut flowers",
+    "aliases": [
+      "fresh flowers",
+      "flower farmer"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Seasonal mixed bouquet",
+    "saleUnit": "bouquet",
+    "inputLabels": [
+      "Seasonal stems",
+      "Foliage & wrap greens",
+      "Labour (90 min @ $25/hr)"
+    ],
+    "saleableYield": 12,
+    "packagingPerUnit": 1.8,
+    "currencyPresetId": "USD",
+    "scope": "Cut flowers sell on a harvest clock. Use order windows, stem counts and collection notes rather than open-ended stock.",
+    "relatedSlugs": [
+      "dried-flowers",
+      "flower-bouquets",
+      "hanging-baskets"
+    ]
+  },
+  {
+    "slug": "dried-flowers",
+    "label": "Dried flowers",
+    "aliases": [
+      "dried florals",
+      "dried bouquet"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "batch",
+    "exampleProduct": "Dried strawflower bunch",
+    "saleUnit": "bunch",
+    "inputLabels": [
+      "Dried stems",
+      "Twine & hang tags",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 10,
+    "packagingPerUnit": 1.4,
+    "currencyPresetId": "USD",
+    "scope": "Dried flowers are a shelf-stable batch product. Track bunch counts and note natural colour variation.",
+    "relatedSlugs": [
+      "cut-flowers",
+      "wreaths",
+      "flower-bouquets"
+    ]
+  },
+  {
+    "slug": "houseplants",
+    "label": "Houseplants",
+    "aliases": [
+      "indoor plants",
+      "potted plants"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "unique",
+    "exampleProduct": "Rooted pothos in nursery pot",
+    "saleUnit": "plant",
+    "inputLabels": [
+      "rooted cuttings or liners",
+      "Nursery pots & mix",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 8,
+    "packagingPerUnit": 2.2,
+    "currencyPresetId": "USD",
+    "scope": "Houseplant shops mix repeatable liners with one-off specimens. Keep pot size and care notes on the listing.",
+    "relatedSlugs": [
+      "succulents",
+      "seedlings",
+      "hanging-baskets"
+    ]
+  },
+  {
+    "slug": "succulents",
+    "label": "Succulents",
+    "aliases": [
+      "succulent plants",
+      "cactus and succulents"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "batch",
+    "exampleProduct": "Assorted succulent 6 cm pot",
+    "saleUnit": "plant",
+    "inputLabels": [
+      "Succulent liners",
+      "Pots & gritty mix",
+      "Labour (60 min @ $25/hr)"
+    ],
+    "saleableYield": 20,
+    "packagingPerUnit": 0.45,
+    "currencyPresetId": "USD",
+    "scope": "Succulent sales work as a potted batch: count saleable plants, then list pot size and variety.",
+    "relatedSlugs": [
+      "houseplants",
+      "seedlings",
+      "ceramic-planters"
+    ]
+  },
+  {
+    "slug": "heirloom-seeds",
+    "label": "Heirloom seeds",
+    "aliases": [
+      "seed packets",
+      "open pollinated seeds"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "batch",
+    "exampleProduct": "Tomato seed packet",
+    "saleUnit": "packet",
+    "inputLabels": [
+      "Seed crop share",
+      "Packets & labels",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 40,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Seed sales are packet inventory. Keep variety names, counts and lot notes consistent.",
+    "relatedSlugs": [
+      "seedlings",
+      "fresh-herbs",
+      "tomatoes"
+    ]
+  },
+  {
+    "slug": "microgreens",
+    "label": "Microgreens",
+    "aliases": [
+      "micro greens",
+      "pea shoots"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Pea shoot punnet",
+    "saleUnit": "punnet",
+    "inputLabels": [
+      "Seed",
+      "Growing medium & trays",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 16,
+    "packagingPerUnit": 0.4,
+    "currencyPresetId": "USD",
+    "scope": "Microgreens sell best as pre-orders tied to a cut day, not as long-lived stock.",
+    "relatedSlugs": [
+      "salad-greens",
+      "fresh-herbs",
+      "vegetable-boxes"
+    ]
+  },
+  {
+    "slug": "gourmet-mushrooms",
+    "label": "Gourmet mushrooms",
+    "aliases": [
+      "oyster mushrooms",
+      "specialty mushrooms"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Oyster mushroom punnet",
+    "saleUnit": "punnet",
+    "inputLabels": [
+      "Substrate & spawn",
+      "Fruiting supplies",
+      "Labour (90 min @ $25/hr)"
+    ],
+    "saleableYield": 10,
+    "packagingPerUnit": 0.55,
+    "currencyPresetId": "USD",
+    "scope": "Gourmet mushrooms are a flush product. Sell against harvest weight and a short collection window.",
+    "relatedSlugs": [
+      "microgreens",
+      "vegetable-boxes",
+      "salad-greens"
+    ]
+  },
+  {
+    "slug": "honey",
+    "label": "Honey",
+    "aliases": [
+      "raw honey",
+      "beekeeper honey"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "batch",
+    "exampleProduct": "Wildflower honey jar",
+    "saleUnit": "jar",
+    "inputLabels": [
+      "Honey",
+      "Jars & lids",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 24,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Honey shops run on labelled jars. Keep batch, weight and floral notes consistent.",
+    "relatedSlugs": [
+      "beeswax-wraps",
+      "farm-eggs",
+      "jam"
+    ]
+  },
+  {
+    "slug": "farm-eggs",
+    "label": "Farm eggs",
+    "aliases": [
+      "free range eggs",
+      "chicken eggs"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Dozen mixed farm eggs",
+    "saleUnit": "dozen",
+    "inputLabels": [
+      "Feed allocation",
+      "Labour (45 min @ $25/hr)"
+    ],
+    "saleableYield": 15,
+    "packagingPerUnit": 0.4,
+    "currencyPresetId": "USD",
+    "scope": "Farm eggs are a weekly collection product. Use dozen counts and a pickup window.",
+    "relatedSlugs": [
+      "honey",
+      "vegetable-boxes",
+      "salad-greens"
+    ]
+  },
+  {
+    "slug": "fresh-herbs",
+    "label": "Fresh herbs",
+    "aliases": [
+      "culinary herbs",
+      "herb bunches"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Basil bunch",
+    "saleUnit": "bunch",
+    "inputLabels": [
+      "Seed or cuttings",
+      "Pots or bed allocation",
+      "Labour (50 min @ $25/hr)"
+    ],
+    "saleableYield": 20,
+    "packagingPerUnit": 0.25,
+    "currencyPresetId": "USD",
+    "scope": "Fresh herbs need a harvest day and a short pickup window. Keep bunches and pots as separate listings.",
+    "relatedSlugs": [
+      "microgreens",
+      "salad-greens",
+      "seedlings"
+    ]
+  },
+  {
+    "slug": "salad-greens",
+    "label": "Salad greens",
+    "aliases": [
+      "lettuce",
+      "salad mix"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Washed salad mix bag",
+    "saleUnit": "bag",
+    "inputLabels": [
+      "Seed",
+      "Bed or tray allocation",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 18,
+    "packagingPerUnit": 0.3,
+    "currencyPresetId": "USD",
+    "scope": "Salad greens sell as weighed bags tied to a wash day, not as open-ended produce stock.",
+    "relatedSlugs": [
+      "microgreens",
+      "vegetable-boxes",
+      "fresh-herbs"
+    ]
+  },
+  {
+    "slug": "tomatoes",
+    "label": "Tomatoes",
+    "aliases": [
+      "heirloom tomatoes",
+      "cherry tomatoes"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Mixed tomato punnet",
+    "saleUnit": "punnet",
+    "inputLabels": [
+      "Plants or bed allocation",
+      "Feed & ties",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 20,
+    "packagingPerUnit": 0.45,
+    "currencyPresetId": "USD",
+    "scope": "Tomatoes sell in harvest weeks. Use punnet weights, grade notes and a collection day.",
+    "relatedSlugs": [
+      "vegetable-boxes",
+      "salad-greens",
+      "salsa"
+    ]
+  },
+  {
+    "slug": "berries",
+    "label": "Berries",
+    "aliases": [
+      "strawberries",
+      "fresh berries"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Strawberry punnet",
+    "saleUnit": "punnet",
+    "inputLabels": [
+      "Bed allocation",
+      "Punnets",
+      "Labour (90 min @ $25/hr)"
+    ],
+    "saleableYield": 24,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Berry sales are a harvest-morning product. Use punnet counts and same-day collection.",
+    "relatedSlugs": [
+      "orchard-fruit",
+      "jam",
+      "vegetable-boxes"
+    ]
+  },
+  {
+    "slug": "pumpkins",
+    "label": "Pumpkins",
+    "aliases": [
+      "winter squash",
+      "halloween pumpkins"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Pie pumpkin",
+    "saleUnit": "pumpkin",
+    "inputLabels": [
+      "Seed & bed allocation",
+      "Cure space allocation",
+      "Labour (100 min @ $25/hr)"
+    ],
+    "saleableYield": 30,
+    "packagingPerUnit": 0.3,
+    "currencyPresetId": "USD",
+    "scope": "Pumpkins can be listed after curing. Grade by size and use, then sell against collection weekends.",
+    "relatedSlugs": [
+      "vegetable-boxes",
+      "orchard-fruit",
+      "tomatoes"
+    ]
+  },
+  {
+    "slug": "garlic",
+    "label": "Garlic",
+    "aliases": [
+      "seed garlic",
+      "garlic bulbs"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "batch",
+    "exampleProduct": "Cured garlic bulb trio",
+    "saleUnit": "pack",
+    "inputLabels": [
+      "Seed garlic allocation",
+      "Cure & trim",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 25,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Garlic shops separate kitchen packs from seed garlic and sell cured, counted packs.",
+    "relatedSlugs": [
+      "heirloom-seeds",
+      "vegetable-boxes",
+      "tomatoes"
+    ]
+  },
+  {
+    "slug": "seedlings",
+    "label": "Seedlings",
+    "aliases": [
+      "vegetable seedlings",
+      "starter plants"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Tomato seedling punnet",
+    "saleUnit": "punnet",
+    "inputLabels": [
+      "Seed & mix",
+      "Punnets & labels",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 20,
+    "packagingPerUnit": 0.4,
+    "currencyPresetId": "USD",
+    "scope": "Seedling sales are timed to planting week. Label varieties and keep collection close to handover.",
+    "relatedSlugs": [
+      "heirloom-seeds",
+      "houseplants",
+      "fresh-herbs"
+    ]
+  },
+  {
+    "slug": "hanging-baskets",
+    "label": "Hanging baskets",
+    "aliases": [
+      "flower baskets",
+      "patio baskets"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Seasonal hanging basket",
+    "saleUnit": "basket",
+    "inputLabels": [
+      "Plants",
+      "Baskets, liners & mix",
+      "Labour (120 min @ $25/hr)"
+    ],
+    "saleableYield": 8,
+    "packagingPerUnit": 1.5,
+    "currencyPresetId": "USD",
+    "scope": "Hanging baskets sell as finished seasonal plantings with collection days and care notes.",
+    "relatedSlugs": [
+      "cut-flowers",
+      "houseplants",
+      "succulents"
+    ]
+  },
+  {
+    "slug": "orchard-fruit",
+    "label": "Orchard fruit",
+    "aliases": [
+      "apples",
+      "stone fruit"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Eating apple bag",
+    "saleUnit": "bag",
+    "inputLabels": [
+      "Orchard allocation",
+      "Bags",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 20,
+    "packagingPerUnit": 0.3,
+    "currencyPresetId": "USD",
+    "scope": "Orchard fruit is a harvest-week bag or box. Grade, weigh and sell against collection days.",
+    "relatedSlugs": [
+      "berries",
+      "pumpkins",
+      "vegetable-boxes"
+    ]
+  },
+  {
+    "slug": "vegetable-boxes",
+    "label": "Vegetable boxes",
+    "aliases": [
+      "veg box",
+      "farm box",
+      "CSA box"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Weekly mixed vegetable box",
+    "saleUnit": "box",
+    "inputLabels": [
+      "Seasonal vegetables",
+      "Box & packing",
+      "Labour (100 min @ $25/hr)"
+    ],
+    "saleableYield": 12,
+    "packagingPerUnit": 0.8,
+    "currencyPresetId": "USD",
+    "scope": "Vegetable boxes are a weekly mixed product. Contents, cut-off and collection point matter more than a static catalogue.",
+    "relatedSlugs": [
+      "salad-greens",
+      "tomatoes",
+      "farm-eggs"
+    ]
+  },
+  {
+    "slug": "flower-bouquets",
+    "label": "Flower bouquets",
+    "aliases": [
+      "florist bouquets",
+      "hand-tied bouquet"
+    ],
+    "categoryId": "growers-farm",
+    "variant": "fresh",
+    "exampleProduct": "Hand-tied seasonal bouquet",
+    "saleUnit": "bouquet",
+    "inputLabels": [
+      "Focal stems",
+      "Foliage & fillers",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 8,
+    "packagingPerUnit": 2.4,
+    "currencyPresetId": "USD",
+    "scope": "Bouquet shops sell designed sizes with cut-offs and handover slots. Cost each size on its own.",
+    "relatedSlugs": [
+      "cut-flowers",
+      "dried-flowers",
+      "hanging-baskets"
+    ]
+  },
+  {
+    "slug": "zines",
+    "label": "Zines",
+    "aliases": [
+      "indie zine",
+      "self published zine"
+    ],
+    "categoryId": "art-custom",
+    "variant": "batch",
+    "exampleProduct": "Risograph photo zine",
+    "saleUnit": "zine",
+    "inputLabels": [
+      "Paper & print",
+      "Binding staples",
+      "Labour (90 min @ $25/hr)"
+    ],
+    "saleableYield": 30,
+    "packagingPerUnit": 0.7,
+    "currencyPresetId": "USD",
+    "scope": "Zine shops sell counted print runs. Issue number, page count and packing notes belong on the listing.",
+    "relatedSlugs": [
+      "comics",
+      "handmade-journals",
+      "art-prints"
+    ]
+  },
+  {
+    "slug": "comics",
+    "label": "Comics",
+    "aliases": [
+      "indie comics",
+      "self published comics"
+    ],
+    "categoryId": "art-custom",
+    "variant": "batch",
+    "exampleProduct": "Independent comic issue",
+    "saleUnit": "comic",
+    "inputLabels": [
+      "Print run",
+      "Covers & bags",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 40,
+    "packagingPerUnit": 0.9,
+    "currencyPresetId": "USD",
+    "scope": "Comic shops sell numbered issues and collected editions as separate products with counted stock.",
+    "relatedSlugs": [
+      "zines",
+      "art-prints",
+      "stickers"
+    ]
+  },
+  {
+    "slug": "photography-prints",
+    "label": "Photography prints",
+    "aliases": [
+      "photo prints",
+      "fine art photography"
+    ],
+    "categoryId": "art-custom",
+    "variant": "batch",
+    "exampleProduct": "Signed photographic print",
+    "saleUnit": "print",
+    "inputLabels": [
+      "Paper & ink",
+      "Mount or sleeve",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 15,
+    "packagingPerUnit": 2.8,
+    "currencyPresetId": "USD",
+    "scope": "Photography print shops sell sized, finished prints with clear paper notes and rigid packing.",
+    "relatedSlugs": [
+      "art-prints",
+      "picture-frames",
+      "greeting-cards"
+    ]
+  },
+  {
+    "slug": "calligraphy",
+    "label": "Calligraphy",
+    "aliases": [
+      "hand lettering",
+      "commissioned calligraphy"
+    ],
+    "categoryId": "art-custom",
+    "variant": "personalized",
+    "exampleProduct": "Custom name place card set",
+    "saleUnit": "set",
+    "inputLabels": [
+      "Paper & ink",
+      "Nibs & guidelines",
+      "Labour (100 min @ $25/hr)"
+    ],
+    "saleableYield": 10,
+    "packagingPerUnit": 1.1,
+    "currencyPresetId": "USD",
+    "scope": "Calligraphy shops take personalised text, state lead times and cost writing labour.",
+    "relatedSlugs": [
+      "wedding-invitations",
+      "wax-seals",
+      "greeting-cards"
+    ]
+  },
+  {
+    "slug": "handmade-journals",
+    "label": "Handmade journals",
+    "aliases": [
+      "bookbinding",
+      "handmade notebooks"
+    ],
+    "categoryId": "art-custom",
+    "variant": "labour",
+    "exampleProduct": "Coptic-bound journal",
+    "saleUnit": "journal",
+    "inputLabels": [
+      "Paper signatures",
+      "Cover cloth or leather",
+      "Labour (150 min @ $25/hr)"
+    ],
+    "saleableYield": 6,
+    "packagingPerUnit": 1.6,
+    "currencyPresetId": "USD",
+    "scope": "Journal makers sell bound books with clear binding, paper and lead-time notes.",
+    "relatedSlugs": [
+      "notebooks",
+      "zines",
+      "calligraphy"
+    ]
+  },
+  {
+    "slug": "washi-tape",
+    "label": "Washi tape",
+    "aliases": [
+      "decorative tape",
+      "masking tape rolls"
+    ],
+    "categoryId": "art-custom",
+    "variant": "batch",
+    "exampleProduct": "Illustrated washi tape roll",
+    "saleUnit": "roll",
+    "inputLabels": [
+      "Printed tape stock",
+      "Cores & labels",
+      "Labour (60 min @ $25/hr)"
+    ],
+    "saleableYield": 40,
+    "packagingPerUnit": 0.25,
+    "currencyPresetId": "USD",
+    "scope": "Washi tape shops sell labelled rolls and sets with width, length and design notes.",
+    "relatedSlugs": [
+      "stickers",
+      "handmade-journals",
+      "wax-seals"
+    ]
+  },
+  {
+    "slug": "wax-seals",
+    "label": "Wax seals",
+    "aliases": [
+      "sealing wax",
+      "wax seal stamps"
+    ],
+    "categoryId": "art-custom",
+    "variant": "batch",
+    "exampleProduct": "Custom wax seal stamp",
+    "saleUnit": "stamp",
+    "inputLabels": [
+      "Stamp head",
+      "Handle",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 12,
+    "packagingPerUnit": 1.2,
+    "currencyPresetId": "USD",
+    "scope": "Wax seal sellers list stamps and wax separately, with impression photos and packing notes.",
+    "relatedSlugs": [
+      "wedding-invitations",
+      "calligraphy",
+      "washi-tape"
+    ]
+  },
+  {
+    "slug": "embroidered-patches",
+    "label": "Embroidered patches",
+    "aliases": [
+      "iron on patches",
+      "custom patches"
+    ],
+    "categoryId": "art-custom",
+    "variant": "batch",
+    "exampleProduct": "Embroidered logo patch",
+    "saleUnit": "patch",
+    "inputLabels": [
+      "Blanks & thread",
+      "Backing & merrow",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 25,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Patch shops sell finished embroidered pieces with size, backing and run notes.",
+    "relatedSlugs": [
+      "enamel-pins",
+      "embroidered-products",
+      "stickers"
+    ]
+  },
+  {
+    "slug": "beef-jerky",
+    "label": "Beef jerky",
+    "aliases": [
+      "jerky",
+      "dried meat snacks"
+    ],
+    "categoryId": "food-drink",
+    "variant": "batch",
+    "exampleProduct": "Original beef jerky bag",
+    "saleUnit": "bag",
+    "inputLabels": [
+      "Beef",
+      "Marinade & cure",
+      "Labour (90 min @ $25/hr)"
+    ],
+    "saleableYield": 16,
+    "packagingPerUnit": 0.45,
+    "currencyPresetId": "USD",
+    "scope": "Jerky shops sell labelled bags from a dried batch. Weight, flavour and storage notes matter.",
+    "relatedSlugs": [
+      "dried-fruit",
+      "spice-blends",
+      "salsa"
+    ]
+  },
+  {
+    "slug": "salsa",
+    "label": "Salsa",
+    "aliases": [
+      "homemade salsa",
+      "jarred salsa"
+    ],
+    "categoryId": "food-drink",
+    "variant": "batch",
+    "exampleProduct": "Roasted tomato salsa jar",
+    "saleUnit": "jar",
+    "inputLabels": [
+      "Tomatoes, onion & chilli",
+      "Jars & lids",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 12,
+    "packagingPerUnit": 0.3,
+    "currencyPresetId": "USD",
+    "scope": "Salsa shops sell labelled jars with heat, weight and storage notes.",
+    "relatedSlugs": [
+      "hot-sauce",
+      "pickles",
+      "spice-blends"
+    ]
+  },
+  {
+    "slug": "maple-syrup",
+    "label": "Maple syrup",
+    "aliases": [
+      "maple",
+      "bottled syrup"
+    ],
+    "categoryId": "food-drink",
+    "variant": "batch",
+    "exampleProduct": "Amber maple syrup bottle",
+    "saleUnit": "bottle",
+    "inputLabels": [
+      "Syrup",
+      "Bottles & caps",
+      "Labour (60 min @ $25/hr)"
+    ],
+    "saleableYield": 18,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Maple syrup shops sell graded, labelled bottles from a seasonal batch.",
+    "relatedSlugs": [
+      "honey",
+      "coffee",
+      "granola"
+    ]
+  },
+  {
+    "slug": "kimchi",
+    "label": "Kimchi",
+    "aliases": [
+      "sauerkraut",
+      "fermented vegetables"
+    ],
+    "categoryId": "food-drink",
+    "variant": "batch",
+    "exampleProduct": "Napa kimchi jar",
+    "saleUnit": "jar",
+    "inputLabels": [
+      "Vegetables & seasoning",
+      "Jars & lids",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 10,
+    "packagingPerUnit": 0.3,
+    "currencyPresetId": "USD",
+    "scope": "Kimchi shops sell dated, refrigerated jars from a finished ferment.",
+    "relatedSlugs": [
+      "pickles",
+      "salsa",
+      "hot-sauce"
+    ]
+  },
+  {
+    "slug": "bagels",
+    "label": "Bagels",
+    "aliases": [
+      "bagel bakery",
+      "homemade bagels"
+    ],
+    "categoryId": "baking",
+    "variant": "fresh",
+    "exampleProduct": "Sesame bagel four-pack",
+    "saleUnit": "pack",
+    "inputLabels": [
+      "Flour, malt & yeast",
+      "Toppings",
+      "Labour (80 min @ $25/hr)"
+    ],
+    "saleableYield": 10,
+    "packagingPerUnit": 0.4,
+    "currencyPresetId": "USD",
+    "scope": "Bagel shops take bake-day pre-orders for counted packs and same-day collection.",
+    "relatedSlugs": [
+      "bread",
+      "pretzels",
+      "baked-goods"
+    ]
+  },
+  {
+    "slug": "pretzels",
+    "label": "Pretzels",
+    "aliases": [
+      "soft pretzels",
+      "pretzel bakery"
+    ],
+    "categoryId": "baking",
+    "variant": "fresh",
+    "exampleProduct": "Soft pretzel four-pack",
+    "saleUnit": "pack",
+    "inputLabels": [
+      "Flour, yeast & lye or soda",
+      "Salt & butter",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 12,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Pretzel shops sell counted bake-day packs with finish and collection notes.",
+    "relatedSlugs": [
+      "bagels",
+      "bread",
+      "baked-goods"
+    ]
+  },
+  {
+    "slug": "cold-brew",
+    "label": "Cold brew",
+    "aliases": [
+      "cold brew coffee",
+      "bottled coffee"
+    ],
+    "categoryId": "food-drink",
+    "variant": "batch",
+    "exampleProduct": "Cold brew bottle",
+    "saleUnit": "bottle",
+    "inputLabels": [
+      "Coffee",
+      "Bottles & caps",
+      "Labour (50 min @ $25/hr)"
+    ],
+    "saleableYield": 12,
+    "packagingPerUnit": 0.25,
+    "currencyPresetId": "USD",
+    "scope": "Cold brew shops sell labelled, refrigerated bottles from a counted brew.",
+    "relatedSlugs": [
+      "coffee",
+      "tea",
+      "kombucha"
+    ]
+  },
+  {
+    "slug": "dog-cakes",
+    "label": "Dog cakes",
+    "aliases": [
+      "dog birthday cake",
+      "pet cakes"
+    ],
+    "categoryId": "pets-toys",
+    "variant": "personalized",
+    "exampleProduct": "Peanut butter dog birthday cake",
+    "saleUnit": "cake",
+    "inputLabels": [
+      "Dog-safe flours & peanut butter",
+      "Icing & toppers",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 4,
+    "packagingPerUnit": 1.6,
+    "currencyPresetId": "USD",
+    "scope": "Dog cake shops take dated occasion orders with size, flavour and ingredient notes.",
+    "relatedSlugs": [
+      "dog-treats",
+      "cakes",
+      "cupcakes"
+    ]
+  },
+  {
+    "slug": "beard-oil",
+    "label": "Beard oil",
+    "aliases": [
+      "beard care",
+      "facial hair oil"
+    ],
+    "categoryId": "beauty-fragrance",
+    "variant": "batch",
+    "exampleProduct": "Cedar beard oil bottle",
+    "saleUnit": "bottle",
+    "inputLabels": [
+      "Carrier oils",
+      "Fragrance",
+      "Labour (50 min @ $25/hr)"
+    ],
+    "saleableYield": 20,
+    "packagingPerUnit": 1.1,
+    "currencyPresetId": "USD",
+    "scope": "Beard oil shops sell labelled bottles with scent, volume and ingredient notes.",
+    "relatedSlugs": [
+      "body-oil",
+      "soap",
+      "essential-oils"
+    ]
+  },
+  {
+    "slug": "essential-oils",
+    "label": "Essential oils",
+    "aliases": [
+      "essential oil blends",
+      "aromatherapy oils"
+    ],
+    "categoryId": "beauty-fragrance",
+    "variant": "batch",
+    "exampleProduct": "Lavender essential oil bottle",
+    "saleUnit": "bottle",
+    "inputLabels": [
+      "Essential oil",
+      "Bottles & droppers",
+      "Labour (45 min @ $25/hr)"
+    ],
+    "saleableYield": 24,
+    "packagingPerUnit": 0.4,
+    "currencyPresetId": "USD",
+    "scope": "Essential oil shops sell labelled bottles with botanical name, volume and dilution notes.",
+    "relatedSlugs": [
+      "beard-oil",
+      "perfume",
+      "reed-diffusers"
+    ]
+  },
+  {
+    "slug": "natural-deodorant",
+    "label": "Natural deodorant",
+    "aliases": [
+      "deodorant balm",
+      "plastic free deodorant"
+    ],
+    "categoryId": "beauty-fragrance",
+    "variant": "batch",
+    "exampleProduct": "Bicarb-free deodorant balm",
+    "saleUnit": "tub",
+    "inputLabels": [
+      "Butters, wax & powders",
+      "Scent",
+      "Labour (55 min @ $25/hr)"
+    ],
+    "saleableYield": 16,
+    "packagingPerUnit": 0.7,
+    "currencyPresetId": "USD",
+    "scope": "Deodorant shops sell labelled tubs with scent, size and ingredient notes.",
+    "relatedSlugs": [
+      "body-butter",
+      "soap",
+      "lip-balm"
+    ]
+  },
+  {
+    "slug": "beeswax-wraps",
+    "label": "Beeswax wraps",
+    "aliases": [
+      "food wraps",
+      "reusable wraps"
+    ],
+    "categoryId": "home-workshop",
+    "variant": "batch",
+    "exampleProduct": "Beeswax wrap three-pack",
+    "saleUnit": "pack",
+    "inputLabels": [
+      "Cotton & beeswax",
+      "Resin & jojoba",
+      "Labour (70 min @ $25/hr)"
+    ],
+    "saleableYield": 12,
+    "packagingPerUnit": 0.5,
+    "currencyPresetId": "USD",
+    "scope": "Beeswax wrap shops sell cured, sized wraps with care notes.",
+    "relatedSlugs": [
+      "honey",
+      "tote-bags",
+      "table-linens"
+    ]
+  },
+  {
+    "slug": "incense",
+    "label": "Incense",
+    "aliases": [
+      "incense sticks",
+      "handmade incense"
+    ],
+    "categoryId": "beauty-fragrance",
+    "variant": "batch",
+    "exampleProduct": "Sandalwood incense sticks",
+    "saleUnit": "pack",
+    "inputLabels": [
+      "Botanicals & binder",
+      "Sticks or cones",
+      "Labour (60 min @ $25/hr)"
+    ],
+    "saleableYield": 20,
+    "packagingPerUnit": 0.35,
+    "currencyPresetId": "USD",
+    "scope": "Incense shops sell dried, counted packs with scent and packing notes.",
+    "relatedSlugs": [
+      "candles",
+      "reed-diffusers",
+      "essential-oils"
+    ]
+  },
+  {
+    "slug": "body-oil",
+    "label": "Body oil",
+    "aliases": [
+      "dry body oil",
+      "bath oil"
+    ],
+    "categoryId": "beauty-fragrance",
+    "variant": "batch",
+    "exampleProduct": "Dry body oil bottle",
+    "saleUnit": "bottle",
+    "inputLabels": [
+      "Carrier oils",
+      "Scent",
+      "Labour (45 min @ $25/hr)"
+    ],
+    "saleableYield": 16,
+    "packagingPerUnit": 1.0,
+    "currencyPresetId": "USD",
+    "scope": "Body oil shops sell labelled bottles with volume, scent and ingredient notes.",
+    "relatedSlugs": [
+      "lotions",
+      "beard-oil",
+      "body-butter"
+    ]
+  },
+  {
+    "slug": "woodturned-bowls",
+    "label": "Woodturned bowls",
+    "aliases": [
+      "turned bowls",
+      "woodturning"
+    ],
+    "categoryId": "home-workshop",
+    "variant": "unique",
+    "exampleProduct": "Food-safe serving bowl",
+    "saleUnit": "bowl",
+    "inputLabels": [
+      "Bowl blank",
+      "Finish",
+      "Labour (150 min @ $25/hr)"
+    ],
+    "saleableYield": 3,
+    "packagingPerUnit": 4.5,
+    "currencyPresetId": "USD",
+    "scope": "Woodturning shops sell unique bowls with photos of the actual piece, size and finish.",
+    "relatedSlugs": [
+      "wooden-products",
+      "cutting-boards",
+      "pottery"
+    ]
+  },
+  {
+    "slug": "birdhouses",
+    "label": "Birdhouses",
+    "aliases": [
+      "nest boxes",
+      "wooden bird houses"
+    ],
+    "categoryId": "home-workshop",
+    "variant": "batch",
+    "exampleProduct": "Cedar nest box",
+    "saleUnit": "birdhouse",
+    "inputLabels": [
+      "Timber",
+      "Hardware & finish",
+      "Labour (100 min @ $25/hr)"
+    ],
+    "saleableYield": 8,
+    "packagingPerUnit": 2.2,
+    "currencyPresetId": "USD",
+    "scope": "Birdhouse shops sell finished outdoor boxes with entrance size, timber and packing notes.",
+    "relatedSlugs": [
+      "wooden-products",
+      "planter-boxes",
+      "cutting-boards"
+    ]
+  },
+  {
+    "slug": "planter-boxes",
+    "label": "Planter boxes",
+    "aliases": [
+      "wooden planters",
+      "raised planter"
+    ],
+    "categoryId": "home-workshop",
+    "variant": "batch",
+    "exampleProduct": "Cedar herb planter",
+    "saleUnit": "planter",
+    "inputLabels": [
+      "Timber",
+      "Liner & fixings",
+      "Labour (110 min @ $25/hr)"
+    ],
+    "saleableYield": 6,
+    "packagingPerUnit": 2.5,
+    "currencyPresetId": "USD",
+    "scope": "Planter box shops sell sized wooden planters with liner notes and a realistic fulfilment method.",
+    "relatedSlugs": [
+      "ceramic-planters",
+      "birdhouses",
+      "hanging-baskets"
+    ]
+  },
+  {
+    "slug": "woven-wall-hangings",
+    "label": "Woven wall hangings",
+    "aliases": [
+      "woven tapestry",
+      "fibre wall art"
+    ],
+    "categoryId": "clothing-textiles",
+    "variant": "unique",
+    "exampleProduct": "Handwoven wall hanging",
+    "saleUnit": "hanging",
+    "inputLabels": [
+      "Yarn & warp",
+      "Dowel",
+      "Labour (4 hr @ $25/hr)"
+    ],
+    "saleableYield": 2,
+    "packagingPerUnit": 5,
+    "currencyPresetId": "USD",
+    "scope": "Fibre artists sell unique hangings with size, photos of the actual piece and careful packing.",
+    "relatedSlugs": [
+      "macrame",
+      "tufted-rugs",
+      "quilts"
+    ]
+  },
+  {
+    "slug": "scarves",
+    "label": "Scarves",
+    "aliases": [
+      "handmade scarves",
+      "woven scarves"
+    ],
+    "categoryId": "clothing-textiles",
+    "variant": "labour",
+    "exampleProduct": "Wool winter scarf",
+    "saleUnit": "scarf",
+    "inputLabels": [
+      "Yarn or cloth",
+      "Finish & fringe",
+      "Labour (140 min @ $25/hr)"
+    ],
+    "saleableYield": 4,
+    "packagingPerUnit": 1.2,
+    "currencyPresetId": "USD",
+    "scope": "Scarf makers sell finished pieces with fibre, length and care notes.",
+    "relatedSlugs": [
+      "knitwear",
+      "handmade-hats",
+      "blankets"
+    ]
+  },
+  {
+    "slug": "blankets",
+    "label": "Blankets",
+    "aliases": [
+      "handmade blankets",
+      "woven blankets"
+    ],
+    "categoryId": "clothing-textiles",
+    "variant": "labour",
+    "exampleProduct": "Wool throw blanket",
+    "saleUnit": "blanket",
+    "inputLabels": [
+      "Yarn or cloth",
+      "Finish",
+      "Labour (5 hr @ $25/hr)"
+    ],
+    "saleableYield": 2,
+    "packagingPerUnit": 3.5,
+    "currencyPresetId": "USD",
+    "scope": "Blanket makers sell sized fibre pieces with care notes and realistic packing.",
+    "relatedSlugs": [
+      "quilts",
+      "scarves",
+      "knitwear"
+    ]
+  },
+  {
+    "slug": "dog-clothes",
+    "label": "Dog clothes",
+    "aliases": [
+      "dog coats",
+      "pet clothing"
+    ],
+    "categoryId": "pets-toys",
+    "variant": "labour",
+    "exampleProduct": "Waxed dog coat",
+    "saleUnit": "coat",
+    "inputLabels": [
+      "Fabric",
+      "Hardware & lining",
+      "Labour (90 min @ $25/hr)"
+    ],
+    "saleableYield": 6,
+    "packagingPerUnit": 1.1,
+    "currencyPresetId": "USD",
+    "scope": "Dog clothing shops sell sized garments with a measurement chart and fabric notes.",
+    "relatedSlugs": [
+      "pet-bandanas",
+      "dog-collars",
+      "handmade-clothing"
+    ]
+  },
+  {
+    "slug": "table-linens",
+    "label": "Table linens",
+    "aliases": [
+      "linen napkins",
+      "tablecloths"
+    ],
+    "categoryId": "clothing-textiles",
+    "variant": "batch",
+    "exampleProduct": "Linen napkin set",
+    "saleUnit": "set",
+    "inputLabels": [
+      "Linen",
+      "Thread & labels",
+      "Labour (100 min @ $25/hr)"
+    ],
+    "saleableYield": 8,
+    "packagingPerUnit": 1.0,
+    "currencyPresetId": "USD",
+    "scope": "Linen shops sell counted sets and sized cloths with fabric and care notes.",
+    "relatedSlugs": [
+      "aprons",
+      "cushion-covers",
+      "beeswax-wraps"
+    ]
+  }
+]

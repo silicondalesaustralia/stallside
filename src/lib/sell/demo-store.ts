@@ -1,4 +1,5 @@
 import demoStoreJson from "./demo-store.json";
+import newDemoStoreJson from "./new-demo-store.json";
 
 export type DemoStoreProduct = {
   name: string;
@@ -12,7 +13,10 @@ export type DemoStore = {
   orderItemLabel: string;
 };
 
-const DEMO_STORES = demoStoreJson as Record<string, DemoStore>;
+const DEMO_STORES = {
+  ...(demoStoreJson as Record<string, DemoStore>),
+  ...(newDemoStoreJson as Record<string, DemoStore>),
+};
 
 export function getDemoStore(slug: string): DemoStore {
   const store = DEMO_STORES[slug];

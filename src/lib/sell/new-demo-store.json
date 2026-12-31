@@ -1,0 +1,1152 @@
+{
+  "cut-flowers": {
+    "products": [
+      {
+        "name": "Seasonal mixed bouquet",
+        "size": "12 stems",
+        "price": 28,
+        "stock": 18
+      },
+      {
+        "name": "Petite posy",
+        "size": "8 stems",
+        "price": 18,
+        "stock": 12
+      },
+      {
+        "name": "Grower's bucket",
+        "size": "20 stems",
+        "price": 42,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "bouquets"
+  },
+  "dried-flowers": {
+    "products": [
+      {
+        "name": "Strawflower bunch",
+        "size": "15 stems",
+        "price": 22,
+        "stock": 24
+      },
+      {
+        "name": "Bunny-tail bunch",
+        "size": "20 stems",
+        "price": 18,
+        "stock": 16
+      },
+      {
+        "name": "Mixed dried bouquet",
+        "size": "1",
+        "price": 32,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "bunches"
+  },
+  "houseplants": {
+    "products": [
+      {
+        "name": "Rooted pothos",
+        "size": "12 cm pot",
+        "price": 24,
+        "stock": 14
+      },
+      {
+        "name": "Snake plant",
+        "size": "14 cm pot",
+        "price": 28,
+        "stock": 9
+      },
+      {
+        "name": "Peperomia",
+        "size": "10 cm pot",
+        "price": 18,
+        "stock": 11
+      }
+    ],
+    "orderItemLabel": "plants"
+  },
+  "succulents": {
+    "products": [
+      {
+        "name": "Assorted 6 cm succulent",
+        "size": "6 cm pot",
+        "price": 8,
+        "stock": 30
+      },
+      {
+        "name": "Haworthia",
+        "size": "6 cm pot",
+        "price": 10,
+        "stock": 16
+      },
+      {
+        "name": "Mixed 4-pot tray",
+        "size": "4 plants",
+        "price": 28,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "plants"
+  },
+  "heirloom-seeds": {
+    "products": [
+      {
+        "name": "Tomato seed packet",
+        "size": "25 seeds",
+        "price": 4.5,
+        "stock": 40
+      },
+      {
+        "name": "Bean seed packet",
+        "size": "20 seeds",
+        "price": 4.5,
+        "stock": 32
+      },
+      {
+        "name": "Flower mix packet",
+        "size": "50 seeds",
+        "price": 5,
+        "stock": 28
+      }
+    ],
+    "orderItemLabel": "packets"
+  },
+  "microgreens": {
+    "products": [
+      {
+        "name": "Pea shoot punnet",
+        "size": "50 g",
+        "price": 6,
+        "stock": 16
+      },
+      {
+        "name": "Radish microgreen punnet",
+        "size": "40 g",
+        "price": 6,
+        "stock": 12
+      },
+      {
+        "name": "Sunflower shoot punnet",
+        "size": "50 g",
+        "price": 7,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "punnets"
+  },
+  "gourmet-mushrooms": {
+    "products": [
+      {
+        "name": "Oyster mushroom punnet",
+        "size": "200 g",
+        "price": 12,
+        "stock": 10
+      },
+      {
+        "name": "Lion's mane punnet",
+        "size": "150 g",
+        "price": 14,
+        "stock": 6
+      },
+      {
+        "name": "Shiitake punnet",
+        "size": "150 g",
+        "price": 13,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "punnets"
+  },
+  "honey": {
+    "products": [
+      {
+        "name": "Wildflower honey",
+        "size": "350 g",
+        "price": 14,
+        "stock": 24
+      },
+      {
+        "name": "Creamed honey",
+        "size": "350 g",
+        "price": 15,
+        "stock": 12
+      },
+      {
+        "name": "Honeycomb piece",
+        "size": "200 g",
+        "price": 16,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "farm-eggs": {
+    "products": [
+      {
+        "name": "Mixed dozen",
+        "size": "12 eggs",
+        "price": 8,
+        "stock": 15
+      },
+      {
+        "name": "Half-dozen",
+        "size": "6 eggs",
+        "price": 4.5,
+        "stock": 10
+      },
+      {
+        "name": "Duck egg half-dozen",
+        "size": "6 eggs",
+        "price": 7,
+        "stock": 6
+      }
+    ],
+    "orderItemLabel": "dozens"
+  },
+  "fresh-herbs": {
+    "products": [
+      {
+        "name": "Basil bunch",
+        "size": "1 bunch",
+        "price": 4,
+        "stock": 20
+      },
+      {
+        "name": "Mint bunch",
+        "size": "1 bunch",
+        "price": 4,
+        "stock": 16
+      },
+      {
+        "name": "Potted rosemary",
+        "size": "12 cm pot",
+        "price": 9,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "bunches"
+  },
+  "salad-greens": {
+    "products": [
+      {
+        "name": "Washed salad mix",
+        "size": "120 g",
+        "price": 6.5,
+        "stock": 18
+      },
+      {
+        "name": "Butter lettuce head",
+        "size": "1 head",
+        "price": 4,
+        "stock": 12
+      },
+      {
+        "name": "Arugula/rocket bag",
+        "size": "80 g",
+        "price": 5.5,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "tomatoes": {
+    "products": [
+      {
+        "name": "Cherry tomato punnet",
+        "size": "250 g",
+        "price": 7,
+        "stock": 20
+      },
+      {
+        "name": "Slicing tomato box",
+        "size": "1 kg",
+        "price": 9,
+        "stock": 12
+      },
+      {
+        "name": "Mixed heirloom box",
+        "size": "1 kg",
+        "price": 11,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "punnets"
+  },
+  "berries": {
+    "products": [
+      {
+        "name": "Strawberry punnet",
+        "size": "250 g",
+        "price": 8,
+        "stock": 24
+      },
+      {
+        "name": "Raspberry punnet",
+        "size": "125 g",
+        "price": 8,
+        "stock": 12
+      },
+      {
+        "name": "Mixed berry punnet",
+        "size": "250 g",
+        "price": 10,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "punnets"
+  },
+  "pumpkins": {
+    "products": [
+      {
+        "name": "Pie pumpkin",
+        "size": "1.5 kg",
+        "price": 9,
+        "stock": 20
+      },
+      {
+        "name": "Carving pumpkin",
+        "size": "4 kg",
+        "price": 12,
+        "stock": 16
+      },
+      {
+        "name": "Mini pumpkin trio",
+        "size": "3",
+        "price": 10,
+        "stock": 12
+      }
+    ],
+    "orderItemLabel": "pumpkins"
+  },
+  "garlic": {
+    "products": [
+      {
+        "name": "Garlic bulb trio",
+        "size": "3 bulbs",
+        "price": 8,
+        "stock": 25
+      },
+      {
+        "name": "Kitchen garlic bag",
+        "size": "500 g",
+        "price": 10,
+        "stock": 14
+      },
+      {
+        "name": "Seed garlic bulb",
+        "size": "1 bulb",
+        "price": 6,
+        "stock": 18
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "seedlings": {
+    "products": [
+      {
+        "name": "Tomato seedling punnet",
+        "size": "6 cells",
+        "price": 7,
+        "stock": 20
+      },
+      {
+        "name": "Lettuce seedling punnet",
+        "size": "6 cells",
+        "price": 6,
+        "stock": 16
+      },
+      {
+        "name": "Herb seedling punnet",
+        "size": "6 cells",
+        "price": 7,
+        "stock": 12
+      }
+    ],
+    "orderItemLabel": "punnets"
+  },
+  "hanging-baskets": {
+    "products": [
+      {
+        "name": "Seasonal hanging basket",
+        "size": "30 cm",
+        "price": 38,
+        "stock": 8
+      },
+      {
+        "name": "Shade basket",
+        "size": "30 cm",
+        "price": 38,
+        "stock": 5
+      },
+      {
+        "name": "Herb hanging basket",
+        "size": "25 cm",
+        "price": 32,
+        "stock": 6
+      }
+    ],
+    "orderItemLabel": "baskets"
+  },
+  "orchard-fruit": {
+    "products": [
+      {
+        "name": "Eating apple bag",
+        "size": "1.5 kg",
+        "price": 8,
+        "stock": 20
+      },
+      {
+        "name": "Pear bag",
+        "size": "1.5 kg",
+        "price": 9,
+        "stock": 12
+      },
+      {
+        "name": "Mixed orchard box",
+        "size": "3 kg",
+        "price": 16,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "vegetable-boxes": {
+    "products": [
+      {
+        "name": "Weekly mixed box",
+        "size": "medium",
+        "price": 32,
+        "stock": 12
+      },
+      {
+        "name": "Small household box",
+        "size": "small",
+        "price": 24,
+        "stock": 8
+      },
+      {
+        "name": "Salad-heavy box",
+        "size": "medium",
+        "price": 30,
+        "stock": 6
+      }
+    ],
+    "orderItemLabel": "boxes"
+  },
+  "flower-bouquets": {
+    "products": [
+      {
+        "name": "Hand-tied seasonal bouquet",
+        "size": "standard",
+        "price": 45,
+        "stock": 8
+      },
+      {
+        "name": "Petite posy",
+        "size": "small",
+        "price": 28,
+        "stock": 10
+      },
+      {
+        "name": "Statement bouquet",
+        "size": "large",
+        "price": 72,
+        "stock": 4
+      }
+    ],
+    "orderItemLabel": "bouquets"
+  },
+  "zines": {
+    "products": [
+      {
+        "name": "Risograph photo zine",
+        "size": "24 pp",
+        "price": 14,
+        "stock": 30
+      },
+      {
+        "name": "Mini comic zine",
+        "size": "16 pp",
+        "price": 10,
+        "stock": 24
+      },
+      {
+        "name": "Issue bundle",
+        "size": "3 zines",
+        "price": 32,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "zines"
+  },
+  "comics": {
+    "products": [
+      {
+        "name": "Issue #1",
+        "size": "32 pp",
+        "price": 12,
+        "stock": 40
+      },
+      {
+        "name": "Issue #2",
+        "size": "32 pp",
+        "price": 12,
+        "stock": 28
+      },
+      {
+        "name": "Collected edition",
+        "size": "96 pp",
+        "price": 24,
+        "stock": 12
+      }
+    ],
+    "orderItemLabel": "comics"
+  },
+  "photography-prints": {
+    "products": [
+      {
+        "name": "Signed A4 print",
+        "size": "A4",
+        "price": 45,
+        "stock": 15
+      },
+      {
+        "name": "A3 print",
+        "size": "A3",
+        "price": 75,
+        "stock": 8
+      },
+      {
+        "name": "Mini print set",
+        "size": "3 prints",
+        "price": 38,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "prints"
+  },
+  "calligraphy": {
+    "products": [
+      {
+        "name": "Place card set",
+        "size": "10 cards",
+        "price": 28,
+        "stock": 10
+      },
+      {
+        "name": "Framed quote",
+        "size": "A5",
+        "price": 48,
+        "stock": 4
+      },
+      {
+        "name": "Envelope addressing",
+        "size": "10 envelopes",
+        "price": 22,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "sets"
+  },
+  "handmade-journals": {
+    "products": [
+      {
+        "name": "Coptic journal",
+        "size": "A5",
+        "price": 42,
+        "stock": 6
+      },
+      {
+        "name": "Long-stitch notebook",
+        "size": "A6",
+        "price": 28,
+        "stock": 8
+      },
+      {
+        "name": "Leather-cover journal",
+        "size": "A5",
+        "price": 68,
+        "stock": 3
+      }
+    ],
+    "orderItemLabel": "journals"
+  },
+  "washi-tape": {
+    "products": [
+      {
+        "name": "Illustrated roll",
+        "size": "15 mm \u00d7 10 m",
+        "price": 7,
+        "stock": 40
+      },
+      {
+        "name": "Foil accent roll",
+        "size": "10 mm \u00d7 5 m",
+        "price": 8,
+        "stock": 24
+      },
+      {
+        "name": "Three-roll set",
+        "size": "3 rolls",
+        "price": 18,
+        "stock": 12
+      }
+    ],
+    "orderItemLabel": "rolls"
+  },
+  "wax-seals": {
+    "products": [
+      {
+        "name": "Custom wax stamp",
+        "size": "25 mm",
+        "price": 32,
+        "stock": 12
+      },
+      {
+        "name": "Wax bead tin",
+        "size": "80 beads",
+        "price": 14,
+        "stock": 20
+      },
+      {
+        "name": "Stamp and wax kit",
+        "size": "1 kit",
+        "price": 42,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "stamps"
+  },
+  "embroidered-patches": {
+    "products": [
+      {
+        "name": "Logo patch",
+        "size": "7 cm",
+        "price": 9,
+        "stock": 25
+      },
+      {
+        "name": "Mini patch set",
+        "size": "3 patches",
+        "price": 18,
+        "stock": 12
+      },
+      {
+        "name": "Custom name patch",
+        "size": "8 cm",
+        "price": 12,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "patches"
+  },
+  "beef-jerky": {
+    "products": [
+      {
+        "name": "Original jerky",
+        "size": "80 g",
+        "price": 12,
+        "stock": 16
+      },
+      {
+        "name": "Pepper jerky",
+        "size": "80 g",
+        "price": 12,
+        "stock": 12
+      },
+      {
+        "name": "Teriyaki jerky",
+        "size": "80 g",
+        "price": 13,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "bags"
+  },
+  "salsa": {
+    "products": [
+      {
+        "name": "Roasted tomato salsa",
+        "size": "250 g",
+        "price": 9,
+        "stock": 12
+      },
+      {
+        "name": "Hot salsa",
+        "size": "250 g",
+        "price": 9,
+        "stock": 10
+      },
+      {
+        "name": "Salsa verde",
+        "size": "250 g",
+        "price": 10,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "maple-syrup": {
+    "products": [
+      {
+        "name": "Amber syrup",
+        "size": "250 ml",
+        "price": 18,
+        "stock": 18
+      },
+      {
+        "name": "Dark syrup",
+        "size": "250 ml",
+        "price": 18,
+        "stock": 12
+      },
+      {
+        "name": "Gift tin",
+        "size": "500 ml",
+        "price": 34,
+        "stock": 6
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "kimchi": {
+    "products": [
+      {
+        "name": "Napa kimchi",
+        "size": "400 g",
+        "price": 12,
+        "stock": 10
+      },
+      {
+        "name": "Radish kimchi",
+        "size": "350 g",
+        "price": 12,
+        "stock": 8
+      },
+      {
+        "name": "Vegan kimchi",
+        "size": "400 g",
+        "price": 13,
+        "stock": 6
+      }
+    ],
+    "orderItemLabel": "jars"
+  },
+  "bagels": {
+    "products": [
+      {
+        "name": "Sesame four-pack",
+        "size": "4",
+        "price": 12,
+        "stock": 10
+      },
+      {
+        "name": "Plain four-pack",
+        "size": "4",
+        "price": 11,
+        "stock": 8
+      },
+      {
+        "name": "Everything four-pack",
+        "size": "4",
+        "price": 13,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "pretzels": {
+    "products": [
+      {
+        "name": "Soft pretzel four-pack",
+        "size": "4",
+        "price": 10,
+        "stock": 12
+      },
+      {
+        "name": "Cinnamon sugar pack",
+        "size": "4",
+        "price": 11,
+        "stock": 8
+      },
+      {
+        "name": "Hard pretzel bag",
+        "size": "150 g",
+        "price": 8,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "cold-brew": {
+    "products": [
+      {
+        "name": "Cold brew bottle",
+        "size": "300 ml",
+        "price": 7,
+        "stock": 12
+      },
+      {
+        "name": "Concentrate bottle",
+        "size": "300 ml",
+        "price": 9,
+        "stock": 8
+      },
+      {
+        "name": "Four-bottle pack",
+        "size": "4",
+        "price": 24,
+        "stock": 6
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "dog-cakes": {
+    "products": [
+      {
+        "name": "Peanut butter birthday cake",
+        "size": "small",
+        "price": 28,
+        "stock": 4
+      },
+      {
+        "name": "Pup cupcake four-pack",
+        "size": "4",
+        "price": 16,
+        "stock": 8
+      },
+      {
+        "name": "Large celebration cake",
+        "size": "large",
+        "price": 42,
+        "stock": 2
+      }
+    ],
+    "orderItemLabel": "cakes"
+  },
+  "beard-oil": {
+    "products": [
+      {
+        "name": "Cedar beard oil",
+        "size": "30 ml",
+        "price": 18,
+        "stock": 20
+      },
+      {
+        "name": "Unscented beard oil",
+        "size": "30 ml",
+        "price": 16,
+        "stock": 12
+      },
+      {
+        "name": "Citrus beard oil",
+        "size": "30 ml",
+        "price": 18,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "essential-oils": {
+    "products": [
+      {
+        "name": "Lavender oil",
+        "size": "10 ml",
+        "price": 14,
+        "stock": 24
+      },
+      {
+        "name": "Peppermint oil",
+        "size": "10 ml",
+        "price": 14,
+        "stock": 18
+      },
+      {
+        "name": "Sleep blend",
+        "size": "10 ml",
+        "price": 16,
+        "stock": 12
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "natural-deodorant": {
+    "products": [
+      {
+        "name": "Bicarb-free balm",
+        "size": "60 g",
+        "price": 14,
+        "stock": 16
+      },
+      {
+        "name": "Citrus balm",
+        "size": "60 g",
+        "price": 14,
+        "stock": 12
+      },
+      {
+        "name": "Refill pouch",
+        "size": "60 g",
+        "price": 11,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "tubs"
+  },
+  "beeswax-wraps": {
+    "products": [
+      {
+        "name": "Three-size wrap pack",
+        "size": "S/M/L",
+        "price": 22,
+        "stock": 12
+      },
+      {
+        "name": "Bread wrap",
+        "size": "1 large",
+        "price": 12,
+        "stock": 10
+      },
+      {
+        "name": "Sandwich wrap pair",
+        "size": "2",
+        "price": 14,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "incense": {
+    "products": [
+      {
+        "name": "Sandalwood sticks",
+        "size": "20",
+        "price": 10,
+        "stock": 20
+      },
+      {
+        "name": "Cedar cones",
+        "size": "12",
+        "price": 10,
+        "stock": 14
+      },
+      {
+        "name": "Sample trio",
+        "size": "3 scents",
+        "price": 12,
+        "stock": 10
+      }
+    ],
+    "orderItemLabel": "packs"
+  },
+  "body-oil": {
+    "products": [
+      {
+        "name": "Dry body oil",
+        "size": "100 ml",
+        "price": 22,
+        "stock": 16
+      },
+      {
+        "name": "Unscented body oil",
+        "size": "100 ml",
+        "price": 20,
+        "stock": 10
+      },
+      {
+        "name": "Bath oil",
+        "size": "100 ml",
+        "price": 22,
+        "stock": 8
+      }
+    ],
+    "orderItemLabel": "bottles"
+  },
+  "woodturned-bowls": {
+    "products": [
+      {
+        "name": "Serving bowl",
+        "size": "24 cm",
+        "price": 85,
+        "stock": 1
+      },
+      {
+        "name": "Small bowl",
+        "size": "16 cm",
+        "price": 55,
+        "stock": 1
+      },
+      {
+        "name": "Bowl pair",
+        "size": "2",
+        "price": 140,
+        "stock": 1
+      }
+    ],
+    "orderItemLabel": "bowls"
+  },
+  "birdhouses": {
+    "products": [
+      {
+        "name": "Cedar nest box",
+        "size": "32 mm entrance",
+        "price": 36,
+        "stock": 8
+      },
+      {
+        "name": "Hanging birdhouse",
+        "size": "28 mm entrance",
+        "price": 32,
+        "stock": 6
+      },
+      {
+        "name": "Painted garden box",
+        "size": "32 mm entrance",
+        "price": 40,
+        "stock": 4
+      }
+    ],
+    "orderItemLabel": "birdhouses"
+  },
+  "planter-boxes": {
+    "products": [
+      {
+        "name": "Herb planter",
+        "size": "40 cm",
+        "price": 48,
+        "stock": 6
+      },
+      {
+        "name": "Window box",
+        "size": "60 cm",
+        "price": 62,
+        "stock": 4
+      },
+      {
+        "name": "Raised planter",
+        "size": "80 cm",
+        "price": 95,
+        "stock": 2
+      }
+    ],
+    "orderItemLabel": "planters"
+  },
+  "woven-wall-hangings": {
+    "products": [
+      {
+        "name": "Handwoven hanging",
+        "size": "40 \u00d7 60 cm",
+        "price": 120,
+        "stock": 1
+      },
+      {
+        "name": "Small woven piece",
+        "size": "25 \u00d7 35 cm",
+        "price": 72,
+        "stock": 1
+      },
+      {
+        "name": "Neutral wall hanging",
+        "size": "50 \u00d7 70 cm",
+        "price": 160,
+        "stock": 1
+      }
+    ],
+    "orderItemLabel": "hangings"
+  },
+  "scarves": {
+    "products": [
+      {
+        "name": "Wool winter scarf",
+        "size": "180 cm",
+        "price": 58,
+        "stock": 4
+      },
+      {
+        "name": "Cotton summer scarf",
+        "size": "160 cm",
+        "price": 42,
+        "stock": 6
+      },
+      {
+        "name": "Kids scarf",
+        "size": "120 cm",
+        "price": 32,
+        "stock": 5
+      }
+    ],
+    "orderItemLabel": "scarves"
+  },
+  "blankets": {
+    "products": [
+      {
+        "name": "Wool throw",
+        "size": "130 \u00d7 170 cm",
+        "price": 145,
+        "stock": 2
+      },
+      {
+        "name": "Baby blanket",
+        "size": "70 \u00d7 90 cm",
+        "price": 68,
+        "stock": 3
+      },
+      {
+        "name": "Cotton throw",
+        "size": "120 \u00d7 150 cm",
+        "price": 110,
+        "stock": 2
+      }
+    ],
+    "orderItemLabel": "blankets"
+  },
+  "dog-clothes": {
+    "products": [
+      {
+        "name": "Waxed dog coat",
+        "size": "M",
+        "price": 42,
+        "stock": 6
+      },
+      {
+        "name": "Knit dog jumper",
+        "size": "M",
+        "price": 36,
+        "stock": 5
+      },
+      {
+        "name": "Puppy coat",
+        "size": "S",
+        "price": 32,
+        "stock": 4
+      }
+    ],
+    "orderItemLabel": "coats"
+  },
+  "table-linens": {
+    "products": [
+      {
+        "name": "Linen napkin set",
+        "size": "4",
+        "price": 48,
+        "stock": 8
+      },
+      {
+        "name": "Table runner",
+        "size": "180 cm",
+        "price": 42,
+        "stock": 6
+      },
+      {
+        "name": "Round tablecloth",
+        "size": "180 cm",
+        "price": 95,
+        "stock": 3
+      }
+    ],
+    "orderItemLabel": "sets"
+  }
+}

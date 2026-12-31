@@ -4,19 +4,19 @@ export const SELL_CATEGORIES: SellCategory[] = [
   {
     id: "baking",
     label: "Baking",
-    marketCount: 15,
+    marketCount: 17,
     previewSlugs: ["cookies", "cakes", "bread", "sourdough", "cupcakes"],
   },
   {
     id: "food-drink",
     label: "Food & drink",
-    marketCount: 20,
+    marketCount: 25,
     previewSlugs: ["chocolates", "jam", "hot-sauce", "tea", "coffee"],
   },
   {
     id: "beauty-fragrance",
     label: "Beauty & fragrance",
-    marketCount: 15,
+    marketCount: 20,
     previewSlugs: ["soap", "candles", "wax-melts", "bath-bombs", "lip-balm"],
   },
   {
@@ -34,13 +34,13 @@ export const SELL_CATEGORIES: SellCategory[] = [
   {
     id: "clothing-textiles",
     label: "Clothing & textiles",
-    marketCount: 16,
+    marketCount: 20,
     previewSlugs: ["crochet", "knitwear", "handmade-bags", "quilts", "t-shirts"],
   },
   {
     id: "home-workshop",
     label: "Homewares & woodwork",
-    marketCount: 16,
+    marketCount: 20,
     previewSlugs: [
       "pottery",
       "wooden-products",
@@ -52,7 +52,7 @@ export const SELL_CATEGORIES: SellCategory[] = [
   {
     id: "art-custom",
     label: "Art & personalised goods",
-    marketCount: 14,
+    marketCount: 22,
     previewSlugs: [
       "art-prints",
       "greeting-cards",
@@ -64,13 +64,25 @@ export const SELL_CATEGORIES: SellCategory[] = [
   {
     id: "pets-toys",
     label: "Pets, toys & more",
-    marketCount: 12,
+    marketCount: 14,
     previewSlugs: [
       "dog-treats",
       "pet-bandanas",
       "soft-toys",
       "slime",
       "miniatures",
+    ],
+  },
+  {
+    id: "growers-farm",
+    label: "Growers, florists & farm stand",
+    marketCount: 20,
+    previewSlugs: [
+      "cut-flowers",
+      "vegetable-boxes",
+      "honey",
+      "houseplants",
+      "microgreens",
     ],
   },
 ];

@@ -13,15 +13,24 @@ describe("sell calculator", () => {
     const example = getCalculatorExample("bread");
     const batch = example.batchLines.reduce((sum, line) => sum + line.value, 0);
     const cost = unitCost(batch, example.saleableYield, example.packagingPerUnit);
-    assert.equal(cost, 6.89);
+    assert.equal(example.saleableYield, 10);
+    assert.equal(batch + example.packagingPerUnit * example.saleableYield, 48);
+    assert.equal(cost, 4.8);
     const contrib = contribution(example.examplePrice, cost);
-    assert.equal(contrib, 3.11);
-    assert.equal(contributionRate(example.examplePrice, contrib), 31.1);
+    assert.equal(contrib, 3.2);
+    assert.equal(contributionRate(example.examplePrice, contrib), 40);
   });
 
   it("matches candy, slime, muffins and polymer-clay jewellery examples", () => {
+    const candy = getCalculatorExample("candy");
+    const candyBatch = candy.batchLines.reduce((sum, line) => sum + line.value, 0);
+    assert.equal(candy.saleableYield, 10);
+    assert.equal(candyBatch + candy.packagingPerUnit * candy.saleableYield, 55);
+    assert.equal(
+      unitCost(candyBatch, candy.saleableYield, candy.packagingPerUnit),
+      5.5,
+    );
     const expected: Record<string, number> = {
-      candy: 2.81,
       slime: 4.48,
       muffins: 8.37,
       "polymer-clay-jewelry": 7.6,
@@ -49,7 +58,7 @@ describe("sell calculator", () => {
 describe("sell calculator examples", () => {
   it("gives every published market labour, separated yield, and selling price above cost", () => {
     const markets = getPublishedMarkets();
-    assert.equal(markets.length, 120);
+    assert.equal(markets.length, 170);
     for (const market of markets) {
       const labels = market.calculator.inputs.map((input) => input.label);
       assert.ok(

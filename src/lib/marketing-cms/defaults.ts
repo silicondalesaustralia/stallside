@@ -21,7 +21,7 @@ export const SYSTEM_MARKETING_PAGES: MarketingPageDefault[] = [
     title: "Sell",
     seoTitle: "Sell What You Make Online — Tools for Makers",
     seoDescription:
-      "Make products from ingredients, materials or parts? Explore Vendl for 120 maker businesses, with tools for selling, costing, orders and marketing.",
+      "Make products from ingredients, materials or parts? Explore Vendl for 170 maker businesses, with tools for selling, costing, orders and marketing.",
   },
   {
     path: "/features",

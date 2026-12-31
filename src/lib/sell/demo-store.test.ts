@@ -8,7 +8,7 @@ const CANDLE_NAMES = ["Forest Amber", "Vanilla Grove", "Cedar & Fig"];
 describe("sell demo stores", () => {
   it("gives every market three category-matched products", () => {
     const markets = getPublishedMarkets();
-    assert.equal(markets.length, 120);
+    assert.equal(markets.length, 170);
     for (const market of markets) {
       const store = getDemoStore(market.slug);
       assert.equal(store.products.length, 3, market.slug);

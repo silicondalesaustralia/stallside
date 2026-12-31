@@ -26,7 +26,11 @@ export function getCalculatorExample(slug: string): CalculatorExample {
   return example;
 }
 
-export function exampleBatchLabel(example: CalculatorExample): string {
+export function exampleBatchLabel(example: {
+  saleableYield: number;
+  saleUnit: string;
+  saleUnitPlural: string;
+}): string {
   return `Example figures · ${example.saleableYield} ${
     example.saleableYield === 1 ? example.saleUnit : example.saleUnitPlural
   }`;
