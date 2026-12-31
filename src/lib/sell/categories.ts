@@ -75,7 +75,7 @@ export const SELL_CATEGORIES: SellCategory[] = [
   },
   {
     id: "growers-farm",
-    label: "Growers, florists & farm stands",
+    label: "Growers, florists & farm stand",
     marketCount: 20,
     previewSlugs: [
       "cut-flowers",

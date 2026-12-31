@@ -1,7 +1,32 @@
 import Image from "next/image";
 import Link from "next/link";
+import { getCalculatorExample } from "@/lib/sell/calculator-examples";
+import { getDemoStore } from "@/lib/sell/demo-store";
+import { unitCost } from "@/lib/sell/calculator";
+
+function money(value: number) {
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency: "USD",
+  }).format(value);
+}
 
 export default function SellHubEssentials() {
+  const store = getDemoStore("bread");
+  const example = getCalculatorExample("bread");
+  const materials = example.batchLines
+    .filter((line) => !/labour/i.test(line.label))
+    .reduce((sum, line) => sum + line.value, 0);
+  const labour =
+    example.batchLines.find((line) => /labour/i.test(line.label))?.value ?? 0;
+  const materialsPerLoaf = materials / example.saleableYield;
+  const labourPerLoaf = labour / example.saleableYield;
+  const cost = unitCost(
+    materials + labour,
+    example.saleableYield,
+    example.packagingPerUnit,
+  );
+
   return (
     <section className="section pale">
       <div className="wrap">
@@ -14,21 +39,21 @@ export default function SellHubEssentials() {
                 <span className="demo-label">Illustrative shop concept</span>
               </div>
               <div className="mini-store">
-                <div className="store-title">EMBER &amp; EARTH</div>
+                <div className="store-title">OVEN &amp; BATCH</div>
                 <div className="store-nav">Shop Collections About</div>
                 <div className="shop-products">
-                  {["Forest Amber", "Vanilla Grove", "Cedar & Fig"].map((name) => (
-                    <div key={name} className="store-product">
+                  {store.products.map((product) => (
+                    <div key={product.name} className="store-product">
                       <Image
-                        src="/sell/assets/candles.jpg"
-                        alt="Illustrative candle photography"
+                        src="/sell/assets/bread.jpg"
+                        alt="Illustrative bread photography"
                         width={200}
                         height={160}
                       />
                       <p>
-                        {name}
+                        {product.name}
                         <br />
-                        $18.00
+                        {money(product.price)}
                       </p>
                     </div>
                   ))}
@@ -43,26 +68,22 @@ export default function SellHubEssentials() {
           </article>
           <article>
             <div className="visual cost-mini">
-              <span className="badge">Pro · illustrative example</span>
+              <span className="badge">Example figures · 10 loaves</span>
               <div className="cost-row">
-                <span>Materials</span>
-                <b>$12.40</b>
+                <span>Materials &amp; energy</span>
+                <b>{money(materialsPerLoaf)}</b>
               </div>
               <div className="cost-row">
                 <span>Labour</span>
-                <b>$8.00</b>
-              </div>
-              <div className="cost-row">
-                <span>Overheads</span>
-                <b>$2.50</b>
+                <b>{money(labourPerLoaf)}</b>
               </div>
               <div className="cost-row">
                 <span>Packaging</span>
-                <b>$1.20</b>
+                <b>{money(example.packagingPerUnit)}</b>
               </div>
               <div className="cost-total">
-                <span>Cost per unit</span>
-                <span>$24.10</span>
+                <span>Cost per loaf</span>
+                <span>{money(cost)}</span>
               </div>
             </div>
             <h3>Know what it costs</h3>
@@ -74,8 +95,8 @@ export default function SellHubEssentials() {
           <article>
             <div className="visual">
               <Image
-                src="/sell/assets/candles.jpg"
-                alt="Candle product photography"
+                src="/sell/assets/bread.jpg"
+                alt="Bread product photography"
                 width={480}
                 height={320}
               />

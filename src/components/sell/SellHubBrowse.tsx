@@ -12,7 +12,7 @@ export default function SellHubBrowse() {
   const results = useMemo(() => {
     const q = query.trim();
     if (!q) return [];
-    return searchMarkets(q).slice(0, 24);
+    return searchMarkets(q);
   }, [query]);
   const show = query.trim().length > 0;
 
