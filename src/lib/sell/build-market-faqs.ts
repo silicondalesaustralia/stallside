@@ -110,6 +110,6 @@ export const SHARED_FAQS: Faq[] = [
   ),
   faq(
     "What does Vendl cost, including transaction fees?",
-    "Start free with a shop link. Pro unlocks website, costing and email tools. Card processing fees apply separately; Free may include a Vendl transaction fee — check current pricing.",
+    "Vendl Free is $0/month with a 2.5% Vendl fee on card sales. Vendl Pro is a flat $14.99/month with a 0% Vendl transaction fee, and adds a custom website, batch costing and email tools. Standard payment processing fees from Stripe, Square or PayPal apply separately on both plans.",
   ),
 ];

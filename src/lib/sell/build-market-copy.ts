@@ -100,7 +100,7 @@ export function calculatorIntro(seed: CopySource): string {
     candles:
       "Add the materials used in your batch, your making time and allocated overheads. Divide by the number of saleable candles, then add packaging per candle.",
     cookies:
-      "Cost the dough batch and labour for cookies produced, divide by saleable gift bags (here: 48 cookies ÷ 6 per bag = 8 bags), then add packaging per bag.",
+      "Cost the dough, inclusions, oven energy and labour for the batch, divide by saleable gift bags, then add packaging per bag. These are labelled example figures.",
     crochet:
       "Add yarn, overhead and the hours you spend on one piece, then add packaging. Making time is usually the cost easiest to undercount.",
     pottery:
@@ -112,7 +112,7 @@ export function calculatorIntro(seed: CopySource): string {
   };
   return (
     intros[seed.slug] ??
-    `Add the materials used in your batch, your making time and allocated overheads. Divide by saleable ${unit}s, then add packaging per ${unit}.`
+    `Add the materials used in your batch and your making time. Divide by the saleable ${unit} count, then add packaging per ${unit}. These are labelled example figures.`
   );
 }
 

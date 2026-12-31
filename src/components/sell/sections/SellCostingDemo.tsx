@@ -7,7 +7,6 @@ import {
   sumScopedInputs,
   validateYield,
 } from "@/lib/sell/calculator";
-import { EXEMPLAR_DEMO_PRICE } from "@/lib/sell/exemplar-defaults";
 
 function money(value: number) {
   return new Intl.NumberFormat("en-US", {
@@ -18,7 +17,7 @@ function money(value: number) {
 
 export default function SellCostingDemo({ market }: { market: SellMarket }) {
   const defaults = market.calculator.inputs;
-  const defaultPrice = EXEMPLAR_DEMO_PRICE[market.slug] ?? 18;
+  const defaultPrice = market.calculator.examplePrice;
   const [values, setValues] = useState(() =>
     Object.fromEntries(defaults.map((i) => [i.id, i.value])),
   );
@@ -61,7 +60,7 @@ export default function SellCostingDemo({ market }: { market: SellMarket }) {
         reset();
       }}
     >
-      <p className="fine">Try the example · USD</p>
+      <p className="fine">{market.calculator.exampleBatchLabel} · USD</p>
       <div className="calc-fields">
         {inputs.map((input) => (
           <label key={input.id} htmlFor={input.id}>
@@ -84,7 +83,7 @@ export default function SellCostingDemo({ market }: { market: SellMarket }) {
           </label>
         ))}
         <label htmlFor="saleable-yield">
-          Saleable {market.calculator.saleUnit}s
+          Saleable {market.calculator.saleUnitPlural}
           <input
             id="saleable-yield"
             type="number"
@@ -96,7 +95,7 @@ export default function SellCostingDemo({ market }: { market: SellMarket }) {
           />
         </label>
         <label htmlFor="selling-price-input">
-          Selling price · per {market.calculator.saleUnit}
+          Example selling price · per {market.calculator.saleUnit}
           <input
             id="selling-price-input"
             type="number"
@@ -134,8 +133,10 @@ export default function SellCostingDemo({ market }: { market: SellMarket }) {
           : "Update the inputs to calculate your example."}
       </p>
       <p className="fine">
-        Not net profit. Payment fees and tax are separate. This demo is free to try; saved
-        production tools are Pro.
+        Example figures only. Not net profit. On Free, card sales include a 2.5% Vendl
+        fee; Pro is $14.99/month with a 0% Vendl transaction fee. Payment processing
+        fees and tax apply separately. This demo is free to try; saved production tools
+        are Pro.
       </p>
       <button className="reset" type="reset">
         Reset example
